@@ -1,0 +1,164 @@
+{
+  "version": "6.0",
+  "edition": "HKD 188 Collector's Edition · Multi-Volume Modular PWA",
+  "chapters": [
+    {
+      "id": "ch01",
+      "arc": "Arc 1 · 王國灰印篇",
+      "short": "第一章",
+      "title": "第一章　雨後資料室與外勤委託",
+      "episodes": [
+        "ep1",
+        "ep2",
+        "ep3",
+        "ep4"
+      ],
+      "file": "data/chapters/ch01.json",
+      "size_kb": 40
+    },
+    {
+      "id": "ch02",
+      "arc": "Arc 1 · 王國灰印篇",
+      "short": "第二章",
+      "title": "第二章　邊境商港的灰色交易",
+      "episodes": [
+        "ep5",
+        "ep6",
+        "ep7",
+        "ep8",
+        "ep9"
+      ],
+      "file": "data/chapters/ch02.json",
+      "size_kb": 40
+    },
+    {
+      "id": "ch03",
+      "arc": "Arc 1 · 王國灰印篇",
+      "short": "第三章",
+      "title": "第三章　三國會盟與沒有署名的舊信",
+      "episodes": [
+        "ep10",
+        "ep11",
+        "ep12",
+        "ep13"
+      ],
+      "file": "data/chapters/ch03.json",
+      "size_kb": 41
+    },
+    {
+      "id": "ch04",
+      "arc": "Arc 1 · 王國灰印篇",
+      "short": "第四章",
+      "title": "第四章　王都地下三層與甦醒的古龍心核",
+      "episodes": [
+        "ep14",
+        "ep15",
+        "ep16",
+        "ep17"
+      ],
+      "file": "data/chapters/ch04.json",
+      "size_kb": 42
+    },
+    {
+      "id": "prologue_fb",
+      "arc": "Arc 1 · 特別回憶篇",
+      "short": "回憶序章",
+      "title": "回憶序章　兩年前倒弋之夜：折斷的銀印與灰燼之雨",
+      "episodes": [
+        "fb1",
+        "fb2",
+        "fb3",
+        "fb4"
+      ],
+      "file": "data/chapters/prologue_fb.json",
+      "size_kb": 44
+    }
+  ],
+  "assets": {
+    "cover": "assets/cover.webp",
+    "bg_archive": "assets/bg_archive.webp",
+    "cg_elena": "assets/cg_elena.webp",
+    "cg_livia": "assets/cg_livia.webp",
+    "cg_canal": "assets/cg_canal.webp",
+    "cg_ice_blade": "assets/cg_ice_blade.webp",
+    "cg_celestine": "assets/cg_celestine.webp",
+    "cg_celestine_priv": "assets/cg_celestine_priv.webp",
+    "cg_silvia": "assets/cg_silvia.webp",
+    "cg_livia_reveal": "assets/cg_livia_reveal.webp",
+    "cg_harbor_battle": "assets/cg_harbor_battle.webp",
+    "cg_elena_end": "assets/cg_elena_end.webp",
+    "cg_summer_bonus": "assets/cg_summer_bonus.webp",
+    "cg_ch3_archive": "assets/cg_ch3_archive.webp",
+    "cg_ch3_balcony": "assets/cg_ch3_balcony.webp",
+    "cg_ch3_duel": "assets/cg_ch3_duel.webp",
+    "cg_ch3_infirmary": "assets/cg_ch3_infirmary.webp",
+    "cg_fb_discovery": "assets/cg_fb_discovery.webp",
+    "cg_fb_signet": "assets/cg_fb_signet.webp",
+    "cg_fb_farewell": "assets/cg_fb_farewell.webp",
+    "s_athrun": "assets/s_athrun.webp",
+    "s_elena": "assets/s_elena.webp",
+    "s_livia": "assets/s_livia.webp",
+    "s_celestine": "assets/s_celestine.webp",
+    "s_chancellor": "assets/s_chancellor.webp",
+    "s_silvia": "assets/s_silvia.webp",
+    "s_leonhart": "assets/s_leonhart.webp",
+    "s_pontiff": "assets/s_pontiff.webp",
+    "s_support_duet": "assets/s_support_duet.webp",
+    "cg_sr_coat": "assets/cg_sr_coat.webp",
+    "s_pet_shiro": "assets/s_pet_shiro.webp",
+    "loc_academy": "assets/loc_academy.webp",
+    "loc_gorge_seal": "assets/loc_gorge_seal.webp",
+    "wardrobe_athrun": "assets/wardrobe_athrun.webp",
+    "wardrobe_elena": "assets/wardrobe_elena.webp",
+    "wardrobe_livia": "assets/wardrobe_livia.webp",
+    "wardrobe_celestine": "assets/wardrobe_celestine.webp",
+    "cg_ch4_safehouse": "assets/cg_ch4_safehouse.webp",
+    "cg_ch4_livia_4tails": "assets/cg_ch4_livia_4tails.webp",
+    "cg_ch4_climax_dragon": "assets/cg_ch4_climax_dragon.webp",
+    "cg_ch4_dawn_finale": "assets/cg_ch4_dawn_finale.webp"
+  },
+  "roadmap_arcs": [
+    {
+      "arc": "Arc 1",
+      "title": "王國灰印篇（Ch01–04＋回憶序章）",
+      "status": "live",
+      "spotlight": "艾琳娜・莉薇亞・塞蕾絲汀・雷歐奈特・小白"
+    },
+    {
+      "arc": "Arc 2",
+      "title": "精靈聖樹與試婚風波篇（Ch05–10）",
+      "status": "planned",
+      "spotlight": "席爾菲亞主場・露娜莉亞高光"
+    },
+    {
+      "arc": "Arc 3",
+      "title": "矮人山脈與古代兵裝篇（Ch11–16）",
+      "status": "planned",
+      "spotlight": "矮人王女米拉主場・銀槍元帥賽巴斯汀"
+    },
+    {
+      "arc": "Arc 4",
+      "title": "北方帝國遠征與宮廷暗戰篇（Ch17–23）",
+      "status": "planned",
+      "spotlight": "塞蕾絲汀・長姊奧莉薇亞・雷歐奈特"
+    },
+    {
+      "arc": "Arc 5",
+      "title": "魔族領地與聖冠古史篇（Ch24–30）",
+      "status": "planned",
+      "spotlight": "莉薇亞四尾主場・艾琳娜治癒真源・伊芙琳"
+    },
+    {
+      "arc": "Arc 6–7",
+      "title": "雙主線分歧：路線 B《魔力凍結》vs 路線 D《如果沒倒弋》",
+      "status": "planned",
+      "spotlight": "全員決戰・見聞錄信物終極回收"
+    },
+    {
+      "arc": "Arc 8",
+      "title": "終極真結局：方案 C《三年時間差・歸來的灰燼傳說》",
+      "status": "planned",
+      "spotlight": "一方霸主重逢・全收與個人長篇後日談"
+    }
+  ]
+}

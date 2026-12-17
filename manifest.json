@@ -1,0 +1,15 @@
+{
+  "name": "灰燼助教 — 典藏互動輕小說",
+  "short_name": "灰燼助教",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F3EDE2",
+  "theme_color": "#22354D",
+  "icons": [
+    {
+      "src": "assets/cover.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    }
+  ]
+}
