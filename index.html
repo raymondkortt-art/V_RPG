@@ -1135,12 +1135,14 @@ function pickChoice(cid, opt) {
   state.choices[cid] = opt; recalcStats(); renderChoices();
   if (cid === 'c9') {
     showEnding(opt, false);
+  } else if (cid === 'c13') {
+    showEnding('E', false);
+    setTimeout(() => document.getElementById('endingPanel').scrollIntoView({ behavior:'smooth', block:'start' }), 180);
   } else if (cid === 'c17') {
     showEnding('F', false);
+    setTimeout(() => document.getElementById('endingPanel').scrollIntoView({ behavior:'smooth', block:'start' }), 180);
   } else if (cid === 'c21') {
     showEnding('G', false);
-    setTimeout(() => document.getElementById('endingPanel').scrollIntoView({ behavior:'smooth', block:'start' }), 180);
-  } else if (false) {
     setTimeout(() => document.getElementById('endingPanel').scrollIntoView({ behavior:'smooth', block:'start' }), 180);
   } else if (optObj.grants && optObj.grants.length > 0) {
     showToast('見聞錄更新：獲得「' + optObj.grants.map(g => g.name).join('、') + '」');
