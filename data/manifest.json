@@ -1,6 +1,6 @@
 {
-  "version": "7.4.0",
-  "edition": "HKD 188 Collector's Edition · Multi-Volume Modular PWA",
+  "version": "8.0.0",
+  "edition": "HKD 188 Collector's Edition · 100K-Word Full Tankobon Modular PWA",
   "chapters": [
     {
       "id": "ch01",
@@ -32,6 +32,19 @@
       "size_kb": 42
     },
     {
+      "id": "interlude_01",
+      "arc": "Arc 1 · 蒼銀學院日常幕間",
+      "short": "幕間 I",
+      "title": "幕間 I　雨過商港的午後紅茶與新房客",
+      "episodes": [
+        "int1_1",
+        "int1_2",
+        "int1_3"
+      ],
+      "file": "data/chapters/interlude_01.json",
+      "size_kb": 34
+    },
+    {
       "id": "prologue_fb",
       "arc": "Arc 1 · 特別回憶篇",
       "short": "回憶序章",
@@ -60,6 +73,19 @@
       "size_kb": 42
     },
     {
+      "id": "interlude_02",
+      "arc": "Arc 1 · 蒼銀學院日常幕間",
+      "short": "幕間 II",
+      "title": "幕間 II　白銀峽谷歸來的雙重補課與修羅場",
+      "episodes": [
+        "int2_1",
+        "int2_2",
+        "int2_3"
+      ],
+      "file": "data/chapters/interlude_02.json",
+      "size_kb": 31
+    },
+    {
       "id": "ch04",
       "arc": "Arc 1 · 王國灰印篇",
       "short": "第四章",
@@ -74,6 +100,19 @@
       "size_kb": 44
     },
     {
+      "id": "interlude_03",
+      "arc": "Arc 1 · 蒼銀學院日常幕間",
+      "short": "幕間 III",
+      "title": "幕間 III　冬末交流祭與演武場的三招教鞭",
+      "episodes": [
+        "int3_1",
+        "int3_2",
+        "int3_3"
+      ],
+      "file": "data/chapters/interlude_03.json",
+      "size_kb": 33
+    },
+    {
       "id": "ch05",
       "arc": "Arc 2 · 精靈聖樹篇",
       "short": "第五章",
@@ -86,6 +125,19 @@
       ],
       "file": "data/chapters/ch05.json",
       "size_kb": 43
+    },
+    {
+      "id": "interlude_04",
+      "arc": "Arc 2 · 蒼銀學院日常幕間",
+      "short": "幕間 IV",
+      "title": "幕間 IV　聖樹歸來的微寒左腕與暴風前夜",
+      "episodes": [
+        "int4_1",
+        "int4_2",
+        "int4_3"
+      ],
+      "file": "data/chapters/interlude_04.json",
+      "size_kb": 32
     }
   ],
   "assets": {

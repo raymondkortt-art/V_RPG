@@ -607,6 +607,7 @@
         <button class="toc-btn" onclick="jumpEpisode('ep7')"><strong>EP 07</strong>雨夜披風與古老誓約</button>
         <button class="toc-btn" onclick="jumpEpisode('ep8')"><strong>EP 08</strong>月下掉落的暗紅髮夾</button>
         <button class="toc-btn" onclick="jumpEpisode('ep9')"><strong>EP 09</strong>暴風碼頭最小傷亡戰</button>
+        <button class="toc-btn" onclick="jumpEpisode('int1_1')" style="border-color:var(--accent);"><strong>幕間 I · 日常 NEW</strong>雨過商港的午後紅茶與小白</button>
         <button class="toc-btn" onclick="jumpEpisode('fb1')" style="border-color:var(--gold);"><strong>回憶序章 I</strong>雪夜北境歸途與白塔密令</button>
         <button class="toc-btn" onclick="jumpEpisode('fb2')" style="border-color:var(--gold);"><strong>回憶序章 II</strong>王都地下三層與古龍心核</button>
         <button class="toc-btn" onclick="jumpEpisode('fb3')" style="border-color:var(--gold);"><strong>回憶序章 III</strong>火海暴雨與折斷王室銀印</button>
@@ -615,14 +616,17 @@
         <button class="toc-btn" onclick="jumpEpisode('ep11')"><strong>EP 11 · 第三章</strong>白銀峽谷夜宴與精靈誤會</button>
         <button class="toc-btn" onclick="jumpEpisode('ep12')"><strong>EP 12 · 第三章</strong>古道伏擊與昔日摯友對決</button>
         <button class="toc-btn" onclick="jumpEpisode('ep13')"><strong>EP 13 · 第三章</strong>破曉密約與晨光醫務室</button>
+        <button class="toc-btn" onclick="jumpEpisode('int2_1')" style="border-color:var(--accent);"><strong>幕間 II · 日常 NEW</strong>雙重補課與檔案室茶會修羅場</button>
         <button class="toc-btn" onclick="jumpEpisode('ep14')" style="border-color:var(--gold);"><strong>EP 14 · 第四章 NEW</strong>補考求饒與王都地下同盟</button>
         <button class="toc-btn" onclick="jumpEpisode('ep15')" style="border-color:var(--gold);"><strong>EP 15 · 第四章 NEW</strong>奧莉薇亞暗棋與四尾靈狐</button>
         <button class="toc-btn" onclick="jumpEpisode('ep16')" style="border-color:var(--gold);"><strong>EP 16 · 第四章 NEW</strong>浮游銀刃陣列與覺醒蒼銀霜龍</button>
         <button class="toc-btn" onclick="jumpEpisode('ep17')"><strong>EP 17 · 第四章</strong>王都破曉露台與縮小團子</button>
+        <button class="toc-btn" onclick="jumpEpisode('int3_1')" style="border-color:var(--accent);"><strong>幕間 III · 日常 NEW</strong>冬末交流祭與演武場三招教鞭</button>
         <button class="toc-btn" onclick="jumpEpisode('ep18')" style="border-color:var(--gold);"><strong>EP 18 · 第五章 NEW</strong>翠霧吊橋誤會與聖樹微光</button>
         <button class="toc-btn" onclick="jumpEpisode('ep19')" style="border-color:var(--gold);"><strong>EP 19 · 第五章 NEW</strong>月夜靈瀑與卸甲護衛長</button>
         <button class="toc-btn" onclick="jumpEpisode('ep20')" style="border-color:var(--gold);"><strong>EP 20 · 第五章 NEW</strong>蒼穹折射・灰域結界反獵殺</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep21')" style="border-color:var(--gold);"><strong>EP 21 · 第五章 NEW</strong>聖樹破曉與黑銀議庭徽記</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep21')" style="border-color:var(--gold);"><strong>EP 21 · 第五章</strong>聖樹破曉與黑銀議庭徽記</button>
+        <button class="toc-btn" onclick="jumpEpisode('int4_1')" style="border-color:var(--accent);"><strong>幕間 IV · 日常 NEW</strong>微寒左腕與矮人山脈暴風前夜</button>
       </div>
       <div class="bookmark-banner" id="bookmarkBanner"></div>
     </div>
@@ -648,7 +652,7 @@
     <header class="chapter-head">
       <div class="ch-label">VOLUME 01 · COMPLETE COLLECTOR'S EDITION</div>
       <h2 class="ch-title">灰燼助教　第一卷</h2>
-      <div class="ch-info">第一章至第二章全 9 節 · 9 項互動分岐 · 4 個自動觸發結局 · 閱讀進度自動保存</div>
+      <div class="ch-info">完整單行本十萬字版 · 全 10 篇（正篇 6 章＋蒼銀學院日常幕間 4 篇）· 7 個路線結局 · 閱讀進度自動保存</div>
     </header>
 
     <div class="novel-body" id="novelBody">
@@ -658,7 +662,7 @@
     </div>
     <div class="pet-strip" id="petStrip" style="display:none">
       <div class="pet-head">
-        <span>常駐夥伴 · 小白（蒼銀霜幼龍）<span class="coat-tag">Super Rare 大衣口袋常駐</span></span>
+        <span>常駐夥伴 · 小白（蒼銀霜幼龍）<span class="coat-tag">蒼穹外袍口袋常駐</span></span>
         <span class="pet-stage-pill" id="petStagePill">幼崽期・毛茸茸團子</span>
       </div>
       <div class="pet-actions">
@@ -672,10 +676,14 @@
     <nav class="vol-ch-bar" id="volChBar" aria-label="章節按需切換">
       <button class="vol-ch-btn" data-chid="ch01" onclick="loadChapter('ch01')">第一章</button>
       <button class="vol-ch-btn" data-chid="ch02" onclick="loadChapter('ch02')">第二章</button>
+      <button class="vol-ch-btn" data-chid="interlude_01" onclick="loadChapter('interlude_01')">幕間 I</button>
       <button class="vol-ch-btn" data-chid="prologue_fb" onclick="loadChapter('prologue_fb')">回憶序章</button>
       <button class="vol-ch-btn" data-chid="ch03" onclick="loadChapter('ch03')">第三章</button>
+      <button class="vol-ch-btn" data-chid="interlude_02" onclick="loadChapter('interlude_02')">幕間 II</button>
       <button class="vol-ch-btn" data-chid="ch04" onclick="loadChapter('ch04')">第四章</button>
+      <button class="vol-ch-btn" data-chid="interlude_03" onclick="loadChapter('interlude_03')">幕間 III</button>
       <button class="vol-ch-btn" data-chid="ch05" onclick="loadChapter('ch05')">第五章</button>
+      <button class="vol-ch-btn" data-chid="interlude_04" onclick="loadChapter('interlude_04')">幕間 IV</button>
     </nav>
     <div id="chapterMount" class="chapter-mount">
       <div class="ch-loading">正在載入章節內容…</div>
@@ -807,6 +815,7 @@
       <button class="gal-pill" data-gal-filter="fb" onclick="filterGallery('fb')">回憶序章・倒弋之夜 <span class="gp-cnt" id="cnt-fb">4</span></button>
       <button class="gal-pill" data-gal-filter="arc1_p2" onclick="filterGallery('arc1_p2')">Ch03–04・會盟王都 <span class="gp-cnt" id="cnt-arc1_p2">11</span></button>
       <button class="gal-pill" data-gal-filter="arc2" onclick="filterGallery('arc2')">Arc 2・翠霧聖樹 <span class="gp-cnt" id="cnt-arc2">4</span></button>
+      <button class="gal-pill" data-gal-filter="interludes" onclick="filterGallery('interludes')">日常幕間・蒼銀學院 <span class="gp-cnt" id="cnt-interludes">4</span></button>
       <button class="gal-pill" data-gal-filter="endings" onclick="filterGallery('endings')">專屬結局彩頁 <span class="gp-cnt" id="cnt-endings">4</span></button>
       <button class="gal-pill" data-gal-filter="world" onclick="filterGallery('world')">場景與夥伴設定 <span class="gp-cnt" id="cnt-world">3</span></button>
     </div>
@@ -883,6 +892,16 @@
     </div>
   </div>
 
+  <div class="gal-group" data-gal-cat="interludes" data-gal-label="日常幕間・蒼銀學院">
+    <h3 class="section-subhead">蒼銀學院日常幕間（幕間 I–IV）專屬電影彩頁<span>4 幅</span></h3>
+    <div class="gallery-grid">
+      <div class="gal-item" data-lightbox-asset="cg_int1_tea_shiro" data-lb-cat="日常幕間・幕間 I"><img data-asset="cg_int1_tea_shiro" alt="幕間 I 彩頁" loading="lazy"><div class="gal-cap"><span>幕間 I · 東翼檔案室午後紅茶與偷吃果乾的小白</span><span class="gal-badge">幕間 I</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_int2_tea_clash" data-lb-cat="日常幕間・幕間 II"><img data-asset="cg_int2_tea_clash" alt="幕間 II 彩頁" loading="lazy"><div class="gal-cap"><span>幕間 II · 檔案室茶會修羅場（塞蕾絲汀 × 席爾菲亞）</span><span class="gal-badge">幕間 II</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_int3_kain_duel" data-lb-cat="日常幕間・幕間 III"><img data-asset="cg_int3_kain_duel" alt="幕間 III 彩頁" loading="lazy"><div class="gal-cap"><span>幕間 III · 夕陽演武場三招教鞭（對戰凱因 × 艾德溫旁觀）</span><span class="gal-badge">幕間 III</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_int4_elena_archive" data-lb-cat="日常幕間・幕間 IV"><img data-asset="cg_int4_elena_archive" alt="幕間 IV 彩頁" loading="lazy"><div class="gal-cap"><span>幕間 IV · 雨夜藥草溫室（艾琳娜驅散微寒左腕與聖樹古籍）</span><span class="gal-badge">幕間 IV</span></div></div>
+    </div>
+  </div>
+
   <div class="gal-group" data-gal-cat="endings" data-gal-label="專屬結局彩頁">
     <h3 class="section-subhead">多路線專屬結局大彩頁<span>4 幅</span></h3>
     <div class="gallery-grid">
@@ -933,13 +952,13 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const ASSETS = {"cover": "assets/cover.webp", "bg_archive": "assets/bg_archive.webp", "cg_elena": "assets/cg_elena.webp", "cg_livia": "assets/cg_livia.webp", "cg_canal": "assets/cg_canal.webp", "cg_ice_blade": "assets/cg_ice_blade.webp", "cg_celestine": "assets/cg_celestine.webp", "cg_celestine_priv": "assets/cg_celestine_priv.webp", "cg_silvia": "assets/cg_silvia.webp", "cg_livia_reveal": "assets/cg_livia_reveal.webp", "cg_harbor_battle": "assets/cg_harbor_battle.webp", "cg_elena_end": "assets/cg_elena_end.webp", "cg_summer_bonus": "assets/cg_summer_bonus.webp", "cg_ch3_archive": "assets/cg_ch3_archive.webp", "cg_ch3_balcony": "assets/cg_ch3_balcony.webp", "cg_ch3_duel": "assets/cg_ch3_duel.webp", "cg_ch3_infirmary": "assets/cg_ch3_infirmary.webp", "cg_fb_discovery": "assets/cg_fb_discovery.webp", "cg_fb_signet": "assets/cg_fb_signet.webp", "cg_fb_farewell": "assets/cg_fb_farewell.webp", "s_athrun": "assets/s_athrun.webp", "s_elena": "assets/s_elena.webp", "s_livia": "assets/s_livia.webp", "s_celestine": "assets/s_celestine.webp", "s_chancellor": "assets/s_chancellor.webp", "s_silvia": "assets/s_silvia.webp", "s_leonhart": "assets/s_leonhart.webp", "s_pontiff": "assets/s_pontiff.webp", "s_support_duet": "assets/s_support_duet.webp", "cg_sr_coat": "assets/cg_sr_coat.webp", "s_pet_shiro": "assets/s_pet_shiro.webp", "loc_academy": "assets/loc_academy.webp", "loc_gorge_seal": "assets/loc_gorge_seal.webp", "wardrobe_athrun": "assets/wardrobe_athrun.webp", "wardrobe_elena": "assets/wardrobe_elena.webp", "wardrobe_livia": "assets/wardrobe_livia.webp", "wardrobe_celestine": "assets/wardrobe_celestine.webp", "cg_ch4_safehouse": "assets/cg_ch4_safehouse.webp", "cg_ch4_livia_4tails": "assets/cg_ch4_livia_4tails.webp", "cg_ch4_climax_dragon": "assets/cg_ch4_climax_dragon.webp", "cg_ch4_dawn_finale": "assets/cg_ch4_dawn_finale.webp", "s_livia_fox": "assets/s_livia_fox.webp", "s_olivia": "assets/s_olivia.webp", "s_mira": "assets/s_mira.webp", "s_evelyn": "assets/s_evelyn.webp", "s_karen_noah": "assets/s_karen_noah.webp", "s_academy_trio": "assets/s_academy_trio.webp", "cg_end_livia": "assets/cg_end_livia.webp", "cg_end_celestine": "assets/cg_end_celestine.webp", "cg_end_alliance": "assets/cg_end_alliance.webp", "s_lunaria": "assets/s_lunaria.webp", "s_sebastian": "assets/s_sebastian.webp", "s_cassius_balin": "assets/s_cassius_balin.webp", "cg_ch5_arrival": "assets/cg_ch5_arrival.webp", "cg_ch5_dawn": "assets/cg_ch5_dawn.webp", "cg_ch5_domain": "assets/cg_ch5_domain.webp", "cg_ch5_waterfall": "assets/cg_ch5_waterfall.webp", "cg_ep02_study": "assets/cg_ep02_study.webp", "cg_ep06_harbor": "assets/cg_ep06_harbor.webp", "cg_ep11_banquet": "assets/cg_ep11_banquet.webp", "cg_ep14_class": "assets/cg_ep14_class.webp", "cg_ep15_olivia": "assets/cg_ep15_olivia.webp", "cg_fb01_snowgate": "assets/cg_fb01_snowgate.webp", "bg_harbor_estelan": "assets/bg_harbor_estelan.webp", "bg_capital_snowgate": "assets/bg_capital_snowgate.webp", "bg_cathedral_dragon": "assets/bg_cathedral_dragon.webp", "bg_emerald_sanctuary": "assets/bg_emerald_sanctuary.webp", "bg_dwarven_forge": "assets/bg_dwarven_forge.webp", "wardrobe_silvia": "assets/wardrobe_silvia.webp", "s_edwin_bella": "assets/s_edwin_bella.webp", "s_kain_gareth": "assets/s_kain_gareth.webp", "s_damian": "assets/s_damian.webp", "s_claudio_isabella": "assets/s_claudio_isabella.webp", "s_ashen_gear_magic": "assets/s_ashen_gear_magic.webp"};
+const ASSETS = {"cover": "assets/cover.webp", "bg_archive": "assets/bg_archive.webp", "cg_elena": "assets/cg_elena.webp", "cg_livia": "assets/cg_livia.webp", "cg_canal": "assets/cg_canal.webp", "cg_ice_blade": "assets/cg_ice_blade.webp", "cg_celestine": "assets/cg_celestine.webp", "cg_celestine_priv": "assets/cg_celestine_priv.webp", "cg_silvia": "assets/cg_silvia.webp", "cg_livia_reveal": "assets/cg_livia_reveal.webp", "cg_harbor_battle": "assets/cg_harbor_battle.webp", "cg_elena_end": "assets/cg_elena_end.webp", "cg_summer_bonus": "assets/cg_summer_bonus.webp", "cg_ch3_archive": "assets/cg_ch3_archive.webp", "cg_ch3_balcony": "assets/cg_ch3_balcony.webp", "cg_ch3_duel": "assets/cg_ch3_duel.webp", "cg_ch3_infirmary": "assets/cg_ch3_infirmary.webp", "cg_fb_discovery": "assets/cg_fb_discovery.webp", "cg_fb_signet": "assets/cg_fb_signet.webp", "cg_fb_farewell": "assets/cg_fb_farewell.webp", "s_athrun": "assets/s_athrun.webp", "s_elena": "assets/s_elena.webp", "s_livia": "assets/s_livia.webp", "s_celestine": "assets/s_celestine.webp", "s_chancellor": "assets/s_chancellor.webp", "s_silvia": "assets/s_silvia.webp", "s_leonhart": "assets/s_leonhart.webp", "s_pontiff": "assets/s_pontiff.webp", "s_support_duet": "assets/s_support_duet.webp", "cg_sr_coat": "assets/cg_sr_coat.webp", "s_pet_shiro": "assets/s_pet_shiro.webp", "loc_academy": "assets/loc_academy.webp", "loc_gorge_seal": "assets/loc_gorge_seal.webp", "wardrobe_athrun": "assets/wardrobe_athrun.webp", "wardrobe_elena": "assets/wardrobe_elena.webp", "wardrobe_livia": "assets/wardrobe_livia.webp", "wardrobe_celestine": "assets/wardrobe_celestine.webp", "cg_ch4_safehouse": "assets/cg_ch4_safehouse.webp", "cg_ch4_livia_4tails": "assets/cg_ch4_livia_4tails.webp", "cg_ch4_climax_dragon": "assets/cg_ch4_climax_dragon.webp", "cg_ch4_dawn_finale": "assets/cg_ch4_dawn_finale.webp", "s_livia_fox": "assets/s_livia_fox.webp", "s_olivia": "assets/s_olivia.webp", "s_mira": "assets/s_mira.webp", "s_evelyn": "assets/s_evelyn.webp", "s_karen_noah": "assets/s_karen_noah.webp", "s_academy_trio": "assets/s_academy_trio.webp", "cg_end_livia": "assets/cg_end_livia.webp", "cg_end_celestine": "assets/cg_end_celestine.webp", "cg_end_alliance": "assets/cg_end_alliance.webp", "s_lunaria": "assets/s_lunaria.webp", "s_sebastian": "assets/s_sebastian.webp", "s_cassius_balin": "assets/s_cassius_balin.webp", "cg_ch5_arrival": "assets/cg_ch5_arrival.webp", "cg_ch5_dawn": "assets/cg_ch5_dawn.webp", "cg_ch5_domain": "assets/cg_ch5_domain.webp", "cg_ch5_waterfall": "assets/cg_ch5_waterfall.webp", "cg_ep02_study": "assets/cg_ep02_study.webp", "cg_ep06_harbor": "assets/cg_ep06_harbor.webp", "cg_ep11_banquet": "assets/cg_ep11_banquet.webp", "cg_ep14_class": "assets/cg_ep14_class.webp", "cg_ep15_olivia": "assets/cg_ep15_olivia.webp", "cg_fb01_snowgate": "assets/cg_fb01_snowgate.webp", "bg_harbor_estelan": "assets/bg_harbor_estelan.webp", "bg_capital_snowgate": "assets/bg_capital_snowgate.webp", "bg_cathedral_dragon": "assets/bg_cathedral_dragon.webp", "bg_emerald_sanctuary": "assets/bg_emerald_sanctuary.webp", "bg_dwarven_forge": "assets/bg_dwarven_forge.webp", "wardrobe_silvia": "assets/wardrobe_silvia.webp", "s_edwin_bella": "assets/s_edwin_bella.webp", "s_kain_gareth": "assets/s_kain_gareth.webp", "s_damian": "assets/s_damian.webp", "s_claudio_isabella": "assets/s_claudio_isabella.webp", "s_ashen_gear_magic": "assets/s_ashen_gear_magic.webp", "cg_int1_tea_shiro": "assets/cg_int1_tea_shiro.webp", "cg_int2_tea_clash": "assets/cg_int2_tea_clash.webp", "cg_int3_kain_duel": "assets/cg_int3_kain_duel.webp", "cg_int4_elena_archive": "assets/cg_int4_elena_archive.webp"};
 let CHOICES = {};
 let CODEX_META = {};
 const CHAPTER_CACHE = {};
-const EP_TO_CH = {ep1:"ch01",ep2:"ch01",ep3:"ch01",ep4:"ch01",ep5:"ch02",ep6:"ch02",ep7:"ch02",ep8:"ch02",ep9:"ch02",ep10:"ch03",ep11:"ch03",ep12:"ch03",ep13:"ch03",ep14:"ch04",ep15:"ch04",ep16:"ch04",ep17:"ch04",ep18:"ch05",ep19:"ch05",ep20:"ch05",ep21:"ch05",fb1:"prologue_fb",fb2:"prologue_fb",fb3:"prologue_fb",fb4:"prologue_fb"};
-const CH_ORDER = ["ch01","ch02","prologue_fb","ch03","ch04","ch05"];
-const CH_TITLES = {ch01:"第一章　雨後資料室與外勤委託",ch02:"第二章　邊境商港的灰色交易",ch03:"第三章　三國會盟與沒有署名的舊信",ch04:"第四章　王都地下三層與甦醒的古龍心核",ch05:"第五章　翠霧聖樹與試婚的代價",prologue_fb:"回憶序章　兩年前倒弋之夜"};
+const EP_TO_CH = {ep1:"ch01",ep2:"ch01",ep3:"ch01",ep4:"ch01",ep5:"ch02",ep6:"ch02",ep7:"ch02",ep8:"ch02",ep9:"ch02",int1_1:"interlude_01",int1_2:"interlude_01",int1_3:"interlude_01",fb1:"prologue_fb",fb2:"prologue_fb",fb3:"prologue_fb",fb4:"prologue_fb",ep10:"ch03",ep11:"ch03",ep12:"ch03",ep13:"ch03",int2_1:"interlude_02",int2_2:"interlude_02",int2_3:"interlude_02",ep14:"ch04",ep15:"ch04",ep16:"ch04",ep17:"ch04",int3_1:"interlude_03",int3_2:"interlude_03",int3_3:"interlude_03",ep18:"ch05",ep19:"ch05",ep20:"ch05",ep21:"ch05",int4_1:"interlude_04",int4_2:"interlude_04",int4_3:"interlude_04"};
+const CH_ORDER = ["ch01","ch02","interlude_01","prologue_fb","ch03","interlude_02","ch04","interlude_03","ch05","interlude_04"];
+const CH_TITLES = {ch01:"第一章　雨後資料室與外勤委託",ch02:"第二章　邊境商港的灰色交易",interlude_01:"幕間 I　雨過商港的午後紅茶與新房客",prologue_fb:"回憶序章　兩年前倒弋之夜",ch03:"第三章　三國會盟與沒有署名的舊信",interlude_02:"幕間 II　白銀峽谷歸來的雙重補課與修羅場",ch04:"第四章　王都地下三層與甦醒的古龍心核",interlude_03:"幕間 III　冬末交流祭與演武場的三招教鞭",ch05:"第五章　翠霧聖樹與試婚的代價",interlude_04:"幕間 IV　聖樹歸來的微寒左腕與暴風前夜"};
 let ENDINGS = {};
 const SAVE_KEY = 'ash_instructor_vol1_hkd188_v2';
 

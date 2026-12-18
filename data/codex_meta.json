@@ -917,5 +917,197 @@
         "livia": 1
       }
     }
-  ]
+  ],
+  "i1_c1": {
+    "options": [
+      {
+        "opt": "A",
+        "grants": [
+          {
+            "id": "vow_greenhouse_spoon",
+            "cat": "誓約",
+            "name": "溫室裡的約定茶匙"
+          }
+        ]
+      },
+      {
+        "opt": "B",
+        "grants": [
+          {
+            "id": "intel_elena_limit",
+            "cat": "情報",
+            "name": "艾琳娜的治癒魔力底限筆記"
+          }
+        ]
+      }
+    ]
+  },
+  "i1_c2": {
+    "options": [
+      {
+        "opt": "A",
+        "grants": [
+          {
+            "id": "intel_edwin_truce",
+            "cat": "情報",
+            "name": "艾德溫的中立默契"
+          }
+        ]
+      },
+      {
+        "opt": "B",
+        "grants": [
+          {
+            "id": "intel_edwin_notes",
+            "cat": "情報",
+            "name": "艾德溫的邊境魔導觀測抄本"
+          }
+        ]
+      }
+    ]
+  },
+  "i2_c1": {
+    "options": [
+      {
+        "opt": "A",
+        "grants": [
+          {
+            "id": "intel_student_network",
+            "cat": "情報",
+            "name": "平民學生的校園口耳網"
+          }
+        ]
+      },
+      {
+        "opt": "B",
+        "grants": [
+          {
+            "id": "intel_logistics_chart",
+            "cat": "情報",
+            "name": "軍校秘傳・三線雪原補給圖譜"
+          }
+        ]
+      }
+    ]
+  },
+  "i2_c2": {
+    "options": [
+      {
+        "opt": "A",
+        "grants": [
+          {
+            "id": "vow_twin_wing_pact",
+            "cat": "誓約",
+            "name": "雙翼聯防的茶會協定"
+          }
+        ]
+      },
+      {
+        "opt": "B",
+        "grants": [
+          {
+            "id": "item_silvia_coaster",
+            "cat": "道具",
+            "name": "席爾菲亞的手織翠葉茶墊"
+          }
+        ]
+      }
+    ]
+  },
+  "i3_c1": {
+    "options": [
+      {
+        "opt": "A",
+        "grants": [
+          {
+            "id": "intel_kain_stance",
+            "cat": "情報",
+            "name": "凱因的劍路破綻紀錄"
+          }
+        ]
+      },
+      {
+        "opt": "B",
+        "grants": [
+          {
+            "id": "intel_arena_shock",
+            "cat": "情報",
+            "name": "演武場的震撼餘波"
+          }
+        ]
+      }
+    ]
+  },
+  "i3_c2": {
+    "options": [
+      {
+        "opt": "A",
+        "grants": [
+          {
+            "id": "item_kain_pointer",
+            "cat": "道具",
+            "name": "凱因的新削胡桃木教鞭"
+          }
+        ]
+      },
+      {
+        "opt": "B",
+        "grants": [
+          {
+            "id": "vow_kain_doubt",
+            "cat": "誓約",
+            "name": "埋在少年心底的裂縫疑問"
+          }
+        ]
+      }
+    ]
+  },
+  "i4_c1": {
+    "options": [
+      {
+        "opt": "A",
+        "grants": [
+          {
+            "id": "vow_rainy_conservatory",
+            "cat": "誓約",
+            "name": "雨夜溫室的並肩誓言"
+          }
+        ]
+      },
+      {
+        "opt": "B",
+        "grants": [
+          {
+            "id": "intel_bloodline_cipher",
+            "cat": "情報",
+            "name": "加密聖樹血脈殘卷抄本"
+          }
+        ]
+      }
+    ]
+  },
+  "i4_c2": {
+    "options": [
+      {
+        "opt": "A",
+        "grants": [
+          {
+            "id": "item_gareth_marks",
+            "cat": "道具",
+            "name": "加雷斯的老兵山道暗標"
+          }
+        ]
+      },
+      {
+        "opt": "B",
+        "grants": [
+          {
+            "id": "item_snow_silverleaf",
+            "cat": "道具",
+            "name": "精靈王庭的雪山通行銀葉"
+          }
+        ]
+      }
+    ]
+  }
 }
