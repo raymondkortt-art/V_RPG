@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ashen-instructor-v6.5';
+const CACHE_NAME = 'ashen-instructor-v6.6';
 const SHELL = ['./', './index.html', './manifest.json', './data/manifest.json', './data/codex_meta.json', './data/endings.json'];
 
 self.addEventListener('install', e => {
