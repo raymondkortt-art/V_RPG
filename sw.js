@@ -1,5 +1,5 @@
 const APP_VERSION = '9.1.0';
-const CACHE_NAME = 'ashen-instructor-v9.1.0';
+const CACHE_NAME = 'ashen-instructor-v9.1.1';
 const SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
