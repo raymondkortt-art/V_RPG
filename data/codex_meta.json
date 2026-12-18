@@ -13,7 +13,7 @@
         {
           "id": "item_elena_herbs",
           "cat": "道具",
-          "name": "艾琳娜的特製洋甘菊藥包"
+          "name": "Elena的特製洋甘菊藥包"
         }
       ],
       "requires": [],
@@ -111,7 +111,7 @@
         {
           "id": "item_celestine_notes",
           "cat": "道具",
-          "name": "塞蕾絲汀的密約筆記"
+          "name": "Celestine的密約筆記"
         }
       ],
       "requires": [],
@@ -543,7 +543,7 @@
         {
           "id": "item_dwarf_dampener",
           "cat": "道具",
-          "name": "米拉特製・矮人抑振楔（三枚）"
+          "name": "Mira特製・矮人抑振楔（三枚）"
         }
       ],
       "requires": [],
@@ -559,7 +559,7 @@
         {
           "id": "item_dwarf_dampener",
           "cat": "道具",
-          "name": "米拉特製・矮人抑振楔（三枚）"
+          "name": "Mira特製・矮人抑振楔（三枚）"
         },
         {
           "id": "intel_bypassed_guards",
@@ -581,7 +581,7 @@
         {
           "id": "item_dwarf_dampener",
           "cat": "道具",
-          "name": "米拉特製・矮人抑振楔（三枚）"
+          "name": "Mira特製・矮人抑振楔（三枚）"
         }
       ],
       "requires": [],
@@ -725,7 +725,7 @@
         {
           "id": "intel_elena_origin_hint",
           "cat": "情報",
-          "name": "艾琳娜・初代聖樹共鳴線索"
+          "name": "Elena・初代聖樹共鳴線索"
         }
       ],
       "requires": [],
@@ -740,18 +740,18 @@
         {
           "id": "intel_elena_origin_hint",
           "cat": "情報",
-          "name": "艾琳娜・初代聖樹共鳴線索"
+          "name": "Elena・初代聖樹共鳴線索"
         },
         {
           "id": "item_world_tree_dew",
           "cat": "道具",
-          "name": "露娜莉亞贈予的聖樹翠露瓶"
+          "name": "Lunaria贈予的聖樹翠露瓶"
         }
       ],
       "requires": [
         "item_elena_herbs"
       ],
-      "req_label": "需於第一章持有道具《艾琳娜的特製洋甘菊藥包》",
+      "req_label": "需於第一章持有道具《Elena的特製洋甘菊藥包》",
       "delta": {
         "elena": 3
       }
@@ -877,7 +877,7 @@
         {
           "id": "ally_silvia_vow",
           "cat": "盟約",
-          "name": "席爾菲亞的同行誓約"
+          "name": "Sylphia的同行誓約"
         }
       ],
       "requires": [],
@@ -936,7 +936,7 @@
           {
             "id": "intel_elena_limit",
             "cat": "情報",
-            "name": "艾琳娜的治癒魔力底限筆記"
+            "name": "Elena的治癒魔力底限筆記"
           }
         ]
       }
@@ -950,7 +950,7 @@
           {
             "id": "intel_edwin_truce",
             "cat": "情報",
-            "name": "艾德溫的中立默契"
+            "name": "Edwin的中立默契"
           }
         ]
       },
@@ -960,7 +960,7 @@
           {
             "id": "intel_edwin_notes",
             "cat": "情報",
-            "name": "艾德溫的邊境魔導觀測抄本"
+            "name": "Edwin的邊境魔導觀測抄本"
           }
         ]
       }
@@ -1008,7 +1008,7 @@
           {
             "id": "item_silvia_coaster",
             "cat": "道具",
-            "name": "席爾菲亞的手織翠葉茶墊"
+            "name": "Sylphia的手織翠葉茶墊"
           }
         ]
       }
@@ -1094,7 +1094,7 @@
           {
             "id": "item_gareth_marks",
             "cat": "道具",
-            "name": "加雷斯的老兵山道暗標"
+            "name": "Gareth的老兵山道暗標"
           }
         ]
       },
@@ -1160,7 +1160,7 @@
           {
             "id": "vow_mira_new_forge",
             "cat": "盟約",
-            "name": "米拉的灰燼重鑄之誓"
+            "name": "Mira的灰燼重鑄之誓"
           }
         ]
       },
@@ -1185,7 +1185,7 @@
           {
             "id": "vow_mira_new_forge",
             "cat": "盟約",
-            "name": "米拉的灰燼重鑄之誓"
+            "name": "Mira的灰燼重鑄之誓"
           }
         ],
         "requires": [
@@ -1264,7 +1264,7 @@
           {
             "id": "intel_edwin_obsidian_study",
             "cat": "情報",
-            "name": "艾德溫的黑曜反魔導解析委託"
+            "name": "Edwin的黑曜反魔導解析委託"
           }
         ]
       }
@@ -1299,7 +1299,7 @@
         {
           "id": "item_gareth_broken_shield",
           "cat": "道具",
-          "name": "加雷斯斷裂的鐵盾徽章"
+          "name": "Gareth斷裂的鐵盾徽章"
         }
       ]
     },
@@ -1321,7 +1321,7 @@
         {
           "id": "intel_shin_imperial_mole",
           "cat": "情報",
-          "name": "真・弗雷德提供的帝國軍內鬼名單"
+          "name": "Shin Freed提供的帝國軍內鬼名單"
         }
       ]
     }
