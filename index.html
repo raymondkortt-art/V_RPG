@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>灰燼助教 — 十三萬字完全典藏版 (HKD 188 Collector's Edition v8.9.0)</title>
+<title>灰燼助教 — 十三萬字完全典藏版 (HKD 188 Collector's Edition v8.9.1)</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#22354D">
 <style>
@@ -520,7 +520,7 @@
   .ch-pager button.next-btn { background: var(--accent); color: #fff; }
   [data-theme="night"] .ch-pager button.next-btn { color: #11141A; }
 
-  /* 5-Slot Save/Load Manager (v8.9.0) */
+  /* 5-Slot Save/Load Manager (v8.9.1) */
   .slots-modal-backdrop { position: fixed; inset: 0; background: rgba(15,18,24,0.62); backdrop-filter: blur(4px); z-index: 2600; display: none; align-items: center; justify-content: center; padding: 16px; }
   .slots-modal-backdrop.open { display: flex; }
   .slots-modal { width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto; background: var(--card); color: var(--ink); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.38); padding: 20px; }
@@ -549,7 +549,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand" onclick="switchView('cover')">
-      灰燼助教 <span class="edition-pill">HKD 188 典藏版 · v8.9.0</span>
+      灰燼助教 <span class="edition-pill">HKD 188 典藏版 · v8.9.1</span>
     </div>
     <nav class="nav-tabs">
       <button class="nav-btn active" data-tab="cover" onclick="switchView('cover')">封面</button>
@@ -602,10 +602,10 @@
   <section class="cover-card">
     <div class="cover-img-wrap" data-lightbox-asset="cover">
       <img data-asset="cover" alt="灰燼助教 典藏版封面">
-      <div class="cover-spine-tag">V8.9.0 · 130K COLLECTOR'S EDITION</div>
+      <div class="cover-spine-tag">V8.9.1 · 130K COLLECTOR'S EDITION</div>
     </div>
     <div class="cover-meta">
-      <div class="eyebrow">Arc 1–2 · Ch01–07 + 4 Academy Interludes + Flashback · 109 CGs · v8.9.0</div>
+      <div class="eyebrow">Arc 1–2 · Ch01–07 + 4 Academy Interludes + Flashback · 109 CGs · v8.9.1</div>
       <h1 class="book-title">灰燼助教</h1>
       <div class="book-sub">退役王子的低調學園生活，與無處可逃的邊境暗流</div>
       <p class="book-desc">
@@ -1041,7 +1041,7 @@ const EP_TO_CH = {ep1:"ch01",ep2:"ch01",ep3:"ch01",ep4:"ch01",ep5:"ch02",ep6:"ch
 const CH_ORDER = ["ch01","ch02","interlude_01","prologue_fb","ch03","interlude_02","ch04","interlude_03","ch05","interlude_04","ch06","ch07"];
 const CH_TITLES = {ch01:"第一章　雨後資料室與外勤委託",ch02:"第二章　邊境商港的灰色交易",interlude_01:"幕間 I　雨過商港的午後紅茶與新房客",prologue_fb:"回憶序章　兩年前倒弋之夜",ch03:"第三章　三國會盟與沒有署名的舊信",interlude_02:"幕間 II　白銀峽谷歸來的雙重補課與修羅場",ch04:"第四章　王都地下三層與甦醒的古龍心核",interlude_03:"幕間 III　冬末交流祭與演武場的三招教鞭",ch05:"第五章　翠霧聖樹與試婚的代價",interlude_04:"幕間 IV　聖樹歸來的微寒左腕與暴風前夜",ch06:"第六章　卡爾德熔爐與黑曜孤狼的獵場",ch07:"第七章　銀槍壓境與雪關孤陣"};
 let ENDINGS = {};
-const APP_VERSION = '8.9.0';
+const APP_VERSION = '8.9.1';
 const SAVE_KEY = 'ash_instructor_vol1_hkd188_v2';
 
 const DEFAULT_STATE = {
@@ -1687,7 +1687,7 @@ window.addEventListener('DOMContentLoaded', renderPet);
   if (state.activeEnding && ENDINGS[state.activeEnding]) {
     showEnding(state.activeEnding, false);
   }
-  // ====== BULLETPROOF PWA AUTO-UPDATE ENGINE (v8.9.0) ======
+  // ====== BULLETPROOF PWA AUTO-UPDATE ENGINE (v8.9.1) ======
   try {
     const prevVer = localStorage.getItem('ashen_app_ver');
     if (prevVer && prevVer !== APP_VERSION) {
@@ -1730,7 +1730,7 @@ window.addEventListener('DOMContentLoaded', renderPet);
   }
 })();
 
-// ====== 5-SLOT SAVE/LOAD MANAGER (v8.9.0) ======
+// ====== 5-SLOT SAVE/LOAD MANAGER (v8.9.1) ======
 const SLOTS_KEY = 'ashen_instructor_save_slots_v1';
 const MAX_SAVE_SLOTS = 5;
 
@@ -1891,7 +1891,7 @@ async function forceAppUpdate() {
 
 </script>
 
-<!-- 5-SLOT SAVE/LOAD MODAL (v8.9.0) -->
+<!-- 5-SLOT SAVE/LOAD MODAL (v8.9.1) -->
 <div class="slots-modal-backdrop" id="saveSlotsModal" onclick="if(event.target===this)closeSaveSlotsModal()">
   <div class="slots-modal" role="dialog" aria-modal="true" aria-label="存檔槽管理">
     <div class="slots-modal-head">
