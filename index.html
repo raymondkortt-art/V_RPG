@@ -539,7 +539,7 @@
       <div class="codex-title"><span>行囊與見聞錄（道具・情報・戰技・主線分歧）</span><span style="font-weight:500;color:var(--ink-muted)">好感數值已完全隱藏</span></div>
       <div class="codex-chips" id="codexChips"><span class="codex-empty">隨著劇情抉擇收集關鍵道具、情報與戰技，將於後續章節自動解鎖隱藏選項。</span></div>
     </div>
-    <div class="pet-strip" id="petStrip">
+    <div class="pet-strip" id="petStrip" style="display:none">
       <div class="pet-head">
         <span>常駐夥伴 · 小白（蒼銀霜幼龍）<span class="coat-tag">Super Rare 大衣口袋常駐</span></span>
         <span class="pet-stage-pill" id="petStagePill">幼崽期・毛茸茸團子</span>
@@ -555,9 +555,9 @@
     <nav class="vol-ch-bar" id="volChBar" aria-label="章節按需切換">
       <button class="vol-ch-btn" data-chid="ch01" onclick="loadChapter('ch01')">第一章</button>
       <button class="vol-ch-btn" data-chid="ch02" onclick="loadChapter('ch02')">第二章</button>
+      <button class="vol-ch-btn" data-chid="prologue_fb" onclick="loadChapter('prologue_fb')">回憶序章</button>
       <button class="vol-ch-btn" data-chid="ch03" onclick="loadChapter('ch03')">第三章</button>
       <button class="vol-ch-btn" data-chid="ch04" onclick="loadChapter('ch04')">第四章</button>
-      <button class="vol-ch-btn" data-chid="prologue_fb" onclick="loadChapter('prologue_fb')">回憶序章</button>
     </nav>
     <div id="chapterMount" class="chapter-mount">
       <div class="ch-loading">正在載入章節內容…</div>
@@ -850,6 +850,7 @@ async function loadChapter(chId, targetEpId) {
   await ensureMetaLoaded();
   if (!CH_ORDER.includes(chId)) chId = 'ch01';
   state.currentChapter = chId;
+  if (typeof renderPet === 'function') renderPet();
   const mount = document.getElementById('chapterMount');
   mount.innerHTML = '<div class="ch-loading">正在載入「' + (CH_TITLES[chId] || chId) + '」…</div>';
   document.querySelectorAll('.vol-ch-btn').forEach(b => b.classList.toggle('active', b.dataset.chid === chId));
@@ -972,6 +973,7 @@ function renderChoices() {
   });
 }
 function renderStats() {
+  if (typeof renderPet === 'function') renderPet();
   const items = getCodexItems();
   const chipsEl = document.getElementById('codexChips');
   if (chipsEl) {
@@ -1131,7 +1133,17 @@ function getPetStage(p) {
   if (total >= 4) return { name: '成長期・銀翼護衛（可預警與霜霧掩護）', tier: 2 };
   return { name: '幼崽期・毛茸茸團子（魔力嗅覺初醒）', tier: 1 };
 }
+function isXiaobaiUnlocked() {
+  const ch = state.currentChapter || 'ch01';
+  if (ch === 'ch01' || ch === 'prologue_fb') return false;
+  if (ch === 'ch02') return Boolean(state.choices && state.choices.c9);
+  return true; // ch03, ch04 and future Arc 2+ chapters
+}
 function renderPet() {
+  const strip = document.getElementById('petStrip');
+  const unlocked = isXiaobaiUnlocked();
+  if (strip) strip.style.display = unlocked ? '' : 'none';
+  if (!unlocked) return;
   const p = loadPet();
   const st = getPetStage(p);
   const pill = document.getElementById('petStagePill');
