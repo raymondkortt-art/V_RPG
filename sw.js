@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ashen-instructor-v8.0.0';
+const CACHE_NAME = 'ashen-instructor-v8.0.1';
 const SHELL = ['./', './index.html', './manifest.json', './data/manifest.json', './data/codex_meta.json', './data/endings.json'];
 
 self.addEventListener('install', e => {
@@ -14,16 +14,29 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(
-    caches.match(e.request).then(cached => {
-      if (cached) return cached;
-      return fetch(e.request).then(resp => {
+  const url = new URL(e.request.url);
+  const isAsset = url.pathname.includes('/assets/') || /\.(webp|png|jpg|jpeg|svg|woff2?)$/i.test(url.pathname);
+  if (isAsset) {
+    // Cache-First for immutable visual assets
+    e.respondWith(
+      caches.match(e.request).then(cached => cached || fetch(e.request).then(resp => {
         if (resp && resp.status === 200) {
           const clone = resp.clone();
           caches.open(CACHE_NAME).then(c => c.put(e.request, clone));
         }
         return resp;
-      });
-    })
+      }))
+    );
+    return;
+  }
+  // Network-First for HTML & JSON so updates appear immediately on first refresh
+  e.respondWith(
+    fetch(e.request).then(resp => {
+      if (resp && resp.status === 200) {
+        const clone = resp.clone();
+        caches.open(CACHE_NAME).then(c => c.put(e.request, clone));
+      }
+      return resp;
+    }).catch(() => caches.match(e.request))
   );
 });
