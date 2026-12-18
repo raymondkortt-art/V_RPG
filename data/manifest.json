@@ -1,5 +1,5 @@
 {
-  "version": "6.4",
+  "version": "7.0",
   "edition": "HKD 188 Collector's Edition · Multi-Volume Modular PWA",
   "chapters": [
     {
@@ -72,6 +72,20 @@
       ],
       "file": "data/chapters/ch04.json",
       "size_kb": 42
+    },
+    {
+      "id": "ch05",
+      "arc": "Arc 2 · 精靈聖樹篇",
+      "short": "第五章",
+      "title": "第五章　翠霧聖樹與試婚的代價",
+      "episodes": [
+        "ep18",
+        "ep19",
+        "ep20",
+        "ep21"
+      ],
+      "file": "data/chapters/ch05.json",
+      "size_kb": 46
     }
   ],
   "assets": {
@@ -115,7 +129,11 @@
     "cg_ch4_safehouse": "assets/cg_ch4_safehouse.webp",
     "cg_ch4_livia_4tails": "assets/cg_ch4_livia_4tails.webp",
     "cg_ch4_climax_dragon": "assets/cg_ch4_climax_dragon.webp",
-    "cg_ch4_dawn_finale": "assets/cg_ch4_dawn_finale.webp"
+    "cg_ch4_dawn_finale": "assets/cg_ch4_dawn_finale.webp",
+    "cg_ch5_arrival": "assets/cg_ch5_arrival.webp",
+    "cg_ch5_waterfall": "assets/cg_ch5_waterfall.webp",
+    "cg_ch5_domain": "assets/cg_ch5_domain.webp",
+    "cg_ch5_dawn": "assets/cg_ch5_dawn.webp"
   },
   "roadmap_arcs": [
     {
@@ -126,8 +144,8 @@
     },
     {
       "arc": "Arc 2",
-      "title": "精靈聖樹與試婚風波篇（Ch05–10）",
-      "status": "planned",
+      "title": "精靈聖樹與試婚風波篇（Ch05 已上線・Ch06–10 連載中）",
+      "status": "live",
       "spotlight": "席爾菲亞主場・露娜莉亞高光"
     },
     {

@@ -505,7 +505,11 @@
         <button class="toc-btn" onclick="jumpEpisode('ep14')" style="border-color:var(--gold);"><strong>EP 14 · 第四章 NEW</strong>補考求饒與王都地下同盟</button>
         <button class="toc-btn" onclick="jumpEpisode('ep15')" style="border-color:var(--gold);"><strong>EP 15 · 第四章 NEW</strong>奧莉薇亞暗棋與四尾靈狐</button>
         <button class="toc-btn" onclick="jumpEpisode('ep16')" style="border-color:var(--gold);"><strong>EP 16 · 第四章 NEW</strong>浮游銀刃陣列與覺醒蒼銀霜龍</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep17')" style="border-color:var(--gold);"><strong>EP 17 · 第四章 NEW</strong>王都破曉露台與縮小團子</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep17')"><strong>EP 17 · 第四章</strong>王都破曉露台與縮小團子</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep18')" style="border-color:var(--gold);"><strong>EP 18 · 第五章 NEW</strong>翠霧吊橋誤會與聖樹微光</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep19')" style="border-color:var(--gold);"><strong>EP 19 · 第五章 NEW</strong>月夜靈瀑與卸甲護衛長</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep20')" style="border-color:var(--gold);"><strong>EP 20 · 第五章 NEW</strong>蒼穹折射・灰域結界反獵殺</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep21')" style="border-color:var(--gold);"><strong>EP 21 · 第五章 NEW</strong>聖樹破曉與黑銀議庭徽記</button>
       </div>
       <div class="bookmark-banner" id="bookmarkBanner"></div>
     </div>
@@ -558,6 +562,7 @@
       <button class="vol-ch-btn" data-chid="prologue_fb" onclick="loadChapter('prologue_fb')">回憶序章</button>
       <button class="vol-ch-btn" data-chid="ch03" onclick="loadChapter('ch03')">第三章</button>
       <button class="vol-ch-btn" data-chid="ch04" onclick="loadChapter('ch04')">第四章</button>
+      <button class="vol-ch-btn" data-chid="ch05" onclick="loadChapter('ch05')">第五章</button>
     </nav>
     <div id="chapterMount" class="chapter-mount">
       <div class="ch-loading">正在載入章節內容…</div>
@@ -583,6 +588,7 @@
           <button class="route-pill" id="rp-D" onclick="showEnding('D', true)"><strong>TRUE ENDING D · 第一卷真路線</strong>灰燼指揮官的暗影同盟（接續回憶序章・CG 32）</button>
           <button class="route-pill" id="rp-E" onclick="showEnding('E', true)" style="border-color:var(--gold);"><strong>CH.03 FINALE · 第三章終幕</strong>破曉前的灰燼密約（接續第四章王都篇）</button>
           <button class="route-pill" id="rp-F" onclick="showEnding('F', true)" style="border-color:var(--gold);background:var(--gold-soft);"><strong>ARC 1 FINALE · 王都篇終幕</strong>王都破曉・灰燼與新世紀的誓言（接續 Arc 2 精靈聖樹篇）</button>
+          <button class="route-pill" id="rp-G" onclick="showEnding('G', true)" style="border-color:var(--gold);background:var(--gold-soft);"><strong>ARC 2 CH.05 FINALE · 精靈聖樹篇</strong>翠霧破曉・試婚的真相與矮人山脈的陰影（第五章完・接續第六章）</button>
         </div>
         <button class="btn-secondary" onclick="switchView('gallery')">前往典藏畫廊（含夏日泳裝特典 CG 10）</button>
       </div>
@@ -724,6 +730,14 @@
     <div class="gal-item" data-lightbox-asset="cg_ch4_dawn_finale"><img data-asset="cg_ch4_dawn_finale" alt="CG23"><div class="gal-cap">CG 23 · 王都破曉露台全員大團圓（縮小熟睡的小白）</div></div>
   </div>
 
+  <h3 class="section-subhead">Arc 2 第五章《翠霧聖樹與試婚的代價》電影構圖 CG<span>新增 4 幅</span></h3>
+  <div class="gallery-grid">
+    <div class="gal-item" data-lightbox-asset="cg_ch5_arrival"><img data-asset="cg_ch5_arrival" alt="CG33"><div class="gal-cap">CG 33 · 翠霧聖樹吊橋抵達（艾琳娜聖樹光粉共鳴 × 露娜莉亞驚訝）</div></div>
+    <div class="gal-item" data-lightbox-asset="cg_ch5_waterfall"><img data-asset="cg_ch5_waterfall" alt="CG34"><div class="gal-cap">CG 34 · 月夜靈瀑（席爾菲亞卸甲談心 × 蒼穹灰燼外袍披肩）</div></div>
+    <div class="gal-item" data-lightbox-asset="cg_ch5_domain"><img data-asset="cg_ch5_domain" alt="CG35"><div class="gal-cap">CG 35 · 獨特魔法②《蒼穹折射・灰域結界》× 席爾菲亞翠綠光矢</div></div>
+    <div class="gal-item" data-lightbox-asset="cg_ch5_dawn"><img data-asset="cg_ch5_dawn" alt="CG36"><div class="gal-cap">CG 36 · 聖樹破曉高台（肩頭小白 × 黑銀六角《灰燼議庭》徽記）</div></div>
+  </div>
+
   <h3 class="section-subhead">世界觀與主要地點概念設定圖（Location Concept Art）<span>新增 2 幅</span></h3>
   <div class="gallery-grid">
     <div class="gal-item" data-lightbox-asset="loc_academy"><img data-asset="loc_academy" alt="蒼銀學院都市設定圖"><div class="gal-cap">地點設定 01 · 蒼銀中立學院都市 × 東翼檔案室 × 運河石橋</div></div>
@@ -758,9 +772,9 @@ const ASSETS = {"cover": "assets/cover.webp", "bg_archive": "assets/bg_archive.w
 let CHOICES = {};
 let CODEX_META = {};
 const CHAPTER_CACHE = {};
-const EP_TO_CH = {ep1:"ch01",ep2:"ch01",ep3:"ch01",ep4:"ch01",ep5:"ch02",ep6:"ch02",ep7:"ch02",ep8:"ch02",ep9:"ch02",ep10:"ch03",ep11:"ch03",ep12:"ch03",ep13:"ch03",ep14:"ch04",ep15:"ch04",ep16:"ch04",ep17:"ch04",fb1:"prologue_fb",fb2:"prologue_fb",fb3:"prologue_fb",fb4:"prologue_fb"};
-const CH_ORDER = ["ch01","ch02","ch03","ch04","prologue_fb"];
-const CH_TITLES = {ch01:"第一章　雨後資料室與外勤委託",ch02:"第二章　邊境商港的灰色交易",ch03:"第三章　三國會盟與沒有署名的舊信",ch04:"第四章　王都地下三層與甦醒的古龍心核",prologue_fb:"回憶序章　兩年前倒弋之夜"};
+const EP_TO_CH = {ep1:"ch01",ep2:"ch01",ep3:"ch01",ep4:"ch01",ep5:"ch02",ep6:"ch02",ep7:"ch02",ep8:"ch02",ep9:"ch02",ep10:"ch03",ep11:"ch03",ep12:"ch03",ep13:"ch03",ep14:"ch04",ep15:"ch04",ep16:"ch04",ep17:"ch04",ep18:"ch05",ep19:"ch05",ep20:"ch05",ep21:"ch05",fb1:"prologue_fb",fb2:"prologue_fb",fb3:"prologue_fb",fb4:"prologue_fb"};
+const CH_ORDER = ["ch01","ch02","prologue_fb","ch03","ch04","ch05"];
+const CH_TITLES = {ch01:"第一章　雨後資料室與外勤委託",ch02:"第二章　邊境商港的灰色交易",ch03:"第三章　三國會盟與沒有署名的舊信",ch04:"第四章　王都地下三層與甦醒的古龍心核",ch05:"第五章　翠霧聖樹與試婚的代價",prologue_fb:"回憶序章　兩年前倒弋之夜"};
 let ENDINGS = {};
 const SAVE_KEY = 'ash_instructor_vol1_hkd188_v2';
 
@@ -920,6 +934,8 @@ function pickChoice(cid, opt) {
     showEnding(opt, false);
   } else if (cid === 'c17') {
     showEnding('F', false);
+  } else if (cid === 'c21') {
+    showEnding('G', false);
     setTimeout(() => document.getElementById('endingPanel').scrollIntoView({ behavior:'smooth', block:'start' }), 180);
   } else if (false) {
     setTimeout(() => document.getElementById('endingPanel').scrollIntoView({ behavior:'smooth', block:'start' }), 180);
@@ -941,7 +957,7 @@ function showEnding(ek, fromSwitcher) {
     `<img src="${ASSETS[ed.cg]}" alt="${ed.cg_cap}">` +
     `<figcaption class="cg-caption"><span>${ed.cg_cap}</span><span>點擊全螢幕放大</span></figcaption></figure>`;
   document.getElementById('endBody').innerHTML = ed.paras.map(p => `<p>${p}</p>`).join('');
-  ['A','B','C','D','E','F'].forEach(k => { const el = document.getElementById('rp-'+k); if (el) el.classList.toggle('active', k === ek); });
+  ['A','B','C','D','E','F','G'].forEach(k => { const el = document.getElementById('rp-'+k); if (el) el.classList.toggle('active', k === ek); });
   const uc = document.getElementById('unlockedCount'); if (uc) uc.textContent = state.unlockedEndings.length;
   persist();
   if (fromSwitcher) {

@@ -1,1 +1,921 @@
-{"c1": [{"opt": "A", "grants": [], "requires": [], "req_label": "", "delta": {}}, {"opt": "B", "grants": [{"id": "item_elena_herbs", "cat": "道具", "name": "艾琳娜的特製洋甘菊藥包"}], "requires": [], "req_label": "", "delta": {}}], "c2": [{"opt": "A", "grants": [], "requires": [], "req_label": "", "delta": {}}, {"opt": "B", "grants": [], "requires": [], "req_label": "", "delta": {}}, {"opt": "C", "grants": [{"id": "intel_smuggling_ledger", "cat": "情報", "name": "下城區走私暗線情報"}], "requires": [], "req_label": "", "delta": {}}], "c3": [{"opt": "A", "grants": [], "requires": [], "req_label": "", "delta": {}}, {"opt": "B", "grants": [{"id": "item_mana_shard", "cat": "道具", "name": "藍紫灰印魔石樣本"}], "requires": [], "req_label": "", "delta": {}}], "c4": [{"opt": "A", "grants": [], "requires": [], "req_label": "", "delta": {}}, {"opt": "B", "grants": [], "requires": [], "req_label": "", "delta": {}}], "c5": [{"opt": "A", "grants": [], "requires": [], "req_label": "", "delta": {}}, {"opt": "B", "grants": [], "requires": [], "req_label": "", "delta": {}}], "c6": [{"opt": "A", "grants": [{"id": "item_celestine_notes", "cat": "道具", "name": "塞蕾絲汀的密約筆記"}], "requires": [], "req_label": "", "delta": {}}, {"opt": "B", "grants": [], "requires": [], "req_label": "", "delta": {}}], "c7": [{"opt": "A", "grants": [], "requires": [], "req_label": "", "delta": {}}, {"opt": "B", "grants": [], "requires": [], "req_label": "", "delta": {}}], "c8": [{"opt": "A", "grants": [{"id": "item_livia_hairpin", "cat": "道具", "name": "暗紅緞帶髮夾（保管紀錄）"}], "requires": [], "req_label": "", "delta": {}}, {"opt": "B", "grants": [], "requires": [], "req_label": "", "delta": {}}], "c9": [{"opt": "A", "grants": [], "requires": [], "req_label": "", "delta": {}}, {"opt": "B", "grants": [], "requires": [], "req_label": "", "delta": {}}, {"opt": "C", "grants": [], "requires": [], "req_label": "", "delta": {}}, {"opt": "D", "grants": [], "requires": [], "req_label": "", "delta": {}}], "c10": [{"opt": "A", "grants": [], "requires": [], "req_label": "", "delta": {"elena": 2}}, {"opt": "B", "grants": [], "requires": [], "req_label": "", "delta": {"livia": 2}}, {"opt": "C", "grants": [], "requires": [], "req_label": "", "delta": {"celestine": 2, "rational": 1}}], "c11": [{"opt": "A", "grants": [], "requires": [], "req_label": "", "delta": {"celestine": 2}}, {"opt": "B", "grants": [], "requires": [], "req_label": "", "delta": {"celestine": 1, "rational": 1}}, {"opt": "C", "grants": [], "requires": [], "req_label": "", "delta": {"rational": 2}}], "c12": [{"opt": "A", "grants": [], "requires": [], "req_label": "", "delta": {"rational": 2}}, {"opt": "B", "grants": [], "requires": [], "req_label": "", "delta": {"elena": 1, "livia": 1}}, {"opt": "C", "grants": [], "requires": [], "req_label": "", "delta": {"celestine": 1, "rational": 1}}, {"opt": "D", "grants": [{"id": "intel_outpost_core_sample", "cat": "道具", "name": "完好的前哨逆流晶核"}], "requires": ["intel_dragon_flaw"], "req_label": "需於回憶序章取得情報《古龍心核逆流破綻》", "delta": {"rational": 3}}], "c13": [{"opt": "A", "grants": [], "requires": [], "req_label": "", "delta": {"elena": 2}}, {"opt": "B", "grants": [], "requires": [], "req_label": "", "delta": {"livia": 2}}, {"opt": "C", "grants": [], "requires": [], "req_label": "", "delta": {"celestine": 1, "rational": 1}}], "f1": [{"opt": "A", "grants": [{"id": "item_celestine_bookmark", "cat": "道具", "name": "未寄出的藍銀書籤"}], "requires": [], "req_label": "", "delta": {"celestine": 2}}, {"opt": "B", "grants": [{"id": "intel_white_tower_code", "cat": "情報", "name": "白塔大司祭密道暗號"}], "requires": [], "req_label": "", "delta": {"rational": 2}}, {"opt": "C", "grants": [{"id": "skill_zero_casualty_cmd", "cat": "戰技", "name": "零傷亡極速撤離指揮"}], "requires": [], "req_label": "", "delta": {"rational": 1, "elena": 1}}], "f2": [{"opt": "A", "grants": [{"id": "intel_dragon_flaw", "cat": "情報", "name": "古龍心核逆流破綻"}], "requires": [], "req_label": "", "delta": {"rational": 2}}, {"opt": "B", "grants": [{"id": "intel_fox_network", "cat": "情報", "name": "獸人地下情報網欠條"}], "requires": [], "req_label": "", "delta": {"livia": 2}}, {"opt": "C", "grants": [{"id": "skill_grey_counter", "cat": "戰技", "name": "灰印逆流斬"}], "requires": [], "req_label": "", "delta": {"rational": 1, "celestine": 1}}], "f3": [{"opt": "A", "grants": [{"id": "item_broken_signet", "cat": "道具", "name": "斷裂的王室銀印（右半）"}], "requires": [], "req_label": "", "delta": {"celestine": 2}}, {"opt": "B", "grants": [{"id": "item_broken_signet", "cat": "道具", "name": "斷裂的王室銀印（右半）"}], "requires": [], "req_label": "", "delta": {"rational": 2}}, {"opt": "C", "grants": [{"id": "item_broken_signet", "cat": "道具", "name": "斷裂的王室銀印（右半）"}, {"id": "route_shadow_infiltration", "cat": "主線分歧", "name": "第四章鎖定：暗影潛行內應線"}], "requires": ["intel_white_tower_code"], "req_label": "需持有情報《白塔大司祭密道暗號》", "delta": {"rational": 3}}], "f4": [{"opt": "A", "grants": [{"id": "route_allied_vanguard", "cat": "主線分歧", "name": "第四章鎖定：三國聯軍正面強攻線"}], "requires": [], "req_label": "", "delta": {"celestine": 1, "elena": 1}}, {"opt": "B", "grants": [{"id": "route_shadow_infiltration", "cat": "主線分歧", "name": "第四章鎖定：暗影潛行內應線"}], "requires": [], "req_label": "", "delta": {"livia": 1, "rational": 2}}, {"opt": "C", "grants": [{"id": "route_true_purification", "cat": "主線分歧", "name": "第四章隱藏真線：古龍心核淨化計畫"}], "requires": ["intel_dragon_flaw"], "req_label": "需持有情報《古龍心核逆流破綻》", "delta": {"rational": 2, "elena": 1, "livia": 1, "celestine": 1}}], "c14": [{"opt": "A", "grants": [{"id": "item_dwarf_dampener", "cat": "道具", "name": "米拉特製・矮人抑振楔（三枚）"}], "requires": [], "req_label": "", "delta": {"celestine": 1, "elena": 1}}, {"opt": "B", "grants": [{"id": "item_dwarf_dampener", "cat": "道具", "name": "米拉特製・矮人抑振楔（三枚）"}, {"id": "intel_bypassed_guards", "cat": "情報", "name": "無傷繞過王宮外圍防線"}], "requires": ["intel_white_tower_code"], "req_label": "需於回憶序章取得情報《白塔大司祭密道暗號》", "delta": {"rational": 3}}, {"opt": "C", "grants": [{"id": "item_dwarf_dampener", "cat": "道具", "name": "米拉特製・矮人抑振楔（三枚）"}], "requires": [], "req_label": "", "delta": {"elena": 1, "livia": 1}}], "c15": [{"opt": "A", "grants": [], "requires": [], "req_label": "", "delta": {"livia": 2, "rational": 1}}, {"opt": "B", "grants": [{"id": "intel_fox_oath", "cat": "情報", "name": "四尾靈狐族的永恆盟誓"}], "requires": ["intel_fox_network"], "req_label": "需於回憶序章取得情報《獸人地下情報網欠條》", "delta": {"livia": 3}}, {"opt": "C", "grants": [], "requires": [], "req_label": "", "delta": {"elena": 1, "celestine": 1, "livia": 1}}], "c16": [{"opt": "A", "grants": [], "requires": [], "req_label": "", "delta": {"rational": 2}}, {"opt": "B", "grants": [{"id": "item_purified_dragon_tear", "cat": "道具", "name": "純淨蒼銀龍淚晶核"}], "requires": ["intel_dragon_flaw"], "req_label": "需持有情報《古龍心核逆流破綻》", "delta": {"rational": 3, "elena": 1, "livia": 1, "celestine": 1}}, {"opt": "C", "grants": [], "requires": [], "req_label": "", "delta": {"rational": 1, "livia": 1}}], "c17": [{"opt": "A", "grants": [], "requires": [], "req_label": "", "delta": {"elena": 3}}, {"opt": "B", "grants": [], "requires": [], "req_label": "", "delta": {"livia": 3}}, {"opt": "C", "grants": [], "requires": [], "req_label": "", "delta": {"celestine": 3}}]}
+{
+  "c1": [
+    {
+      "opt": "A",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    },
+    {
+      "opt": "B",
+      "grants": [
+        {
+          "id": "item_elena_herbs",
+          "cat": "道具",
+          "name": "艾琳娜的特製洋甘菊藥包"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    }
+  ],
+  "c2": [
+    {
+      "opt": "A",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    },
+    {
+      "opt": "B",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    },
+    {
+      "opt": "C",
+      "grants": [
+        {
+          "id": "intel_smuggling_ledger",
+          "cat": "情報",
+          "name": "下城區走私暗線情報"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    }
+  ],
+  "c3": [
+    {
+      "opt": "A",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    },
+    {
+      "opt": "B",
+      "grants": [
+        {
+          "id": "item_mana_shard",
+          "cat": "道具",
+          "name": "藍紫灰印魔石樣本"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    }
+  ],
+  "c4": [
+    {
+      "opt": "A",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    },
+    {
+      "opt": "B",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    }
+  ],
+  "c5": [
+    {
+      "opt": "A",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    },
+    {
+      "opt": "B",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    }
+  ],
+  "c6": [
+    {
+      "opt": "A",
+      "grants": [
+        {
+          "id": "item_celestine_notes",
+          "cat": "道具",
+          "name": "塞蕾絲汀的密約筆記"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    },
+    {
+      "opt": "B",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    }
+  ],
+  "c7": [
+    {
+      "opt": "A",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    },
+    {
+      "opt": "B",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    }
+  ],
+  "c8": [
+    {
+      "opt": "A",
+      "grants": [
+        {
+          "id": "item_livia_hairpin",
+          "cat": "道具",
+          "name": "暗紅緞帶髮夾（保管紀錄）"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    },
+    {
+      "opt": "B",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    }
+  ],
+  "c9": [
+    {
+      "opt": "A",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    },
+    {
+      "opt": "B",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    },
+    {
+      "opt": "C",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    },
+    {
+      "opt": "D",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    }
+  ],
+  "c10": [
+    {
+      "opt": "A",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "elena": 2
+      }
+    },
+    {
+      "opt": "B",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "livia": 2
+      }
+    },
+    {
+      "opt": "C",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "celestine": 2,
+        "rational": 1
+      }
+    }
+  ],
+  "c11": [
+    {
+      "opt": "A",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "celestine": 2
+      }
+    },
+    {
+      "opt": "B",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "celestine": 1,
+        "rational": 1
+      }
+    },
+    {
+      "opt": "C",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "rational": 2
+      }
+    }
+  ],
+  "c12": [
+    {
+      "opt": "A",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "rational": 2
+      }
+    },
+    {
+      "opt": "B",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "elena": 1,
+        "livia": 1
+      }
+    },
+    {
+      "opt": "C",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "celestine": 1,
+        "rational": 1
+      }
+    },
+    {
+      "opt": "D",
+      "grants": [
+        {
+          "id": "intel_outpost_core_sample",
+          "cat": "道具",
+          "name": "完好的前哨逆流晶核"
+        }
+      ],
+      "requires": [
+        "intel_dragon_flaw"
+      ],
+      "req_label": "需於回憶序章取得情報《古龍心核逆流破綻》",
+      "delta": {
+        "rational": 3
+      }
+    }
+  ],
+  "c13": [
+    {
+      "opt": "A",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "elena": 2
+      }
+    },
+    {
+      "opt": "B",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "livia": 2
+      }
+    },
+    {
+      "opt": "C",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "celestine": 1,
+        "rational": 1
+      }
+    }
+  ],
+  "f1": [
+    {
+      "opt": "A",
+      "grants": [
+        {
+          "id": "item_celestine_bookmark",
+          "cat": "道具",
+          "name": "未寄出的藍銀書籤"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "celestine": 2
+      }
+    },
+    {
+      "opt": "B",
+      "grants": [
+        {
+          "id": "intel_white_tower_code",
+          "cat": "情報",
+          "name": "白塔大司祭密道暗號"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "rational": 2
+      }
+    },
+    {
+      "opt": "C",
+      "grants": [
+        {
+          "id": "skill_zero_casualty_cmd",
+          "cat": "戰技",
+          "name": "零傷亡極速撤離指揮"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "rational": 1,
+        "elena": 1
+      }
+    }
+  ],
+  "f2": [
+    {
+      "opt": "A",
+      "grants": [
+        {
+          "id": "intel_dragon_flaw",
+          "cat": "情報",
+          "name": "古龍心核逆流破綻"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "rational": 2
+      }
+    },
+    {
+      "opt": "B",
+      "grants": [
+        {
+          "id": "intel_fox_network",
+          "cat": "情報",
+          "name": "獸人地下情報網欠條"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "livia": 2
+      }
+    },
+    {
+      "opt": "C",
+      "grants": [
+        {
+          "id": "skill_grey_counter",
+          "cat": "戰技",
+          "name": "灰印逆流斬"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "rational": 1,
+        "celestine": 1
+      }
+    }
+  ],
+  "f3": [
+    {
+      "opt": "A",
+      "grants": [
+        {
+          "id": "item_broken_signet",
+          "cat": "道具",
+          "name": "斷裂的王室銀印（右半）"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "celestine": 2
+      }
+    },
+    {
+      "opt": "B",
+      "grants": [
+        {
+          "id": "item_broken_signet",
+          "cat": "道具",
+          "name": "斷裂的王室銀印（右半）"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "rational": 2
+      }
+    },
+    {
+      "opt": "C",
+      "grants": [
+        {
+          "id": "item_broken_signet",
+          "cat": "道具",
+          "name": "斷裂的王室銀印（右半）"
+        },
+        {
+          "id": "route_shadow_infiltration",
+          "cat": "主線分歧",
+          "name": "第四章鎖定：暗影潛行內應線"
+        }
+      ],
+      "requires": [
+        "intel_white_tower_code"
+      ],
+      "req_label": "需持有情報《白塔大司祭密道暗號》",
+      "delta": {
+        "rational": 3
+      }
+    }
+  ],
+  "f4": [
+    {
+      "opt": "A",
+      "grants": [
+        {
+          "id": "route_allied_vanguard",
+          "cat": "主線分歧",
+          "name": "第四章鎖定：三國聯軍正面強攻線"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "celestine": 1,
+        "elena": 1
+      }
+    },
+    {
+      "opt": "B",
+      "grants": [
+        {
+          "id": "route_shadow_infiltration",
+          "cat": "主線分歧",
+          "name": "第四章鎖定：暗影潛行內應線"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "livia": 1,
+        "rational": 2
+      }
+    },
+    {
+      "opt": "C",
+      "grants": [
+        {
+          "id": "route_true_purification",
+          "cat": "主線分歧",
+          "name": "第四章隱藏真線：古龍心核淨化計畫"
+        }
+      ],
+      "requires": [
+        "intel_dragon_flaw"
+      ],
+      "req_label": "需持有情報《古龍心核逆流破綻》",
+      "delta": {
+        "rational": 2,
+        "elena": 1,
+        "livia": 1,
+        "celestine": 1
+      }
+    }
+  ],
+  "c14": [
+    {
+      "opt": "A",
+      "grants": [
+        {
+          "id": "item_dwarf_dampener",
+          "cat": "道具",
+          "name": "米拉特製・矮人抑振楔（三枚）"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "celestine": 1,
+        "elena": 1
+      }
+    },
+    {
+      "opt": "B",
+      "grants": [
+        {
+          "id": "item_dwarf_dampener",
+          "cat": "道具",
+          "name": "米拉特製・矮人抑振楔（三枚）"
+        },
+        {
+          "id": "intel_bypassed_guards",
+          "cat": "情報",
+          "name": "無傷繞過王宮外圍防線"
+        }
+      ],
+      "requires": [
+        "intel_white_tower_code"
+      ],
+      "req_label": "需於回憶序章取得情報《白塔大司祭密道暗號》",
+      "delta": {
+        "rational": 3
+      }
+    },
+    {
+      "opt": "C",
+      "grants": [
+        {
+          "id": "item_dwarf_dampener",
+          "cat": "道具",
+          "name": "米拉特製・矮人抑振楔（三枚）"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "elena": 1,
+        "livia": 1
+      }
+    }
+  ],
+  "c15": [
+    {
+      "opt": "A",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "livia": 2,
+        "rational": 1
+      }
+    },
+    {
+      "opt": "B",
+      "grants": [
+        {
+          "id": "intel_fox_oath",
+          "cat": "情報",
+          "name": "四尾靈狐族的永恆盟誓"
+        }
+      ],
+      "requires": [
+        "intel_fox_network"
+      ],
+      "req_label": "需於回憶序章取得情報《獸人地下情報網欠條》",
+      "delta": {
+        "livia": 3
+      }
+    },
+    {
+      "opt": "C",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "elena": 1,
+        "celestine": 1,
+        "livia": 1
+      }
+    }
+  ],
+  "c16": [
+    {
+      "opt": "A",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "rational": 2
+      }
+    },
+    {
+      "opt": "B",
+      "grants": [
+        {
+          "id": "item_purified_dragon_tear",
+          "cat": "道具",
+          "name": "純淨蒼銀龍淚晶核"
+        }
+      ],
+      "requires": [
+        "intel_dragon_flaw"
+      ],
+      "req_label": "需持有情報《古龍心核逆流破綻》",
+      "delta": {
+        "rational": 3,
+        "elena": 1,
+        "livia": 1,
+        "celestine": 1
+      }
+    },
+    {
+      "opt": "C",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "rational": 1,
+        "livia": 1
+      }
+    }
+  ],
+  "c17": [
+    {
+      "opt": "A",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "elena": 3
+      }
+    },
+    {
+      "opt": "B",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "livia": 3
+      }
+    },
+    {
+      "opt": "C",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "celestine": 3
+      }
+    }
+  ],
+  "c18": [
+    {
+      "opt": "A",
+      "grants": [
+        {
+          "id": "intel_elf_elder_split",
+          "cat": "情報",
+          "name": "精靈長老會外貿派異常動向"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "silvia": 2,
+        "rational": 1
+      }
+    },
+    {
+      "opt": "B",
+      "grants": [
+        {
+          "id": "intel_elena_origin_hint",
+          "cat": "情報",
+          "name": "艾琳娜・初代聖樹共鳴線索"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "elena": 2
+      }
+    },
+    {
+      "opt": "C",
+      "grants": [
+        {
+          "id": "intel_elena_origin_hint",
+          "cat": "情報",
+          "name": "艾琳娜・初代聖樹共鳴線索"
+        },
+        {
+          "id": "item_world_tree_dew",
+          "cat": "道具",
+          "name": "露娜莉亞贈予的聖樹翠露瓶"
+        }
+      ],
+      "requires": [
+        "item_elena_herbs"
+      ],
+      "req_label": "需於第一章持有道具《艾琳娜的特製洋甘菊藥包》",
+      "delta": {
+        "elena": 3
+      }
+    }
+  ],
+  "c19": [
+    {
+      "opt": "A",
+      "grants": [
+        {
+          "id": "skill_aether_refraction",
+          "cat": "戰技",
+          "name": "獨特魔法②《蒼穹折射・灰域結界》"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "silvia": 2,
+        "rational": 2
+      }
+    },
+    {
+      "opt": "B",
+      "grants": [
+        {
+          "id": "intel_conclave_emblem",
+          "cat": "情報",
+          "name": "灰燼議庭・黑銀六角徽記"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "livia": 2,
+        "rational": 1
+      }
+    },
+    {
+      "opt": "C",
+      "grants": [
+        {
+          "id": "intel_conclave_emblem",
+          "cat": "情報",
+          "name": "灰燼議庭・黑銀六角徽記"
+        },
+        {
+          "id": "intel_dwarf_route_map",
+          "cat": "情報",
+          "name": "灰燼議庭・矮人山脈走私航道圖"
+        }
+      ],
+      "requires": [
+        "intel_smuggling_ledger"
+      ],
+      "req_label": "需於第一章持有情報《下城區走私暗線情報》",
+      "delta": {
+        "livia": 2,
+        "rational": 3
+      }
+    }
+  ],
+  "c20": [
+    {
+      "opt": "A",
+      "grants": [
+        {
+          "id": "item_world_tree_leaf",
+          "cat": "道具",
+          "name": "精靈聖樹・永恆翠葉信物"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "silvia": 2,
+        "elena": 1
+      }
+    },
+    {
+      "opt": "B",
+      "grants": [
+        {
+          "id": "intel_conclave_seats",
+          "cat": "情報",
+          "name": "灰燼議庭・創始席次暗號"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "rational": 2,
+        "silvia": 1
+      }
+    },
+    {
+      "opt": "C",
+      "grants": [
+        {
+          "id": "intel_dwarf_forge_id",
+          "cat": "情報",
+          "name": "矮人山脈秘銀鑄造批號"
+        },
+        {
+          "id": "item_world_tree_leaf",
+          "cat": "道具",
+          "name": "精靈聖樹・永恆翠葉信物"
+        }
+      ],
+      "requires": [
+        "item_mana_shard"
+      ],
+      "req_label": "需於第一章持有道具《藍紫灰印魔石樣本》",
+      "delta": {
+        "rational": 3
+      }
+    }
+  ],
+  "c21": [
+    {
+      "opt": "A",
+      "grants": [
+        {
+          "id": "ally_silvia_vow",
+          "cat": "盟約",
+          "name": "席爾菲亞的同行誓約"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "silvia": 3
+      }
+    },
+    {
+      "opt": "B",
+      "grants": [
+        {
+          "id": "ally_elena_resonance",
+          "cat": "盟約",
+          "name": "聖樹古籍追查約定"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "elena": 2
+      }
+    },
+    {
+      "opt": "C",
+      "grants": [
+        {
+          "id": "intel_mira_advance_notice",
+          "cat": "情報",
+          "name": "矮人工坊先手密函"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "rational": 2,
+        "livia": 1
+      }
+    }
+  ]
+}
