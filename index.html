@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>灰燼助教 — 十三萬字完全典藏版 (HKD 188 Collector's Edition v9.6.5)</title>
+<title>灰燼助教 — 十三萬字完全典藏版 (HKD 188 Collector's Edition v9.7.0)</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#22354D">
 <style>
@@ -524,7 +524,7 @@
   .ch-pager button.next-btn { background: var(--accent); color: #fff; }
   [data-theme="night"] .ch-pager button.next-btn { color: #11141A; }
 
-  /* 5-Slot Save/Load Manager (v9.6.5) */
+  /* 5-Slot Save/Load Manager (v9.7.0) */
   .slots-modal-backdrop { position: fixed; inset: 0; background: rgba(15,18,24,0.62); backdrop-filter: blur(4px); z-index: 2600; display: none; align-items: center; justify-content: center; padding: 16px; }
   .slots-modal-backdrop.open { display: flex; }
   .slots-modal { width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto; background: var(--card); color: var(--ink); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.38); padding: 20px; }
@@ -547,7 +547,7 @@
   .slot-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
 
-/* === v9.6.5 Mobile-Friendly 2-Tier Volume -> Chapter Index === */
+/* === v9.7.0 Mobile-Friendly 2-Tier Volume -> Chapter Index === */
 .vol-nav-shell {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -671,7 +671,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand" onclick="switchView('cover')">
-      灰燼助教 <span class="edition-pill">HKD 188 典藏版 · v9.6.5</span>
+      灰燼助教 <span class="edition-pill">HKD 188 典藏版 · v9.7.0</span>
     </div>
     <nav class="nav-tabs">
       <button class="nav-btn active" data-tab="cover" onclick="switchView('cover')">封面</button>
@@ -727,7 +727,7 @@
       <div class="cover-spine-tag">V9.1.0 · 130K COLLECTOR'S EDITION</div>
     </div>
     <div class="cover-meta">
-      <div class="eyebrow">Arc 1–2 · Ch01–07 + 4 Academy Interludes + Flashback · 109 CGs · v9.6.5</div>
+      <div class="eyebrow">Arc 1–2 · Ch01–07 + 4 Academy Interludes + Flashback · 109 CGs · v9.7.0</div>
       <h1 class="book-title">灰燼助教</h1>
       <div class="book-sub">退役王子的低調學園生活，與無處可逃的邊境暗流</div>
       <p class="book-desc">
@@ -998,18 +998,18 @@
 <main class="view" id="view-gallery">
   <div class="gal-toolbar">
     <div class="gal-filter-bar" id="galFilterBar">
-      <button class="gal-pill active" data-gal-filter="all" onclick="filterGallery('all')">全部典藏 <span class="gp-cnt" id="cnt-all">80</span></button>
+      <button class="gal-pill active" data-gal-filter="all" onclick="filterGallery('all')">全部典藏 <span class="gp-cnt" id="cnt-all">112</span></button>
       <button class="gal-pill" data-gal-filter="bonus" onclick="filterGallery('bonus')">特典與主視覺 <span class="gp-cnt" id="cnt-bonus">3</span></button>
-      <button class="gal-pill" data-gal-filter="arc1_p1" onclick="filterGallery('arc1_p1')">Ch01–02・學院商港 <span class="gp-cnt" id="cnt-arc1_p1">19</span></button>
+      <button class="gal-pill" data-gal-filter="arc1_p1" onclick="filterGallery('arc1_p1')">Ch01–02・學院商港 <span class="gp-cnt" id="cnt-arc1_p1">31</span></button>
       <button class="gal-pill" data-gal-filter="fb" onclick="filterGallery('fb')">回憶序章・倒弋之夜 <span class="gp-cnt" id="cnt-fb">6</span></button>
-      <button class="gal-pill" data-gal-filter="arc1_p2" onclick="filterGallery('arc1_p2')">Ch03–04・會盟王都 <span class="gp-cnt" id="cnt-arc1_p2">19</span></button>
+      <button class="gal-pill" data-gal-filter="arc1_p2" onclick="filterGallery('arc1_p2')">Ch03–04・會盟王都 <span class="gp-cnt" id="cnt-arc1_p2">39</span></button>
       <button class="gal-pill" data-gal-filter="arc2" onclick="filterGallery('arc2')">Ch05–06・聖樹與熔爐 <span class="gp-cnt" id="cnt-arc2">14</span></button>
       <button class="gal-pill" data-gal-filter="ch07" onclick="filterGallery('ch07')">Ch07・雪關銀槍 <span class="gp-cnt" id="cnt-ch07">7</span></button>
       <button class="gal-pill" data-gal-filter="endings" onclick="filterGallery('endings')">專屬結局彩頁 <span class="gp-cnt" id="cnt-endings">4</span></button>
       <button class="gal-pill" data-gal-filter="world" onclick="filterGallery('world')">場景與夥伴設定 <span class="gp-cnt" id="cnt-world">8</span></button>
     </div>
     <div class="gal-status-bar">
-      <span id="galCountLabel">目前顯示：全部典藏共 80 幅高畫質彩頁與設定圖（依故事時間軸順序排列）</span>
+      <span id="galCountLabel">目前顯示：全部典藏共 112 幅高畫質彩頁與設定圖（依故事時間軸順序排列）</span>
       <span>點擊任意彩頁放大・支援鍵盤 ←/→ 與手機左右滑動翻頁</span>
     </div>
   </div>
@@ -1027,7 +1027,7 @@
   </div>
 
   <div class="gal-group" data-gal-cat="arc1_p1" data-gal-label="Ch01–02・學院商港">
-    <h3 class="section-subhead">Arc 1 前篇：第一章～第二章＋幕間 I（依時間軸排列）<span>19 幅</span></h3>
+    <h3 class="section-subhead">Arc 1 前篇：第一章～第二章＋幕間 I（依時間軸排列）<span>31 幅</span></h3>
     <div class="gallery-grid">
       <div class="gal-item" data-lightbox-asset="cg_elena" data-lb-cat="Ch01・雨後資料室"><img data-asset="cg_elena" alt="cg_elena" loading="lazy"><div class="gal-cap"><span>CG 01 · Elena「至少、別一個人硬撐到明天」</span><span class="gal-badge">Ch01</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_ch1_brooch_corridor" data-lb-cat="Ch01・雨後資料室"><img data-asset="cg_ch1_brooch_corridor" alt="cg_ch1_brooch_corridor" loading="lazy"><div class="gal-cap"><span>CG 02 · 午後黃金走廊——藍銀雲紋胸針與薰衣草護身結的無聲交換</span><span class="gal-badge">Ch01</span></div></div>
@@ -1048,6 +1048,19 @@
       <div class="gal-item" data-lightbox-asset="cg_ch2_shiro_pocket" data-lb-cat="Ch02・破曉碼頭"><img data-asset="cg_ch2_shiro_pocket" alt="cg_ch2_shiro_pocket" loading="lazy"><div class="gal-cap"><span>CG 17 · 破曉碼頭的新房客——鑽進《蒼穹灰燼外袍》胸口的Shiro</span><span class="gal-badge">Ch02</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_int1_tea_shiro" data-lb-cat="幕間 I・蒼銀學院"><img data-asset="cg_int1_tea_shiro" alt="cg_int1_tea_shiro" loading="lazy"><div class="gal-cap"><span>CG 18 · 東翼檔案室午後紅茶與偷吃蜂蜜果乾的Shiro</span><span class="gal-badge">幕間 I</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_int1_greenhouse" data-lb-cat="幕間 I・藥草溫室"><img data-asset="cg_int1_greenhouse" alt="cg_int1_greenhouse" loading="lazy"><div class="gal-cap"><span>CG 19 · 藥草溫室——薄荷茶香中不肯退讓的眼神與微光新芽</span><span class="gal-badge">幕間 I</span></div></div>
+    
+      <div class="gal-item" data-lightbox-asset="cg_v1_ch1_canteen" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_ch1_canteen" alt="cg_v1_ch1_canteen" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.1 · 石砌食堂的燉羊肉——與戰術科同僚 Bella 的午後交換條件</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_clinic_fire" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_clinic_fire" alt="cg_v1_clinic_fire" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.1 · 雨夜餘燼與木箱後的冷靜雙手（半年前下城區診所火警）</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_ch2_map_deal" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_ch2_map_deal" alt="cg_v1_ch2_map_deal" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.2 · 黃昏檔案室的銀幣交易——與情報販子 Livia 的等價交換</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_ch3_lecture_hall" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_ch3_lecture_hall" alt="cg_v1_ch3_lecture_hall" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.3 · 三號講堂的黑板補給線——與後排凝視而來的奧瑞利亞特使</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_ch3_council_room" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_ch3_council_room" alt="cg_v1_ch3_council_room" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.3 · 頂樓議長室的三方會談——紅蠟封緘的艾斯特蘭引薦信</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_ch3_south_gate_depart" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_ch3_south_gate_depart" alt="cg_v1_ch3_south_gate_depart" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.3 · 蒼銀南門清晨啟程——四匹駿馬與駛向海岸松林的馬車</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_coast_camp" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_coast_camp" alt="cg_v1_coast_camp" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.4 · 海岸驛站暮色——從陌生搭檔到真正並肩的四人晚餐</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_ch4_port_ledger" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_ch4_port_ledger" alt="cg_v1_ch4_port_ledger" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.4 · 商港暗巷的稅關抄本——海霧與漁網下遞出的關鍵線索</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_ch5_victor_tea" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_ch5_victor_tea" alt="cg_v1_ch5_victor_tea" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.5 · 雨夜私室的紅茶與灰印碎片——灰燼議庭第五執行官 Victor Ashford</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_ch5_warehouse_shadow" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_ch5_warehouse_shadow" alt="cg_v1_ch5_warehouse_shadow" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.5 · 三號貨倉雨夜潛行——隔著木板縫隙窺見的紫光走私箱</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_ch5_belltower_roof" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_ch5_belltower_roof" alt="cg_v1_ch5_belltower_roof" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.5 · 月下鐘樓天台的溫暖大衣——交託秘密與信任的無聲瞬間</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_morning_porridge" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_morning_porridge" alt="cg_v1_morning_porridge" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.6 · 暴風過後的清晨餐桌——守住平凡日常的溫度</span><span class="gal-badge">Vol.1</span></div></div>
     </div>
   </div>
 
@@ -1064,7 +1077,7 @@
   </div>
 
   <div class="gal-group" data-gal-cat="arc1_p2" data-gal-label="Ch03–04・會盟王都">
-    <h3 class="section-subhead">Arc 1 後篇：第三章～第四章＋幕間 II–III（依時間軸排列）<span>19 幅</span></h3>
+    <h3 class="section-subhead">Arc 1 後篇：第三章～第四章＋幕間 II–III（依時間軸排列）<span>39 幅</span></h3>
     <div class="gallery-grid">
       <div class="gal-item" data-lightbox-asset="cg_ch3_archive" data-lb-cat="Ch03・三點半檔案室"><img data-asset="cg_ch3_archive" alt="cg_ch3_archive" loading="lazy"><div class="gal-cap"><span>CG 26 · 三點半的東翼檔案室——四方視線交錯的微妙修羅場</span><span class="gal-badge">Ch03</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_ch3_white_letter" data-lb-cat="Ch03・三點半檔案室"><img data-asset="cg_ch3_white_letter" alt="cg_ch3_white_letter" loading="lazy"><div class="gal-cap"><span>CG 27 · 東翼檔案室的靜默——拆開無署名銀線信時驟然凝結的空氣</span><span class="gal-badge">Ch03</span></div></div>
@@ -1085,6 +1098,27 @@
       <div class="gal-item" data-lightbox-asset="cg_ch4_dawn_finale" data-lb-cat="Ch04・王都破曉露台"><img data-asset="cg_ch4_dawn_finale" alt="cg_ch4_dawn_finale" loading="lazy"><div class="gal-cap"><span>CG 42 · 王都破曉露台——縮小熟睡的Shiro與並肩迎向晨光的夥伴們</span><span class="gal-badge">Ch04</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_int3_festival_stroll" data-lb-cat="幕間 III・冬末交流祭"><img data-asset="cg_int3_festival_stroll" alt="cg_int3_festival_stroll" loading="lazy"><div class="gal-cap"><span>CG 43 · 冬末交流祭——暖陽下的治癒科帳篷與遙遙相望的微笑</span><span class="gal-badge">幕間 III</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_int3_kain_duel" data-lb-cat="幕間 III・夕陽演武場"><img data-asset="cg_int3_kain_duel" alt="cg_int3_kain_duel" loading="lazy"><div class="gal-cap"><span>CG 44 · 夕陽演武場三招教鞭——無劍助教對戰天才少年真</span><span class="gal-badge">幕間 III</span></div></div>
+    
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch1_sunset_walk" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch1_sunset_walk" alt="cg_v2_ch1_sunset_walk" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.1 · 四點鐘聲與夕陽石階——口袋裡探出頭的 Shiro 與下班歸途</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch1_shoulder_care" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch1_shoulder_care" alt="cg_v2_ch1_shoulder_care" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.1 · 藥草溫室的淡翠微光——為兩年前左肩舊疤細心敷藥的溫柔指尖</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch1_bella_hallway" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch1_bella_hallway" alt="cg_v2_ch1_bella_hallway" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.1 · 陽光石廊的實訓點名表——Bella 講師與中庭整備的高年級學生</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_student_practicum" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_student_practicum" alt="cg_v2_student_practicum" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.2 · 北麓岩林實訓——三枚碎石與三道冷靜口令，無劍化解乙級鐵背岩狼王危機</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch2_blitz_chess" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch2_blitz_chess" alt="cg_v2_ch2_blitz_chess" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.2 · 走廊窗台的三分鐘快棋——與首席教授 Edwin 的無聲試探</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch3_mountain_road" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch3_mountain_road" alt="cg_v2_ch3_mountain_road" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.3 · 深秋盤山石道——向北境銀峰蜿蜒攀升的學院馬車隊</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch3_fortress_gate" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch3_fortress_gate" alt="cg_v2_ch3_fortress_gate" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.3 · 暮色白銀峽谷要塞——懸崖飛瀑、四國戰旗與轟然落下的吊橋</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch3_guild_tavern" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch3_guild_tavern" alt="cg_v2_ch3_guild_tavern" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.3 · 灰杉鎮木屋酒館——自由冒險者公會老將 Garrick 的緊急獸潮情資</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch3_livia_upwind" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch3_livia_upwind" alt="cg_v2_ch3_livia_upwind" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.3 · 上風松林的無聲截證——Livia 奪下灰印誘獸粉與軍械批條</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_town_defense" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_town_defense" alt="cg_v2_town_defense" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.3 · 灰杉鎮夜襲防衛戰——火把木柵前，助教冷靜指揮騎士、治癒師與冒險者聯手守城</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch4_dorn_pressure" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch4_dorn_pressure" alt="cg_v2_ch4_dorn_pressure" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.4 · 迎賓夜宴的試婚風暴——舉杯微笑反制 Count Dorn 的冷靜助教</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch4_leonhart_glimpse" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch4_leonhart_glimpse" alt="cg_v2_ch4_leonhart_glimpse" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.4 · 二樓迴廊的紅披風——越過水晶燈海靜靜凝視的昔日摯友</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch4_midnight_departure" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch4_midnight_departure" alt="cg_v2_ch4_midnight_departure" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.4 · 午夜東塔暗門——提著黃銅手提燈踏入引水古道的三人</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch5_resonance_array" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch5_resonance_array" alt="cg_v2_ch5_resonance_array" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.5 · 地底古龍前哨的灰印共鳴陣——第三根符文柱下的逆向停機閥</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch5_tunnel_stairs" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch5_tunnel_stairs" alt="cg_v2_ch5_tunnel_stairs" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.5 · 激戰後的古道出口石階——扶住傷肩與濕滑台階上閃過微光的碎銀印</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch5_livia_listening" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch5_livia_listening" alt="cg_v2_ch5_livia_listening" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.5 · 引水古道黑暗中的聽覺偵察——替她遮住燈光、收好髮夾的默契</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch6_summit_ceasefire" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch6_summit_ceasefire" alt="cg_v2_ch6_summit_ceasefire" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.6 · 白銀峽谷議事廳的鐵證攤牌——主戰派陰謀瓦解與邊境停火協議</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch6_white_tower_omen" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch6_white_tower_omen" alt="cg_v2_ch6_white_tower_omen" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.6 · 駛向冬霧王都的馬車——Count Dorn 與第五執行官望向遠方白塔</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_livia_puzzle" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_livia_puzzle" alt="cg_v2_livia_puzzle" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.6 · 破曉長廊的無聲拼圖——碎裂銀蠟印、戰術雙結與情報員獨自吞下的秘密</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch6_livia_shard_closeup" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch6_livia_shard_closeup" alt="cg_v2_ch6_livia_shard_closeup" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.6 · 破曉窗前的無聲誓約——掌中碎裂銀蠟印與決定帶進墳墓的秘密</span><span class="gal-badge">Vol.2</span></div></div>
     </div>
   </div>
 
@@ -1171,7 +1205,34 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const ASSETS = {"cover": "assets/cover.webp", "bg_archive": "assets/bg_archive.webp", "cg_elena": "assets/cg_elena.webp", "cg_livia": "assets/cg_livia.webp", "cg_canal": "assets/cg_canal.webp", "cg_ice_blade": "assets/cg_ice_blade.webp", "cg_celestine": "assets/cg_celestine.webp", "cg_celestine_priv": "assets/cg_celestine_priv.webp", "cg_silvia": "assets/cg_silvia.webp", "cg_livia_reveal": "assets/cg_livia_reveal.webp", "cg_harbor_battle": "assets/cg_harbor_battle.webp", "cg_elena_end": "assets/cg_elena_end.webp", "cg_summer_bonus": "assets/cg_summer_bonus.webp", "cg_ch3_archive": "assets/cg_ch3_archive.webp", "cg_ch3_balcony": "assets/cg_ch3_balcony.webp", "cg_ch3_duel": "assets/cg_ch3_duel.webp", "cg_ch3_infirmary": "assets/cg_ch3_infirmary.webp", "cg_fb_discovery": "assets/cg_fb_discovery.webp", "cg_fb_signet": "assets/cg_fb_signet.webp", "cg_fb_farewell": "assets/cg_fb_farewell.webp", "s_athrun": "assets/s_athrun.webp", "s_elena": "assets/s_elena.webp", "s_livia": "assets/s_livia.webp", "s_celestine": "assets/s_celestine.webp", "s_chancellor": "assets/s_chancellor.webp", "s_silvia": "assets/s_silvia.webp", "s_leonhart": "assets/s_leonhart.webp", "s_pontiff": "assets/s_pontiff.webp", "s_support_duet": "assets/s_support_duet.webp", "cg_sr_coat": "assets/cg_sr_coat.webp", "s_pet_shiro": "assets/s_pet_shiro.webp", "loc_academy": "assets/loc_academy.webp", "loc_gorge_seal": "assets/loc_gorge_seal.webp", "wardrobe_athrun": "assets/wardrobe_athrun.webp", "wardrobe_elena": "assets/wardrobe_elena.webp", "wardrobe_livia": "assets/wardrobe_livia.webp", "wardrobe_celestine": "assets/wardrobe_celestine.webp", "cg_ch4_safehouse": "assets/cg_ch4_safehouse.webp", "cg_ch4_livia_4tails": "assets/cg_ch4_livia_4tails.webp", "cg_ch4_climax_dragon": "assets/cg_ch4_climax_dragon.webp", "cg_ch4_dawn_finale": "assets/cg_ch4_dawn_finale.webp", "s_livia_fox": "assets/s_livia_fox.webp", "s_olivia": "assets/s_olivia.webp", "s_mira": "assets/s_mira.webp", "s_evelyn": "assets/s_evelyn.webp", "s_karen_noah": "assets/s_karen_noah.webp", "s_academy_trio": "assets/s_academy_trio.webp", "cg_end_livia": "assets/cg_end_livia.webp", "cg_end_celestine": "assets/cg_end_celestine.webp", "cg_end_alliance": "assets/cg_end_alliance.webp", "s_lunaria": "assets/s_lunaria.webp", "s_sebastian": "assets/s_sebastian.webp", "s_cassius_balin": "assets/s_cassius_balin.webp", "cg_ch5_arrival": "assets/cg_ch5_arrival.webp", "cg_ch5_dawn": "assets/cg_ch5_dawn.webp", "cg_ch5_domain": "assets/cg_ch5_domain.webp", "cg_ch5_waterfall": "assets/cg_ch5_waterfall.webp", "cg_ep02_study": "assets/cg_ep02_study.webp", "cg_ep06_harbor": "assets/cg_ep06_harbor.webp", "cg_ep11_banquet": "assets/cg_ep11_banquet.webp", "cg_ep14_class": "assets/cg_ep14_class.webp", "cg_ep15_olivia": "assets/cg_ep15_olivia.webp", "cg_fb01_snowgate": "assets/cg_fb01_snowgate.webp", "bg_harbor_estelan": "assets/bg_harbor_estelan.webp", "bg_capital_snowgate": "assets/bg_capital_snowgate.webp", "bg_cathedral_dragon": "assets/bg_cathedral_dragon.webp", "bg_emerald_sanctuary": "assets/bg_emerald_sanctuary.webp", "bg_dwarven_forge": "assets/bg_dwarven_forge.webp", "wardrobe_silvia": "assets/wardrobe_silvia.webp", "s_edwin_bella": "assets/s_edwin_bella.webp", "s_kain_gareth": "assets/s_kain_gareth.webp", "s_damian": "assets/s_damian.webp", "s_claudio_isabella": "assets/s_claudio_isabella.webp", "s_ashen_gear_magic": "assets/s_ashen_gear_magic.webp", "cg_int1_tea_shiro": "assets/cg_int1_tea_shiro.webp", "cg_int2_tea_clash": "assets/cg_int2_tea_clash.webp", "cg_int3_kain_duel": "assets/cg_int3_kain_duel.webp", "cg_int4_elena_archive": "assets/cg_int4_elena_archive.webp", "s_luna": "assets/s_luna.webp", "cg_ch6_arrival": "assets/cg_ch6_arrival.webp", "cg_ch6_forge_secret": "assets/cg_ch6_forge_secret.webp", "cg_ch6_damian_duel": "assets/cg_ch6_damian_duel.webp", "cg_ch6_strategy_win": "assets/cg_ch6_strategy_win.webp", "cg_ch7_marshal_arrival": "assets/cg_ch7_marshal_arrival.webp", "cg_ch7_elena_wrist_warmth": "assets/cg_ch7_elena_wrist_warmth.webp", "cg_ch7_gareth_shieldwall": "assets/cg_ch7_gareth_shieldwall.webp", "cg_ch7_gareth_fallen_shield": "assets/cg_ch7_gareth_fallen_shield.webp", "cg_ch7_shin_luna_cliff": "assets/cg_ch7_shin_luna_cliff.webp", "cg_ch7_silver_lance_duel": "assets/cg_ch7_silver_lance_duel.webp", "cg_ch7_dawn_truce": "assets/cg_ch7_dawn_truce.webp", "cg_ch1_brooch_corridor": "assets/cg_ch1_brooch_corridor.webp", "cg_ch1_livia_ambush": "assets/cg_ch1_livia_ambush.webp", "cg_ch2_estelan_stroll": "assets/cg_ch2_estelan_stroll.webp", "cg_ch2_rain_wrath": "assets/cg_ch2_rain_wrath.webp", "cg_ch2_shiro_pocket": "assets/cg_ch2_shiro_pocket.webp", "cg_fb_fire_bridge": "assets/cg_fb_fire_bridge.webp", "cg_fb_chancellor_umbrella": "assets/cg_fb_chancellor_umbrella.webp", "cg_ch3_white_letter": "assets/cg_ch3_white_letter.webp", "cg_ch3_tunnel_vow": "assets/cg_ch3_tunnel_vow.webp", "cg_ch4_demon_envoy": "assets/cg_ch4_demon_envoy.webp", "cg_ch4_dragon_awakening": "assets/cg_ch4_dragon_awakening.webp", "cg_ch5_lunaria_resonance": "assets/cg_ch5_lunaria_resonance.webp", "cg_ch5_root_ambush": "assets/cg_ch5_root_ambush.webp", "cg_ch6_mira_spiral": "assets/cg_ch6_mira_spiral.webp", "cg_ch6_powder_burst": "assets/cg_ch6_powder_burst.webp", "cg_int1_greenhouse": "assets/cg_int1_greenhouse.webp", "cg_int2_starry_balcony": "assets/cg_int2_starry_balcony.webp", "cg_int3_festival_stroll": "assets/cg_int3_festival_stroll.webp", "cg_int4_midnight_briefing": "assets/cg_int4_midnight_briefing.webp", "cg_v1_clinic_fire": "assets/cg_v1_clinic_fire.webp", "cg_v1_coast_camp": "assets/cg_v1_coast_camp.webp", "cg_v1_morning_porridge": "assets/cg_v1_morning_porridge.webp", "cg_v2_student_practicum": "assets/cg_v2_student_practicum.webp", "cg_v2_town_defense": "assets/cg_v2_town_defense.webp", "cg_v2_livia_puzzle": "assets/cg_v2_livia_puzzle.webp"};
+const ASSETS = {"cover": "assets/cover.webp", "bg_archive": "assets/bg_archive.webp", "cg_elena": "assets/cg_elena.webp", "cg_livia": "assets/cg_livia.webp", "cg_canal": "assets/cg_canal.webp", "cg_ice_blade": "assets/cg_ice_blade.webp", "cg_celestine": "assets/cg_celestine.webp", "cg_celestine_priv": "assets/cg_celestine_priv.webp", "cg_silvia": "assets/cg_silvia.webp", "cg_livia_reveal": "assets/cg_livia_reveal.webp", "cg_harbor_battle": "assets/cg_harbor_battle.webp", "cg_elena_end": "assets/cg_elena_end.webp", "cg_summer_bonus": "assets/cg_summer_bonus.webp", "cg_ch3_archive": "assets/cg_ch3_archive.webp", "cg_ch3_balcony": "assets/cg_ch3_balcony.webp", "cg_ch3_duel": "assets/cg_ch3_duel.webp", "cg_ch3_infirmary": "assets/cg_ch3_infirmary.webp", "cg_fb_discovery": "assets/cg_fb_discovery.webp", "cg_fb_signet": "assets/cg_fb_signet.webp", "cg_fb_farewell": "assets/cg_fb_farewell.webp", "s_athrun": "assets/s_athrun.webp", "s_elena": "assets/s_elena.webp", "s_livia": "assets/s_livia.webp", "s_celestine": "assets/s_celestine.webp", "s_chancellor": "assets/s_chancellor.webp", "s_silvia": "assets/s_silvia.webp", "s_leonhart": "assets/s_leonhart.webp", "s_pontiff": "assets/s_pontiff.webp", "s_support_duet": "assets/s_support_duet.webp", "cg_sr_coat": "assets/cg_sr_coat.webp", "s_pet_shiro": "assets/s_pet_shiro.webp", "loc_academy": "assets/loc_academy.webp", "loc_gorge_seal": "assets/loc_gorge_seal.webp", "wardrobe_athrun": "assets/wardrobe_athrun.webp", "wardrobe_elena": "assets/wardrobe_elena.webp", "wardrobe_livia": "assets/wardrobe_livia.webp", "wardrobe_celestine": "assets/wardrobe_celestine.webp", "cg_ch4_safehouse": "assets/cg_ch4_safehouse.webp", "cg_ch4_livia_4tails": "assets/cg_ch4_livia_4tails.webp", "cg_ch4_climax_dragon": "assets/cg_ch4_climax_dragon.webp", "cg_ch4_dawn_finale": "assets/cg_ch4_dawn_finale.webp", "s_livia_fox": "assets/s_livia_fox.webp", "s_olivia": "assets/s_olivia.webp", "s_mira": "assets/s_mira.webp", "s_evelyn": "assets/s_evelyn.webp", "s_karen_noah": "assets/s_karen_noah.webp", "s_academy_trio": "assets/s_academy_trio.webp", "cg_end_livia": "assets/cg_end_livia.webp", "cg_end_celestine": "assets/cg_end_celestine.webp", "cg_end_alliance": "assets/cg_end_alliance.webp", "s_lunaria": "assets/s_lunaria.webp", "s_sebastian": "assets/s_sebastian.webp", "s_cassius_balin": "assets/s_cassius_balin.webp", "cg_ch5_arrival": "assets/cg_ch5_arrival.webp", "cg_ch5_dawn": "assets/cg_ch5_dawn.webp", "cg_ch5_domain": "assets/cg_ch5_domain.webp", "cg_ch5_waterfall": "assets/cg_ch5_waterfall.webp", "cg_ep02_study": "assets/cg_ep02_study.webp", "cg_ep06_harbor": "assets/cg_ep06_harbor.webp", "cg_ep11_banquet": "assets/cg_ep11_banquet.webp", "cg_ep14_class": "assets/cg_ep14_class.webp", "cg_ep15_olivia": "assets/cg_ep15_olivia.webp", "cg_fb01_snowgate": "assets/cg_fb01_snowgate.webp", "bg_harbor_estelan": "assets/bg_harbor_estelan.webp", "bg_capital_snowgate": "assets/bg_capital_snowgate.webp", "bg_cathedral_dragon": "assets/bg_cathedral_dragon.webp", "bg_emerald_sanctuary": "assets/bg_emerald_sanctuary.webp", "bg_dwarven_forge": "assets/bg_dwarven_forge.webp", "wardrobe_silvia": "assets/wardrobe_silvia.webp", "s_edwin_bella": "assets/s_edwin_bella.webp", "s_kain_gareth": "assets/s_kain_gareth.webp", "s_damian": "assets/s_damian.webp", "s_claudio_isabella": "assets/s_claudio_isabella.webp", "s_ashen_gear_magic": "assets/s_ashen_gear_magic.webp", "cg_int1_tea_shiro": "assets/cg_int1_tea_shiro.webp", "cg_int2_tea_clash": "assets/cg_int2_tea_clash.webp", "cg_int3_kain_duel": "assets/cg_int3_kain_duel.webp", "cg_int4_elena_archive": "assets/cg_int4_elena_archive.webp", "s_luna": "assets/s_luna.webp", "cg_ch6_arrival": "assets/cg_ch6_arrival.webp", "cg_ch6_forge_secret": "assets/cg_ch6_forge_secret.webp", "cg_ch6_damian_duel": "assets/cg_ch6_damian_duel.webp", "cg_ch6_strategy_win": "assets/cg_ch6_strategy_win.webp", "cg_ch7_marshal_arrival": "assets/cg_ch7_marshal_arrival.webp", "cg_ch7_elena_wrist_warmth": "assets/cg_ch7_elena_wrist_warmth.webp", "cg_ch7_gareth_shieldwall": "assets/cg_ch7_gareth_shieldwall.webp", "cg_ch7_gareth_fallen_shield": "assets/cg_ch7_gareth_fallen_shield.webp", "cg_ch7_shin_luna_cliff": "assets/cg_ch7_shin_luna_cliff.webp", "cg_ch7_silver_lance_duel": "assets/cg_ch7_silver_lance_duel.webp", "cg_ch7_dawn_truce": "assets/cg_ch7_dawn_truce.webp", "cg_ch1_brooch_corridor": "assets/cg_ch1_brooch_corridor.webp", "cg_ch1_livia_ambush": "assets/cg_ch1_livia_ambush.webp", "cg_ch2_estelan_stroll": "assets/cg_ch2_estelan_stroll.webp", "cg_ch2_rain_wrath": "assets/cg_ch2_rain_wrath.webp", "cg_ch2_shiro_pocket": "assets/cg_ch2_shiro_pocket.webp", "cg_fb_fire_bridge": "assets/cg_fb_fire_bridge.webp", "cg_fb_chancellor_umbrella": "assets/cg_fb_chancellor_umbrella.webp", "cg_ch3_white_letter": "assets/cg_ch3_white_letter.webp", "cg_ch3_tunnel_vow": "assets/cg_ch3_tunnel_vow.webp", "cg_ch4_demon_envoy": "assets/cg_ch4_demon_envoy.webp", "cg_ch4_dragon_awakening": "assets/cg_ch4_dragon_awakening.webp", "cg_ch5_lunaria_resonance": "assets/cg_ch5_lunaria_resonance.webp", "cg_ch5_root_ambush": "assets/cg_ch5_root_ambush.webp", "cg_ch6_mira_spiral": "assets/cg_ch6_mira_spiral.webp", "cg_ch6_powder_burst": "assets/cg_ch6_powder_burst.webp", "cg_int1_greenhouse": "assets/cg_int1_greenhouse.webp", "cg_int2_starry_balcony": "assets/cg_int2_starry_balcony.webp", "cg_int3_festival_stroll": "assets/cg_int3_festival_stroll.webp", "cg_int4_midnight_briefing": "assets/cg_int4_midnight_briefing.webp", "cg_v1_clinic_fire": "assets/cg_v1_clinic_fire.webp", "cg_v1_coast_camp": "assets/cg_v1_coast_camp.webp", "cg_v1_morning_porridge": "assets/cg_v1_morning_porridge.webp", "cg_v2_student_practicum": "assets/cg_v2_student_practicum.webp", "cg_v2_town_defense": "assets/cg_v2_town_defense.webp", "cg_v2_livia_puzzle": "assets/cg_v2_livia_puzzle.webp",
+  'cg_v1_ch1_canteen': 'assets/cg_v1_ch1_canteen.webp',
+  'cg_v1_ch2_map_deal': 'assets/cg_v1_ch2_map_deal.webp',
+  'cg_v1_ch3_lecture_hall': 'assets/cg_v1_ch3_lecture_hall.webp',
+  'cg_v1_ch3_council_room': 'assets/cg_v1_ch3_council_room.webp',
+  'cg_v1_ch3_south_gate_depart': 'assets/cg_v1_ch3_south_gate_depart.webp',
+  'cg_v1_ch4_port_ledger': 'assets/cg_v1_ch4_port_ledger.webp',
+  'cg_v1_ch5_victor_tea': 'assets/cg_v1_ch5_victor_tea.webp',
+  'cg_v1_ch5_warehouse_shadow': 'assets/cg_v1_ch5_warehouse_shadow.webp',
+  'cg_v1_ch5_belltower_roof': 'assets/cg_v1_ch5_belltower_roof.webp',
+  'cg_v2_ch1_sunset_walk': 'assets/cg_v2_ch1_sunset_walk.webp',
+  'cg_v2_ch1_shoulder_care': 'assets/cg_v2_ch1_shoulder_care.webp',
+  'cg_v2_ch1_bella_hallway': 'assets/cg_v2_ch1_bella_hallway.webp',
+  'cg_v2_ch2_blitz_chess': 'assets/cg_v2_ch2_blitz_chess.webp',
+  'cg_v2_ch3_mountain_road': 'assets/cg_v2_ch3_mountain_road.webp',
+  'cg_v2_ch3_fortress_gate': 'assets/cg_v2_ch3_fortress_gate.webp',
+  'cg_v2_ch3_guild_tavern': 'assets/cg_v2_ch3_guild_tavern.webp',
+  'cg_v2_ch3_livia_upwind': 'assets/cg_v2_ch3_livia_upwind.webp',
+  'cg_v2_ch4_dorn_pressure': 'assets/cg_v2_ch4_dorn_pressure.webp',
+  'cg_v2_ch4_leonhart_glimpse': 'assets/cg_v2_ch4_leonhart_glimpse.webp',
+  'cg_v2_ch4_midnight_departure': 'assets/cg_v2_ch4_midnight_departure.webp',
+  'cg_v2_ch5_resonance_array': 'assets/cg_v2_ch5_resonance_array.webp',
+  'cg_v2_ch5_tunnel_stairs': 'assets/cg_v2_ch5_tunnel_stairs.webp',
+  'cg_v2_ch5_livia_listening': 'assets/cg_v2_ch5_livia_listening.webp',
+  'cg_v2_ch6_summit_ceasefire': 'assets/cg_v2_ch6_summit_ceasefire.webp',
+  'cg_v2_ch6_white_tower_omen': 'assets/cg_v2_ch6_white_tower_omen.webp',
+  'cg_v2_ch6_livia_shard_closeup': 'assets/cg_v2_ch6_livia_shard_closeup.webp'
+};
 let CHOICES = {};
 let CODEX_META = {};
 const CHAPTER_CACHE = {};
@@ -1895,7 +1956,7 @@ window.addEventListener('DOMContentLoaded', renderPet);
   if (state.activeEnding && ENDINGS[state.activeEnding]) {
     showEnding(state.activeEnding, false);
   }
-  // ====== BULLETPROOF PWA AUTO-UPDATE ENGINE (v9.6.5) ======
+  // ====== BULLETPROOF PWA AUTO-UPDATE ENGINE (v9.7.0) ======
   try {
     const prevVer = localStorage.getItem('ashen_app_ver');
     if (prevVer && prevVer !== APP_VERSION) {
@@ -1938,7 +1999,7 @@ window.addEventListener('DOMContentLoaded', renderPet);
   }
 })();
 
-// ====== 5-SLOT SAVE/LOAD MANAGER (v9.6.5) ======
+// ====== 5-SLOT SAVE/LOAD MANAGER (v9.7.0) ======
 const SLOTS_KEY = 'ashen_instructor_save_slots_v1';
 const MAX_SAVE_SLOTS = 5;
 
@@ -2099,7 +2160,7 @@ async function forceAppUpdate() {
 
 </script>
 
-<!-- 5-SLOT SAVE/LOAD MODAL (v9.6.5) -->
+<!-- 5-SLOT SAVE/LOAD MODAL (v9.7.0) -->
 <div class="slots-modal-backdrop" id="saveSlotsModal" onclick="if(event.target===this)closeSaveSlotsModal()">
   <div class="slots-modal" role="dialog" aria-modal="true" aria-label="存檔槽管理">
     <div class="slots-modal-head">
