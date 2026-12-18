@@ -1109,5 +1109,165 @@
         ]
       }
     ]
+  },
+  "c22": {
+    "options": [
+      {
+        "opt": "A",
+        "grants": [
+          {
+            "id": "intel_guild_charter",
+            "cat": "情報",
+            "name": "礦業行會接管特許狀抄本"
+          }
+        ]
+      },
+      {
+        "opt": "B",
+        "grants": [
+          {
+            "id": "intel_dwarf_smuggler_debt",
+            "cat": "情報",
+            "name": "雪山黑市礦車暗線"
+          }
+        ]
+      },
+      {
+        "opt": "C",
+        "grants": [
+          {
+            "id": "intel_forge_vent_route",
+            "cat": "情報",
+            "name": "卡爾德熔爐舊排煙暗道圖"
+          },
+          {
+            "id": "item_dwarven_pressure_key",
+            "cat": "道具",
+            "name": "老工兵遺留的黃銅減壓扳手"
+          }
+        ],
+        "requires": [
+          "item_gareth_marks"
+        ]
+      }
+    ]
+  },
+  "c23": {
+    "options": [
+      {
+        "opt": "A",
+        "grants": [
+          {
+            "id": "vow_mira_new_forge",
+            "cat": "盟約",
+            "name": "米拉的灰燼重鑄之誓"
+          }
+        ]
+      },
+      {
+        "opt": "B",
+        "grants": [
+          {
+            "id": "skill_forge_lock_sigil",
+            "cat": "戰技",
+            "name": "煉金反鎖・熔爐靜默印"
+          }
+        ]
+      },
+      {
+        "opt": "C",
+        "grants": [
+          {
+            "id": "item_pure_aether_thread",
+            "cat": "道具",
+            "name": "失傳原版・蒼穹秘銀絲軸"
+          },
+          {
+            "id": "vow_mira_new_forge",
+            "cat": "盟約",
+            "name": "米拉的灰燼重鑄之誓"
+          }
+        ],
+        "requires": [
+          "intel_dwarf_forge_id"
+        ]
+      }
+    ]
+  },
+  "c24": {
+    "options": [
+      {
+        "opt": "A",
+        "grants": [
+          {
+            "id": "item_damian_cloak_shred",
+            "cat": "道具",
+            "name": "黑曜孤狼的焦邊狼紋披風殘片"
+          }
+        ]
+      },
+      {
+        "opt": "B",
+        "grants": [
+          {
+            "id": "ally_mira_livia_trust",
+            "cat": "盟約",
+            "name": "熔岩吊橋的無傷撤離默契"
+          }
+        ]
+      },
+      {
+        "opt": "C",
+        "grants": [
+          {
+            "id": "item_damian_armor_plate",
+            "cat": "道具",
+            "name": "黑曜孤狼的裂紋肩甲殘片"
+          },
+          {
+            "id": "intel_conclave_supply_hit",
+            "cat": "情報",
+            "name": "議庭北方軍火線重創戰果"
+          }
+        ],
+        "requires": [
+          "intel_dwarf_route_map"
+        ]
+      }
+    ]
+  },
+  "c25": {
+    "options": [
+      {
+        "opt": "A",
+        "grants": [
+          {
+            "id": "gear_coat_mithril_patch",
+            "cat": "裝備",
+            "name": "蒼穹灰燼外袍・卡爾德秘銀抗魔補綴"
+          }
+        ]
+      },
+      {
+        "opt": "B",
+        "grants": [
+          {
+            "id": "intel_empire_ridge_report",
+            "cat": "情報",
+            "name": "帝國銀槍先遣團雪線座標"
+          }
+        ]
+      },
+      {
+        "opt": "C",
+        "grants": [
+          {
+            "id": "intel_edwin_obsidian_study",
+            "cat": "情報",
+            "name": "艾德溫的黑曜反魔導解析委託"
+          }
+        ]
+      }
+    ]
   }
 }

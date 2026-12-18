@@ -1,5 +1,5 @@
 {
-  "version": "8.1.1",
+  "version": "8.2.0",
   "edition": "HKD 188 Collector's Edition · 100K-Word Full Tankobon Modular PWA",
   "chapters": [
     {
@@ -138,6 +138,20 @@
       ],
       "file": "data/chapters/interlude_04.json",
       "size_kb": 32
+    },
+    {
+      "id": "ch06",
+      "arc": "Arc 2 · 跨國暗流篇",
+      "short": "第六章",
+      "title": "第六章　卡爾德熔爐與黑曜孤狼的獵場",
+      "episodes": [
+        "ep22",
+        "ep23",
+        "ep24",
+        "ep25"
+      ],
+      "file": "data/chapters/ch06.json",
+      "size_kb": 56
     }
   ],
   "assets": {
