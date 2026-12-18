@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>灰燼助教 — 十三萬字完全典藏版 (HKD 188 Collector's Edition v9.7.0)</title>
+<title>灰燼助教 — 十三萬字完全典藏版 (HKD 188 Collector's Edition v9.7.1)</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#22354D">
 <style>
@@ -524,11 +524,15 @@
   .ch-pager button.next-btn { background: var(--accent); color: #fff; }
   [data-theme="night"] .ch-pager button.next-btn { color: #11141A; }
 
-  /* 5-Slot Save/Load Manager (v9.7.0) */
+  /* 5-Slot Save/Load Manager (v9.7.1) */
   .slots-modal-backdrop { position: fixed; inset: 0; background: rgba(15,18,24,0.62); backdrop-filter: blur(4px); z-index: 2600; display: none; align-items: center; justify-content: center; padding: 16px; }
   .slots-modal-backdrop.open { display: flex; }
-  .slots-modal { width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto; background: var(--card); color: var(--ink); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.38); padding: 20px; }
-  .slots-modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .slots-modal { width: 100%; max-width: 520px; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; background: var(--card); color: var(--ink); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.38); padding: 0; }
+.slots-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 12px; border-bottom: 1px solid var(--border); flex-shrink: 0; background: var(--card); }
+.slots-modal-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 20px; }
+.slots-modal-foot { padding: 12px 20px 16px; border-top: 1px solid var(--border); flex-shrink: 0; background: var(--card); }
+.slots-done-btn { width: 100%; padding: 11px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; letter-spacing: 0.04em; }
+.slots-done-btn:active { opacity: 0.88; }
   .slots-modal-head h3 { margin: 0; font-size: 17px; letter-spacing: 0.04em; }
   .slots-close-btn { border: 1px solid var(--border); background: transparent; color: var(--ink); border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
   .slots-hint { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; line-height: 1.5; }
@@ -547,7 +551,7 @@
   .slot-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
 
-/* === v9.7.0 Mobile-Friendly 2-Tier Volume -> Chapter Index === */
+/* === v9.7.1 Mobile-Friendly 2-Tier Volume -> Chapter Index === */
 .vol-nav-shell {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -664,6 +668,18 @@
 .codex-details summary::-webkit-details-marker { display: none; }
 .codex-details[open] .codex-chips { margin-top: 8px; }
 
+
+.char-toolbar { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px; }
+.char-filter-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.char-filter-label { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); min-width: 44px; letter-spacing: 0.04em; }
+.char-pill { appearance: none; border: 1px solid var(--border); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 4px 11px; font-size: 12px; cursor: pointer; transition: all .15s ease; }
+.char-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
+.char-toolbar-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-top: 6px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--ink-muted); }
+.aff-toggle-btn { appearance: none; border: 1px solid var(--border); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 3px 10px; font-size: 11.5px; cursor: pointer; }
+.aff-toggle-btn.active { background: var(--paper-2, rgba(160,120,70,0.14)); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+#view-chars.hide-aff .stat-row, #view-chars.hide-aff .flags-summary { display: none !important; }
+.char-hidden { display: none !important; }
+
 </style>
 </head>
 <body data-theme="paper">
@@ -671,7 +687,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand" onclick="switchView('cover')">
-      灰燼助教 <span class="edition-pill">HKD 188 典藏版 · v9.7.0</span>
+      灰燼助教 <span class="edition-pill">HKD 188 典藏版 · v9.7.1</span>
     </div>
     <nav class="nav-tabs">
       <button class="nav-btn active" data-tab="cover" onclick="switchView('cover')">封面</button>
@@ -727,7 +743,7 @@
       <div class="cover-spine-tag">V9.1.0 · 130K COLLECTOR'S EDITION</div>
     </div>
     <div class="cover-meta">
-      <div class="eyebrow">Arc 1–2 · Ch01–07 + 4 Academy Interludes + Flashback · 109 CGs · v9.7.0</div>
+      <div class="eyebrow">Arc 1–2 · Ch01–07 + 4 Academy Interludes + Flashback · 109 CGs · v9.7.1</div>
       <h1 class="book-title">灰燼助教</h1>
       <div class="book-sub">退役王子的低調學園生活，與無處可逃的邊境暗流</div>
       <p class="book-desc">
@@ -907,8 +923,33 @@
 
 <!-- CHARACTERS -->
 <main class="view" id="view-chars">
+  <div class="char-toolbar">
+    <div class="char-filter-row" id="charFactionBar">
+      <span class="char-filter-label">陣營</span>
+      <button type="button" class="char-pill active" data-faction="all" onclick="setCharFilter('faction','all')">全部陣營</button>
+      <button type="button" class="char-pill" data-faction="academy" onclick="setCharFilter('faction','academy')">蒼銀學院</button>
+      <button type="button" class="char-pill" data-faction="crown" onclick="setCharFilter('faction','crown')">聖冠王國</button>
+      <button type="button" class="char-pill" data-faction="aurelia" onclick="setCharFilter('faction','aurelia')">奧瑞利亞／精靈</button>
+      <button type="button" class="char-pill" data-faction="guild" onclick="setCharFilter('faction','guild')">情報・自由公會</button>
+      <button type="button" class="char-pill" data-faction="faction_antag" onclick="setCharFilter('faction','faction_antag')">白塔・議庭・帝國</button>
+    </div>
+    <div class="char-filter-row" id="charVolBar">
+      <span class="char-filter-label">卷數</span>
+      <button type="button" class="char-pill active" data-vol="all" onclick="setCharFilter('vol','all')">全部卷數</button>
+      <button type="button" class="char-pill" data-vol="vol1" onclick="setCharFilter('vol','vol1')">Vol.1</button>
+      <button type="button" class="char-pill" data-vol="vol2" onclick="setCharFilter('vol','vol2')">Vol.2</button>
+      <button type="button" class="char-pill" data-vol="vol3" onclick="setCharFilter('vol','vol3')">Vol.3</button>
+      <button type="button" class="char-pill" data-vol="vol4" onclick="setCharFilter('vol','vol4')">Vol.4</button>
+      <button type="button" class="char-pill" data-vol="vol5" onclick="setCharFilter('vol','vol5')">Vol.5</button>
+    </div>
+    <div class="char-toolbar-foot">
+      <span id="charCountLabel">目前顯示：全部角色與設定圖</span>
+      <button type="button" class="aff-toggle-btn" id="affToggleBtn" onclick="toggleCharAffection()">好感度：顯示中（點此隱藏）</button>
+    </div>
+  </div>
+
   <div class="char-grid">
-    <div class="char-card">
+    <div class="char-card" data-faction="academy crown" data-vols="vol1 vol2 vol3 vol4 vol5">
       <img class="char-thumb" data-asset="cover" data-lightbox-asset="cover" alt="Athrun">
       <div class="char-body">
         <div class="char-name">Athrun（阿斯蘭／化名 Alex 亞歷克斯）· 23歲</div>
@@ -916,7 +957,7 @@
         <p class="char-desc">表面作業打乙上、準時下班的學術派；實為頂尖劍魔指揮官。小事優先自己扛傷，大事冷靜計算最小傷亡卻深懷內疚。</p>
       </div>
     </div>
-    <div class="char-card">
+    <div class="char-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4 vol5">
       <img class="char-thumb" data-asset="cg_elena" data-lightbox-asset="cg_elena" alt="Elena">
       <div class="char-body">
         <div class="char-name">Elena（艾蕾娜）· 19歲</div>
@@ -925,7 +966,7 @@
         <div class="stat-row"><span>好感度</span><div class="stat-bar"><div class="stat-fill" id="bar-elena"></div></div><span id="val-elena">1</span></div>
       </div>
     </div>
-    <div class="char-card">
+    <div class="char-card" data-faction="guild academy" data-vols="vol1 vol2 vol3 vol4 vol5">
       <img class="char-thumb" data-asset="cg_livia" data-lightbox-asset="cg_livia" alt="Livia">
       <div class="char-body">
         <div class="char-name">Livia（莉薇婭）· 19歲</div>
@@ -934,7 +975,7 @@
         <div class="stat-row"><span>好感度</span><div class="stat-bar"><div class="stat-fill" id="bar-livia"></div></div><span id="val-livia">1</span></div>
       </div>
     </div>
-    <div class="char-card">
+    <div class="char-card" data-faction="aurelia" data-vols="vol1 vol2 vol3 vol4 vol5">
       <img class="char-thumb" data-asset="cg_celestine" data-lightbox-asset="cg_celestine" alt="Celestine">
       <div class="char-body">
         <div class="char-name">Celestine（賽蕾絲汀）· 18歲</div>
@@ -954,43 +995,43 @@
 
   <h3 class="section-subhead">完整人物設定圖（Settei · 6 名角色）<span>點擊全螢幕放大</span></h3>
   <div class="sheet-grid">
-    <div class="sheet-card" data-lightbox-asset="s_athrun"><img data-asset="s_athrun" alt="Athrun"><div class="sheet-cap"><span>Athrun（阿斯蘭 · 23歲）</span><span>正背視／三表情／蒼穹灰燼外袍</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_elena"><img data-asset="s_elena" alt="Elena"><div class="sheet-cap"><span>Elena（艾蕾娜 · 19歲）</span><span>正背視／三表情／繃帶藥包</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_livia"><img data-asset="s_livia" alt="Livia"><div class="sheet-cap"><span>Livia（莉薇婭 · 19歲 · 偽裝態）</span><span>一色彩羽氣質／銀製匕首</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_celestine"><img data-asset="s_celestine" alt="Celestine"><div class="sheet-cap"><span>Celestine（賽蕾絲汀 · 18歲）</span><span>外交／嚴肅／獨處筆記本反差</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_chancellor"><img data-asset="s_chancellor" alt="最高議長"><div class="sheet-cap"><span>最高議長 · Hermann（赫曼 · 58歲）</span><span>知情上司／通訊符石</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_silvia"><img data-asset="s_silvia" alt="Sylphia"><div class="sheet-cap"><span>精靈護衛長 · Sylphia（席爾菲亞 · 實齡118歲／外表21歲）</span><span>純精靈耳／藍寶石魔石</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_pet_shiro"><img data-asset="s_pet_shiro" alt="蒼銀霜幼龍・Shiro三階段設定"><div class="sheet-cap"><span>成長型寵物 · Shiro（小白 · 破殼未滿1歲）</span><span>幼崽期 → 成長期 → 覺醒戰力</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_leonhart"><img data-asset="s_leonhart" alt="Leonhart"><div class="sheet-cap"><span>昔日摯友 · Leonhart（雷歐奈特 · 24歲）</span><span>王國近衛團長／赤金長披風</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_pontiff"><img data-asset="s_pontiff" alt="白塔大司祭" style="max-height:320px;object-fit:contain;background:#F7F2E7;"><div class="sheet-cap"><span>配角立板 · 白塔大司祭 Valerius（瓦勒里烏斯 · 64歲）</span><span>最高評議會首席／灰印計畫主謀</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_support_duet"><img data-asset="s_support_duet" alt="主戰派伯爵與精靈長老"><div class="sheet-cap"><span>配角雙人立板 · 多恩伯爵（49歲）× 精靈長老（215歲）</span><span>鷹派反派／試婚誤會推手</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_livia_fox"><img data-asset="s_livia_fox" alt="Livia・四尾靈狐真身" loading="lazy"><div class="sheet-cap"><span>Livia（莉薇婭 · 19歲）· 四尾靈狐真身</span><span>純狐耳＋四尾解放／手持暗紅髮夾</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_olivia"><img data-asset="s_olivia" alt="Olivia・奧瑞利亞（第一王女）" loading="lazy"><div class="sheet-cap"><span>Olivia（奧莉維亞 · 26歲 · 第一王女）</span><span>Athrun政略派長姊／王室紅藍禮裝</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_mira"><img data-asset="s_mira" alt="Mira Ironanvil（矮人首席工匠）" loading="lazy"><div class="sheet-cap"><span>Mira Ironanvil（米拉 · 實齡34歲／外表20歲）</span><span>魔導鍛造與外袍維護／符文戰錘</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_evelyn"><img data-asset="s_evelyn" alt="Evelyn（魔族偵察密使）" loading="lazy"><div class="sheet-cap"><span>Evelyn（伊芙琳 · 實齡140歲／外表22歲）</span><span>黑角銀紫髮／腦補帝王心術擔當</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_karen_noah"><img data-asset="s_karen_noah" alt="雙人立板 · 卡蓮 × Noah" loading="lazy"><div class="sheet-cap"><span>雙人立板 · Karen（卡蓮 · 24歲）× Noah（諾亞 · 23歲）</span><span>學院單片眼鏡情報官／狼族突擊隊長</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_academy_trio"><img data-asset="s_academy_trio" alt="學園群像 · Marcus × Toby × Freya" loading="lazy"><div class="sheet-cap"><span>學園群像 · Marcus（18歲）× Toby（18歲）× Freya（20歲）</span><span>求乙上活寶同學／學生會長學姊</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_lunaria"><img data-asset="s_lunaria" alt="Lunaria"><div class="sheet-cap"><span>聖樹巫女候補 · Lunaria（露娜莉亞 · 實齡86歲／外表17歲）</span><span>銀綠長髮／精靈聖樹祭裝</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_sebastian"><img data-asset="s_sebastian" alt="Sebastian"><div class="sheet-cap"><span>帝國銀槍元帥 · Sebastian（塞巴斯蒂安 · 35歲）</span><span>北方帝國宿敵／白毛領軍披風</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_cassius_balin"><img data-asset="s_cassius_balin" alt="卡薩斯與Balin"><div class="sheet-cap"><span>黑焰公爵 Cassius（260歲）× 矮人長老 Balin（142歲）</span><span>魔族高層 × 矮人鍛造長老</span></div></div>
+    <div class="sheet-card" data-faction="academy crown" data-vols="vol1 vol2 vol3 vol4 vol5" data-lightbox-asset="s_athrun"><img data-asset="s_athrun" alt="Athrun"><div class="sheet-cap"><span>Athrun（阿斯蘭 · 23歲）</span><span>正背視／三表情／蒼穹灰燼外袍</span></div></div>
+    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4 vol5" data-lightbox-asset="s_elena"><img data-asset="s_elena" alt="Elena"><div class="sheet-cap"><span>Elena（艾蕾娜 · 19歲）</span><span>正背視／三表情／繃帶藥包</span></div></div>
+    <div class="sheet-card" data-faction="guild academy" data-vols="vol1 vol2 vol3 vol4 vol5" data-lightbox-asset="s_livia"><img data-asset="s_livia" alt="Livia"><div class="sheet-cap"><span>Livia（莉薇婭 · 19歲 · 偽裝態）</span><span>一色彩羽氣質／銀製匕首</span></div></div>
+    <div class="sheet-card" data-faction="aurelia" data-vols="vol1 vol2 vol3 vol4 vol5" data-lightbox-asset="s_celestine"><img data-asset="s_celestine" alt="Celestine"><div class="sheet-cap"><span>Celestine（賽蕾絲汀 · 18歲）</span><span>外交／嚴肅／獨處筆記本反差</span></div></div>
+    <div class="sheet-card" data-faction="academy faction_antag" data-vols="vol1 vol2 vol3" data-lightbox-asset="s_chancellor"><img data-asset="s_chancellor" alt="最高議長"><div class="sheet-cap"><span>最高議長 · Hermann（赫曼 · 58歲）</span><span>知情上司／通訊符石</span></div></div>
+    <div class="sheet-card" data-faction="aurelia" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_silvia"><img data-asset="s_silvia" alt="Sylphia"><div class="sheet-cap"><span>精靈護衛長 · Sylphia（席爾菲亞 · 實齡118歲／外表21歲）</span><span>純精靈耳／藍寶石魔石</span></div></div>
+    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4 vol5" data-lightbox-asset="s_pet_shiro"><img data-asset="s_pet_shiro" alt="蒼銀霜幼龍・Shiro三階段設定"><div class="sheet-cap"><span>成長型寵物 · Shiro（小白 · 破殼未滿1歲）</span><span>幼崽期 → 成長期 → 覺醒戰力</span></div></div>
+    <div class="sheet-card" data-faction="crown" data-vols="vol2 vol3 vol5" data-lightbox-asset="s_leonhart"><img data-asset="s_leonhart" alt="Leonhart"><div class="sheet-cap"><span>昔日摯友 · Leonhart（雷歐奈特 · 24歲）</span><span>王國近衛團長／赤金長披風</span></div></div>
+    <div class="sheet-card" data-faction="faction_antag" data-vols="vol3" data-lightbox-asset="s_pontiff"><img data-asset="s_pontiff" alt="白塔大司祭" style="max-height:320px;object-fit:contain;background:#F7F2E7;"><div class="sheet-cap"><span>配角立板 · 白塔大司祭 Valerius（瓦勒里烏斯 · 64歲）</span><span>最高評議會首席／灰印計畫主謀</span></div></div>
+    <div class="sheet-card" data-faction="faction_antag aurelia" data-vols="vol2 vol3" data-lightbox-asset="s_support_duet"><img data-asset="s_support_duet" alt="主戰派伯爵與精靈長老"><div class="sheet-cap"><span>配角雙人立板 · 多恩伯爵（49歲）× 精靈長老（215歲）</span><span>鷹派反派／試婚誤會推手</span></div></div>
+    <div class="sheet-card" data-faction="guild" data-vols="vol3 vol4" data-lightbox-asset="s_livia_fox"><img data-asset="s_livia_fox" alt="Livia・四尾靈狐真身" loading="lazy"><div class="sheet-cap"><span>Livia（莉薇婭 · 19歲）· 四尾靈狐真身</span><span>純狐耳＋四尾解放／手持暗紅髮夾</span></div></div>
+    <div class="sheet-card" data-faction="crown" data-vols="vol3" data-lightbox-asset="s_olivia"><img data-asset="s_olivia" alt="Olivia・奧瑞利亞（第一王女）" loading="lazy"><div class="sheet-cap"><span>Olivia（奧莉維亞 · 26歲 · 第一王女）</span><span>Athrun政略派長姊／王室紅藍禮裝</span></div></div>
+    <div class="sheet-card" data-faction="guild" data-vols="vol3 vol4" data-lightbox-asset="s_mira"><img data-asset="s_mira" alt="Mira Ironanvil（矮人首席工匠）" loading="lazy"><div class="sheet-cap"><span>Mira Ironanvil（米拉 · 實齡34歲／外表20歲）</span><span>魔導鍛造與外袍維護／符文戰錘</span></div></div>
+    <div class="sheet-card" data-faction="guild faction_antag" data-vols="vol3 vol4" data-lightbox-asset="s_evelyn"><img data-asset="s_evelyn" alt="Evelyn（魔族偵察密使）" loading="lazy"><div class="sheet-cap"><span>Evelyn（伊芙琳 · 實齡140歲／外表22歲）</span><span>黑角銀紫髮／腦補帝王心術擔當</span></div></div>
+    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3" data-lightbox-asset="s_karen_noah"><img data-asset="s_karen_noah" alt="雙人立板 · 卡蓮 × Noah" loading="lazy"><div class="sheet-cap"><span>雙人立板 · Karen（卡蓮 · 24歲）× Noah（諾亞 · 23歲）</span><span>學院單片眼鏡情報官／狼族突擊隊長</span></div></div>
+    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3" data-lightbox-asset="s_academy_trio"><img data-asset="s_academy_trio" alt="學園群像 · Marcus × Toby × Freya" loading="lazy"><div class="sheet-cap"><span>學園群像 · Marcus（18歲）× Toby（18歲）× Freya（20歲）</span><span>求乙上活寶同學／學生會長學姊</span></div></div>
+    <div class="sheet-card" data-faction="aurelia" data-vols="vol4" data-lightbox-asset="s_lunaria"><img data-asset="s_lunaria" alt="Lunaria"><div class="sheet-cap"><span>聖樹巫女候補 · Lunaria（露娜莉亞 · 實齡86歲／外表17歲）</span><span>銀綠長髮／精靈聖樹祭裝</span></div></div>
+    <div class="sheet-card" data-faction="faction_antag" data-vols="vol5" data-lightbox-asset="s_sebastian"><img data-asset="s_sebastian" alt="Sebastian"><div class="sheet-cap"><span>帝國銀槍元帥 · Sebastian（塞巴斯蒂安 · 35歲）</span><span>北方帝國宿敵／白毛領軍披風</span></div></div>
+    <div class="sheet-card" data-faction="faction_antag guild" data-vols="vol4" data-lightbox-asset="s_cassius_balin"><img data-asset="s_cassius_balin" alt="卡薩斯與Balin"><div class="sheet-cap"><span>黑焰公爵 Cassius（260歲）× 矮人長老 Balin（142歲）</span><span>魔族高層 × 矮人鍛造長老</span></div></div>
   </div>
   <h3 class="section-subhead">男女主角四套服裝設定庫（Wardrobe Sheets）<span>共 5 幅</span></h3>
   <div class="sheet-grid">
-    <div class="sheet-card" data-lightbox-asset="wardrobe_athrun"><img data-asset="wardrobe_athrun" alt="Athrun（阿斯蘭）四套服裝" loading="lazy"><div class="sheet-cap"><span>Athrun（阿斯蘭） · 四套官方服裝</span><span>助教日常／蒼穹外袍／宴會禮服／王子軍服</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="wardrobe_elena"><img data-asset="wardrobe_elena" alt="Elena（艾蕾娜）四套服裝" loading="lazy"><div class="sheet-cap"><span>Elena（艾蕾娜） · 四套官方服裝</span><span>治癒科制服／外勤披肩／精靈禮服／夏日裙</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="wardrobe_livia"><img data-asset="wardrobe_livia" alt="Livia（莉薇婭）四套服裝與四尾解放" loading="lazy"><div class="sheet-cap"><span>Livia（莉薇婭） · 四套服裝（含四尾靈狐解放）</span><span>人族日常／夜行諜報／小禮服／純狐耳四尾戰鬥裝</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="wardrobe_celestine"><img data-asset="wardrobe_celestine" alt="Celestine（賽蕾絲汀）四套服裝" loading="lazy"><div class="sheet-cap"><span>Celestine（賽蕾絲汀） · 四套官方服裝</span><span>騎士輕甲／外交長禮服／學院便服／私服睡袍</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="wardrobe_silvia"><img data-asset="wardrobe_silvia" alt="Sylphia（席爾菲亞）四套服裝" loading="lazy"><div class="sheet-cap"><span>Sylphia（席爾菲亞） · 四套官方服裝</span><span>精靈輕甲／靈瀑絲袍／灰燼外袍披肩／學院外交服</span></div></div>
+    <div class="sheet-card" data-faction="academy crown" data-vols="vol1 vol2 vol3 vol4 vol5" data-lightbox-asset="wardrobe_athrun"><img data-asset="wardrobe_athrun" alt="Athrun（阿斯蘭）四套服裝" loading="lazy"><div class="sheet-cap"><span>Athrun（阿斯蘭） · 四套官方服裝</span><span>助教日常／蒼穹外袍／宴會禮服／王子軍服</span></div></div>
+    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4 vol5" data-lightbox-asset="wardrobe_elena"><img data-asset="wardrobe_elena" alt="Elena（艾蕾娜）四套服裝" loading="lazy"><div class="sheet-cap"><span>Elena（艾蕾娜） · 四套官方服裝</span><span>治癒科制服／外勤披肩／精靈禮服／夏日裙</span></div></div>
+    <div class="sheet-card" data-faction="guild academy" data-vols="vol1 vol2 vol3 vol4 vol5" data-lightbox-asset="wardrobe_livia"><img data-asset="wardrobe_livia" alt="Livia（莉薇婭）四套服裝與四尾解放" loading="lazy"><div class="sheet-cap"><span>Livia（莉薇婭） · 四套服裝（含四尾靈狐解放）</span><span>人族日常／夜行諜報／小禮服／純狐耳四尾戰鬥裝</span></div></div>
+    <div class="sheet-card" data-faction="aurelia" data-vols="vol1 vol2 vol3 vol4 vol5" data-lightbox-asset="wardrobe_celestine"><img data-asset="wardrobe_celestine" alt="Celestine（賽蕾絲汀）四套服裝" loading="lazy"><div class="sheet-cap"><span>Celestine（賽蕾絲汀） · 四套官方服裝</span><span>騎士輕甲／外交長禮服／學院便服／私服睡袍</span></div></div>
+    <div class="sheet-card" data-faction="aurelia" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="wardrobe_silvia"><img data-asset="wardrobe_silvia" alt="Sylphia（席爾菲亞）四套服裝" loading="lazy"><div class="sheet-cap"><span>Sylphia（席爾菲亞） · 四套官方服裝</span><span>精靈輕甲／靈瀑絲袍／灰燼外袍披肩／學院外交服</span></div></div>
   </div>
 
   <h3 class="section-subhead">三季長篇新登場核心角色與魔導裝備設定表<span>共 5 幅</span></h3>
   <div class="sheet-grid">
-    <div class="sheet-card" data-lightbox-asset="s_ashen_gear_magic"><img data-asset="s_ashen_gear_magic" alt="蒼穹灰燼外袍與三大獨特魔法設定表" loading="lazy"><div class="sheet-cap"><span>Athrun（阿斯蘭）· 《蒼穹灰燼外袍》× 三大獨特魔法</span><span>矮人蒼穹織法 × 宗師煉金迴路／浮游銀刃／蒼穹折射／凝冰魔劍</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_damian"><img data-asset="s_damian" alt="Damian Kraus《黑曜孤狼》設定表" loading="lazy"><div class="sheet-cap"><span>Damian Kraus（達米安 · 28歲）《黑曜孤狼》</span><span>《灰燼議庭》突發 1v1 宿敵執行官・黑曜魔導裝具</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_edwin_bella"><img data-asset="s_edwin_bella" alt="Edwin教授與Bella 講師設定表" loading="lazy"><div class="sheet-cap"><span>Edwin Rockwell（埃德溫 · 31歲）× Bella Hopkins（貝拉 · 25歲）</span><span>蒼銀學院中立天才首席教授 × 戰術科同僚女講師</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_kain_gareth"><img data-asset="s_kain_gareth" alt="真與Gareth設定表" loading="lazy"><div class="sheet-cap"><span>Shin Freed（辛·弗里德 · 19歲）× Gareth Ironshield（加雷斯 · 46歲）</span><span>實戰科天才首席特招生 × 退役百人長・商港護衛行老闆</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_luna"><img data-asset="s_luna" alt="Luna官方設定表" loading="lazy"><div class="sheet-cap"><span>Luna（露娜 · 18歲）· 實戰魔導科高材生</span><span>Shin 的同窗搭檔與中段戀人（內心信賴Athrun，後期覺醒並肩反水）</span></div></div>
-    <div class="sheet-card" data-lightbox-asset="s_claudio_isabella"><img data-asset="s_claudio_isabella" alt="克勞迪奧與伊莎Bella設定表" loading="lazy"><div class="sheet-cap"><span>Claudio（克勞迪奧 · 24歲）× Isabella（伊莎貝拉 · 25歲）</span><span>王立軍事學院舊同窗・軍務省後勤次長 × 跨海自由商盟首席特使</span></div></div>
+    <div class="sheet-card" data-faction="academy crown" data-vols="vol1 vol2 vol3 vol4 vol5" data-lightbox-asset="s_ashen_gear_magic"><img data-asset="s_ashen_gear_magic" alt="蒼穹灰燼外袍與三大獨特魔法設定表" loading="lazy"><div class="sheet-cap"><span>Athrun（阿斯蘭）· 《蒼穹灰燼外袍》× 三大獨特魔法</span><span>矮人蒼穹織法 × 宗師煉金迴路／浮游銀刃／蒼穹折射／凝冰魔劍</span></div></div>
+    <div class="sheet-card" data-faction="faction_antag" data-vols="vol4" data-lightbox-asset="s_damian"><img data-asset="s_damian" alt="Damian Kraus《黑曜孤狼》設定表" loading="lazy"><div class="sheet-cap"><span>Damian Kraus（達米安 · 28歲）《黑曜孤狼》</span><span>《灰燼議庭》突發 1v1 宿敵執行官・黑曜魔導裝具</span></div></div>
+    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3" data-lightbox-asset="s_edwin_bella"><img data-asset="s_edwin_bella" alt="Edwin教授與Bella 講師設定表" loading="lazy"><div class="sheet-cap"><span>Edwin Rockwell（埃德溫 · 31歲）× Bella Hopkins（貝拉 · 25歲）</span><span>蒼銀學院中立天才首席教授 × 戰術科同僚女講師</span></div></div>
+    <div class="sheet-card" data-faction="crown academy" data-vols="vol3 vol5" data-lightbox-asset="s_kain_gareth"><img data-asset="s_kain_gareth" alt="真與Gareth設定表" loading="lazy"><div class="sheet-cap"><span>Shin Freed（辛·弗里德 · 19歲）× Gareth Ironshield（加雷斯 · 46歲）</span><span>實戰科天才首席特招生 × 退役百人長・商港護衛行老闆</span></div></div>
+    <div class="sheet-card" data-faction="academy" data-vols="vol4 vol5" data-lightbox-asset="s_luna"><img data-asset="s_luna" alt="Luna官方設定表" loading="lazy"><div class="sheet-cap"><span>Luna（露娜 · 18歲）· 實戰魔導科高材生</span><span>Shin 的同窗搭檔與中段戀人（內心信賴Athrun，後期覺醒並肩反水）</span></div></div>
+    <div class="sheet-card" data-faction="crown" data-vols="vol3" data-lightbox-asset="s_claudio_isabella"><img data-asset="s_claudio_isabella" alt="克勞迪奧與伊莎Bella設定表" loading="lazy"><div class="sheet-cap"><span>Claudio（克勞迪奧 · 24歲）× Isabella（伊莎貝拉 · 25歲）</span><span>王立軍事學院舊同窗・軍務省後勤次長 × 跨海自由商盟首席特使</span></div></div>
   </div>
 </main>
 
@@ -999,14 +1040,15 @@
   <div class="gal-toolbar">
     <div class="gal-filter-bar" id="galFilterBar">
       <button class="gal-pill active" data-gal-filter="all" onclick="filterGallery('all')">全部典藏 <span class="gp-cnt" id="cnt-all">112</span></button>
+      <button class="gal-pill" data-gal-filter="vol1" onclick="filterGallery('vol1')">Vol.1 <span class="gp-cnt" id="cnt-vol1">29</span></button>
+      <button class="gal-pill" data-gal-filter="vol2" onclick="filterGallery('vol2')">Vol.2 <span class="gp-cnt" id="cnt-vol2">29</span></button>
+      <button class="gal-pill" data-gal-filter="vol3" onclick="filterGallery('vol3')">Vol.3 <span class="gp-cnt" id="cnt-vol3">12</span></button>
+      <button class="gal-pill" data-gal-filter="vol4" onclick="filterGallery('vol4')">Vol.4 <span class="gp-cnt" id="cnt-vol4">14</span></button>
+      <button class="gal-pill" data-gal-filter="vol5" onclick="filterGallery('vol5')">Vol.5 <span class="gp-cnt" id="cnt-vol5">7</span></button>
+      <button class="gal-pill" data-gal-filter="fb" onclick="filterGallery('fb')">回憶序章 <span class="gp-cnt" id="cnt-fb">6</span></button>
+      <button class="gal-pill" data-gal-filter="endings" onclick="filterGallery('endings')">專屬結局 <span class="gp-cnt" id="cnt-endings">4</span></button>
       <button class="gal-pill" data-gal-filter="bonus" onclick="filterGallery('bonus')">特典與主視覺 <span class="gp-cnt" id="cnt-bonus">3</span></button>
-      <button class="gal-pill" data-gal-filter="arc1_p1" onclick="filterGallery('arc1_p1')">Ch01–02・學院商港 <span class="gp-cnt" id="cnt-arc1_p1">31</span></button>
-      <button class="gal-pill" data-gal-filter="fb" onclick="filterGallery('fb')">回憶序章・倒弋之夜 <span class="gp-cnt" id="cnt-fb">6</span></button>
-      <button class="gal-pill" data-gal-filter="arc1_p2" onclick="filterGallery('arc1_p2')">Ch03–04・會盟王都 <span class="gp-cnt" id="cnt-arc1_p2">39</span></button>
-      <button class="gal-pill" data-gal-filter="arc2" onclick="filterGallery('arc2')">Ch05–06・聖樹與熔爐 <span class="gp-cnt" id="cnt-arc2">14</span></button>
-      <button class="gal-pill" data-gal-filter="ch07" onclick="filterGallery('ch07')">Ch07・雪關銀槍 <span class="gp-cnt" id="cnt-ch07">7</span></button>
-      <button class="gal-pill" data-gal-filter="endings" onclick="filterGallery('endings')">專屬結局彩頁 <span class="gp-cnt" id="cnt-endings">4</span></button>
-      <button class="gal-pill" data-gal-filter="world" onclick="filterGallery('world')">場景與夥伴設定 <span class="gp-cnt" id="cnt-world">8</span></button>
+      <button class="gal-pill" data-gal-filter="world" onclick="filterGallery('world')">場景與夥伴 <span class="gp-cnt" id="cnt-world">8</span></button>
     </div>
     <div class="gal-status-bar">
       <span id="galCountLabel">目前顯示：全部典藏共 112 幅高畫質彩頁與設定圖（依故事時間軸順序排列）</span>
@@ -1026,41 +1068,38 @@
     </div>
   </div>
 
-  <div class="gal-group" data-gal-cat="arc1_p1" data-gal-label="Ch01–02・學院商港">
-    <h3 class="section-subhead">Arc 1 前篇：第一章～第二章＋幕間 I（依時間軸排列）<span>31 幅</span></h3>
+  <div class="gal-group" data-gal-cat="vol1" data-gal-label="Vol.1・蒼銀助教與灰色商港">
+    <h3 class="section-subhead">Vol.1《蒼銀助教與灰色商港》全彩插畫<span>29 幅</span></h3>
     <div class="gallery-grid">
-      <div class="gal-item" data-lightbox-asset="cg_elena" data-lb-cat="Ch01・雨後資料室"><img data-asset="cg_elena" alt="cg_elena" loading="lazy"><div class="gal-cap"><span>CG 01 · Elena「至少、別一個人硬撐到明天」</span><span class="gal-badge">Ch01</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ch1_brooch_corridor" data-lb-cat="Ch01・雨後資料室"><img data-asset="cg_ch1_brooch_corridor" alt="cg_ch1_brooch_corridor" loading="lazy"><div class="gal-cap"><span>CG 02 · 午後黃金走廊——藍銀雲紋胸針與薰衣草護身結的無聲交換</span><span class="gal-badge">Ch01</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_livia" data-lb-cat="Ch01・雨後資料室"><img data-asset="cg_livia" alt="cg_livia" loading="lazy"><div class="gal-cap"><span>CG 03 · Livia「連我慣用哪隻腳發力都記那麼清楚？」</span><span class="gal-badge">Ch01</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ep02_study" data-lb-cat="Ch01・最高議長密室"><img data-asset="cg_ep02_study" alt="cg_ep02_study" loading="lazy"><div class="gal-cap"><span>CG 04 · 最高議長密室——燭火與藍紫灰印魔石的深夜鑑定</span><span class="gal-badge">Ch01</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ch1_livia_ambush" data-lb-cat="Ch01・運河夜雨"><img data-asset="cg_ch1_livia_ambush" alt="cg_ch1_livia_ambush" loading="lazy"><div class="gal-cap"><span>CG 05 · 東側運河橋夜雨伏擊——石欄陰影中的夜貓與無聲現身的助教</span><span class="gal-badge">Ch01</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_canal" data-lb-cat="Ch01・運河夜雨"><img data-asset="cg_canal" alt="cg_canal" loading="lazy"><div class="gal-cap"><span>CG 06 · 東側運河橋的純空手夜雨體術「靜默斷弧」</span><span class="gal-badge">Ch01</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_celestine" data-lb-cat="Ch01・晨光迴廊"><img data-asset="cg_celestine" alt="cg_celestine" loading="lazy"><div class="gal-cap"><span>CG 07 · 晨光迴廊下的初見（Celestine）——揮之不去的熟悉側影</span><span class="gal-badge">Ch01</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_celestine_priv" data-lb-cat="Ch02・深夜檔案室"><img data-asset="cg_celestine_priv" alt="cg_celestine_priv" loading="lazy"><div class="gal-cap"><span>CG 08 · 深夜檔案室——帶著議長引薦信前來求助的王國特使Celestine</span><span class="gal-badge">Ch02</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ep06_harbor" data-lb-cat="Ch02・艾斯特蘭商港"><img data-asset="cg_ep06_harbor" alt="cg_ep06_harbor" loading="lazy"><div class="gal-cap"><span>CG 09 · 艾斯特蘭商港暮色——高牆上的銀髮精靈護衛長</span><span class="gal-badge">Ch02</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ch2_estelan_stroll" data-lb-cat="Ch02・艾斯特蘭商港"><img data-asset="cg_ch2_estelan_stroll" alt="cg_ch2_estelan_stroll" loading="lazy"><div class="gal-cap"><span>CG 10 · 艾斯特蘭商港海風——碧海白帆下的三人行與暗紅髮夾</span><span class="gal-badge">Ch02</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_silvia" data-lb-cat="Ch02・雨夜旅店"><img data-asset="cg_silvia" alt="cg_silvia" loading="lazy"><div class="gal-cap"><span>CG 11 · Sylphia——精靈古禮下的驚天跨服誤會</span><span class="gal-badge">Ch02</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_livia_reveal" data-lb-cat="Ch02・月下天台"><img data-asset="cg_livia_reveal" alt="cg_livia_reveal" loading="lazy"><div class="gal-cap"><span>CG 12 · Livia——月下天台，沒有髮夾偽裝的真正秘密</span><span class="gal-badge">Ch02</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_sr_coat" data-lb-cat="Ch02・暴風碼頭"><img data-asset="cg_sr_coat" alt="cg_sr_coat" loading="lazy"><div class="gal-cap"><span>CG 13 · 雨夜石拱廊——閃身避開齊射，厚呢衣袖無聲卸偏流矢</span><span class="gal-badge">Ch02</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_harbor_battle" data-lb-cat="Ch02・暴風碼頭"><img data-asset="cg_harbor_battle" alt="cg_harbor_battle" loading="lazy"><div class="gal-cap"><span>CG 14 · 暴風碼頭最小傷亡戰——王牌指揮官的『靜默斷弧』</span><span class="gal-badge">Ch02</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ch2_rain_wrath" data-lb-cat="Ch02・暴風碼頭"><img data-asset="cg_ch2_rain_wrath" alt="cg_ch2_rain_wrath" loading="lazy"><div class="gal-cap"><span>CG 15 · 暴風雨靜止的一秒——碧綠眼眸降至冰點之下的蒼藍威壓</span><span class="gal-badge">Ch02</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ice_blade" data-lb-cat="Ch02・暴風碼頭"><img data-asset="cg_ice_blade" alt="cg_ice_blade" loading="lazy"><div class="gal-cap"><span>CG 16 · 暴風碼頭終局——最後零點三秒掌心微距低溫封印核心</span><span class="gal-badge">Ch02</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ch2_shiro_pocket" data-lb-cat="Ch02・破曉碼頭"><img data-asset="cg_ch2_shiro_pocket" alt="cg_ch2_shiro_pocket" loading="lazy"><div class="gal-cap"><span>CG 17 · 破曉碼頭的新房客——鑽進《蒼穹灰燼外袍》胸口的Shiro</span><span class="gal-badge">Ch02</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_int1_tea_shiro" data-lb-cat="幕間 I・蒼銀學院"><img data-asset="cg_int1_tea_shiro" alt="cg_int1_tea_shiro" loading="lazy"><div class="gal-cap"><span>CG 18 · 東翼檔案室午後紅茶與偷吃蜂蜜果乾的Shiro</span><span class="gal-badge">幕間 I</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_int1_greenhouse" data-lb-cat="幕間 I・藥草溫室"><img data-asset="cg_int1_greenhouse" alt="cg_int1_greenhouse" loading="lazy"><div class="gal-cap"><span>CG 19 · 藥草溫室——薄荷茶香中不肯退讓的眼神與微光新芽</span><span class="gal-badge">幕間 I</span></div></div>
-    
-      <div class="gal-item" data-lightbox-asset="cg_v1_ch1_canteen" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_ch1_canteen" alt="cg_v1_ch1_canteen" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.1 · 石砌食堂的燉羊肉——與戰術科同僚 Bella 的午後交換條件</span><span class="gal-badge">Vol.1</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v1_clinic_fire" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_clinic_fire" alt="cg_v1_clinic_fire" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.1 · 雨夜餘燼與木箱後的冷靜雙手（半年前下城區診所火警）</span><span class="gal-badge">Vol.1</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v1_ch2_map_deal" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_ch2_map_deal" alt="cg_v1_ch2_map_deal" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.2 · 黃昏檔案室的銀幣交易——與情報販子 Livia 的等價交換</span><span class="gal-badge">Vol.1</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v1_ch3_lecture_hall" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_ch3_lecture_hall" alt="cg_v1_ch3_lecture_hall" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.3 · 三號講堂的黑板補給線——與後排凝視而來的奧瑞利亞特使</span><span class="gal-badge">Vol.1</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v1_ch3_council_room" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_ch3_council_room" alt="cg_v1_ch3_council_room" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.3 · 頂樓議長室的三方會談——紅蠟封緘的艾斯特蘭引薦信</span><span class="gal-badge">Vol.1</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v1_ch3_south_gate_depart" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_ch3_south_gate_depart" alt="cg_v1_ch3_south_gate_depart" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.3 · 蒼銀南門清晨啟程——四匹駿馬與駛向海岸松林的馬車</span><span class="gal-badge">Vol.1</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v1_coast_camp" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_coast_camp" alt="cg_v1_coast_camp" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.4 · 海岸驛站暮色——從陌生搭檔到真正並肩的四人晚餐</span><span class="gal-badge">Vol.1</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v1_ch4_port_ledger" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_ch4_port_ledger" alt="cg_v1_ch4_port_ledger" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.4 · 商港暗巷的稅關抄本——海霧與漁網下遞出的關鍵線索</span><span class="gal-badge">Vol.1</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v1_ch5_victor_tea" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_ch5_victor_tea" alt="cg_v1_ch5_victor_tea" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.5 · 雨夜私室的紅茶與灰印碎片——灰燼議庭第五執行官 Victor Ashford</span><span class="gal-badge">Vol.1</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v1_ch5_warehouse_shadow" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_ch5_warehouse_shadow" alt="cg_v1_ch5_warehouse_shadow" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.5 · 三號貨倉雨夜潛行——隔著木板縫隙窺見的紫光走私箱</span><span class="gal-badge">Vol.1</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v1_ch5_belltower_roof" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_ch5_belltower_roof" alt="cg_v1_ch5_belltower_roof" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.5 · 月下鐘樓天台的溫暖大衣——交託秘密與信任的無聲瞬間</span><span class="gal-badge">Vol.1</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v1_morning_porridge" data-lb-cat="Vol.1・學院商港"><img data-asset="cg_v1_morning_porridge" alt="cg_v1_morning_porridge" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.6 · 暴風過後的清晨餐桌——守住平凡日常的溫度</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_elena" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_elena" alt="cg_elena" loading="lazy"><div class="gal-cap"><span>CG 01 · Elena「至少、別一個人硬撐到明天」</span><span class="gal-badge">Ch01</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch1_brooch_corridor" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_ch1_brooch_corridor" alt="cg_ch1_brooch_corridor" loading="lazy"><div class="gal-cap"><span>CG 02 · 午後黃金走廊——藍銀雲紋胸針與薰衣草護身結的無聲交換</span><span class="gal-badge">Ch01</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_livia" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_livia" alt="cg_livia" loading="lazy"><div class="gal-cap"><span>CG 03 · Livia「連我慣用哪隻腳發力都記那麼清楚？」</span><span class="gal-badge">Ch01</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ep02_study" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_ep02_study" alt="cg_ep02_study" loading="lazy"><div class="gal-cap"><span>CG 04 · 最高議長密室——燭火與藍紫灰印魔石的深夜鑑定</span><span class="gal-badge">Ch01</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch1_livia_ambush" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_ch1_livia_ambush" alt="cg_ch1_livia_ambush" loading="lazy"><div class="gal-cap"><span>CG 05 · 東側運河橋夜雨伏擊——石欄陰影中的夜貓與無聲現身的助教</span><span class="gal-badge">Ch01</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_canal" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_canal" alt="cg_canal" loading="lazy"><div class="gal-cap"><span>CG 06 · 東側運河橋的純空手夜雨體術「靜默斷弧」</span><span class="gal-badge">Ch01</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_celestine" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_celestine" alt="cg_celestine" loading="lazy"><div class="gal-cap"><span>CG 07 · 晨光迴廊下的初見（Celestine）——揮之不去的熟悉側影</span><span class="gal-badge">Ch01</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_celestine_priv" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_celestine_priv" alt="cg_celestine_priv" loading="lazy"><div class="gal-cap"><span>CG 08 · 深夜檔案室——帶著議長引薦信前來求助的王國特使Celestine</span><span class="gal-badge">Ch02</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ep06_harbor" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_ep06_harbor" alt="cg_ep06_harbor" loading="lazy"><div class="gal-cap"><span>CG 09 · 艾斯特蘭商港暮色——高牆上的銀髮精靈護衛長</span><span class="gal-badge">Ch02</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch2_estelan_stroll" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_ch2_estelan_stroll" alt="cg_ch2_estelan_stroll" loading="lazy"><div class="gal-cap"><span>CG 10 · 艾斯特蘭商港海風——碧海白帆下的三人行與暗紅髮夾</span><span class="gal-badge">Ch02</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_silvia" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_silvia" alt="cg_silvia" loading="lazy"><div class="gal-cap"><span>CG 11 · Sylphia——精靈古禮下的驚天跨服誤會</span><span class="gal-badge">Ch02</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_livia_reveal" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_livia_reveal" alt="cg_livia_reveal" loading="lazy"><div class="gal-cap"><span>CG 12 · Livia——月下天台，沒有髮夾偽裝的真正秘密</span><span class="gal-badge">Ch02</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_sr_coat" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_sr_coat" alt="cg_sr_coat" loading="lazy"><div class="gal-cap"><span>CG 13 · 雨夜石拱廊——閃身避開齊射，厚呢衣袖無聲卸偏流矢</span><span class="gal-badge">Ch02</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_harbor_battle" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_harbor_battle" alt="cg_harbor_battle" loading="lazy"><div class="gal-cap"><span>CG 14 · 暴風碼頭最小傷亡戰——王牌指揮官的『靜默斷弧』</span><span class="gal-badge">Ch02</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch2_rain_wrath" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_ch2_rain_wrath" alt="cg_ch2_rain_wrath" loading="lazy"><div class="gal-cap"><span>CG 15 · 暴風雨靜止的一秒——碧綠眼眸降至冰點之下的蒼藍威壓</span><span class="gal-badge">Ch02</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ice_blade" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_ice_blade" alt="cg_ice_blade" loading="lazy"><div class="gal-cap"><span>CG 16 · 暴風碼頭終局——最後零點三秒掌心微距低溫封印核心</span><span class="gal-badge">Ch02</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch2_shiro_pocket" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_ch2_shiro_pocket" alt="cg_ch2_shiro_pocket" loading="lazy"><div class="gal-cap"><span>CG 17 · 破曉碼頭的新房客——鑽進《蒼穹灰燼外袍》胸口的Shiro</span><span class="gal-badge">Ch02</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_ch1_canteen" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_v1_ch1_canteen" alt="cg_v1_ch1_canteen" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.1 · 石砌食堂的燉羊肉——與戰術科同僚 Bella 的午後交換條件</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_clinic_fire" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_v1_clinic_fire" alt="cg_v1_clinic_fire" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.1 · 雨夜餘燼與木箱後的冷靜雙手（半年前下城區診所火警）</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_ch2_map_deal" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_v1_ch2_map_deal" alt="cg_v1_ch2_map_deal" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.2 · 黃昏檔案室的銀幣交易——與情報販子 Livia 的等價交換</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_ch3_lecture_hall" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_v1_ch3_lecture_hall" alt="cg_v1_ch3_lecture_hall" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.3 · 三號講堂的黑板補給線——與後排凝視而來的奧瑞利亞特使</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_ch3_council_room" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_v1_ch3_council_room" alt="cg_v1_ch3_council_room" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.3 · 頂樓議長室的三方會談——紅蠟封緘的艾斯特蘭引薦信</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_ch3_south_gate_depart" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_v1_ch3_south_gate_depart" alt="cg_v1_ch3_south_gate_depart" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.3 · 蒼銀南門清晨啟程——四匹駿馬與駛向海岸松林的馬車</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_coast_camp" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_v1_coast_camp" alt="cg_v1_coast_camp" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.4 · 海岸驛站暮色——從陌生搭檔到真正並肩的四人晚餐</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_ch4_port_ledger" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_v1_ch4_port_ledger" alt="cg_v1_ch4_port_ledger" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.4 · 商港暗巷的稅關抄本——海霧與漁網下遞出的關鍵線索</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_ch5_victor_tea" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_v1_ch5_victor_tea" alt="cg_v1_ch5_victor_tea" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.5 · 雨夜私室的紅茶與灰印碎片——灰燼議庭第五執行官 Victor Ashford</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_ch5_warehouse_shadow" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_v1_ch5_warehouse_shadow" alt="cg_v1_ch5_warehouse_shadow" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.5 · 三號貨倉雨夜潛行——隔著木板縫隙窺見的紫光走私箱</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_ch5_belltower_roof" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_v1_ch5_belltower_roof" alt="cg_v1_ch5_belltower_roof" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.5 · 月下鐘樓天台的溫暖大衣——交託秘密與信任的無聲瞬間</span><span class="gal-badge">Vol.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v1_morning_porridge" data-lb-cat="Vol.1 · 蒼銀助教與灰色商港"><img data-asset="cg_v1_morning_porridge" alt="cg_v1_morning_porridge" loading="lazy"><div class="gal-cap"><span>Vol.1 Ch.6 · 暴風過後的清晨餐桌——守住平凡日常的溫度</span><span class="gal-badge">Vol.1</span></div></div>
     </div>
   </div>
 
@@ -1076,53 +1115,60 @@
     </div>
   </div>
 
-  <div class="gal-group" data-gal-cat="arc1_p2" data-gal-label="Ch03–04・會盟王都">
-    <h3 class="section-subhead">Arc 1 後篇：第三章～第四章＋幕間 II–III（依時間軸排列）<span>39 幅</span></h3>
+  <div class="gal-group" data-gal-cat="vol2" data-gal-label="Vol.2・白銀峽谷與無署名舊信">
+    <h3 class="section-subhead">Vol.2《白銀峽谷與無署名舊信》全彩插畫<span>29 幅</span></h3>
     <div class="gallery-grid">
-      <div class="gal-item" data-lightbox-asset="cg_ch3_archive" data-lb-cat="Ch03・三點半檔案室"><img data-asset="cg_ch3_archive" alt="cg_ch3_archive" loading="lazy"><div class="gal-cap"><span>CG 26 · 三點半的東翼檔案室——四方視線交錯的微妙修羅場</span><span class="gal-badge">Ch03</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ch3_white_letter" data-lb-cat="Ch03・三點半檔案室"><img data-asset="cg_ch3_white_letter" alt="cg_ch3_white_letter" loading="lazy"><div class="gal-cap"><span>CG 27 · 東翼檔案室的靜默——拆開無署名銀線信時驟然凝結的空氣</span><span class="gal-badge">Ch03</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ep11_banquet" data-lb-cat="Ch03・白銀峽谷夜宴"><img data-asset="cg_ep11_banquet" alt="cg_ep11_banquet" loading="lazy"><div class="gal-cap"><span>CG 28 · 白銀峽谷迎賓夜宴——精靈長老認證「試婚伴侶」跨服修羅場</span><span class="gal-badge">Ch03</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ch3_balcony" data-lb-cat="Ch03・月夜露台"><img data-asset="cg_ch3_balcony" alt="cg_ch3_balcony" loading="lazy"><div class="gal-cap"><span>CG 29 · 白銀峽谷月夜露台——交託古道密圖與揮之不去的疑問</span><span class="gal-badge">Ch03</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ch3_tunnel_vow" data-lb-cat="Ch03・古道前哨"><img data-asset="cg_ch3_tunnel_vow" alt="cg_ch3_tunnel_vow" loading="lazy"><div class="gal-cap"><span>CG 30 · 白銀峽谷引水古道——執杖踏前一步的Elena</span><span class="gal-badge">Ch03</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ch3_duel" data-lb-cat="Ch03・古龍封印前哨"><img data-asset="cg_ch3_duel" alt="cg_ch3_duel" loading="lazy"><div class="gal-cap"><span>CG 31 · 古龍封印前哨——《蒼穹灰燼外袍》與凝冰魔劍重燃劍鋒</span><span class="gal-badge">Ch03</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ch3_infirmary" data-lb-cat="Ch03・破曉醫務室"><img data-asset="cg_ch3_infirmary" alt="cg_ch3_infirmary" loading="lazy"><div class="gal-cap"><span>CG 32 · 破曉醫務室——晨光中替他包紮舊傷的溫柔守候</span><span class="gal-badge">Ch03</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_int2_tea_clash" data-lb-cat="幕間 II・檔案室茶會"><img data-asset="cg_int2_tea_clash" alt="cg_int2_tea_clash" loading="lazy"><div class="gal-cap"><span>CG 33 · 東翼檔案室茶會修羅場（Celestine × Sylphia）</span><span class="gal-badge">幕間 II</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_int2_starry_balcony" data-lb-cat="幕間 II・星夜露台"><img data-asset="cg_int2_starry_balcony" alt="cg_int2_starry_balcony" loading="lazy"><div class="gal-cap"><span>CG 34 · 星夜露台——「這一次，不會再讓任何人孤單留在雨裡」</span><span class="gal-badge">幕間 II</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ep14_class" data-lb-cat="Ch04・蒼銀講堂"><img data-asset="cg_ep14_class" alt="cg_ep14_class" loading="lazy"><div class="gal-cap"><span>CG 35 · 蒼銀學院午後講堂——「求乙上」活寶二人組與口袋Shiro</span><span class="gal-badge">Ch04</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ch4_safehouse" data-lb-cat="Ch04・王都地下安全屋"><img data-asset="cg_ch4_safehouse" alt="cg_ch4_safehouse" loading="lazy"><div class="gal-cap"><span>CG 36 · 王都地下安全屋——Mira、Evelyn與肩頭熟睡的Shiro</span><span class="gal-badge">Ch04</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ch4_demon_envoy" data-lb-cat="Ch04・王都地下工坊"><img data-asset="cg_ch4_demon_envoy" alt="cg_ch4_demon_envoy" loading="lazy"><div class="gal-cap"><span>CG 37 · 王都地下工坊——魔族密使Evelyn的審視與暗棋圖紙</span><span class="gal-badge">Ch04</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ep15_olivia" data-lb-cat="Ch04・王宮長廊"><img data-asset="cg_ep15_olivia" alt="cg_ep15_olivia" loading="lazy"><div class="gal-cap"><span>CG 38 · 王宮彩繪玻璃長廊——執子布局的第一王女Olivia</span><span class="gal-badge">Ch04</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ch4_livia_4tails" data-lb-cat="Ch04・王都決戰"><img data-asset="cg_ch4_livia_4tails" alt="cg_ch4_livia_4tails" loading="lazy"><div class="gal-cap"><span>CG 39 · 四尾靈狐全面解放——金焰撕裂紫獄鎖鏈的情報王牌</span><span class="gal-badge">Ch04</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ch4_dragon_awakening" data-lb-cat="Ch04・古龍心核"><img data-asset="cg_ch4_dragon_awakening" alt="cg_ch4_dragon_awakening" loading="lazy"><div class="gal-cap"><span>CG 40 · 蒼銀霜龍覺醒——撕裂紫電大教堂的星河雙翼</span><span class="gal-badge">Ch04</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ch4_climax_dragon" data-lb-cat="Ch04・古龍心核"><img data-asset="cg_ch4_climax_dragon" alt="cg_ch4_climax_dragon" loading="lazy"><div class="gal-cap"><span>CG 41 · 王都地下三層終極對決——浮游銀刃陣列 × 覺醒蒼銀霜龍</span><span class="gal-badge">Ch04</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ch4_dawn_finale" data-lb-cat="Ch04・王都破曉露台"><img data-asset="cg_ch4_dawn_finale" alt="cg_ch4_dawn_finale" loading="lazy"><div class="gal-cap"><span>CG 42 · 王都破曉露台——縮小熟睡的Shiro與並肩迎向晨光的夥伴們</span><span class="gal-badge">Ch04</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_int3_festival_stroll" data-lb-cat="幕間 III・冬末交流祭"><img data-asset="cg_int3_festival_stroll" alt="cg_int3_festival_stroll" loading="lazy"><div class="gal-cap"><span>CG 43 · 冬末交流祭——暖陽下的治癒科帳篷與遙遙相望的微笑</span><span class="gal-badge">幕間 III</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_int3_kain_duel" data-lb-cat="幕間 III・夕陽演武場"><img data-asset="cg_int3_kain_duel" alt="cg_int3_kain_duel" loading="lazy"><div class="gal-cap"><span>CG 44 · 夕陽演武場三招教鞭——無劍助教對戰天才少年真</span><span class="gal-badge">幕間 III</span></div></div>
-    
-      <div class="gal-item" data-lightbox-asset="cg_v2_ch1_sunset_walk" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch1_sunset_walk" alt="cg_v2_ch1_sunset_walk" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.1 · 四點鐘聲與夕陽石階——口袋裡探出頭的 Shiro 與下班歸途</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_ch1_shoulder_care" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch1_shoulder_care" alt="cg_v2_ch1_shoulder_care" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.1 · 藥草溫室的淡翠微光——為兩年前左肩舊疤細心敷藥的溫柔指尖</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_ch1_bella_hallway" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch1_bella_hallway" alt="cg_v2_ch1_bella_hallway" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.1 · 陽光石廊的實訓點名表——Bella 講師與中庭整備的高年級學生</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_student_practicum" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_student_practicum" alt="cg_v2_student_practicum" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.2 · 北麓岩林實訓——三枚碎石與三道冷靜口令，無劍化解乙級鐵背岩狼王危機</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_ch2_blitz_chess" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch2_blitz_chess" alt="cg_v2_ch2_blitz_chess" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.2 · 走廊窗台的三分鐘快棋——與首席教授 Edwin 的無聲試探</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_ch3_mountain_road" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch3_mountain_road" alt="cg_v2_ch3_mountain_road" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.3 · 深秋盤山石道——向北境銀峰蜿蜒攀升的學院馬車隊</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_ch3_fortress_gate" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch3_fortress_gate" alt="cg_v2_ch3_fortress_gate" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.3 · 暮色白銀峽谷要塞——懸崖飛瀑、四國戰旗與轟然落下的吊橋</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_ch3_guild_tavern" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch3_guild_tavern" alt="cg_v2_ch3_guild_tavern" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.3 · 灰杉鎮木屋酒館——自由冒險者公會老將 Garrick 的緊急獸潮情資</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_ch3_livia_upwind" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch3_livia_upwind" alt="cg_v2_ch3_livia_upwind" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.3 · 上風松林的無聲截證——Livia 奪下灰印誘獸粉與軍械批條</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_town_defense" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_town_defense" alt="cg_v2_town_defense" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.3 · 灰杉鎮夜襲防衛戰——火把木柵前，助教冷靜指揮騎士、治癒師與冒險者聯手守城</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_ch4_dorn_pressure" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch4_dorn_pressure" alt="cg_v2_ch4_dorn_pressure" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.4 · 迎賓夜宴的試婚風暴——舉杯微笑反制 Count Dorn 的冷靜助教</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_ch4_leonhart_glimpse" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch4_leonhart_glimpse" alt="cg_v2_ch4_leonhart_glimpse" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.4 · 二樓迴廊的紅披風——越過水晶燈海靜靜凝視的昔日摯友</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_ch4_midnight_departure" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch4_midnight_departure" alt="cg_v2_ch4_midnight_departure" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.4 · 午夜東塔暗門——提著黃銅手提燈踏入引水古道的三人</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_ch5_resonance_array" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch5_resonance_array" alt="cg_v2_ch5_resonance_array" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.5 · 地底古龍前哨的灰印共鳴陣——第三根符文柱下的逆向停機閥</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_ch5_tunnel_stairs" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch5_tunnel_stairs" alt="cg_v2_ch5_tunnel_stairs" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.5 · 激戰後的古道出口石階——扶住傷肩與濕滑台階上閃過微光的碎銀印</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_ch5_livia_listening" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch5_livia_listening" alt="cg_v2_ch5_livia_listening" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.5 · 引水古道黑暗中的聽覺偵察——替她遮住燈光、收好髮夾的默契</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_ch6_summit_ceasefire" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch6_summit_ceasefire" alt="cg_v2_ch6_summit_ceasefire" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.6 · 白銀峽谷議事廳的鐵證攤牌——主戰派陰謀瓦解與邊境停火協議</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_ch6_white_tower_omen" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch6_white_tower_omen" alt="cg_v2_ch6_white_tower_omen" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.6 · 駛向冬霧王都的馬車——Count Dorn 與第五執行官望向遠方白塔</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_livia_puzzle" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_livia_puzzle" alt="cg_v2_livia_puzzle" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.6 · 破曉長廊的無聲拼圖——碎裂銀蠟印、戰術雙結與情報員獨自吞下的秘密</span><span class="gal-badge">Vol.2</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_v2_ch6_livia_shard_closeup" data-lb-cat="Vol.2・白銀峽谷與王都"><img data-asset="cg_v2_ch6_livia_shard_closeup" alt="cg_v2_ch6_livia_shard_closeup" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.6 · 破曉窗前的無聲誓約——掌中碎裂銀蠟印與決定帶進墳墓的秘密</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_int1_tea_shiro" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_int1_tea_shiro" alt="cg_int1_tea_shiro" loading="lazy"><div class="gal-cap"><span>CG 18 · 東翼檔案室午後紅茶與偷吃蜂蜜果乾的Shiro</span><span class="gal-badge">幕間 I</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_int1_greenhouse" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_int1_greenhouse" alt="cg_int1_greenhouse" loading="lazy"><div class="gal-cap"><span>CG 19 · 藥草溫室——薄荷茶香中不肯退讓的眼神與微光新芽</span><span class="gal-badge">幕間 I</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch3_archive" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_ch3_archive" alt="cg_ch3_archive" loading="lazy"><div class="gal-cap"><span>CG 26 · 三點半的東翼檔案室——四方視線交錯的微妙修羅場</span><span class="gal-badge">Ch03</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch3_white_letter" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_ch3_white_letter" alt="cg_ch3_white_letter" loading="lazy"><div class="gal-cap"><span>CG 27 · 東翼檔案室的靜默——拆開無署名銀線信時驟然凝結的空氣</span><span class="gal-badge">Ch03</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ep11_banquet" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_ep11_banquet" alt="cg_ep11_banquet" loading="lazy"><div class="gal-cap"><span>CG 28 · 白銀峽谷迎賓夜宴——精靈長老認證「試婚伴侶」跨服修羅場</span><span class="gal-badge">Ch03</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch3_balcony" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_ch3_balcony" alt="cg_ch3_balcony" loading="lazy"><div class="gal-cap"><span>CG 29 · 白銀峽谷月夜露台——交託古道密圖與揮之不去的疑問</span><span class="gal-badge">Ch03</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch3_tunnel_vow" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_ch3_tunnel_vow" alt="cg_ch3_tunnel_vow" loading="lazy"><div class="gal-cap"><span>CG 30 · 白銀峽谷引水古道——執杖踏前一步的Elena</span><span class="gal-badge">Ch03</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch3_duel" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_ch3_duel" alt="cg_ch3_duel" loading="lazy"><div class="gal-cap"><span>CG 31 · 古龍封印前哨——《蒼穹灰燼外袍》與凝冰魔劍重燃劍鋒</span><span class="gal-badge">Ch03</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch3_infirmary" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_ch3_infirmary" alt="cg_ch3_infirmary" loading="lazy"><div class="gal-cap"><span>CG 32 · 破曉醫務室——晨光中替他包紮舊傷的溫柔守候</span><span class="gal-badge">Ch03</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch1_sunset_walk" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_ch1_sunset_walk" alt="cg_v2_ch1_sunset_walk" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.1 · 四點鐘聲與夕陽石階——口袋裡探出頭的 Shiro 與下班歸途</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch1_shoulder_care" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_ch1_shoulder_care" alt="cg_v2_ch1_shoulder_care" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.1 · 藥草溫室的淡翠微光——為兩年前左肩舊疤細心敷藥的溫柔指尖</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch1_bella_hallway" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_ch1_bella_hallway" alt="cg_v2_ch1_bella_hallway" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.1 · 陽光石廊的實訓點名表——Bella 講師與中庭整備的高年級學生</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_student_practicum" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_student_practicum" alt="cg_v2_student_practicum" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.2 · 北麓岩林實訓——三枚碎石與三道冷靜口令，無劍化解乙級鐵背岩狼王危機</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch2_blitz_chess" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_ch2_blitz_chess" alt="cg_v2_ch2_blitz_chess" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.2 · 走廊窗台的三分鐘快棋——與首席教授 Edwin 的無聲試探</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch3_mountain_road" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_ch3_mountain_road" alt="cg_v2_ch3_mountain_road" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.3 · 深秋盤山石道——向北境銀峰蜿蜒攀升的學院馬車隊</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch3_fortress_gate" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_ch3_fortress_gate" alt="cg_v2_ch3_fortress_gate" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.3 · 暮色白銀峽谷要塞——懸崖飛瀑、四國戰旗與轟然落下的吊橋</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch3_guild_tavern" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_ch3_guild_tavern" alt="cg_v2_ch3_guild_tavern" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.3 · 灰杉鎮木屋酒館——自由冒險者公會老將 Garrick 的緊急獸潮情資</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch3_livia_upwind" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_ch3_livia_upwind" alt="cg_v2_ch3_livia_upwind" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.3 · 上風松林的無聲截證——Livia 奪下灰印誘獸粉與軍械批條</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_town_defense" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_town_defense" alt="cg_v2_town_defense" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.3 · 灰杉鎮夜襲防衛戰——火把木柵前，助教冷靜指揮騎士、治癒師與冒險者聯手守城</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch4_dorn_pressure" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_ch4_dorn_pressure" alt="cg_v2_ch4_dorn_pressure" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.4 · 迎賓夜宴的試婚風暴——舉杯微笑反制 Count Dorn 的冷靜助教</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch4_leonhart_glimpse" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_ch4_leonhart_glimpse" alt="cg_v2_ch4_leonhart_glimpse" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.4 · 二樓迴廊的紅披風——越過水晶燈海靜靜凝視的昔日摯友</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch4_midnight_departure" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_ch4_midnight_departure" alt="cg_v2_ch4_midnight_departure" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.4 · 午夜東塔暗門——提著黃銅手提燈踏入引水古道的三人</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch5_resonance_array" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_ch5_resonance_array" alt="cg_v2_ch5_resonance_array" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.5 · 地底古龍前哨的灰印共鳴陣——第三根符文柱下的逆向停機閥</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch5_tunnel_stairs" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_ch5_tunnel_stairs" alt="cg_v2_ch5_tunnel_stairs" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.5 · 激戰後的古道出口石階——扶住傷肩與濕滑台階上閃過微光的碎銀印</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch5_livia_listening" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_ch5_livia_listening" alt="cg_v2_ch5_livia_listening" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.5 · 引水古道黑暗中的聽覺偵察——替她遮住燈光、收好髮夾的默契</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch6_summit_ceasefire" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_ch6_summit_ceasefire" alt="cg_v2_ch6_summit_ceasefire" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.6 · 白銀峽谷議事廳的鐵證攤牌——主戰派陰謀瓦解與邊境停火協議</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch6_white_tower_omen" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_ch6_white_tower_omen" alt="cg_v2_ch6_white_tower_omen" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.6 · 駛向冬霧王都的馬車——Count Dorn 與第五執行官望向遠方白塔</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_livia_puzzle" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_livia_puzzle" alt="cg_v2_livia_puzzle" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.6 · 破曉長廊的無聲拼圖——碎裂銀蠟印、戰術雙結與情報員獨自吞下的秘密</span><span class="gal-badge">Vol.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v2_ch6_livia_shard_closeup" data-lb-cat="Vol.2 · 白銀峽谷與無署名舊信"><img data-asset="cg_v2_ch6_livia_shard_closeup" alt="cg_v2_ch6_livia_shard_closeup" loading="lazy"><div class="gal-cap"><span>Vol.2 Ch.6 · 破曉窗前的無聲誓約——掌中碎裂銀蠟印與決定帶進墳墓的秘密</span><span class="gal-badge">Vol.2</span></div></div>
     </div>
   </div>
 
-  <div class="gal-group" data-gal-cat="arc2" data-gal-label="Ch05–06・聖樹與熔爐">
+  <div class="gal-group" data-gal-cat="vol3" data-gal-label="Vol.3・王都危城">
+    <h3 class="section-subhead">Vol.3《王都危城》全彩插畫<span>12 幅</span></h3>
+    <div class="gallery-grid">
+      <div class="gal-item" data-lightbox-asset="cg_int2_tea_clash" data-lb-cat="Vol.3 · 王都危城"><img data-asset="cg_int2_tea_clash" alt="cg_int2_tea_clash" loading="lazy"><div class="gal-cap"><span>CG 33 · 東翼檔案室茶會修羅場（Celestine × Sylphia）</span><span class="gal-badge">幕間 II</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_int2_starry_balcony" data-lb-cat="Vol.3 · 王都危城"><img data-asset="cg_int2_starry_balcony" alt="cg_int2_starry_balcony" loading="lazy"><div class="gal-cap"><span>CG 34 · 星夜露台——「這一次，不會再讓任何人孤單留在雨裡」</span><span class="gal-badge">幕間 II</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ep14_class" data-lb-cat="Vol.3 · 王都危城"><img data-asset="cg_ep14_class" alt="cg_ep14_class" loading="lazy"><div class="gal-cap"><span>CG 35 · 蒼銀學院午後講堂——「求乙上」活寶二人組與口袋Shiro</span><span class="gal-badge">Ch04</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch4_safehouse" data-lb-cat="Vol.3 · 王都危城"><img data-asset="cg_ch4_safehouse" alt="cg_ch4_safehouse" loading="lazy"><div class="gal-cap"><span>CG 36 · 王都地下安全屋——Mira、Evelyn與肩頭熟睡的Shiro</span><span class="gal-badge">Ch04</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch4_demon_envoy" data-lb-cat="Vol.3 · 王都危城"><img data-asset="cg_ch4_demon_envoy" alt="cg_ch4_demon_envoy" loading="lazy"><div class="gal-cap"><span>CG 37 · 王都地下工坊——魔族密使Evelyn的審視與暗棋圖紙</span><span class="gal-badge">Ch04</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ep15_olivia" data-lb-cat="Vol.3 · 王都危城"><img data-asset="cg_ep15_olivia" alt="cg_ep15_olivia" loading="lazy"><div class="gal-cap"><span>CG 38 · 王宮彩繪玻璃長廊——執子布局的第一王女Olivia</span><span class="gal-badge">Ch04</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch4_livia_4tails" data-lb-cat="Vol.3 · 王都危城"><img data-asset="cg_ch4_livia_4tails" alt="cg_ch4_livia_4tails" loading="lazy"><div class="gal-cap"><span>CG 39 · 四尾靈狐全面解放——金焰撕裂紫獄鎖鏈的情報王牌</span><span class="gal-badge">Ch04</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch4_dragon_awakening" data-lb-cat="Vol.3 · 王都危城"><img data-asset="cg_ch4_dragon_awakening" alt="cg_ch4_dragon_awakening" loading="lazy"><div class="gal-cap"><span>CG 40 · 蒼銀霜龍覺醒——撕裂紫電大教堂的星河雙翼</span><span class="gal-badge">Ch04</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch4_climax_dragon" data-lb-cat="Vol.3 · 王都危城"><img data-asset="cg_ch4_climax_dragon" alt="cg_ch4_climax_dragon" loading="lazy"><div class="gal-cap"><span>CG 41 · 王都地下三層終極對決——浮游銀刃陣列 × 覺醒蒼銀霜龍</span><span class="gal-badge">Ch04</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch4_dawn_finale" data-lb-cat="Vol.3 · 王都危城"><img data-asset="cg_ch4_dawn_finale" alt="cg_ch4_dawn_finale" loading="lazy"><div class="gal-cap"><span>CG 42 · 王都破曉露台——縮小熟睡的Shiro與並肩迎向晨光的夥伴們</span><span class="gal-badge">Ch04</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_int3_festival_stroll" data-lb-cat="Vol.3 · 王都危城"><img data-asset="cg_int3_festival_stroll" alt="cg_int3_festival_stroll" loading="lazy"><div class="gal-cap"><span>CG 43 · 冬末交流祭——暖陽下的治癒科帳篷與遙遙相望的微笑</span><span class="gal-badge">幕間 III</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_int3_kain_duel" data-lb-cat="Vol.3 · 王都危城"><img data-asset="cg_int3_kain_duel" alt="cg_int3_kain_duel" loading="lazy"><div class="gal-cap"><span>CG 44 · 夕陽演武場三招教鞭——無劍助教對戰天才少年真</span><span class="gal-badge">幕間 III</span></div></div>
+    </div>
+  </div>
+
+  <div class="gal-group" data-gal-cat="vol4" data-gal-label="Vol.4・聖樹與熔爐">
     <h3 class="section-subhead">Arc 2：第五章～第六章＋幕間 IV（依時間軸排列）<span>14 幅</span></h3>
     <div class="gallery-grid">
       <div class="gal-item" data-lightbox-asset="cg_ch5_arrival" data-lb-cat="Ch05・翠霧聖樹"><img data-asset="cg_ch5_arrival" alt="cg_ch5_arrival" loading="lazy"><div class="gal-cap"><span>CG 45 · 翠霧聖樹吊橋抵達——盛大誤會與聖樹光粉共鳴</span><span class="gal-badge">Ch05</span></div></div>
@@ -1142,7 +1188,7 @@
     </div>
   </div>
 
-  <div class="gal-group" data-gal-cat="ch07" data-gal-label="Ch07・雪關銀槍">
+  <div class="gal-group" data-gal-cat="vol5" data-gal-label="Vol.5・雪關銀槍">
     <h3 class="section-subhead">Arc 2 終幕：第七章《銀槍壓境與雪關孤陣》（依時間軸排列）<span>7 幅</span></h3>
     <div class="gallery-grid">
       <div class="gal-item" data-lightbox-asset="cg_ch7_marshal_arrival" data-lb-cat="Ch07・雪關銀槍"><img data-asset="cg_ch7_marshal_arrival" alt="cg_ch7_marshal_arrival" loading="lazy"><div class="gal-cap"><span>CG 59 · 霜壁雪關對峙——銀槍元帥Sebastian親率三百銀甲壓境</span><span class="gal-badge">Ch07</span></div></div>
@@ -1821,6 +1867,57 @@ function closeLightbox() {
   lbZoomed = false;
 }
 
+
+let activeCharFaction = 'all';
+let activeCharVol = 'all';
+function setCharFilter(dim, val) {
+  if (dim === 'faction') activeCharFaction = val;
+  if (dim === 'vol') activeCharVol = val;
+  document.querySelectorAll('#charFactionBar .char-pill').forEach(b => {
+    b.classList.toggle('active', b.dataset.faction === activeCharFaction);
+  });
+  document.querySelectorAll('#charVolBar .char-pill').forEach(b => {
+    b.classList.toggle('active', b.dataset.vol === activeCharVol);
+  });
+  applyCharFilter();
+}
+function applyCharFilter() {
+  const root = document.getElementById('view-chars');
+  if (!root) return;
+  const items = root.querySelectorAll('.char-card[data-faction], .sheet-card[data-faction]');
+  let shown = 0;
+  items.forEach(el => {
+    const facs = (el.dataset.faction || '').split(/\s+/);
+    const vols = (el.dataset.vols || '').split(/\s+/);
+    const okF = (activeCharFaction === 'all') || facs.includes(activeCharFaction);
+    const okV = (activeCharVol === 'all') || vols.includes(activeCharVol);
+    const vis = okF && okV;
+    el.classList.toggle('char-hidden', !vis);
+    if (vis) shown++;
+  });
+  root.querySelectorAll('.sheet-grid').forEach(grid => {
+    const anyVis = Array.from(grid.querySelectorAll('.sheet-card')).some(c => !c.classList.contains('char-hidden'));
+    grid.classList.toggle('char-hidden', !anyVis);
+    const prev = grid.previousElementSibling;
+    if (prev && prev.classList.contains('section-subhead')) prev.classList.toggle('char-hidden', !anyVis);
+  });
+  const charGrid = root.querySelector('.char-grid');
+  if (charGrid) {
+    const anyMain = Array.from(charGrid.querySelectorAll('.char-card')).some(c => !c.classList.contains('char-hidden'));
+    charGrid.classList.toggle('char-hidden', !anyMain);
+  }
+  const lbl = document.getElementById('charCountLabel');
+  if (lbl) lbl.textContent = `目前顯示：共 ${shown} 張角色檔案與設定圖`;
+}
+function toggleCharAffection() {
+  const root = document.getElementById('view-chars');
+  const btn = document.getElementById('affToggleBtn');
+  if (!root || !btn) return;
+  const hidden = root.classList.toggle('hide-aff');
+  btn.classList.toggle('active', hidden);
+  btn.textContent = hidden ? '好感度：已隱藏（點此顯示）' : '好感度：顯示中（點此隱藏）';
+}
+
 function filterGallery(cat) {
   const groups = document.querySelectorAll('#view-gallery .gal-group');
   let visibleCount = 0;
@@ -1869,6 +1966,7 @@ document.addEventListener('DOMContentLoaded', () => {
     el.addEventListener('click', () => openLightboxFromElement(el));
   });
   initGalleryCounts();
+  if (typeof applyCharFilter === 'function') applyCharFilter();
   const lbStage = document.getElementById('lbStage');
   if (lbStage) {
     lbStage.addEventListener('touchstart', e => {
@@ -1956,7 +2054,7 @@ window.addEventListener('DOMContentLoaded', renderPet);
   if (state.activeEnding && ENDINGS[state.activeEnding]) {
     showEnding(state.activeEnding, false);
   }
-  // ====== BULLETPROOF PWA AUTO-UPDATE ENGINE (v9.7.0) ======
+  // ====== BULLETPROOF PWA AUTO-UPDATE ENGINE (v9.7.1) ======
   try {
     const prevVer = localStorage.getItem('ashen_app_ver');
     if (prevVer && prevVer !== APP_VERSION) {
@@ -1999,7 +2097,7 @@ window.addEventListener('DOMContentLoaded', renderPet);
   }
 })();
 
-// ====== 5-SLOT SAVE/LOAD MANAGER (v9.7.0) ======
+// ====== 5-SLOT SAVE/LOAD MANAGER (v9.7.1) ======
 const SLOTS_KEY = 'ashen_instructor_save_slots_v1';
 const MAX_SAVE_SLOTS = 5;
 
@@ -2099,7 +2197,14 @@ function saveToSlot(idx) {
   writeSaveSlots(slots);
   renderSaveSlots();
   if (typeof showToast === 'function') showToast(`已儲存至「存檔槽 ${idx + 1}」`);
+  setTimeout(closeSaveSlotsModal, 360);
 }
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const m = document.getElementById('saveSlotsModal');
+    if (m && m.classList.contains('open')) closeSaveSlotsModal();
+  }
+});
 
 async function loadFromSlot(idx) {
   const slots = readSaveSlots();
@@ -2160,15 +2265,20 @@ async function forceAppUpdate() {
 
 </script>
 
-<!-- 5-SLOT SAVE/LOAD MODAL (v9.7.0) -->
+<!-- 5-SLOT SAVE/LOAD MODAL (v9.7.1) -->
 <div class="slots-modal-backdrop" id="saveSlotsModal" onclick="if(event.target===this)closeSaveSlotsModal()">
   <div class="slots-modal" role="dialog" aria-modal="true" aria-label="存檔槽管理">
     <div class="slots-modal-head">
       <h3>存檔槽管理（5 個手動欄位）</h3>
-      <button class="slots-close-btn" onclick="closeSaveSlotsModal()">關閉</button>
+      <button type="button" class="slots-close-btn" onclick="closeSaveSlotsModal()">✕ 關閉</button>
     </div>
-    <p class="slots-hint">自動存檔會持續記錄最新進度；你也可以在此將關鍵分歧點（例如第二章、第六章、第七章抉擇前）手動備份到 5 個獨立欄位，隨時一鍵回溯。</p>
-    <div class="slot-list" id="saveSlotsList"></div>
+    <div class="slots-modal-body">
+      <p class="slots-hint">自動存檔會持續記錄最新進度；你也可以在此將關鍵分歧點（例如 Vol.1、Vol.2 抉擇前）手動備份到 5 個獨立欄位，隨時一鍵回溯。</p>
+      <div class="slot-list" id="saveSlotsList"></div>
+    </div>
+    <div class="slots-modal-foot">
+      <button type="button" class="slots-done-btn" onclick="closeSaveSlotsModal()">完成並關閉</button>
+    </div>
   </div>
 </div>
 
