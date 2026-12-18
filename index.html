@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>灰燼助教 — 十三萬字完全典藏版 (HKD 188 Collector's Edition v8.5.0)</title>
+<title>灰燼助教 — 十三萬字完全典藏版 (HKD 188 Collector's Edition v8.6.0)</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#22354D">
 <style>
@@ -519,6 +519,29 @@
   }
   .ch-pager button.next-btn { background: var(--accent); color: #fff; }
   [data-theme="night"] .ch-pager button.next-btn { color: #11141A; }
+
+  /* 5-Slot Save/Load Manager (v8.6.0) */
+  .slots-modal-backdrop { position: fixed; inset: 0; background: rgba(15,18,24,0.62); backdrop-filter: blur(4px); z-index: 2600; display: none; align-items: center; justify-content: center; padding: 16px; }
+  .slots-modal-backdrop.open { display: flex; }
+  .slots-modal { width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto; background: var(--card); color: var(--ink); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.38); padding: 20px; }
+  .slots-modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .slots-modal-head h3 { margin: 0; font-size: 17px; letter-spacing: 0.04em; }
+  .slots-close-btn { border: 1px solid var(--border); background: transparent; color: var(--ink); border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
+  .slots-hint { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; line-height: 1.5; }
+  .slot-list { display: flex; flex-direction: column; gap: 10px; }
+  .slot-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--bg); display: flex; flex-direction: column; gap: 8px; }
+  .slot-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .slot-title { font-weight: 700; font-size: 14px; color: var(--accent); }
+  .slot-time { font-size: 12px; color: var(--muted); }
+  .slot-meta { font-size: 13px; color: var(--ink); line-height: 1.45; }
+  .slot-meta.empty { color: var(--muted); font-style: italic; }
+  .slot-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .slot-btn { border: 1px solid var(--border); background: var(--card); color: var(--ink); border-radius: 8px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; font-weight: 600; transition: all .15s; }
+  .slot-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  [data-theme="night"] .slot-btn.primary { color: #11141A; }
+  .slot-btn.danger { color: #c0392b; border-color: rgba(192,57,43,0.35); }
+  .slot-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
 </style>
 </head>
 <body data-theme="paper">
@@ -526,7 +549,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand" onclick="switchView('cover')">
-      灰燼助教 <span class="edition-pill">HKD 188 典藏版 · v8.5.0</span>
+      灰燼助教 <span class="edition-pill">HKD 188 典藏版 · v8.6.0</span>
     </div>
     <nav class="nav-tabs">
       <button class="nav-btn active" data-tab="cover" onclick="switchView('cover')">封面</button>
@@ -536,6 +559,7 @@
     </nav>
     <div class="top-actions">
       <button class="icon-btn" id="rainBtn" onclick="toggleRain()" title="柔和雨聲環境音">雨聲</button>
+      <button class="icon-btn" onclick="openSaveSlotsModal()">存檔</button>
       <button class="icon-btn" onclick="saveManualBookmark()">書籤</button>
       <button class="icon-btn" onclick="toggleSettings()">排版</button>
     </div>
@@ -567,6 +591,7 @@
     </div>
   </div>
   <div class="setting-row">
+    <button class="seg-btn" style="width:100%;margin-bottom:8px;padding:9px 12px;font-weight:700;" onclick="toggleSettings();openSaveSlotsModal()">管理 5 個手動存檔槽（存檔 / 讀檔）</button>
     <button class="danger-btn" onclick="resetProgress()">重設所有選項與書籤（重新體驗）</button>
   </div>
 </aside>
@@ -576,10 +601,10 @@
   <section class="cover-card">
     <div class="cover-img-wrap" data-lightbox-asset="cover">
       <img data-asset="cover" alt="灰燼助教 典藏版封面">
-      <div class="cover-spine-tag">V8.5.0 · 130K COLLECTOR'S EDITION</div>
+      <div class="cover-spine-tag">V8.6.0 · 130K COLLECTOR'S EDITION</div>
     </div>
     <div class="cover-meta">
-      <div class="eyebrow">Arc 1–2 · Ch01–07 + 4 Academy Interludes + Flashback · 99 CGs · v8.5.0</div>
+      <div class="eyebrow">Arc 1–2 · Ch01–07 + 4 Academy Interludes + Flashback · 109 CGs · v8.6.0</div>
       <h1 class="book-title">灰燼助教</h1>
       <div class="book-sub">退役王子的低調學園生活，與無處可逃的邊境暗流</div>
       <p class="book-desc">
@@ -934,6 +959,16 @@
       <div class="gal-item" data-lightbox-asset="cg_fb_chancellor_umbrella" data-lb-cat="回憶序章・蒼銀庇護契"><img data-asset="cg_fb_chancellor_umbrella" alt="cg_fb_chancellor_umbrella" loading="lazy"><div class="gal-cap"><span>CG 46 · 晨霧石亭與蒼銀庇護契——油紙傘下推過石桌的銀秤助教徽章</span><span class="gal-badge">序章</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_ch3_white_letter" data-lb-cat="Ch03・三點半檔案室"><img data-asset="cg_ch3_white_letter" alt="cg_ch3_white_letter" loading="lazy"><div class="gal-cap"><span>CG 47 · 東翼檔案室的靜默——拆開無署名銀線信時驟然凝結的空氣</span><span class="gal-badge">Ch03</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_ch3_tunnel_vow" data-lb-cat="Ch03・古道前哨"><img data-asset="cg_ch3_tunnel_vow" alt="cg_ch3_tunnel_vow" loading="lazy"><div class="gal-cap"><span>CG 48 · 白銀峽谷引水古道——執杖踏前一步、拒絕再被劃在安全線外的艾琳娜</span><span class="gal-badge">Ch03</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch4_demon_envoy" data-lb-cat="Ch04・王都地下工坊"><img data-asset="cg_ch4_demon_envoy" alt="cg_ch4_demon_envoy" loading="lazy"><div class="gal-cap"><span>CG 49 · 王都地下工坊——魔族密使伊芙琳的審視與暗棋圖紙</span><span class="gal-badge">Ch04</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch4_dragon_awakening" data-lb-cat="Ch04・古龍心核"><img data-asset="cg_ch4_dragon_awakening" alt="cg_ch4_dragon_awakening" loading="lazy"><div class="gal-cap"><span>CG 50 · 蒼銀霜龍覺醒——撕裂紫電大教堂的星河雙翼</span><span class="gal-badge">Ch04</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch5_lunaria_resonance" data-lb-cat="Ch05・翠霧聖樹"><img data-asset="cg_ch5_lunaria_resonance" alt="cg_ch5_lunaria_resonance" loading="lazy"><div class="gal-cap"><span>CG 51 · 聖樹光粉共鳴——令精靈巫女露娜莉亞失聲的溫順金綠光暈</span><span class="gal-badge">Ch05</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch5_root_ambush" data-lb-cat="Ch05・聖樹根脈"><img data-asset="cg_ch5_root_ambush" alt="cg_ch5_root_ambush" loading="lazy"><div class="gal-cap"><span>CG 52 · 聖樹地下根脈——灰燼議庭鐵面領隊與抽魔紫樁的正面對峙</span><span class="gal-badge">Ch05</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch6_mira_spiral" data-lb-cat="Ch06・卡爾德熔爐"><img data-asset="cg_ch6_mira_spiral" alt="cg_ch6_mira_spiral" loading="lazy"><div class="gal-cap"><span>CG 53 · 卡爾德螺旋維護梯——提燈下潛熔岩深淵的潛行小隊</span><span class="gal-badge">Ch06</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ch6_powder_burst" data-lb-cat="Ch06・熔岩吊橋"><img data-asset="cg_ch6_powder_burst" alt="cg_ch6_powder_burst" loading="lazy"><div class="gal-cap"><span>CG 54 · 熔岩吊橋逆轉——吞沒黑曜孤狼的銀白低溫抑振粉霧</span><span class="gal-badge">Ch06</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_int1_greenhouse" data-lb-cat="幕間 I・藥草溫室"><img data-asset="cg_int1_greenhouse" alt="cg_int1_greenhouse" loading="lazy"><div class="gal-cap"><span>CG 55 · 幕間 I 藥草溫室——薄荷茶香中不肯退讓的眼神與微光新芽</span><span class="gal-badge">幕間 I</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_int2_starry_balcony" data-lb-cat="幕間 II・星夜露台"><img data-asset="cg_int2_starry_balcony" alt="cg_int2_starry_balcony" loading="lazy"><div class="gal-cap"><span>CG 56 · 幕間 II 星夜露台——「這一次，不會再讓任何人孤單留在雨裡」</span><span class="gal-badge">幕間 II</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_int3_festival_stroll" data-lb-cat="幕間 III・冬末交流祭"><img data-asset="cg_int3_festival_stroll" alt="cg_int3_festival_stroll" loading="lazy"><div class="gal-cap"><span>CG 57 · 幕間 III 冬末交流祭——暖陽下的治癒科帳篷與遙遙相望的微笑</span><span class="gal-badge">幕間 III</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_int4_midnight_briefing" data-lb-cat="幕間 IV・暴風前夜"><img data-asset="cg_int4_midnight_briefing" alt="cg_int4_midnight_briefing" loading="lazy"><div class="gal-cap"><span>CG 58 · 幕間 IV 暴風前夜——東翼檔案室油燈下的卡爾德出征戰備會議</span><span class="gal-badge">幕間 IV</span></div></div>
     </div>
   </div>
 
@@ -997,7 +1032,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const ASSETS = {"cover": "assets/cover.webp", "bg_archive": "assets/bg_archive.webp", "cg_elena": "assets/cg_elena.webp", "cg_livia": "assets/cg_livia.webp", "cg_canal": "assets/cg_canal.webp", "cg_ice_blade": "assets/cg_ice_blade.webp", "cg_celestine": "assets/cg_celestine.webp", "cg_celestine_priv": "assets/cg_celestine_priv.webp", "cg_silvia": "assets/cg_silvia.webp", "cg_livia_reveal": "assets/cg_livia_reveal.webp", "cg_harbor_battle": "assets/cg_harbor_battle.webp", "cg_elena_end": "assets/cg_elena_end.webp", "cg_summer_bonus": "assets/cg_summer_bonus.webp", "cg_ch3_archive": "assets/cg_ch3_archive.webp", "cg_ch3_balcony": "assets/cg_ch3_balcony.webp", "cg_ch3_duel": "assets/cg_ch3_duel.webp", "cg_ch3_infirmary": "assets/cg_ch3_infirmary.webp", "cg_fb_discovery": "assets/cg_fb_discovery.webp", "cg_fb_signet": "assets/cg_fb_signet.webp", "cg_fb_farewell": "assets/cg_fb_farewell.webp", "s_athrun": "assets/s_athrun.webp", "s_elena": "assets/s_elena.webp", "s_livia": "assets/s_livia.webp", "s_celestine": "assets/s_celestine.webp", "s_chancellor": "assets/s_chancellor.webp", "s_silvia": "assets/s_silvia.webp", "s_leonhart": "assets/s_leonhart.webp", "s_pontiff": "assets/s_pontiff.webp", "s_support_duet": "assets/s_support_duet.webp", "cg_sr_coat": "assets/cg_sr_coat.webp", "s_pet_shiro": "assets/s_pet_shiro.webp", "loc_academy": "assets/loc_academy.webp", "loc_gorge_seal": "assets/loc_gorge_seal.webp", "wardrobe_athrun": "assets/wardrobe_athrun.webp", "wardrobe_elena": "assets/wardrobe_elena.webp", "wardrobe_livia": "assets/wardrobe_livia.webp", "wardrobe_celestine": "assets/wardrobe_celestine.webp", "cg_ch4_safehouse": "assets/cg_ch4_safehouse.webp", "cg_ch4_livia_4tails": "assets/cg_ch4_livia_4tails.webp", "cg_ch4_climax_dragon": "assets/cg_ch4_climax_dragon.webp", "cg_ch4_dawn_finale": "assets/cg_ch4_dawn_finale.webp", "s_livia_fox": "assets/s_livia_fox.webp", "s_olivia": "assets/s_olivia.webp", "s_mira": "assets/s_mira.webp", "s_evelyn": "assets/s_evelyn.webp", "s_karen_noah": "assets/s_karen_noah.webp", "s_academy_trio": "assets/s_academy_trio.webp", "cg_end_livia": "assets/cg_end_livia.webp", "cg_end_celestine": "assets/cg_end_celestine.webp", "cg_end_alliance": "assets/cg_end_alliance.webp", "s_lunaria": "assets/s_lunaria.webp", "s_sebastian": "assets/s_sebastian.webp", "s_cassius_balin": "assets/s_cassius_balin.webp", "cg_ch5_arrival": "assets/cg_ch5_arrival.webp", "cg_ch5_dawn": "assets/cg_ch5_dawn.webp", "cg_ch5_domain": "assets/cg_ch5_domain.webp", "cg_ch5_waterfall": "assets/cg_ch5_waterfall.webp", "cg_ep02_study": "assets/cg_ep02_study.webp", "cg_ep06_harbor": "assets/cg_ep06_harbor.webp", "cg_ep11_banquet": "assets/cg_ep11_banquet.webp", "cg_ep14_class": "assets/cg_ep14_class.webp", "cg_ep15_olivia": "assets/cg_ep15_olivia.webp", "cg_fb01_snowgate": "assets/cg_fb01_snowgate.webp", "bg_harbor_estelan": "assets/bg_harbor_estelan.webp", "bg_capital_snowgate": "assets/bg_capital_snowgate.webp", "bg_cathedral_dragon": "assets/bg_cathedral_dragon.webp", "bg_emerald_sanctuary": "assets/bg_emerald_sanctuary.webp", "bg_dwarven_forge": "assets/bg_dwarven_forge.webp", "wardrobe_silvia": "assets/wardrobe_silvia.webp", "s_edwin_bella": "assets/s_edwin_bella.webp", "s_kain_gareth": "assets/s_kain_gareth.webp", "s_damian": "assets/s_damian.webp", "s_claudio_isabella": "assets/s_claudio_isabella.webp", "s_ashen_gear_magic": "assets/s_ashen_gear_magic.webp", "cg_int1_tea_shiro": "assets/cg_int1_tea_shiro.webp", "cg_int2_tea_clash": "assets/cg_int2_tea_clash.webp", "cg_int3_kain_duel": "assets/cg_int3_kain_duel.webp", "cg_int4_elena_archive": "assets/cg_int4_elena_archive.webp", "s_luna": "assets/s_luna.webp", "cg_ch6_arrival": "assets/cg_ch6_arrival.webp", "cg_ch6_forge_secret": "assets/cg_ch6_forge_secret.webp", "cg_ch6_damian_duel": "assets/cg_ch6_damian_duel.webp", "cg_ch6_strategy_win": "assets/cg_ch6_strategy_win.webp", "cg_ch7_marshal_arrival": "assets/cg_ch7_marshal_arrival.webp", "cg_ch7_elena_wrist_warmth": "assets/cg_ch7_elena_wrist_warmth.webp", "cg_ch7_gareth_shieldwall": "assets/cg_ch7_gareth_shieldwall.webp", "cg_ch7_gareth_fallen_shield": "assets/cg_ch7_gareth_fallen_shield.webp", "cg_ch7_shin_luna_cliff": "assets/cg_ch7_shin_luna_cliff.webp", "cg_ch7_silver_lance_duel": "assets/cg_ch7_silver_lance_duel.webp", "cg_ch7_dawn_truce": "assets/cg_ch7_dawn_truce.webp", "cg_ch1_brooch_corridor": "assets/cg_ch1_brooch_corridor.webp", "cg_ch1_livia_ambush": "assets/cg_ch1_livia_ambush.webp", "cg_ch2_estelan_stroll": "assets/cg_ch2_estelan_stroll.webp", "cg_ch2_rain_wrath": "assets/cg_ch2_rain_wrath.webp", "cg_ch2_shiro_pocket": "assets/cg_ch2_shiro_pocket.webp", "cg_fb_fire_bridge": "assets/cg_fb_fire_bridge.webp", "cg_fb_chancellor_umbrella": "assets/cg_fb_chancellor_umbrella.webp", "cg_ch3_white_letter": "assets/cg_ch3_white_letter.webp", "cg_ch3_tunnel_vow": "assets/cg_ch3_tunnel_vow.webp"};
+const ASSETS = {"cover": "assets/cover.webp", "bg_archive": "assets/bg_archive.webp", "cg_elena": "assets/cg_elena.webp", "cg_livia": "assets/cg_livia.webp", "cg_canal": "assets/cg_canal.webp", "cg_ice_blade": "assets/cg_ice_blade.webp", "cg_celestine": "assets/cg_celestine.webp", "cg_celestine_priv": "assets/cg_celestine_priv.webp", "cg_silvia": "assets/cg_silvia.webp", "cg_livia_reveal": "assets/cg_livia_reveal.webp", "cg_harbor_battle": "assets/cg_harbor_battle.webp", "cg_elena_end": "assets/cg_elena_end.webp", "cg_summer_bonus": "assets/cg_summer_bonus.webp", "cg_ch3_archive": "assets/cg_ch3_archive.webp", "cg_ch3_balcony": "assets/cg_ch3_balcony.webp", "cg_ch3_duel": "assets/cg_ch3_duel.webp", "cg_ch3_infirmary": "assets/cg_ch3_infirmary.webp", "cg_fb_discovery": "assets/cg_fb_discovery.webp", "cg_fb_signet": "assets/cg_fb_signet.webp", "cg_fb_farewell": "assets/cg_fb_farewell.webp", "s_athrun": "assets/s_athrun.webp", "s_elena": "assets/s_elena.webp", "s_livia": "assets/s_livia.webp", "s_celestine": "assets/s_celestine.webp", "s_chancellor": "assets/s_chancellor.webp", "s_silvia": "assets/s_silvia.webp", "s_leonhart": "assets/s_leonhart.webp", "s_pontiff": "assets/s_pontiff.webp", "s_support_duet": "assets/s_support_duet.webp", "cg_sr_coat": "assets/cg_sr_coat.webp", "s_pet_shiro": "assets/s_pet_shiro.webp", "loc_academy": "assets/loc_academy.webp", "loc_gorge_seal": "assets/loc_gorge_seal.webp", "wardrobe_athrun": "assets/wardrobe_athrun.webp", "wardrobe_elena": "assets/wardrobe_elena.webp", "wardrobe_livia": "assets/wardrobe_livia.webp", "wardrobe_celestine": "assets/wardrobe_celestine.webp", "cg_ch4_safehouse": "assets/cg_ch4_safehouse.webp", "cg_ch4_livia_4tails": "assets/cg_ch4_livia_4tails.webp", "cg_ch4_climax_dragon": "assets/cg_ch4_climax_dragon.webp", "cg_ch4_dawn_finale": "assets/cg_ch4_dawn_finale.webp", "s_livia_fox": "assets/s_livia_fox.webp", "s_olivia": "assets/s_olivia.webp", "s_mira": "assets/s_mira.webp", "s_evelyn": "assets/s_evelyn.webp", "s_karen_noah": "assets/s_karen_noah.webp", "s_academy_trio": "assets/s_academy_trio.webp", "cg_end_livia": "assets/cg_end_livia.webp", "cg_end_celestine": "assets/cg_end_celestine.webp", "cg_end_alliance": "assets/cg_end_alliance.webp", "s_lunaria": "assets/s_lunaria.webp", "s_sebastian": "assets/s_sebastian.webp", "s_cassius_balin": "assets/s_cassius_balin.webp", "cg_ch5_arrival": "assets/cg_ch5_arrival.webp", "cg_ch5_dawn": "assets/cg_ch5_dawn.webp", "cg_ch5_domain": "assets/cg_ch5_domain.webp", "cg_ch5_waterfall": "assets/cg_ch5_waterfall.webp", "cg_ep02_study": "assets/cg_ep02_study.webp", "cg_ep06_harbor": "assets/cg_ep06_harbor.webp", "cg_ep11_banquet": "assets/cg_ep11_banquet.webp", "cg_ep14_class": "assets/cg_ep14_class.webp", "cg_ep15_olivia": "assets/cg_ep15_olivia.webp", "cg_fb01_snowgate": "assets/cg_fb01_snowgate.webp", "bg_harbor_estelan": "assets/bg_harbor_estelan.webp", "bg_capital_snowgate": "assets/bg_capital_snowgate.webp", "bg_cathedral_dragon": "assets/bg_cathedral_dragon.webp", "bg_emerald_sanctuary": "assets/bg_emerald_sanctuary.webp", "bg_dwarven_forge": "assets/bg_dwarven_forge.webp", "wardrobe_silvia": "assets/wardrobe_silvia.webp", "s_edwin_bella": "assets/s_edwin_bella.webp", "s_kain_gareth": "assets/s_kain_gareth.webp", "s_damian": "assets/s_damian.webp", "s_claudio_isabella": "assets/s_claudio_isabella.webp", "s_ashen_gear_magic": "assets/s_ashen_gear_magic.webp", "cg_int1_tea_shiro": "assets/cg_int1_tea_shiro.webp", "cg_int2_tea_clash": "assets/cg_int2_tea_clash.webp", "cg_int3_kain_duel": "assets/cg_int3_kain_duel.webp", "cg_int4_elena_archive": "assets/cg_int4_elena_archive.webp", "s_luna": "assets/s_luna.webp", "cg_ch6_arrival": "assets/cg_ch6_arrival.webp", "cg_ch6_forge_secret": "assets/cg_ch6_forge_secret.webp", "cg_ch6_damian_duel": "assets/cg_ch6_damian_duel.webp", "cg_ch6_strategy_win": "assets/cg_ch6_strategy_win.webp", "cg_ch7_marshal_arrival": "assets/cg_ch7_marshal_arrival.webp", "cg_ch7_elena_wrist_warmth": "assets/cg_ch7_elena_wrist_warmth.webp", "cg_ch7_gareth_shieldwall": "assets/cg_ch7_gareth_shieldwall.webp", "cg_ch7_gareth_fallen_shield": "assets/cg_ch7_gareth_fallen_shield.webp", "cg_ch7_shin_luna_cliff": "assets/cg_ch7_shin_luna_cliff.webp", "cg_ch7_silver_lance_duel": "assets/cg_ch7_silver_lance_duel.webp", "cg_ch7_dawn_truce": "assets/cg_ch7_dawn_truce.webp", "cg_ch1_brooch_corridor": "assets/cg_ch1_brooch_corridor.webp", "cg_ch1_livia_ambush": "assets/cg_ch1_livia_ambush.webp", "cg_ch2_estelan_stroll": "assets/cg_ch2_estelan_stroll.webp", "cg_ch2_rain_wrath": "assets/cg_ch2_rain_wrath.webp", "cg_ch2_shiro_pocket": "assets/cg_ch2_shiro_pocket.webp", "cg_fb_fire_bridge": "assets/cg_fb_fire_bridge.webp", "cg_fb_chancellor_umbrella": "assets/cg_fb_chancellor_umbrella.webp", "cg_ch3_white_letter": "assets/cg_ch3_white_letter.webp", "cg_ch3_tunnel_vow": "assets/cg_ch3_tunnel_vow.webp", "cg_ch4_demon_envoy": "assets/cg_ch4_demon_envoy.webp", "cg_ch4_dragon_awakening": "assets/cg_ch4_dragon_awakening.webp", "cg_ch5_lunaria_resonance": "assets/cg_ch5_lunaria_resonance.webp", "cg_ch5_root_ambush": "assets/cg_ch5_root_ambush.webp", "cg_ch6_mira_spiral": "assets/cg_ch6_mira_spiral.webp", "cg_ch6_powder_burst": "assets/cg_ch6_powder_burst.webp", "cg_int1_greenhouse": "assets/cg_int1_greenhouse.webp", "cg_int2_starry_balcony": "assets/cg_int2_starry_balcony.webp", "cg_int3_festival_stroll": "assets/cg_int3_festival_stroll.webp", "cg_int4_midnight_briefing": "assets/cg_int4_midnight_briefing.webp"};
 let CHOICES = {};
 let CODEX_META = {};
 const CHAPTER_CACHE = {};
@@ -1654,6 +1689,162 @@ window.addEventListener('DOMContentLoaded', renderPet);
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 })();
+
+// ====== 5-SLOT SAVE/LOAD MANAGER (v8.6.0) ======
+const SLOTS_KEY = 'ashen_instructor_save_slots_v1';
+const MAX_SAVE_SLOTS = 5;
+
+function readSaveSlots() {
+  try {
+    const raw = localStorage.getItem(SLOTS_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    const out = [];
+    for (let i = 0; i < MAX_SAVE_SLOTS; i++) out.push(arr[i] || null);
+    return out;
+  } catch {
+    return Array(MAX_SAVE_SLOTS).fill(null);
+  }
+}
+
+function writeSaveSlots(slots) {
+  try { localStorage.setItem(SLOTS_KEY, JSON.stringify(slots)); } catch {}
+}
+
+function formatSlotTime(ts) {
+  try {
+    const d = new Date(ts);
+    const pad = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  } catch { return ''; }
+}
+
+function openSaveSlotsModal() {
+  renderSaveSlots();
+  const el = document.getElementById('saveSlotsModal');
+  if (el) el.classList.add('open');
+}
+
+function closeSaveSlotsModal() {
+  const el = document.getElementById('saveSlotsModal');
+  if (el) el.classList.remove('open');
+}
+
+function renderSaveSlots() {
+  const host = document.getElementById('saveSlotsList');
+  if (!host) return;
+  const slots = readSaveSlots();
+  host.innerHTML = slots.map((slot, idx) => {
+    const num = idx + 1;
+    if (!slot) {
+      return `
+        <div class="slot-card">
+          <div class="slot-top">
+            <span class="slot-title">存檔槽 ${num}</span>
+            <span class="slot-time">空欄位</span>
+          </div>
+          <div class="slot-meta empty">尚未存入進度</div>
+          <div class="slot-actions">
+            <button class="slot-btn primary" onclick="saveToSlot(${idx})">存入目前進度</button>
+            <button class="slot-btn" disabled>讀取</button>
+            <button class="slot-btn danger" disabled>刪除</button>
+          </div>
+        </div>`;
+    }
+    const chLabel = slot.chapterTitle || CH_TITLES[slot.currentChapter] || slot.currentChapter || '第一章';
+    const cCount = slot.choiceCount != null ? slot.choiceCount : Object.keys((slot.state && slot.state.choices) || {}).length;
+    const eCount = slot.endingCount != null ? slot.endingCount : ((slot.state && Array.isArray(slot.state.unlockedEndings)) ? slot.state.unlockedEndings.length : 0);
+    return `
+      <div class="slot-card">
+        <div class="slot-top">
+          <span class="slot-title">存檔槽 ${num}</span>
+          <span class="slot-time">${formatSlotTime(slot.savedAt)}</span>
+        </div>
+        <div class="slot-meta"><strong>${chLabel}</strong><br>已做 ${cCount} 項分歧抉擇 · 已解鎖 ${eCount} 個結局</div>
+        <div class="slot-actions">
+          <button class="slot-btn primary" onclick="saveToSlot(${idx})">覆寫存檔</button>
+          <button class="slot-btn" onclick="loadFromSlot(${idx})">讀取此進度</button>
+          <button class="slot-btn danger" onclick="deleteSaveSlot(${idx})">刪除</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function saveToSlot(idx) {
+  const slots = readSaveSlots();
+  if (slots[idx] && !confirm(`確定要覆寫「存檔槽 ${idx + 1}」嗎？`)) return;
+  if (typeof syncWorldFlags === 'function') syncWorldFlags();
+  const chId = state.currentChapter || 'ch01';
+  const snap = structuredClone(state);
+  snap.scrollY = window.scrollY || 0;
+  let petSnap = null;
+  try { const rawPet = localStorage.getItem(PET_KEY); if (rawPet) petSnap = JSON.parse(rawPet); } catch {}
+  slots[idx] = {
+    savedAt: Date.now(),
+    currentChapter: chId,
+    chapterTitle: CH_TITLES[chId] || chId,
+    choiceCount: Object.keys(snap.choices || {}).filter(k => snap.choices[k]).length,
+    endingCount: Array.isArray(snap.unlockedEndings) ? snap.unlockedEndings.length : 0,
+    state: snap,
+    pet: petSnap
+  };
+  writeSaveSlots(slots);
+  renderSaveSlots();
+  if (typeof showToast === 'function') showToast(`已儲存至「存檔槽 ${idx + 1}」`);
+}
+
+async function loadFromSlot(idx) {
+  const slots = readSaveSlots();
+  const slot = slots[idx];
+  if (!slot || !slot.state) return;
+  if (!confirm(`確定要讀取「存檔槽 ${idx + 1}」（${slot.chapterTitle || '已存進度'}）？目前未另存的自動進度將被取代。`)) return;
+  state = {
+    ...structuredClone(DEFAULT_STATE),
+    ...structuredClone(slot.state),
+    choices: { ...DEFAULT_STATE.choices, ...((slot.state && slot.state.choices) || {}) },
+    worldFlags: { ...((slot.state && slot.state.worldFlags) || {}) },
+    unlockedEndings: Array.isArray(slot.state.unlockedEndings) ? [...slot.state.unlockedEndings] : []
+  };
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch {}
+  if (slot.pet) {
+    try { localStorage.setItem(PET_KEY, JSON.stringify(slot.pet)); } catch {}
+  }
+  closeSaveSlotsModal();
+  if (typeof switchView === 'function') switchView('reader');
+  const targetCh = state.currentChapter || 'ch01';
+  if (typeof loadChapter === 'function') await loadChapter(targetCh);
+  if (typeof applyThemeAndFont === 'function') applyThemeAndFont();
+  if (typeof syncWorldFlags === 'function') syncWorldFlags();
+  if (typeof applyAllChoicesAndStats === 'function') applyAllChoicesAndStats();
+  if (typeof applyWorldFlagConditions === 'function') applyWorldFlagConditions();
+  if (typeof updatePetUI === 'function') updatePetUI();
+  const y = Number(slot.state.scrollY || 0);
+  if (y > 0) setTimeout(() => window.scrollTo({ top: y, behavior: 'smooth' }), 180);
+  if (typeof showToast === 'function') showToast(`已讀取「存檔槽 ${idx + 1}」：${slot.chapterTitle || targetCh}`);
+}
+
+function deleteSaveSlot(idx) {
+  const slots = readSaveSlots();
+  if (!slots[idx]) return;
+  if (!confirm(`確定要刪除「存檔槽 ${idx + 1}」的紀錄嗎？`)) return;
+  slots[idx] = null;
+  writeSaveSlots(slots);
+  renderSaveSlots();
+  if (typeof showToast === 'function') showToast(`已清空「存檔槽 ${idx + 1}」`);
+}
+
 </script>
+
+<!-- 5-SLOT SAVE/LOAD MODAL (v8.6.0) -->
+<div class="slots-modal-backdrop" id="saveSlotsModal" onclick="if(event.target===this)closeSaveSlotsModal()">
+  <div class="slots-modal" role="dialog" aria-modal="true" aria-label="存檔槽管理">
+    <div class="slots-modal-head">
+      <h3>存檔槽管理（5 個手動欄位）</h3>
+      <button class="slots-close-btn" onclick="closeSaveSlotsModal()">關閉</button>
+    </div>
+    <p class="slots-hint">自動存檔會持續記錄最新進度；你也可以在此將關鍵分歧點（例如第二章、第六章、第七章抉擇前）手動備份到 5 個獨立欄位，隨時一鍵回溯。</p>
+    <div class="slot-list" id="saveSlotsList"></div>
+  </div>
+</div>
+
 </body>
 </html>
