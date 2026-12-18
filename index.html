@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>灰燼助教 — 十三萬字完全典藏版 (HKD 188 Collector's Edition v9.1.1)</title>
+<title>灰燼助教 — 十三萬字完全典藏版 (HKD 188 Collector's Edition v9.2.0)</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#22354D">
 <style>
@@ -523,7 +523,7 @@
   .ch-pager button.next-btn { background: var(--accent); color: #fff; }
   [data-theme="night"] .ch-pager button.next-btn { color: #11141A; }
 
-  /* 5-Slot Save/Load Manager (v9.1.1) */
+  /* 5-Slot Save/Load Manager (v9.2.0) */
   .slots-modal-backdrop { position: fixed; inset: 0; background: rgba(15,18,24,0.62); backdrop-filter: blur(4px); z-index: 2600; display: none; align-items: center; justify-content: center; padding: 16px; }
   .slots-modal-backdrop.open { display: flex; }
   .slots-modal { width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto; background: var(--card); color: var(--ink); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.38); padding: 20px; }
@@ -545,6 +545,124 @@
   .slot-btn.danger { color: #c0392b; border-color: rgba(192,57,43,0.35); }
   .slot-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
+
+/* === v9.2.0 Mobile-Friendly 2-Tier Volume -> Chapter Index === */
+.vol-nav-shell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin: 0 auto 14px;
+  max-width: 780px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+.vol-tabs-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.vol-tabs-row::-webkit-scrollbar { display: none; }
+.vol-tab-btn {
+  flex: 0 0 auto;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .18s ease;
+}
+.vol-tab-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+[data-theme="night"] .vol-tab-btn.active { color: #11141A; }
+.vol-ch-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 9px;
+}
+.vol-ch-pill {
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: all .18s ease;
+}
+.vol-ch-pill:hover { border-color: var(--accent); }
+.vol-ch-pill.active {
+  background: var(--accent-soft, rgba(140,98,57,0.14));
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+.vol-ch-pill .badge-exp {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--gold, #b8860b);
+  color: #fff;
+  margin-left: 5px;
+  vertical-align: 1px;
+}
+.ep-drawer {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+}
+.ep-drawer summary {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+.ep-drawer summary::-webkit-details-marker { display: none; }
+.ep-drawer[open] .ep-drawer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.codex-details {
+  background: var(--surface-alt, rgba(140,98,57,0.06));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+}
+.codex-details summary {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.codex-details summary::-webkit-details-marker { display: none; }
+.codex-details[open] .codex-chips { margin-top: 8px; }
+
 </style>
 </head>
 <body data-theme="paper">
@@ -552,7 +670,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand" onclick="switchView('cover')">
-      灰燼助教 <span class="edition-pill">HKD 188 典藏版 · v9.1.1</span>
+      灰燼助教 <span class="edition-pill">HKD 188 典藏版 · v9.2.0</span>
     </div>
     <nav class="nav-tabs">
       <button class="nav-btn active" data-tab="cover" onclick="switchView('cover')">封面</button>
@@ -608,7 +726,7 @@
       <div class="cover-spine-tag">V9.1.0 · 130K COLLECTOR'S EDITION</div>
     </div>
     <div class="cover-meta">
-      <div class="eyebrow">Arc 1–2 · Ch01–07 + 4 Academy Interludes + Flashback · 109 CGs · v9.1.1</div>
+      <div class="eyebrow">Arc 1–2 · Ch01–07 + 4 Academy Interludes + Flashback · 109 CGs · v9.2.0</div>
       <h1 class="book-title">灰燼助教</h1>
       <div class="book-sub">退役王子的低調學園生活，與無處可逃的邊境暗流</div>
       <p class="book-desc">
@@ -664,51 +782,62 @@
 
 <!-- READER -->
 <main class="view" id="view-reader">
-  <div class="ep-bar">
-    <button class="ep-jump" onclick="jumpEpisode('ep1')">Ep01</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep2')">Ep02</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep3')">Ep03</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep4')">Ep04</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep5')">Ep05</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep6')">Ep06</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep7')">Ep07</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep8')">Ep08</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep9')">Ep09</button>
-    <button class="ep-jump" onclick="jumpEpisode('int1_1')" style="color:var(--accent);border-color:var(--accent);">幕間I</button>
-    <button class="ep-jump" onclick="jumpEpisode('fb1')" style="color:var(--gold);border-color:var(--gold);">回憶I</button>
-    <button class="ep-jump" onclick="jumpEpisode('fb2')" style="color:var(--gold);border-color:var(--gold);">回憶II</button>
-    <button class="ep-jump" onclick="jumpEpisode('fb3')" style="color:var(--gold);border-color:var(--gold);">回憶III</button>
-    <button class="ep-jump" onclick="jumpEpisode('fb4')" style="color:var(--gold);border-color:var(--gold);">回憶IV</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep10')">Ep10</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep11')">Ep11</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep12')">Ep12</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep13')">Ep13</button>
-    <button class="ep-jump" onclick="jumpEpisode('int2_1')" style="color:var(--accent);border-color:var(--accent);">幕間II</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep14')" style="color:var(--gold);border-color:var(--gold);">Ep14</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep15')" style="color:var(--gold);border-color:var(--gold);">Ep15</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep16')" style="color:var(--gold);border-color:var(--gold);">Ep16</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep17')" style="color:var(--gold);border-color:var(--gold);">Ep17</button>
-    <button class="ep-jump" onclick="jumpEpisode('int3_1')" style="color:var(--accent);border-color:var(--accent);">幕間III</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep18')" style="color:var(--gold);border-color:var(--gold);">Ep18</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep19')" style="color:var(--gold);border-color:var(--gold);">Ep19</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep20')" style="color:var(--gold);border-color:var(--gold);">Ep20</button>
-    <button class="ep-jump" onclick="jumpEpisode('ep21')" style="color:var(--gold);border-color:var(--gold);">Ep21</button>
-    <button class="ep-jump" onclick="jumpEpisode('int4_1')" style="color:var(--accent);border-color:var(--accent);">幕間IV</button>
-    <button class="ep-jump" onclick="jumpEpisode('endingPanel')">結局</button>
-  </div>
+  <nav class="vol-nav-shell" id="volNavShell" aria-label="六卷商業文庫目錄">
+    <div class="vol-tabs-row" id="volTabsRow">
+      <button class="vol-tab-btn active" data-vol="1" onclick="selectVolTab(1, true)">Vol.1 灰色商港</button>
+      <button class="vol-tab-btn" data-vol="2" onclick="selectVolTab(2, true)">Vol.2 白銀峽谷</button>
+      <button class="vol-tab-btn" data-vol="3" onclick="selectVolTab(3, true)">Vol.3 王都覺醒</button>
+      <button class="vol-tab-btn" data-vol="4" onclick="selectVolTab(4, true)">Vol.4 翠霧聖樹</button>
+      <button class="vol-tab-btn" data-vol="5" onclick="selectVolTab(5, true)">Vol.5 卡爾德熔爐</button>
+      <button class="vol-tab-btn" data-vol="6" onclick="selectVolTab(6, true)">Vol.6 霜壁雪關</button>
+    </div>
+    <div class="vol-ch-list" id="volChList"></div>
+    <details class="ep-drawer" id="epDrawer">
+      <summary><span>▾ 進階節點直達（EP 01–21 ／ 幕間 ／ 回憶 ／ 結局）</span><span style="font-size:11px;opacity:.8">點擊展開</span></summary>
+      <div class="ep-drawer-grid">
+        <button class="ep-jump" onclick="jumpEpisode('ep1')">Ep01</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep2')">Ep02</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep3')">Ep03</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep4')">Ep04</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep5')">Ep05</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep6')">Ep06</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep7')">Ep07</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep8')">Ep08</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep9')">Ep09</button>
+        <button class="ep-jump" onclick="jumpEpisode('int1_1')" style="color:var(--accent);border-color:var(--accent);">幕間I</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep10')">Ep10</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep11')">Ep11</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep12')">Ep12</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep13')">Ep13</button>
+        <button class="ep-jump" onclick="jumpEpisode('int2_1')" style="color:var(--accent);border-color:var(--accent);">幕間II</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep14')" style="color:var(--gold);border-color:var(--gold);">Ep14</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep15')" style="color:var(--gold);border-color:var(--gold);">Ep15</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep16')" style="color:var(--gold);border-color:var(--gold);">Ep16</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep17')" style="color:var(--gold);border-color:var(--gold);">Ep17</button>
+        <button class="ep-jump" onclick="jumpEpisode('fb1')" style="color:var(--gold);border-color:var(--gold);">回憶特別篇</button>
+        <button class="ep-jump" onclick="jumpEpisode('int3_1')" style="color:var(--accent);border-color:var(--accent);">幕間III</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep18')" style="color:var(--gold);border-color:var(--gold);">Ep18</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep19')" style="color:var(--gold);border-color:var(--gold);">Ep19</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep20')" style="color:var(--gold);border-color:var(--gold);">Ep20</button>
+        <button class="ep-jump" onclick="jumpEpisode('ep21')" style="color:var(--gold);border-color:var(--gold);">Ep21</button>
+        <button class="ep-jump" onclick="jumpEpisode('int4_1')" style="color:var(--accent);border-color:var(--accent);">幕間IV</button>
+        <button class="ep-jump" onclick="jumpEpisode('endingPanel')">結局</button>
+      </div>
+    </details>
+  </nav>
 
   <article class="reader-sheet">
-    <header class="chapter-head">
-      <div class="ch-label">VOLUME 01 · COMPLETE COLLECTOR'S EDITION</div>
-      <h2 class="ch-title">灰燼助教　第一卷</h2>
-      <div class="ch-info">完整單行本十萬字版 · 全 10 篇（正篇 6 章＋蒼銀學院日常幕間 4 篇）· 7 個路線結局 · 閱讀進度自動保存</div>
+    <header class="chapter-head" id="dynamicBookHead">
+      <div class="ch-label" id="dynVolLabel">VOLUME 01 · 六卷商業文庫版</div>
+      <h2 class="ch-title" id="dynVolTitle">蒼銀助教與灰色商港</h2>
+      <div class="ch-info" id="dynChInfo">目前閱讀：Vol.1 第一章　四點下班的戰術助教與雨後檔案室 · 閱讀進度自動保存</div>
     </header>
 
     <div class="novel-body" id="novelBody">
-      <div class="codex-strip" id="readerCodex">
-      <div class="codex-title"><span>行囊與見聞錄（道具・情報・戰技・主線分歧）</span><span style="font-weight:500;color:var(--ink-muted)">好感數值已完全隱藏</span></div>
-      <div class="codex-chips" id="codexChips"><span class="codex-empty">隨著劇情抉擇收集關鍵道具、情報與戰技，將於後續章節自動解鎖隱藏選項。</span></div>
-    </div>
+      <details class="codex-details" id="readerCodex">
+        <summary><span>▸ 行囊與見聞錄（道具・情報・戰技）</span><span style="font-weight:500;font-size:11.5px;color:var(--ink-muted)">點擊展開 · 好感隱藏</span></summary>
+        <div class="codex-chips" id="codexChips"><span class="codex-empty">隨著劇情抉擇收集關鍵道具、情報與戰技，將於後續章節自動解鎖隱藏選項。</span></div>
+      </details>
     <div class="pet-strip" id="petStrip" style="display:none">
       <div class="pet-head">
         <span>常駐夥伴 · Shiro（蒼銀霜幼龍）<span class="coat-tag">蒼穹外袍口袋常駐</span></span>
@@ -722,14 +851,6 @@
       <div class="pet-log" id="petLog">Shiro正窩在《蒼穹灰燼外袍》的口袋裡瞇眼打盹，偶爾伸出小爪子撥一下你的藍寶石袖扣。透過日常照料與訓練，牠會逐步蛻變成具備獨立戰力的蒼銀霜龍——且成長後依然能隨時縮回掌心大小，繼續當貼身寵物與吉祥物。</div>
     </div>
 
-    <nav class="vol-ch-bar" id="volChBar" aria-label="六卷制章節按需切換">
-      <div class="vol-group"><span class="vol-tag">Vol.1 灰色商港</span><button class="vol-ch-btn" data-chid="ch01" onclick="loadChapter('ch01')">第一章（擴寫版）</button><button class="vol-ch-btn" data-chid="v1_ch02" onclick="loadChapter('v1_ch02')">第二章</button><button class="vol-ch-btn" data-chid="ch02" onclick="loadChapter('ch02')">第三章・商港</button></div>
-      <div class="vol-group"><span class="vol-tag">Vol.2 白銀峽谷</span><button class="vol-ch-btn" data-chid="interlude_01" onclick="loadChapter('interlude_01')">幕間 I</button><button class="vol-ch-btn" data-chid="ch03" onclick="loadChapter('ch03')">第三章</button></div>
-      <div class="vol-group"><span class="vol-tag">Vol.3 王都覺醒</span><button class="vol-ch-btn" data-chid="interlude_02" onclick="loadChapter('interlude_02')">幕間 II</button><button class="vol-ch-btn" data-chid="ch04" onclick="loadChapter('ch04')">第四章</button><button class="vol-ch-btn" data-chid="prologue_fb" onclick="loadChapter('prologue_fb')">回憶特別篇</button></div>
-      <div class="vol-group"><span class="vol-tag">Vol.4 翠霧聖樹</span><button class="vol-ch-btn" data-chid="interlude_03" onclick="loadChapter('interlude_03')">幕間 III</button><button class="vol-ch-btn" data-chid="ch05" onclick="loadChapter('ch05')">第五章</button></div>
-      <div class="vol-group"><span class="vol-tag">Vol.5 卡爾德熔爐</span><button class="vol-ch-btn" data-chid="interlude_04" onclick="loadChapter('interlude_04')">幕間 IV</button><button class="vol-ch-btn" data-chid="ch06" onclick="loadChapter('ch06')">第六章</button></div>
-      <div class="vol-group"><span class="vol-tag">Vol.6 霜壁雪關</span><button class="vol-ch-btn" data-chid="ch07" onclick="loadChapter('ch07')">第七章</button></div>
-    </nav>
     <div id="chapterMount" class="chapter-mount">
       <div class="ch-loading">正在載入章節內容…</div>
     </div>
@@ -1036,7 +1157,7 @@ let CODEX_META = {};
 const CHAPTER_CACHE = {};
 const EP_TO_CH = {ep1:"ch01",ep2:"v1_ch02",ep3:"v1_ch02",ep4:"v1_ch02",ep5:"ch02",ep6:"ch02",ep7:"ch02",ep8:"ch02",ep9:"ch02",int1_1:"interlude_01",int1_2:"interlude_01",int1_3:"interlude_01",fb1:"prologue_fb",fb2:"prologue_fb",fb3:"prologue_fb",fb4:"prologue_fb",ep10:"ch03",ep11:"ch03",ep12:"ch03",ep13:"ch03",int2_1:"interlude_02",int2_2:"interlude_02",int2_3:"interlude_02",ep14:"ch04",ep15:"ch04",ep16:"ch04",ep17:"ch04",int3_1:"interlude_03",int3_2:"interlude_03",int3_3:"interlude_03",ep18:"ch05",ep19:"ch05",ep20:"ch05",ep21:"ch05",ep22:"ch06",ep23:"ch06",ep24:"ch06",ep25:"ch06",int4_1:"interlude_04",int4_2:"interlude_04",int4_3:"interlude_04",ep26:"ch07",ep27:"ch07",ep28:"ch07",ep29:"ch07"};
 const CH_ORDER = ["ch01","v1_ch02","ch02","interlude_01","ch03","interlude_02","ch04","prologue_fb","interlude_03","ch05","interlude_04","ch06","ch07"];
-const CH_TITLES = {ch01:"Vol.1 第一章　四點下班的戰術助教與雨後檔案室",v1_ch02:"Vol.1 第二章　檔案室交易、議長密室與運河夜雨",ch02:"第二章　邊境商港的灰色交易",interlude_01:"幕間 I　雨過商港的午後紅茶與新房客",prologue_fb:"Vol.3 壓軸特別篇　兩年前倒弋之夜",ch03:"第三章　三國會盟與沒有署名的舊信",interlude_02:"幕間 II　白銀峽谷歸來的雙重補課與修羅場",ch04:"第四章　王都地下三層與甦醒的古龍心核",interlude_03:"幕間 III　冬末交流祭與演武場的三招教鞭",ch05:"第五章　翠霧聖樹與試婚的代價",interlude_04:"幕間 IV　聖樹歸來的微寒左腕與暴風前夜",ch06:"第六章　卡爾德熔爐與黑曜孤狼的獵場",ch07:"第七章　銀槍壓境與雪關孤陣"};
+const CH_TITLES = {ch01:"Vol.1 第一章　四點下班的戰術助教與雨後檔案室",v1_ch02:"Vol.1 第二章　情報販子的等價交換與運河夜雨",ch02:"第二章　邊境商港的灰色交易",interlude_01:"幕間 I　雨過商港的午後紅茶與新房客",prologue_fb:"Vol.3 壓軸特別篇　兩年前倒弋之夜",ch03:"第三章　三國會盟與沒有署名的舊信",interlude_02:"幕間 II　白銀峽谷歸來的雙重補課與修羅場",ch04:"第四章　王都地下三層與甦醒的古龍心核",interlude_03:"幕間 III　冬末交流祭與演武場的三招教鞭",ch05:"第五章　翠霧聖樹與試婚的代價",interlude_04:"幕間 IV　聖樹歸來的微寒左腕與暴風前夜",ch06:"第六章　卡爾德熔爐與黑曜孤狼的獵場",ch07:"第七章　銀槍壓境與雪關孤陣"};
 let ENDINGS = {};
 const APP_VERSION = '9.1.0';
 const SAVE_KEY = 'ash_instructor_vol1_hkd188_v2';
@@ -1189,6 +1310,69 @@ async function fetchChapterData(chId) {
   return data;
 }
 
+
+const VOL_META = {
+  1: { label: 'VOLUME 01 · 商業文庫六卷版', title: '蒼銀助教與灰色商港', chapters: [
+    { id: 'ch01', label: 'Ch.1 四點下班的戰術助教', badge: '擴寫' },
+    { id: 'v1_ch02', label: 'Ch.2 情報販子與運河夜雨', badge: '擴寫' },
+    { id: 'ch02', label: 'Ch.3 邊境商港的灰色交易' }
+  ]},
+  2: { label: 'VOLUME 02 · 商業文庫六卷版', title: '白銀峽谷與無署名舊信', chapters: [
+    { id: 'interlude_01', label: '幕間 I · 午後紅茶與新房客' },
+    { id: 'ch03', label: 'Ch.1 三國會盟與無署名舊信' }
+  ]},
+  3: { label: 'VOLUME 03 · 商業文庫六卷版', title: '王都地下三層與蒼銀覺醒', chapters: [
+    { id: 'interlude_02', label: '幕間 II · 檔案室修羅場' },
+    { id: 'ch04', label: 'Ch.1 王都地下三層與蒼銀覺醒' },
+    { id: 'prologue_fb', label: '卷末特別篇 · 兩年前倒弋之夜' }
+  ]},
+  4: { label: 'VOLUME 04 · 商業文庫六卷版', title: '翠霧聖樹與卸甲的護衛長', chapters: [
+    { id: 'interlude_03', label: '幕間 III · 冬末交流祭' },
+    { id: 'ch05', label: 'Ch.1 翠霧聖樹與卸甲的護衛長' }
+  ]},
+  5: { label: 'VOLUME 05 · 商業文庫六卷版', title: '卡爾德熔爐與黑曜孤狼', chapters: [
+    { id: 'interlude_04', label: '幕間 IV · 微寒左腕與暴風前夜' },
+    { id: 'ch06', label: 'Ch.1 卡爾德熔爐與黑曜孤狼' }
+  ]},
+  6: { label: 'VOLUME 06 · 商業文庫六卷版', title: '霜壁雪關與銀槍壓境', chapters: [
+    { id: 'ch07', label: 'Ch.1 霜壁雪關與銀槍壓境' }
+  ]}
+};
+const CH_TO_VOL = { ch01:1, v1_ch02:1, ch02:1, interlude_01:2, ch03:2, interlude_02:3, ch04:3, prologue_fb:3, interlude_03:4, ch05:4, interlude_04:5, ch06:5, ch07:6 };
+let activeVolTab = 1;
+
+function selectVolTab(volNum, autoLoadFirst) {
+  activeVolTab = volNum;
+  document.querySelectorAll('.vol-tab-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.vol) === volNum));
+  const list = document.getElementById('volChList');
+  const meta = VOL_META[volNum];
+  if (list && meta) {
+    list.innerHTML = meta.chapters.map(c => {
+      const isAct = (state && state.currentChapter === c.id) ? ' active' : '';
+      const badge = c.badge ? '<span class="badge-exp">' + c.badge + '</span>' : '';
+      return '<button class="vol-ch-pill' + isAct + '" data-chid="' + c.id + '" onclick="loadChapter(\'' + c.id + '\')">' + c.label + badge + '</button>';
+    }).join('');
+  }
+  if (autoLoadFirst && meta && meta.chapters.length) {
+    const curVol = CH_TO_VOL[state.currentChapter] || 1;
+    if (curVol !== volNum) loadChapter(meta.chapters[0].id);
+  }
+}
+
+function syncDynamicBookHead(chId) {
+  const v = CH_TO_VOL[chId] || 1;
+  const meta = VOL_META[v];
+  if (meta) {
+    const l = document.getElementById('dynVolLabel');
+    const t = document.getElementById('dynVolTitle');
+    const i = document.getElementById('dynChInfo');
+    if (l) l.textContent = meta.label;
+    if (t) t.textContent = meta.title;
+    if (i) i.textContent = '目前閱讀：' + (CH_TITLES[chId] || chId) + ' · 進度自動保存';
+  }
+  selectVolTab(v, false);
+}
+
 async function loadChapter(chId, targetEpId) {
   await ensureMetaLoaded();
   if (!CH_ORDER.includes(chId)) chId = 'ch01';
@@ -1196,7 +1380,7 @@ async function loadChapter(chId, targetEpId) {
   if (typeof renderPet === 'function') renderPet();
   const mount = document.getElementById('chapterMount');
   mount.innerHTML = '<div class="ch-loading">正在載入「' + (CH_TITLES[chId] || chId) + '」…</div>';
-  document.querySelectorAll('.vol-ch-btn').forEach(b => b.classList.toggle('active', b.dataset.chid === chId));
+  syncDynamicBookHead(chId);
 
   try {
     const ch = await fetchChapterData(chId);
@@ -1684,7 +1868,7 @@ window.addEventListener('DOMContentLoaded', renderPet);
   if (state.activeEnding && ENDINGS[state.activeEnding]) {
     showEnding(state.activeEnding, false);
   }
-  // ====== BULLETPROOF PWA AUTO-UPDATE ENGINE (v9.1.1) ======
+  // ====== BULLETPROOF PWA AUTO-UPDATE ENGINE (v9.2.0) ======
   try {
     const prevVer = localStorage.getItem('ashen_app_ver');
     if (prevVer && prevVer !== APP_VERSION) {
@@ -1727,7 +1911,7 @@ window.addEventListener('DOMContentLoaded', renderPet);
   }
 })();
 
-// ====== 5-SLOT SAVE/LOAD MANAGER (v9.1.1) ======
+// ====== 5-SLOT SAVE/LOAD MANAGER (v9.2.0) ======
 const SLOTS_KEY = 'ashen_instructor_save_slots_v1';
 const MAX_SAVE_SLOTS = 5;
 
@@ -1888,7 +2072,7 @@ async function forceAppUpdate() {
 
 </script>
 
-<!-- 5-SLOT SAVE/LOAD MODAL (v9.1.1) -->
+<!-- 5-SLOT SAVE/LOAD MODAL (v9.2.0) -->
 <div class="slots-modal-backdrop" id="saveSlotsModal" onclick="if(event.target===this)closeSaveSlotsModal()">
   <div class="slots-modal" role="dialog" aria-modal="true" aria-label="存檔槽管理">
     <div class="slots-modal-head">
