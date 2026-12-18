@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>灰燼助教 — 十三萬字完全典藏版 (HKD 188 Collector's Edition v9.6.4)</title>
+<title>灰燼助教 — 十三萬字完全典藏版 (HKD 188 Collector's Edition v9.6.5)</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#22354D">
 <style>
@@ -524,7 +524,7 @@
   .ch-pager button.next-btn { background: var(--accent); color: #fff; }
   [data-theme="night"] .ch-pager button.next-btn { color: #11141A; }
 
-  /* 5-Slot Save/Load Manager (v9.6.4) */
+  /* 5-Slot Save/Load Manager (v9.6.5) */
   .slots-modal-backdrop { position: fixed; inset: 0; background: rgba(15,18,24,0.62); backdrop-filter: blur(4px); z-index: 2600; display: none; align-items: center; justify-content: center; padding: 16px; }
   .slots-modal-backdrop.open { display: flex; }
   .slots-modal { width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto; background: var(--card); color: var(--ink); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.38); padding: 20px; }
@@ -547,7 +547,7 @@
   .slot-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
 
-/* === v9.6.4 Mobile-Friendly 2-Tier Volume -> Chapter Index === */
+/* === v9.6.5 Mobile-Friendly 2-Tier Volume -> Chapter Index === */
 .vol-nav-shell {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -671,7 +671,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand" onclick="switchView('cover')">
-      灰燼助教 <span class="edition-pill">HKD 188 典藏版 · v9.6.4</span>
+      灰燼助教 <span class="edition-pill">HKD 188 典藏版 · v9.6.5</span>
     </div>
     <nav class="nav-tabs">
       <button class="nav-btn active" data-tab="cover" onclick="switchView('cover')">封面</button>
@@ -727,7 +727,7 @@
       <div class="cover-spine-tag">V9.1.0 · 130K COLLECTOR'S EDITION</div>
     </div>
     <div class="cover-meta">
-      <div class="eyebrow">Arc 1–2 · Ch01–07 + 4 Academy Interludes + Flashback · 109 CGs · v9.6.4</div>
+      <div class="eyebrow">Arc 1–2 · Ch01–07 + 4 Academy Interludes + Flashback · 109 CGs · v9.6.5</div>
       <h1 class="book-title">灰燼助教</h1>
       <div class="book-sub">退役王子的低調學園生活，與無處可逃的邊境暗流</div>
       <p class="book-desc">
@@ -746,35 +746,54 @@
         <button class="btn-secondary" id="resumeBtn" style="display:none" onclick="startReading(true)">從上次書籤繼續</button>
       </div>
       <div class="toc-grid">
-        <button class="toc-btn" onclick="jumpEpisode('ep1')"><strong>EP 01</strong>雨後資料室與越線者</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep2')"><strong>EP 02</strong>議長密室與藍紫魔石</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep3')"><strong>EP 03</strong>東側運河橋夜雨短刃</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep4')"><strong>EP 04</strong>北方的白色馬車</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep5')"><strong>EP 05</strong>深夜檔案室的筆記本</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep6')"><strong>EP 06</strong>艾斯特蘭商港與精靈</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep7')"><strong>EP 07</strong>雨夜披風與古老誓約</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep8')"><strong>EP 08</strong>月下掉落的暗紅髮夾</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep9')"><strong>EP 09</strong>暴風碼頭最小傷亡戰</button>
-        <button class="toc-btn" onclick="jumpEpisode('int1_1')" style="border-color:var(--accent);"><strong>幕間 I · 日常 NEW</strong>雨過商港的午後紅茶與Shiro</button>
-        <button class="toc-btn" onclick="jumpEpisode('fb1')" style="border-color:var(--gold);"><strong>回憶序章 I</strong>雪夜北境歸途與白塔密令</button>
-        <button class="toc-btn" onclick="jumpEpisode('fb2')" style="border-color:var(--gold);"><strong>回憶序章 II</strong>王都地下三層與古龍心核</button>
-        <button class="toc-btn" onclick="jumpEpisode('fb3')" style="border-color:var(--gold);"><strong>回憶序章 III</strong>火海暴雨與折斷王室銀印</button>
-        <button class="toc-btn" onclick="jumpEpisode('fb4')" style="border-color:var(--gold);"><strong>回憶序章 IV</strong>宮門雨影與蒼銀庇護契</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep10')"><strong>EP 10 · 第三章</strong>三點半的修羅場與無署名信</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep11')"><strong>EP 11 · 第三章</strong>白銀峽谷夜宴與精靈誤會</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep12')"><strong>EP 12 · 第三章</strong>古道伏擊與昔日摯友對決</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep13')"><strong>EP 13 · 第三章</strong>破曉密約與晨光醫務室</button>
-        <button class="toc-btn" onclick="jumpEpisode('int2_1')" style="border-color:var(--accent);"><strong>幕間 II · 日常 NEW</strong>雙重補課與檔案室茶會修羅場</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep14')" style="border-color:var(--gold);"><strong>EP 14 · 第四章 NEW</strong>補考求饒與王都地下同盟</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep15')" style="border-color:var(--gold);"><strong>EP 15 · 第四章 NEW</strong>Olivia暗棋與四尾靈狐</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep16')" style="border-color:var(--gold);"><strong>EP 16 · 第四章 NEW</strong>浮游銀刃陣列與覺醒蒼銀霜龍</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep17')"><strong>EP 17 · 第四章</strong>王都破曉露台與縮小團子</button>
-        <button class="toc-btn" onclick="jumpEpisode('int3_1')" style="border-color:var(--accent);"><strong>幕間 III · 日常 NEW</strong>冬末交流祭與演武場三招教鞭</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep18')" style="border-color:var(--gold);"><strong>EP 18 · 第五章 NEW</strong>翠霧吊橋誤會與聖樹微光</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep19')" style="border-color:var(--gold);"><strong>EP 19 · 第五章 NEW</strong>月夜靈瀑與卸甲護衛長</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep20')" style="border-color:var(--gold);"><strong>EP 20 · 第五章 NEW</strong>蒼穹折射・灰域結界反獵殺</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep21')" style="border-color:var(--gold);"><strong>EP 21 · 第五章</strong>聖樹破曉與黑銀議庭徽記</button>
-        <button class="toc-btn" onclick="jumpEpisode('int4_1')" style="border-color:var(--accent);"><strong>幕間 IV · 日常 NEW</strong>微寒左腕與矮人山脈暴風前夜</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep1')"><strong>Vol.1 · 第 1 章 · 第 1 節</strong>秋雨前的三號講堂與乙上哲學</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep1_s2')"><strong>Vol.1 · 第 1 章 · 第 2 節</strong>石砌食堂的燉羊肉與四點下班的同僚</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep1_s3')"><strong>Vol.1 · 第 1 章 · 第 3 節</strong>半年前的雨夜：下城區實習與失控的煉金火</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep1_s4')"><strong>Vol.1 · 第 1 章 · 第 4 節</strong>午後三點四十分的東翼石廊</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep1b')"><strong>Vol.1 · 第 2 章 · 第 1 節</strong>情報販子的等價交換</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep2')"><strong>Vol.1 · 第 2 章 · 第 2 節</strong>最高議長的密室與藍紫魔石</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep3')"><strong>Vol.1 · 第 2 章 · 第 3 節</strong>東側運河橋的夜雨與短刃</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep4')"><strong>Vol.1 · 第 3 章 · 第 1 節</strong>隔日講台與來自北方的白色馬車</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep5')"><strong>Vol.1 · 第 3 章 · 第 2 節</strong>深夜檔案室的筆記本與雙面後輩</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep6')"><strong>Vol.1 · 第 4 章</strong>艾斯特蘭商港與銀髮精靈護衛長</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep7')"><strong>Vol.1 · 第 5 章 · 第 1 節</strong>雨夜旅店與藍寶石的古老誓約</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep8')"><strong>Vol.1 · 第 5 章 · 第 2 節</strong>月下天台與掉落的暗紅髮夾</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep9')"><strong>Vol.1 · 第 6 章</strong>暴風碼頭的最小傷亡戰</button>
+        <button class="toc-btn" onclick="jumpEpisode('int1_1')"><strong>Vol.2 · 第 1 章 · 第 1 節</strong>雨過商港的午後紅茶與口袋裡的偷吃賊</button>
+        <button class="toc-btn" onclick="jumpEpisode('int1_2')"><strong>Vol.2 · 第 1 章 · 第 2 節</strong>藥草溫室的薄荷蒸汽與不肯再退讓的提問</button>
+        <button class="toc-btn" onclick="jumpEpisode('int1_3')"><strong>Vol.2 · 第 2 章 · 第 1 節</strong>北麓岩林的碎石口令與走廊窗台的三分鐘快棋</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep10')"><strong>Vol.2 · 第 2 章 · 第 2 節</strong>三點半的修羅場與無署名銀線信</button>
+        <button class="toc-btn" onclick="jumpEpisode('v2_ep3a')"><strong>Vol.2 · 第 3 章 · 第 1 節</strong>盤山石道、自由冒險者與灰杉鎮的異常風向</button>
+        <button class="toc-btn" onclick="jumpEpisode('v2_ep3b')"><strong>Vol.2 · 第 3 章 · 第 2 節</strong>灰杉鎮夜襲防衛戰與白銀峽谷要塞的陰影</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep11')"><strong>Vol.2 · 第 4 章</strong>白銀峽谷的迎賓夜宴與精靈族的「未婚夫」傳聞</button>
+        <button class="toc-btn" onclick="switchChapter('v2_ch05')"><strong>Vol.2 第 5 章</strong>引水古道潛行與紅披風的舊友</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep13')"><strong>Vol.2 · 第 6 章</strong>破曉前的灰燼密約與晨光醫務室</button>
+        <button class="toc-btn" onclick="jumpEpisode('int2_1')"><strong>Vol.3 · 幕間 · 第 1 節</strong>席捲蒼銀學院的「試婚伴侶」流言與講堂旁聽生</button>
+        <button class="toc-btn" onclick="jumpEpisode('int2_2')"><strong>Vol.3 · 幕間 · 第 2 節</strong>東翼檔案室的雙女茶會與無聲的劍拔弩張</button>
+        <button class="toc-btn" onclick="jumpEpisode('int2_3')"><strong>Vol.3 · 幕間 · 第 3 節</strong>星夜露台的折疊軍服與未說出口的舊日履歷</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep14')"><strong>Vol.3 · 第 1 章 · 第 1 節</strong>出征前的補考求饒與王都地下工坊同盟</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep15')"><strong>Vol.3 · 第 1 章 · 第 2 節</strong>王女Olivia的暗棋與四尾靈狐全面解放</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep16')"><strong>Vol.3 · 第 1 章 · 第 3 節</strong>蒼穹外袍、浮游銀刃陣列與覺醒的蒼銀霜龍</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep17')"><strong>Vol.3 · 第 1 章 · 第 4 節</strong>王都破曉露台、縮小團子與新的日常起點</button>
+        <button class="toc-btn" onclick="jumpEpisode('fb1')"><strong>Vol.3 · 特別篇 · 第 1 節</strong>雪夜北境歸途與白塔的無印密令</button>
+        <button class="toc-btn" onclick="jumpEpisode('fb2')"><strong>Vol.3 · 特別篇 · 第 2 節</strong>王都地下三層・灰印計畫與古龍心核</button>
+        <button class="toc-btn" onclick="jumpEpisode('fb3')"><strong>Vol.3 · 特別篇 · 第 3 節</strong>火海與暴雨中的決裂——折斷的王室銀印</button>
+        <button class="toc-btn" onclick="jumpEpisode('fb4')"><strong>Vol.3 · 特別篇 · 第 4 節</strong>宮門雨影、未說出口的告別與蒼銀庇護契</button>
+        <button class="toc-btn" onclick="jumpEpisode('int3_1')"><strong>Vol.4 · 幕間 · 第 1 節</strong>冬末交流祭的熱紅酒香與不請自來的踢館書</button>
+        <button class="toc-btn" onclick="jumpEpisode('int3_2')"><strong>Vol.4 · 幕間 · 第 2 節</strong>夕陽演武場的三招教鞭與看穿八成收力的旁觀者</button>
+        <button class="toc-btn" onclick="jumpEpisode('int3_3')"><strong>Vol.4 · 幕間 · 第 3 節</strong>深夜檔案室的歸還木鞭與精靈森林的最初風聲</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep18')"><strong>Vol.4 · 第 1 章 · 第 1 節</strong>翠霧吊橋的盛大誤會與聖樹微光的低語</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep19')"><strong>Vol.4 · 第 1 章 · 第 2 節</strong>月夜靈瀑、卸下銀甲的護衛長與暗流線索</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep20')"><strong>Vol.4 · 第 1 章 · 第 3 節</strong>蒼穹折射・灰域結界——聖樹根脈的折射交鋒與暗影脫逃</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep21')"><strong>Vol.4 · 第 1 章 · 第 4 節</strong>聖樹破曉高台、未完的誓約與指向矮人山脈的黑銀徽記</button>
+        <button class="toc-btn" onclick="jumpEpisode('int4_1')"><strong>Vol.5 · 幕間 · 第 1 節</strong>聖樹歸來的微寒左腕與雨夜溫室的平等並肩</button>
+        <button class="toc-btn" onclick="jumpEpisode('int4_2')"><strong>Vol.5 · 幕間 · 第 2 節</strong>商港退役百人長的急報與「黑曜孤狼」的陰影</button>
+        <button class="toc-btn" onclick="jumpEpisode('int4_3')"><strong>Vol.5 · 幕間 · 第 3 節</strong>出發前夜的戰備分工與指向熔岩堡壘的銀藍微光</button>
+        <button class="toc-btn" onclick="switchChapter('ch06')"><strong>Vol.5 第 1 章</strong>卡爾德熔爐與黑曜孤狼</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep26')"><strong>Vol.6 · 第 1 章 · 第 1 節</strong>霜壁雪關與銀槍先遣</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep27')"><strong>Vol.6 · 第 1 章 · 第 2 節</strong>冰裂峽谷與老兵的盾牆</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep28')"><strong>Vol.6 · 第 1 章 · 第 3 節</strong>暮雪松崖：Shin Freed與Luna的十字路口</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep29')"><strong>Vol.6 · 第 1 章 · 第 4 節</strong>雪橋銀槍・兩大統帥的正面交鋒</button>
       </div>
       <div class="bookmark-banner" id="bookmarkBanner"></div>
     </div>
@@ -1156,7 +1175,7 @@ const ASSETS = {"cover": "assets/cover.webp", "bg_archive": "assets/bg_archive.w
 let CHOICES = {};
 let CODEX_META = {};
 const CHAPTER_CACHE = {};
-const EP_TO_CH = {ep1:"ch01",ep2:"v1_ch02",ep3:"v1_ch02",ep4:"v1_ch02",ep5:"ch02",ep6:"ch02",ep7:"ch02",ep8:"ch02",ep9:"ch02",int1_1:"interlude_01",int1_2:"interlude_01",int1_3:"v2_ch02",ep10:"v2_ch02",v2_ep3a:"v2_ch03",v2_ep3b:"v2_ch03",ep11:"v2_ch04",ep12:"v2_ch05",ep13:"ch03",fb1:"prologue_fb",fb2:"prologue_fb",fb3:"prologue_fb",fb4:"prologue_fb",int2_1:"interlude_02",int2_2:"interlude_02",int2_3:"interlude_02",ep14:"ch04",ep15:"ch04",ep16:"ch04",ep17:"ch04",int3_1:"interlude_03",int3_2:"interlude_03",int3_3:"interlude_03",ep18:"ch05",ep19:"ch05",ep20:"ch05",ep21:"ch05",ep22:"ch06",ep23:"ch06",ep24:"ch06",ep25:"ch06",int4_1:"interlude_04",int4_2:"interlude_04",int4_3:"interlude_04",ep26:"ch07",ep27:"ch07",ep28:"ch07",ep29:"ch07"};
+const EP_TO_CH = {ep1:"ch01",ep1_s2:"ch01",ep1_s3:"ch01",ep1_s4:"ch01",ep1b:"v1_ch02",ep2:"v1_ch02",ep3:"v1_ch02",ep4:"v1_ch03",ep5:"v1_ch03",ep6:"v1_ch04",ep7:"v1_ch05",ep8:"v1_ch05",ep9:"ch02",int1_1:"interlude_01",int1_2:"interlude_01",int1_3:"v2_ch02",ep10:"v2_ch02",v2_ep3a:"v2_ch03",v2_ep3b:"v2_ch03",ep11:"v2_ch04",ep13:"ch03",int2_1:"interlude_02",int2_2:"interlude_02",int2_3:"interlude_02",ep14:"ch04",ep15:"ch04",ep16:"ch04",ep17:"ch04",fb1:"prologue_fb",fb2:"prologue_fb",fb3:"prologue_fb",fb4:"prologue_fb",int3_1:"interlude_03",int3_2:"interlude_03",int3_3:"interlude_03",ep18:"ch05",ep19:"ch05",ep20:"ch05",ep21:"ch05",int4_1:"interlude_04",int4_2:"interlude_04",int4_3:"interlude_04",ep26:"ch07",ep27:"ch07",ep28:"ch07",ep29:"ch07"};
 const CH_ORDER = ["ch01","v1_ch02","v1_ch03","v1_ch04","v1_ch05","ch02","interlude_01","v2_ch02","v2_ch03","v2_ch04","v2_ch05","ch03","interlude_02","ch04","prologue_fb","interlude_03","ch05","interlude_04","ch06","ch07"];
 const CH_TITLES = {ch01:"Vol.1 第 1 章｜四點下班的戰術助教與雨後檔案室",v1_ch02:"Vol.1 第 2 章｜情報販子的等價交換與運河夜雨",v1_ch03:"Vol.1 第 3 章｜北方來的白銀馬車與議長引薦信",v1_ch04:"Vol.1 第 4 章｜海岸山道四日行與灰色明珠艾斯特蘭",v1_ch05:"Vol.1 第 5 章｜雨夜藍寶石誤會與鐘樓下的狐耳",ch02:"Vol.1 第 6 章｜暴風碼頭的最小傷亡戰與銀白新房客",interlude_01:"Vol.2 第 1 章｜口袋裡的偷吃賊與藥草溫室的提問",v2_ch02:"Vol.2 第 2 章｜北麓魔獸實訓、三分鐘快棋與三點半修羅場",v2_ch03:"Vol.2 第 3 章｜盤山石道、灰杉鎮夜襲與白銀峽谷要塞",v2_ch04:"Vol.2 第 4 章｜迎賓夜宴的試婚風暴與露台密圖",v2_ch05:"Vol.2 第 5 章｜引水古道潛行與紅披風的舊友",ch03:"Vol.2 第 6 章｜破曉醫務室與情報員的無聲拼圖",interlude_02:"Vol.3 幕間｜檔案室修羅場與星夜折衣",ch04:"Vol.3 第 1 章｜王都地下三層與蒼銀覺醒",prologue_fb:"Vol.3 特別篇｜兩年前倒弋之夜",interlude_03:"Vol.4 幕間｜冬末交流祭與演武場的三招教鞭",ch05:"Vol.4 第 1 章｜翠霧聖樹與卸甲的護衛長",interlude_04:"Vol.5 幕間｜微寒左腕與暴風前夜",ch06:"Vol.5 第 1 章｜卡爾德熔爐與黑曜孤狼",ch07:"Vol.6 第 1 章｜霜壁雪關與銀槍壓境"};
 let ENDINGS = {};
@@ -1876,7 +1895,7 @@ window.addEventListener('DOMContentLoaded', renderPet);
   if (state.activeEnding && ENDINGS[state.activeEnding]) {
     showEnding(state.activeEnding, false);
   }
-  // ====== BULLETPROOF PWA AUTO-UPDATE ENGINE (v9.6.4) ======
+  // ====== BULLETPROOF PWA AUTO-UPDATE ENGINE (v9.6.5) ======
   try {
     const prevVer = localStorage.getItem('ashen_app_ver');
     if (prevVer && prevVer !== APP_VERSION) {
@@ -1919,7 +1938,7 @@ window.addEventListener('DOMContentLoaded', renderPet);
   }
 })();
 
-// ====== 5-SLOT SAVE/LOAD MANAGER (v9.6.4) ======
+// ====== 5-SLOT SAVE/LOAD MANAGER (v9.6.5) ======
 const SLOTS_KEY = 'ashen_instructor_save_slots_v1';
 const MAX_SAVE_SLOTS = 5;
 
@@ -2080,7 +2099,7 @@ async function forceAppUpdate() {
 
 </script>
 
-<!-- 5-SLOT SAVE/LOAD MODAL (v9.6.4) -->
+<!-- 5-SLOT SAVE/LOAD MODAL (v9.6.5) -->
 <div class="slots-modal-backdrop" id="saveSlotsModal" onclick="if(event.target===this)closeSaveSlotsModal()">
   <div class="slots-modal" role="dialog" aria-modal="true" aria-label="存檔槽管理">
     <div class="slots-modal-head">
