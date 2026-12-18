@@ -867,7 +867,7 @@
       <div class="gal-item" data-lightbox-asset="cg_livia" data-lb-cat="Ch01・雨後資料室"><img data-asset="cg_livia" alt="CG02" loading="lazy"><div class="gal-cap"><span>CG 02 · 莉薇亞（資料室直球拆穿）</span><span class="gal-badge">Ch01</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_ep02_study" data-lb-cat="Ch01・雨後資料室"><img data-asset="cg_ep02_study" alt="CG24" loading="lazy"><div class="gal-cap"><span>CG 24 · 最高議長密室與藍紫魔石</span><span class="gal-badge">Ep02</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_canal" data-lb-cat="Ch01・雨後資料室"><img data-asset="cg_canal" alt="CG03" loading="lazy"><div class="gal-cap"><span>CG 03 · 東側運河橋夜雨戰鬥</span><span class="gal-badge">Ch01</span></div></div>
-      <div class="gal-item" data-lightbox-asset="cg_ice_blade" data-lb-cat="Ch01・雨後資料室"><img data-asset="cg_ice_blade" alt="CG18" loading="lazy"><div class="gal-cap"><span>CG 18 · 無裝束魔法凝劍（阿斯蘭的力量本質）</span><span class="gal-badge">Ch01</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_ice_blade" data-lb-cat="Ch02・邊境商港"><img data-asset="cg_ice_blade" alt="CG18" loading="lazy"><div class="gal-cap"><span>CG 18 · 暴風碼頭的無裝束凝冰魔劍（首度破戒）</span><span class="gal-badge">Ch02</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_celestine" data-lb-cat="Ch01・雨後資料室"><img data-asset="cg_celestine" alt="CG04" loading="lazy"><div class="gal-cap"><span>CG 04 · 塞蕾絲汀晨光迴廊重逢</span><span class="gal-badge">Ch01</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_celestine_priv" data-lb-cat="Ch02・邊境商港"><img data-asset="cg_celestine_priv" alt="CG05" loading="lazy"><div class="gal-cap"><span>CG 05 · 深夜檔案室的筆記本</span><span class="gal-badge">Ch02</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_ep06_harbor" data-lb-cat="Ch02・邊境商港"><img data-asset="cg_ep06_harbor" alt="CG25" loading="lazy"><div class="gal-cap"><span>CG 25 · 艾斯特蘭商港與席爾菲亞初登場</span><span class="gal-badge">Ep06</span></div></div>
@@ -993,9 +993,13 @@ const DEFAULT_STATE = {
   theme: 'paper', font: 'serif', fontSize: 18, currentView: 'cover',
   lastPid: 'p1', bookmarkPid: null,
   choices: { c1:null, c2:null, c3:null, c4:null, c5:null, c6:null, c7:null, c8:null, c9:null },
+  worldFlags: {},
   unlockedEndings: [],
   activeEnding: null
 };
+
+// Layer 2 Branch-and-Bottleneck State-Flag Engine (v8.3.0)
+const WORLD_FLAG_BACKFILL = {"c4": {"A": {"secret_livia_trust": "guarded"}, "B": {"secret_livia_trust": "confided"}}, "f3": {"A": {"faction_leonhart_pact": "blood_oath"}, "B": {"faction_leonhart_pact": "cipher_bond"}, "C": {"faction_leonhart_pact": "allied", "secret_white_tower_tunnel": "synced"}}, "f4": {"A": {"strategy_grand_arc": "coalition"}, "B": {"strategy_grand_arc": "strike_team"}, "C": {"strategy_grand_arc": "true_purification"}}, "c12": {"A": {"faction_leonhart": "allied"}, "B": {"faction_leonhart": "rival_trust"}, "C": {"faction_leonhart": "fractured"}, "D": {"faction_leonhart": "allied", "fate_gorge_array": "reversed_intact"}}, "c16": {"A": {"rel_white_tower_aftermath": "sealed_by_frost"}, "B": {"rel_white_tower_aftermath": "purified_clean"}, "C": {"rel_white_tower_aftermath": "deterred_by_wrath"}}, "c20": {"A": {"fate_elven_sanctuary": "restored"}, "B": {"fate_elven_sanctuary": "intel_extracted"}, "C": {"fate_elven_sanctuary": "traced_batch"}}, "c21": {"A": {"ally_sylphia_escort": "joined"}, "B": {"secret_elena_bloodline": "investigating"}, "C": {"ally_mira_early_warning": "alerted"}}, "c22": {"A": {"fate_karld_ledger": "leaked"}, "B": {"debt_estelan_underworld": "owed"}, "C": {"fate_karld_infiltration": "ghost_entry", "ally_gareth_bond": "veteran_trust"}}, "c23": {"A": {"fate_mira_forge": "destroyed"}, "B": {"fate_mira_forge": "locked_strained", "fate_athrun_wrist": "worsened"}, "C": {"fate_mira_forge": "intact"}}, "c24": {"A": {"rel_damian_duel": "respected", "fate_athrun_wrist": "severe"}, "B": {"rel_damian_duel": "escaped_blueprint"}, "C": {"rel_damian_duel": "checkmated"}}, "c25": {"A": {"gear_coat_mithril_weave": "upgraded"}, "B": {"rel_sebastian_stance": "checked_diplomatically"}, "C": {"secret_obsidian_tech": "analyzing"}}};
 
 let state = loadState();
 let stats = { elena:1, livia:1, celestine:0, silvia:0, lowkey:3, risk:0 };
@@ -1008,9 +1012,70 @@ function loadState() {
     return {
       ...structuredClone(DEFAULT_STATE), ...p,
       choices: { ...DEFAULT_STATE.choices, ...(p.choices||{}) },
+      worldFlags: { ...(p.worldFlags||{}) },
       unlockedEndings: Array.isArray(p.unlockedEndings) ? p.unlockedEndings : []
     };
   } catch { return structuredClone(DEFAULT_STATE); }
+}
+
+function syncWorldFlags() {
+  const next = {};
+  // 1. Backfill canonical Ch01-Ch06 flags from existing choices (handles legacy saves seamlessly)
+  Object.keys(WORLD_FLAG_BACKFILL).forEach(cid => {
+    const chosen = state.choices[cid];
+    if (chosen && WORLD_FLAG_BACKFILL[cid][chosen]) {
+      Object.assign(next, WORLD_FLAG_BACKFILL[cid][chosen]);
+    }
+  });
+  // 2. Apply setFlags from any dynamically loaded chapter choices (Ch07+ & future arcs)
+  Object.keys(CHOICES).forEach(cid => {
+    const chosen = state.choices[cid];
+    if (!chosen || !CHOICES[cid] || !Array.isArray(CHOICES[cid].options)) return;
+    const optObj = CHOICES[cid].options.find(o => o.opt === chosen);
+    if (optObj && optObj.setFlags && typeof optObj.setFlags === 'object') {
+      Object.assign(next, optObj.setFlags);
+    }
+  });
+  state.worldFlags = next;
+}
+
+function checkFlagRule(ruleStr) {
+  if (!ruleStr) return true;
+  const wf = state.worldFlags || {};
+  return ruleStr.split(';').map(s => s.trim()).filter(Boolean).every(part => {
+    if (!part.includes(':')) return Boolean(wf[part]);
+    const idx = part.indexOf(':');
+    const key = part.slice(0, idx).trim();
+    const vals = part.slice(idx + 1).split('|').map(v => v.trim());
+    return vals.includes(String(wf[key] ?? ''));
+  });
+}
+
+function hasAllFlagReqs(reqFlags) {
+  if (!Array.isArray(reqFlags) || reqFlags.length === 0) return true;
+  const wf = state.worldFlags || {};
+  return reqFlags.every(r => {
+    const cur = wf[r.flag];
+    if (r.eq !== undefined) return cur === r.eq;
+    if (r.neq !== undefined) return cur !== r.neq;
+    if (Array.isArray(r.in)) return r.in.includes(cur);
+    if (r.exists !== undefined) return Boolean(cur) === Boolean(r.exists);
+    return Boolean(cur);
+  });
+}
+
+function applyWorldFlagConditions(root) {
+  const scope = root || document.getElementById('chapterMount');
+  if (!scope) return;
+  scope.querySelectorAll('[data-if-flag], [data-unless-flag]').forEach(el => {
+    let show = true;
+    const ifRule = el.getAttribute('data-if-flag');
+    const unlessRule = el.getAttribute('data-unless-flag');
+    if (ifRule && !checkFlagRule(ifRule)) show = false;
+    if (unlessRule && checkFlagRule(unlessRule)) show = false;
+    el.hidden = !show;
+    el.style.display = show ? '' : 'none';
+  });
 }
 
 function recalcStats() {
@@ -1027,6 +1092,7 @@ function recalcStats() {
   if (c.c7==='A') s.silvia+=3; if (c.c7==='B') { s.silvia+=1; s.lowkey+=1; }
   if (c.c8==='A') s.livia+=3; if (c.c8==='B') { s.livia+=2; s.lowkey+=1; }
   stats = s;
+  syncWorldFlags();
 }
 
 function persist() {
@@ -1089,6 +1155,8 @@ async function loadChapter(chId, targetEpId) {
     mount.querySelectorAll('[data-lightbox-asset]').forEach(el => {
       el.addEventListener('click', () => openLightboxFromElement(el));
     });
+    syncWorldFlags();
+    applyWorldFlagConditions(mount);
     renderChoices();
     renderStats();
     highlightBookmark();
@@ -1134,11 +1202,11 @@ function hasAllReqs(reqs) {
 function pickChoice(cid, opt) {
   const cObj = CHOICES[cid]; if (!cObj) return;
   const optObj = cObj.options.find(o => o.opt === opt); if (!optObj) return;
-  if (optObj.requires && !hasAllReqs(optObj.requires)) {
-    showToast('🔒 條件未達成：' + (optObj.req_label || '需先於先前章節取得對應線索'));
+  if ((optObj.requires && !hasAllReqs(optObj.requires)) || (optObj.requireFlags && !hasAllFlagReqs(optObj.requireFlags))) {
+    showToast('🔒 條件未達成：' + (optObj.req_label || '需先於先前章節達成對應世界線條件'));
     return;
   }
-  state.choices[cid] = opt; recalcStats(); renderChoices();
+  state.choices[cid] = opt; recalcStats(); applyWorldFlagConditions(); renderChoices();
   if (cid === 'c9') {
     showEnding(opt, false);
   } else if (cid === 'c13') {
@@ -1186,12 +1254,12 @@ function renderChoices() {
       const optKey = btn.dataset.opt;
       const optObj = CHOICES[cid].options.find(o => o.opt === optKey);
       btn.classList.toggle('selected', optKey === chosen);
-      if (optObj && optObj.requires) {
-        const ok = hasAllReqs(optObj.requires);
+      if (optObj && (optObj.requires || optObj.requireFlags)) {
+        const ok = hasAllReqs(optObj.requires) && hasAllFlagReqs(optObj.requireFlags);
         btn.classList.toggle('locked', !ok);
         btn.classList.toggle('unlocked-gated', ok);
         const gp = btn.querySelector('.gate-pill');
-        if (gp) gp.textContent = ok ? '🔑 見聞錄條件已達成・可選擇' : ('🔒 ' + optObj.req_label);
+        if (gp) gp.textContent = ok ? '🔑 條件已達成・可選擇' : ('🔒 ' + (optObj.req_label || '需達成對應世界線條件'));
       }
     });
     const box = document.getElementById(`branch-${cid}`); if (!box) return;
