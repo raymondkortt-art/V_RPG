@@ -1269,5 +1269,73 @@
         ]
       }
     ]
-  }
+  },
+  "c26": [
+    {
+      "opt": "B",
+      "grants": [
+        {
+          "id": "item_imperial_silver_bolt",
+          "cat": "道具",
+          "name": "帝國先遣破魔試射箭簇"
+        }
+      ]
+    },
+    {
+      "opt": "C",
+      "grants": [
+        {
+          "id": "intel_imperial_supply_fraud",
+          "cat": "情報",
+          "name": "帝國邊境補給站假襲擊核驗單"
+        }
+      ]
+    }
+  ],
+  "c27": [
+    {
+      "opt": "B",
+      "grants": [
+        {
+          "id": "item_gareth_broken_shield",
+          "cat": "道具",
+          "name": "加雷斯斷裂的鐵盾徽章"
+        }
+      ]
+    },
+    {
+      "opt": "C",
+      "grants": [
+        {
+          "id": "skill_twin_front_gambit",
+          "cat": "戰技",
+          "name": "霜壁雙線反圍陣"
+        }
+      ]
+    }
+  ],
+  "c28": [
+    {
+      "opt": "A",
+      "grants": [
+        {
+          "id": "intel_shin_imperial_mole",
+          "cat": "情報",
+          "name": "真・弗雷德提供的帝國軍內鬼名單"
+        }
+      ]
+    }
+  ],
+  "c29": [
+    {
+      "opt": "C",
+      "grants": [
+        {
+          "id": "item_sebastian_silver_token",
+          "cat": "道具",
+          "name": "銀槍元帥的停火銀印"
+        }
+      ]
+    }
+  ]
 }

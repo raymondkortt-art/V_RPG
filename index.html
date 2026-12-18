@@ -705,6 +705,7 @@
       <button class="vol-ch-btn" data-chid="ch05" onclick="loadChapter('ch05')">第五章</button>
       <button class="vol-ch-btn" data-chid="interlude_04" onclick="loadChapter('interlude_04')">幕間 IV</button>
       <button class="vol-ch-btn" data-chid="ch06" onclick="loadChapter('ch06')">第六章・矮人山脈</button>
+      <button class="vol-ch-btn" data-chid="ch07" onclick="loadChapter('ch07')">第七章・雪關銀槍</button>
     </nav>
     <div id="chapterMount" class="chapter-mount">
       <div class="ch-loading">正在載入章節內容…</div>
@@ -732,6 +733,7 @@
           <button class="route-pill" id="rp-F" onclick="showEnding('F', true)" style="border-color:var(--gold);background:var(--gold-soft);"><strong>ARC 1 FINALE · 王都篇終幕</strong>王都破曉・灰燼與新世紀的誓言（接續 Arc 2 精靈聖樹篇）</button>
           <button class="route-pill" id="rp-G" onclick="showEnding('G', true)" style="border-color:var(--gold);background:var(--gold-soft);"><strong>ARC 2 CH.05 FINALE · 精靈聖樹篇</strong>翠霧破曉・試婚的真相與矮人山脈的陰影（第五章完・接續第六章）</button>
       <button class="route-pill" id="rp-H" onclick="showEnding('H', true)"><strong>ARC 2 CH.06 FINALE</strong>熔爐破曉・孤狼敗退與帝國銀槍（第六章完）</button>
+          <button class="route-pill" id="rp-I" onclick="showEnding('I', true)"><strong>ARC 2 FINALE</strong>雪關銀槍的停火審判（第七章完）</button>
         </div>
         <button class="btn-secondary" onclick="switchView('gallery')">前往典藏畫廊（含夏日泳裝特典 CG 10）</button>
       </div>
@@ -983,9 +985,9 @@ const ASSETS = {"cover": "assets/cover.webp", "bg_archive": "assets/bg_archive.w
 let CHOICES = {};
 let CODEX_META = {};
 const CHAPTER_CACHE = {};
-const EP_TO_CH = {ep1:"ch01",ep2:"ch01",ep3:"ch01",ep4:"ch01",ep5:"ch02",ep6:"ch02",ep7:"ch02",ep8:"ch02",ep9:"ch02",int1_1:"interlude_01",int1_2:"interlude_01",int1_3:"interlude_01",fb1:"prologue_fb",fb2:"prologue_fb",fb3:"prologue_fb",fb4:"prologue_fb",ep10:"ch03",ep11:"ch03",ep12:"ch03",ep13:"ch03",int2_1:"interlude_02",int2_2:"interlude_02",int2_3:"interlude_02",ep14:"ch04",ep15:"ch04",ep16:"ch04",ep17:"ch04",int3_1:"interlude_03",int3_2:"interlude_03",int3_3:"interlude_03",ep18:"ch05",ep19:"ch05",ep20:"ch05",ep21:"ch05",ep22:"ch06",ep23:"ch06",ep24:"ch06",ep25:"ch06",int4_1:"interlude_04",int4_2:"interlude_04",int4_3:"interlude_04"};
-const CH_ORDER = ["ch01","ch02","interlude_01","prologue_fb","ch03","interlude_02","ch04","interlude_03","ch05","interlude_04","ch06"];
-const CH_TITLES = {ch01:"第一章　雨後資料室與外勤委託",ch02:"第二章　邊境商港的灰色交易",interlude_01:"幕間 I　雨過商港的午後紅茶與新房客",prologue_fb:"回憶序章　兩年前倒弋之夜",ch03:"第三章　三國會盟與沒有署名的舊信",interlude_02:"幕間 II　白銀峽谷歸來的雙重補課與修羅場",ch04:"第四章　王都地下三層與甦醒的古龍心核",interlude_03:"幕間 III　冬末交流祭與演武場的三招教鞭",ch05:"第五章　翠霧聖樹與試婚的代價",interlude_04:"幕間 IV　聖樹歸來的微寒左腕與暴風前夜",ch06:"第六章　卡爾德熔爐與黑曜孤狼的獵場"};
+const EP_TO_CH = {ep1:"ch01",ep2:"ch01",ep3:"ch01",ep4:"ch01",ep5:"ch02",ep6:"ch02",ep7:"ch02",ep8:"ch02",ep9:"ch02",int1_1:"interlude_01",int1_2:"interlude_01",int1_3:"interlude_01",fb1:"prologue_fb",fb2:"prologue_fb",fb3:"prologue_fb",fb4:"prologue_fb",ep10:"ch03",ep11:"ch03",ep12:"ch03",ep13:"ch03",int2_1:"interlude_02",int2_2:"interlude_02",int2_3:"interlude_02",ep14:"ch04",ep15:"ch04",ep16:"ch04",ep17:"ch04",int3_1:"interlude_03",int3_2:"interlude_03",int3_3:"interlude_03",ep18:"ch05",ep19:"ch05",ep20:"ch05",ep21:"ch05",ep22:"ch06",ep23:"ch06",ep24:"ch06",ep25:"ch06",int4_1:"interlude_04",int4_2:"interlude_04",int4_3:"interlude_04",ep26:"ch07",ep27:"ch07",ep28:"ch07",ep29:"ch07"};
+const CH_ORDER = ["ch01","ch02","interlude_01","prologue_fb","ch03","interlude_02","ch04","interlude_03","ch05","interlude_04","ch06","ch07"];
+const CH_TITLES = {ch01:"第一章　雨後資料室與外勤委託",ch02:"第二章　邊境商港的灰色交易",interlude_01:"幕間 I　雨過商港的午後紅茶與新房客",prologue_fb:"回憶序章　兩年前倒弋之夜",ch03:"第三章　三國會盟與沒有署名的舊信",interlude_02:"幕間 II　白銀峽谷歸來的雙重補課與修羅場",ch04:"第四章　王都地下三層與甦醒的古龍心核",interlude_03:"幕間 III　冬末交流祭與演武場的三招教鞭",ch05:"第五章　翠霧聖樹與試婚的代價",interlude_04:"幕間 IV　聖樹歸來的微寒左腕與暴風前夜",ch06:"第六章　卡爾德熔爐與黑曜孤狼的獵場",ch07:"第七章　銀槍壓境與雪關孤陣"};
 let ENDINGS = {};
 const SAVE_KEY = 'ash_instructor_vol1_hkd188_v2';
 
@@ -999,7 +1001,7 @@ const DEFAULT_STATE = {
 };
 
 // Layer 2 Branch-and-Bottleneck State-Flag Engine (v8.3.0)
-const WORLD_FLAG_BACKFILL = {"c4": {"A": {"secret_livia_trust": "guarded"}, "B": {"secret_livia_trust": "confided"}}, "f3": {"A": {"faction_leonhart_pact": "blood_oath"}, "B": {"faction_leonhart_pact": "cipher_bond"}, "C": {"faction_leonhart_pact": "allied", "secret_white_tower_tunnel": "synced"}}, "f4": {"A": {"strategy_grand_arc": "coalition"}, "B": {"strategy_grand_arc": "strike_team"}, "C": {"strategy_grand_arc": "true_purification"}}, "c12": {"A": {"faction_leonhart": "allied"}, "B": {"faction_leonhart": "rival_trust"}, "C": {"faction_leonhart": "fractured"}, "D": {"faction_leonhart": "allied", "fate_gorge_array": "reversed_intact"}}, "c16": {"A": {"rel_white_tower_aftermath": "sealed_by_frost"}, "B": {"rel_white_tower_aftermath": "purified_clean"}, "C": {"rel_white_tower_aftermath": "deterred_by_wrath"}}, "c20": {"A": {"fate_elven_sanctuary": "restored"}, "B": {"fate_elven_sanctuary": "intel_extracted"}, "C": {"fate_elven_sanctuary": "traced_batch"}}, "c21": {"A": {"ally_sylphia_escort": "joined"}, "B": {"secret_elena_bloodline": "investigating"}, "C": {"ally_mira_early_warning": "alerted"}}, "c22": {"A": {"fate_karld_ledger": "leaked"}, "B": {"debt_estelan_underworld": "owed"}, "C": {"fate_karld_infiltration": "ghost_entry", "ally_gareth_bond": "veteran_trust"}}, "c23": {"A": {"fate_mira_forge": "destroyed"}, "B": {"fate_mira_forge": "locked_strained", "fate_athrun_wrist": "worsened"}, "C": {"fate_mira_forge": "intact"}}, "c24": {"A": {"rel_damian_duel": "respected", "fate_athrun_wrist": "severe"}, "B": {"rel_damian_duel": "escaped_blueprint"}, "C": {"rel_damian_duel": "checkmated"}}, "c25": {"A": {"gear_coat_mithril_weave": "upgraded"}, "B": {"rel_sebastian_stance": "checked_diplomatically"}, "C": {"secret_obsidian_tech": "analyzing"}}};
+const WORLD_FLAG_BACKFILL = {"c4": {"A": {"secret_livia_trust": "guarded"}, "B": {"secret_livia_trust": "confided"}}, "f3": {"A": {"faction_leonhart_pact": "blood_oath"}, "B": {"faction_leonhart_pact": "cipher_bond"}, "C": {"faction_leonhart_pact": "allied", "secret_white_tower_tunnel": "synced"}}, "f4": {"A": {"strategy_grand_arc": "coalition"}, "B": {"strategy_grand_arc": "strike_team"}, "C": {"strategy_grand_arc": "true_purification"}}, "c12": {"A": {"faction_leonhart": "allied"}, "B": {"faction_leonhart": "rival_trust"}, "C": {"faction_leonhart": "fractured"}, "D": {"faction_leonhart": "allied", "fate_gorge_array": "reversed_intact"}}, "c16": {"A": {"rel_white_tower_aftermath": "sealed_by_frost"}, "B": {"rel_white_tower_aftermath": "purified_clean"}, "C": {"rel_white_tower_aftermath": "deterred_by_wrath"}}, "c20": {"A": {"fate_elven_sanctuary": "restored"}, "B": {"fate_elven_sanctuary": "intel_extracted"}, "C": {"fate_elven_sanctuary": "traced_batch"}}, "c21": {"A": {"ally_sylphia_escort": "joined"}, "B": {"secret_elena_bloodline": "investigating"}, "C": {"ally_mira_early_warning": "alerted"}}, "c22": {"A": {"fate_karld_ledger": "leaked"}, "B": {"debt_estelan_underworld": "owed"}, "C": {"fate_karld_infiltration": "ghost_entry", "ally_gareth_bond": "veteran_trust"}}, "c23": {"A": {"fate_mira_forge": "destroyed"}, "B": {"fate_mira_forge": "locked_strained", "fate_athrun_wrist": "worsened"}, "C": {"fate_mira_forge": "intact"}}, "c24": {"A": {"rel_damian_duel": "respected", "fate_athrun_wrist": "severe"}, "B": {"rel_damian_duel": "escaped_blueprint"}, "C": {"rel_damian_duel": "checkmated"}}, "c25": {"A": {"gear_coat_mithril_weave": "upgraded"}, "B": {"rel_sebastian_stance": "checked_diplomatically"}, "C": {"secret_obsidian_tech": "analyzing"}}, "c26": {"A": {"tactic_ch7_opening": "diplomatic_delay"}, "B": {"tactic_ch7_opening": "frontline_taunt"}, "C": {"tactic_ch7_opening": "exposed_pretext"}}, "c27": {"A": {"fate_gareth_status": "scarred"}, "B": {"fate_gareth_status": "fallen"}, "C": {"fate_gareth_status": "alive"}}, "c28": {"A": {"ally_shin_freed": "allied", "ally_luna_bond": "awakened"}, "B": {"ally_shin_freed": "watcher", "ally_luna_bond": "awakened"}, "C": {"ally_shin_freed": "defected", "ally_luna_bond": "estranged"}}, "c29": {"A": {"rel_sebastian_stance": "acknowledging"}, "B": {"rel_sebastian_stance": "wary"}, "C": {"rel_sebastian_stance": "acknowledging", "secret_imperial_purge": "triggered"}}};
 
 let state = loadState();
 let stats = { elena:1, livia:1, celestine:0, silvia:0, lowkey:3, risk:0 };
@@ -1221,6 +1223,9 @@ function pickChoice(cid, opt) {
   } else if (cid === 'c25') {
     showEnding('H', false);
     setTimeout(() => document.getElementById('endingPanel').scrollIntoView({ behavior:'smooth', block:'start' }), 180);
+  } else if (cid === 'c29') {
+    showEnding('I', false);
+    setTimeout(() => document.getElementById('endingPanel').scrollIntoView({ behavior:'smooth', block:'start' }), 180);
   } else if (optObj.grants && optObj.grants.length > 0) {
     showToast('見聞錄更新：獲得「' + optObj.grants.map(g => g.name).join('、') + '」');
   } else {
@@ -1239,7 +1244,7 @@ function showEnding(ek, fromSwitcher) {
     `<img src="${ASSETS[ed.cg]}" alt="${ed.cg_cap}">` +
     `<figcaption class="cg-caption"><span>${ed.cg_cap}</span><span>點擊全螢幕放大</span></figcaption></figure>`;
   document.getElementById('endBody').innerHTML = ed.paras.map(p => `<p>${p}</p>`).join('');
-  ['A','B','C','D','E','F','G','H'].forEach(k => { const el = document.getElementById('rp-'+k); if (el) el.classList.toggle('active', k === ek); });
+  ['A','B','C','D','E','F','G','H','I'].forEach(k => { const el = document.getElementById('rp-'+k); if (el) el.classList.toggle('active', k === ek); });
   const uc = document.getElementById('unlockedCount'); if (uc) uc.textContent = state.unlockedEndings.length;
   persist();
   if (fromSwitcher) {

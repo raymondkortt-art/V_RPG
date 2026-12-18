@@ -152,6 +152,20 @@
       ],
       "file": "data/chapters/ch06.json",
       "size_kb": 56
+    },
+    {
+      "id": "ch07",
+      "arc": "Arc 2 · 跨國暗流篇",
+      "short": "第七章",
+      "title": "第七章　銀槍壓境與雪關孤陣",
+      "episodes": [
+        "ep26",
+        "ep27",
+        "ep28",
+        "ep29"
+      ],
+      "file": "data/chapters/ch07.json",
+      "size_kb": 45
     }
   ],
   "assets": {
