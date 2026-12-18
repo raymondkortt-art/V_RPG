@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>灰燼助教 — 十三萬字完全典藏版 (HKD 188 Collector's Edition v9.2.0)</title>
+<title>灰燼助教 — 十三萬字完全典藏版 (HKD 188 Collector's Edition v9.5.0)</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#22354D">
 <style>
@@ -523,7 +523,7 @@
   .ch-pager button.next-btn { background: var(--accent); color: #fff; }
   [data-theme="night"] .ch-pager button.next-btn { color: #11141A; }
 
-  /* 5-Slot Save/Load Manager (v9.2.0) */
+  /* 5-Slot Save/Load Manager (v9.5.0) */
   .slots-modal-backdrop { position: fixed; inset: 0; background: rgba(15,18,24,0.62); backdrop-filter: blur(4px); z-index: 2600; display: none; align-items: center; justify-content: center; padding: 16px; }
   .slots-modal-backdrop.open { display: flex; }
   .slots-modal { width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto; background: var(--card); color: var(--ink); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.38); padding: 20px; }
@@ -546,7 +546,7 @@
   .slot-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
 
-/* === v9.2.0 Mobile-Friendly 2-Tier Volume -> Chapter Index === */
+/* === v9.5.0 Mobile-Friendly 2-Tier Volume -> Chapter Index === */
 .vol-nav-shell {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -670,7 +670,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand" onclick="switchView('cover')">
-      灰燼助教 <span class="edition-pill">HKD 188 典藏版 · v9.2.0</span>
+      灰燼助教 <span class="edition-pill">HKD 188 典藏版 · v9.5.0</span>
     </div>
     <nav class="nav-tabs">
       <button class="nav-btn active" data-tab="cover" onclick="switchView('cover')">封面</button>
@@ -726,7 +726,7 @@
       <div class="cover-spine-tag">V9.1.0 · 130K COLLECTOR'S EDITION</div>
     </div>
     <div class="cover-meta">
-      <div class="eyebrow">Arc 1–2 · Ch01–07 + 4 Academy Interludes + Flashback · 109 CGs · v9.2.0</div>
+      <div class="eyebrow">Arc 1–2 · Ch01–07 + 4 Academy Interludes + Flashback · 109 CGs · v9.5.0</div>
       <h1 class="book-title">灰燼助教</h1>
       <div class="book-sub">退役王子的低調學園生活，與無處可逃的邊境暗流</div>
       <p class="book-desc">
@@ -1151,13 +1151,13 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const ASSETS = {"cover": "assets/cover.webp", "bg_archive": "assets/bg_archive.webp", "cg_elena": "assets/cg_elena.webp", "cg_livia": "assets/cg_livia.webp", "cg_canal": "assets/cg_canal.webp", "cg_ice_blade": "assets/cg_ice_blade.webp", "cg_celestine": "assets/cg_celestine.webp", "cg_celestine_priv": "assets/cg_celestine_priv.webp", "cg_silvia": "assets/cg_silvia.webp", "cg_livia_reveal": "assets/cg_livia_reveal.webp", "cg_harbor_battle": "assets/cg_harbor_battle.webp", "cg_elena_end": "assets/cg_elena_end.webp", "cg_summer_bonus": "assets/cg_summer_bonus.webp", "cg_ch3_archive": "assets/cg_ch3_archive.webp", "cg_ch3_balcony": "assets/cg_ch3_balcony.webp", "cg_ch3_duel": "assets/cg_ch3_duel.webp", "cg_ch3_infirmary": "assets/cg_ch3_infirmary.webp", "cg_fb_discovery": "assets/cg_fb_discovery.webp", "cg_fb_signet": "assets/cg_fb_signet.webp", "cg_fb_farewell": "assets/cg_fb_farewell.webp", "s_athrun": "assets/s_athrun.webp", "s_elena": "assets/s_elena.webp", "s_livia": "assets/s_livia.webp", "s_celestine": "assets/s_celestine.webp", "s_chancellor": "assets/s_chancellor.webp", "s_silvia": "assets/s_silvia.webp", "s_leonhart": "assets/s_leonhart.webp", "s_pontiff": "assets/s_pontiff.webp", "s_support_duet": "assets/s_support_duet.webp", "cg_sr_coat": "assets/cg_sr_coat.webp", "s_pet_shiro": "assets/s_pet_shiro.webp", "loc_academy": "assets/loc_academy.webp", "loc_gorge_seal": "assets/loc_gorge_seal.webp", "wardrobe_athrun": "assets/wardrobe_athrun.webp", "wardrobe_elena": "assets/wardrobe_elena.webp", "wardrobe_livia": "assets/wardrobe_livia.webp", "wardrobe_celestine": "assets/wardrobe_celestine.webp", "cg_ch4_safehouse": "assets/cg_ch4_safehouse.webp", "cg_ch4_livia_4tails": "assets/cg_ch4_livia_4tails.webp", "cg_ch4_climax_dragon": "assets/cg_ch4_climax_dragon.webp", "cg_ch4_dawn_finale": "assets/cg_ch4_dawn_finale.webp", "s_livia_fox": "assets/s_livia_fox.webp", "s_olivia": "assets/s_olivia.webp", "s_mira": "assets/s_mira.webp", "s_evelyn": "assets/s_evelyn.webp", "s_karen_noah": "assets/s_karen_noah.webp", "s_academy_trio": "assets/s_academy_trio.webp", "cg_end_livia": "assets/cg_end_livia.webp", "cg_end_celestine": "assets/cg_end_celestine.webp", "cg_end_alliance": "assets/cg_end_alliance.webp", "s_lunaria": "assets/s_lunaria.webp", "s_sebastian": "assets/s_sebastian.webp", "s_cassius_balin": "assets/s_cassius_balin.webp", "cg_ch5_arrival": "assets/cg_ch5_arrival.webp", "cg_ch5_dawn": "assets/cg_ch5_dawn.webp", "cg_ch5_domain": "assets/cg_ch5_domain.webp", "cg_ch5_waterfall": "assets/cg_ch5_waterfall.webp", "cg_ep02_study": "assets/cg_ep02_study.webp", "cg_ep06_harbor": "assets/cg_ep06_harbor.webp", "cg_ep11_banquet": "assets/cg_ep11_banquet.webp", "cg_ep14_class": "assets/cg_ep14_class.webp", "cg_ep15_olivia": "assets/cg_ep15_olivia.webp", "cg_fb01_snowgate": "assets/cg_fb01_snowgate.webp", "bg_harbor_estelan": "assets/bg_harbor_estelan.webp", "bg_capital_snowgate": "assets/bg_capital_snowgate.webp", "bg_cathedral_dragon": "assets/bg_cathedral_dragon.webp", "bg_emerald_sanctuary": "assets/bg_emerald_sanctuary.webp", "bg_dwarven_forge": "assets/bg_dwarven_forge.webp", "wardrobe_silvia": "assets/wardrobe_silvia.webp", "s_edwin_bella": "assets/s_edwin_bella.webp", "s_kain_gareth": "assets/s_kain_gareth.webp", "s_damian": "assets/s_damian.webp", "s_claudio_isabella": "assets/s_claudio_isabella.webp", "s_ashen_gear_magic": "assets/s_ashen_gear_magic.webp", "cg_int1_tea_shiro": "assets/cg_int1_tea_shiro.webp", "cg_int2_tea_clash": "assets/cg_int2_tea_clash.webp", "cg_int3_kain_duel": "assets/cg_int3_kain_duel.webp", "cg_int4_elena_archive": "assets/cg_int4_elena_archive.webp", "s_luna": "assets/s_luna.webp", "cg_ch6_arrival": "assets/cg_ch6_arrival.webp", "cg_ch6_forge_secret": "assets/cg_ch6_forge_secret.webp", "cg_ch6_damian_duel": "assets/cg_ch6_damian_duel.webp", "cg_ch6_strategy_win": "assets/cg_ch6_strategy_win.webp", "cg_ch7_marshal_arrival": "assets/cg_ch7_marshal_arrival.webp", "cg_ch7_elena_wrist_warmth": "assets/cg_ch7_elena_wrist_warmth.webp", "cg_ch7_gareth_shieldwall": "assets/cg_ch7_gareth_shieldwall.webp", "cg_ch7_gareth_fallen_shield": "assets/cg_ch7_gareth_fallen_shield.webp", "cg_ch7_shin_luna_cliff": "assets/cg_ch7_shin_luna_cliff.webp", "cg_ch7_silver_lance_duel": "assets/cg_ch7_silver_lance_duel.webp", "cg_ch7_dawn_truce": "assets/cg_ch7_dawn_truce.webp", "cg_ch1_brooch_corridor": "assets/cg_ch1_brooch_corridor.webp", "cg_ch1_livia_ambush": "assets/cg_ch1_livia_ambush.webp", "cg_ch2_estelan_stroll": "assets/cg_ch2_estelan_stroll.webp", "cg_ch2_rain_wrath": "assets/cg_ch2_rain_wrath.webp", "cg_ch2_shiro_pocket": "assets/cg_ch2_shiro_pocket.webp", "cg_fb_fire_bridge": "assets/cg_fb_fire_bridge.webp", "cg_fb_chancellor_umbrella": "assets/cg_fb_chancellor_umbrella.webp", "cg_ch3_white_letter": "assets/cg_ch3_white_letter.webp", "cg_ch3_tunnel_vow": "assets/cg_ch3_tunnel_vow.webp", "cg_ch4_demon_envoy": "assets/cg_ch4_demon_envoy.webp", "cg_ch4_dragon_awakening": "assets/cg_ch4_dragon_awakening.webp", "cg_ch5_lunaria_resonance": "assets/cg_ch5_lunaria_resonance.webp", "cg_ch5_root_ambush": "assets/cg_ch5_root_ambush.webp", "cg_ch6_mira_spiral": "assets/cg_ch6_mira_spiral.webp", "cg_ch6_powder_burst": "assets/cg_ch6_powder_burst.webp", "cg_int1_greenhouse": "assets/cg_int1_greenhouse.webp", "cg_int2_starry_balcony": "assets/cg_int2_starry_balcony.webp", "cg_int3_festival_stroll": "assets/cg_int3_festival_stroll.webp", "cg_int4_midnight_briefing": "assets/cg_int4_midnight_briefing.webp"};
+const ASSETS = {"cover": "assets/cover.webp", "bg_archive": "assets/bg_archive.webp", "cg_elena": "assets/cg_elena.webp", "cg_livia": "assets/cg_livia.webp", "cg_canal": "assets/cg_canal.webp", "cg_ice_blade": "assets/cg_ice_blade.webp", "cg_celestine": "assets/cg_celestine.webp", "cg_celestine_priv": "assets/cg_celestine_priv.webp", "cg_silvia": "assets/cg_silvia.webp", "cg_livia_reveal": "assets/cg_livia_reveal.webp", "cg_harbor_battle": "assets/cg_harbor_battle.webp", "cg_elena_end": "assets/cg_elena_end.webp", "cg_summer_bonus": "assets/cg_summer_bonus.webp", "cg_ch3_archive": "assets/cg_ch3_archive.webp", "cg_ch3_balcony": "assets/cg_ch3_balcony.webp", "cg_ch3_duel": "assets/cg_ch3_duel.webp", "cg_ch3_infirmary": "assets/cg_ch3_infirmary.webp", "cg_fb_discovery": "assets/cg_fb_discovery.webp", "cg_fb_signet": "assets/cg_fb_signet.webp", "cg_fb_farewell": "assets/cg_fb_farewell.webp", "s_athrun": "assets/s_athrun.webp", "s_elena": "assets/s_elena.webp", "s_livia": "assets/s_livia.webp", "s_celestine": "assets/s_celestine.webp", "s_chancellor": "assets/s_chancellor.webp", "s_silvia": "assets/s_silvia.webp", "s_leonhart": "assets/s_leonhart.webp", "s_pontiff": "assets/s_pontiff.webp", "s_support_duet": "assets/s_support_duet.webp", "cg_sr_coat": "assets/cg_sr_coat.webp", "s_pet_shiro": "assets/s_pet_shiro.webp", "loc_academy": "assets/loc_academy.webp", "loc_gorge_seal": "assets/loc_gorge_seal.webp", "wardrobe_athrun": "assets/wardrobe_athrun.webp", "wardrobe_elena": "assets/wardrobe_elena.webp", "wardrobe_livia": "assets/wardrobe_livia.webp", "wardrobe_celestine": "assets/wardrobe_celestine.webp", "cg_ch4_safehouse": "assets/cg_ch4_safehouse.webp", "cg_ch4_livia_4tails": "assets/cg_ch4_livia_4tails.webp", "cg_ch4_climax_dragon": "assets/cg_ch4_climax_dragon.webp", "cg_ch4_dawn_finale": "assets/cg_ch4_dawn_finale.webp", "s_livia_fox": "assets/s_livia_fox.webp", "s_olivia": "assets/s_olivia.webp", "s_mira": "assets/s_mira.webp", "s_evelyn": "assets/s_evelyn.webp", "s_karen_noah": "assets/s_karen_noah.webp", "s_academy_trio": "assets/s_academy_trio.webp", "cg_end_livia": "assets/cg_end_livia.webp", "cg_end_celestine": "assets/cg_end_celestine.webp", "cg_end_alliance": "assets/cg_end_alliance.webp", "s_lunaria": "assets/s_lunaria.webp", "s_sebastian": "assets/s_sebastian.webp", "s_cassius_balin": "assets/s_cassius_balin.webp", "cg_ch5_arrival": "assets/cg_ch5_arrival.webp", "cg_ch5_dawn": "assets/cg_ch5_dawn.webp", "cg_ch5_domain": "assets/cg_ch5_domain.webp", "cg_ch5_waterfall": "assets/cg_ch5_waterfall.webp", "cg_ep02_study": "assets/cg_ep02_study.webp", "cg_ep06_harbor": "assets/cg_ep06_harbor.webp", "cg_ep11_banquet": "assets/cg_ep11_banquet.webp", "cg_ep14_class": "assets/cg_ep14_class.webp", "cg_ep15_olivia": "assets/cg_ep15_olivia.webp", "cg_fb01_snowgate": "assets/cg_fb01_snowgate.webp", "bg_harbor_estelan": "assets/bg_harbor_estelan.webp", "bg_capital_snowgate": "assets/bg_capital_snowgate.webp", "bg_cathedral_dragon": "assets/bg_cathedral_dragon.webp", "bg_emerald_sanctuary": "assets/bg_emerald_sanctuary.webp", "bg_dwarven_forge": "assets/bg_dwarven_forge.webp", "wardrobe_silvia": "assets/wardrobe_silvia.webp", "s_edwin_bella": "assets/s_edwin_bella.webp", "s_kain_gareth": "assets/s_kain_gareth.webp", "s_damian": "assets/s_damian.webp", "s_claudio_isabella": "assets/s_claudio_isabella.webp", "s_ashen_gear_magic": "assets/s_ashen_gear_magic.webp", "cg_int1_tea_shiro": "assets/cg_int1_tea_shiro.webp", "cg_int2_tea_clash": "assets/cg_int2_tea_clash.webp", "cg_int3_kain_duel": "assets/cg_int3_kain_duel.webp", "cg_int4_elena_archive": "assets/cg_int4_elena_archive.webp", "s_luna": "assets/s_luna.webp", "cg_ch6_arrival": "assets/cg_ch6_arrival.webp", "cg_ch6_forge_secret": "assets/cg_ch6_forge_secret.webp", "cg_ch6_damian_duel": "assets/cg_ch6_damian_duel.webp", "cg_ch6_strategy_win": "assets/cg_ch6_strategy_win.webp", "cg_ch7_marshal_arrival": "assets/cg_ch7_marshal_arrival.webp", "cg_ch7_elena_wrist_warmth": "assets/cg_ch7_elena_wrist_warmth.webp", "cg_ch7_gareth_shieldwall": "assets/cg_ch7_gareth_shieldwall.webp", "cg_ch7_gareth_fallen_shield": "assets/cg_ch7_gareth_fallen_shield.webp", "cg_ch7_shin_luna_cliff": "assets/cg_ch7_shin_luna_cliff.webp", "cg_ch7_silver_lance_duel": "assets/cg_ch7_silver_lance_duel.webp", "cg_ch7_dawn_truce": "assets/cg_ch7_dawn_truce.webp", "cg_ch1_brooch_corridor": "assets/cg_ch1_brooch_corridor.webp", "cg_ch1_livia_ambush": "assets/cg_ch1_livia_ambush.webp", "cg_ch2_estelan_stroll": "assets/cg_ch2_estelan_stroll.webp", "cg_ch2_rain_wrath": "assets/cg_ch2_rain_wrath.webp", "cg_ch2_shiro_pocket": "assets/cg_ch2_shiro_pocket.webp", "cg_fb_fire_bridge": "assets/cg_fb_fire_bridge.webp", "cg_fb_chancellor_umbrella": "assets/cg_fb_chancellor_umbrella.webp", "cg_ch3_white_letter": "assets/cg_ch3_white_letter.webp", "cg_ch3_tunnel_vow": "assets/cg_ch3_tunnel_vow.webp", "cg_ch4_demon_envoy": "assets/cg_ch4_demon_envoy.webp", "cg_ch4_dragon_awakening": "assets/cg_ch4_dragon_awakening.webp", "cg_ch5_lunaria_resonance": "assets/cg_ch5_lunaria_resonance.webp", "cg_ch5_root_ambush": "assets/cg_ch5_root_ambush.webp", "cg_ch6_mira_spiral": "assets/cg_ch6_mira_spiral.webp", "cg_ch6_powder_burst": "assets/cg_ch6_powder_burst.webp", "cg_int1_greenhouse": "assets/cg_int1_greenhouse.webp", "cg_int2_starry_balcony": "assets/cg_int2_starry_balcony.webp", "cg_int3_festival_stroll": "assets/cg_int3_festival_stroll.webp", "cg_int4_midnight_briefing": "assets/cg_int4_midnight_briefing.webp", "cg_v1_clinic_fire": "assets/cg_v1_clinic_fire.webp", "cg_v1_coast_camp": "assets/cg_v1_coast_camp.webp", "cg_v1_morning_porridge": "assets/cg_v1_morning_porridge.webp"};
 let CHOICES = {};
 let CODEX_META = {};
 const CHAPTER_CACHE = {};
 const EP_TO_CH = {ep1:"ch01",ep2:"v1_ch02",ep3:"v1_ch02",ep4:"v1_ch02",ep5:"ch02",ep6:"ch02",ep7:"ch02",ep8:"ch02",ep9:"ch02",int1_1:"interlude_01",int1_2:"interlude_01",int1_3:"interlude_01",fb1:"prologue_fb",fb2:"prologue_fb",fb3:"prologue_fb",fb4:"prologue_fb",ep10:"ch03",ep11:"ch03",ep12:"ch03",ep13:"ch03",int2_1:"interlude_02",int2_2:"interlude_02",int2_3:"interlude_02",ep14:"ch04",ep15:"ch04",ep16:"ch04",ep17:"ch04",int3_1:"interlude_03",int3_2:"interlude_03",int3_3:"interlude_03",ep18:"ch05",ep19:"ch05",ep20:"ch05",ep21:"ch05",ep22:"ch06",ep23:"ch06",ep24:"ch06",ep25:"ch06",int4_1:"interlude_04",int4_2:"interlude_04",int4_3:"interlude_04",ep26:"ch07",ep27:"ch07",ep28:"ch07",ep29:"ch07"};
-const CH_ORDER = ["ch01","v1_ch02","ch02","interlude_01","ch03","interlude_02","ch04","prologue_fb","interlude_03","ch05","interlude_04","ch06","ch07"];
-const CH_TITLES = {ch01:"Vol.1 第一章　四點下班的戰術助教與雨後檔案室",v1_ch02:"Vol.1 第二章　情報販子的等價交換與運河夜雨",ch02:"第二章　邊境商港的灰色交易",interlude_01:"幕間 I　雨過商港的午後紅茶與新房客",prologue_fb:"Vol.3 壓軸特別篇　兩年前倒弋之夜",ch03:"第三章　三國會盟與沒有署名的舊信",interlude_02:"幕間 II　白銀峽谷歸來的雙重補課與修羅場",ch04:"第四章　王都地下三層與甦醒的古龍心核",interlude_03:"幕間 III　冬末交流祭與演武場的三招教鞭",ch05:"第五章　翠霧聖樹與試婚的代價",interlude_04:"幕間 IV　聖樹歸來的微寒左腕與暴風前夜",ch06:"第六章　卡爾德熔爐與黑曜孤狼的獵場",ch07:"第七章　銀槍壓境與雪關孤陣"};
+const CH_ORDER = ["ch01","v1_ch02","v1_ch03","v1_ch04","v1_ch05","ch02","interlude_01","ch03","interlude_02","ch04","prologue_fb","interlude_03","ch05","interlude_04","ch06","ch07"];
+const CH_TITLES = {ch01:"Vol.1 第一章　四點下班的戰術助教與雨後檔案室",v1_ch02:"Vol.1 第二章　情報販子的等價交換與運河夜雨",v1_ch03:"Vol.1 第三章　北方來的白銀馬車與議長引薦信",v1_ch04:"Vol.1 第四章　海岸山道四日行與灰色明珠艾斯特蘭",v1_ch05:"Vol.1 第五章　雨夜藍寶石誤會與鐘樓下的狐耳",ch02:"Vol.1 第六章　凌晨一點的簡報、暴風碼頭與銀白新房客",interlude_01:"Vol.2 幕間 I　雨過商港的午後紅茶與新房客",ch03:"Vol.2 第一章　三國會盟與無署名舊信",interlude_02:"Vol.3 幕間 II　檔案室修羅場與星夜折衣",ch04:"Vol.3 第一章　王都地下三層與蒼銀覺醒",prologue_fb:"Vol.3 壓軸特別篇　兩年前倒弋之夜",interlude_03:"Vol.4 幕間 III　冬末交流祭與不速之客",ch05:"Vol.4 第一章　翠霧聖樹與卸甲的護衛長",interlude_04:"Vol.5 幕間 IV　微寒左腕與暴風前夜",ch06:"Vol.5 第一章　卡爾德熔爐與黑曜孤狼",ch07:"Vol.6 第一章　霜壁雪關與銀槍壓境"};
 let ENDINGS = {};
 const APP_VERSION = '9.1.0';
 const SAVE_KEY = 'ash_instructor_vol1_hkd188_v2';
@@ -1312,10 +1312,13 @@ async function fetchChapterData(chId) {
 
 
 const VOL_META = {
-  1: { label: 'VOLUME 01 · 商業文庫六卷版', title: '蒼銀助教與灰色商港', chapters: [
-    { id: 'ch01', label: 'Ch.1 四點下班的戰術助教', badge: '擴寫' },
-    { id: 'v1_ch02', label: 'Ch.2 情報販子與運河夜雨', badge: '擴寫' },
-    { id: 'ch02', label: 'Ch.3 邊境商港的灰色交易' }
+  1: { label: 'VOLUME 01 · 商業文庫完全版（約 9 萬字）', title: '蒼銀助教與灰色商港', chapters: [
+    { id: 'ch01', label: 'Ch.1 四點下班的戰術助教', badge: '完稿' },
+    { id: 'v1_ch02', label: 'Ch.2 情報販子與運河夜雨', badge: '完稿' },
+    { id: 'v1_ch03', label: 'Ch.3 白銀馬車與議長引薦信', badge: '完稿' },
+    { id: 'v1_ch04', label: 'Ch.4 海岸山道四日行與艾斯特蘭', badge: '完稿' },
+    { id: 'v1_ch05', label: 'Ch.5 雨夜藍寶石與鐘樓狐耳', badge: '完稿' },
+    { id: 'ch02', label: 'Ch.6 暴風碼頭與銀白新房客', badge: '完稿' }
   ]},
   2: { label: 'VOLUME 02 · 商業文庫六卷版', title: '白銀峽谷與無署名舊信', chapters: [
     { id: 'interlude_01', label: '幕間 I · 午後紅茶與新房客' },
@@ -1338,7 +1341,7 @@ const VOL_META = {
     { id: 'ch07', label: 'Ch.1 霜壁雪關與銀槍壓境' }
   ]}
 };
-const CH_TO_VOL = { ch01:1, v1_ch02:1, ch02:1, interlude_01:2, ch03:2, interlude_02:3, ch04:3, prologue_fb:3, interlude_03:4, ch05:4, interlude_04:5, ch06:5, ch07:6 };
+const CH_TO_VOL = { ch01:1, v1_ch02:1, v1_ch03:1, v1_ch04:1, v1_ch05:1, ch02:1, interlude_01:2, ch03:2, interlude_02:3, ch04:3, prologue_fb:3, interlude_03:4, ch05:4, interlude_04:5, ch06:5, ch07:6 };
 let activeVolTab = 1;
 
 function selectVolTab(volNum, autoLoadFirst) {
@@ -1868,7 +1871,7 @@ window.addEventListener('DOMContentLoaded', renderPet);
   if (state.activeEnding && ENDINGS[state.activeEnding]) {
     showEnding(state.activeEnding, false);
   }
-  // ====== BULLETPROOF PWA AUTO-UPDATE ENGINE (v9.2.0) ======
+  // ====== BULLETPROOF PWA AUTO-UPDATE ENGINE (v9.5.0) ======
   try {
     const prevVer = localStorage.getItem('ashen_app_ver');
     if (prevVer && prevVer !== APP_VERSION) {
@@ -1911,7 +1914,7 @@ window.addEventListener('DOMContentLoaded', renderPet);
   }
 })();
 
-// ====== 5-SLOT SAVE/LOAD MANAGER (v9.2.0) ======
+// ====== 5-SLOT SAVE/LOAD MANAGER (v9.5.0) ======
 const SLOTS_KEY = 'ashen_instructor_save_slots_v1';
 const MAX_SAVE_SLOTS = 5;
 
@@ -2072,7 +2075,7 @@ async function forceAppUpdate() {
 
 </script>
 
-<!-- 5-SLOT SAVE/LOAD MODAL (v9.2.0) -->
+<!-- 5-SLOT SAVE/LOAD MODAL (v9.5.0) -->
 <div class="slots-modal-backdrop" id="saveSlotsModal" onclick="if(event.target===this)closeSaveSlotsModal()">
   <div class="slots-modal" role="dialog" aria-modal="true" aria-label="存檔槽管理">
     <div class="slots-modal-head">
