@@ -494,6 +494,10 @@
         <button class="toc-btn" onclick="jumpEpisode('ep7')"><strong>EP 07</strong>雨夜披風與古老誓約</button>
         <button class="toc-btn" onclick="jumpEpisode('ep8')"><strong>EP 08</strong>月下掉落的暗紅髮夾</button>
         <button class="toc-btn" onclick="jumpEpisode('ep9')"><strong>EP 09</strong>暴風碼頭最小傷亡戰</button>
+        <button class="toc-btn" onclick="jumpEpisode('fb1')" style="border-color:var(--gold);"><strong>回憶序章 I</strong>雪夜北境歸途與白塔密令</button>
+        <button class="toc-btn" onclick="jumpEpisode('fb2')" style="border-color:var(--gold);"><strong>回憶序章 II</strong>王都地下三層與古龍心核</button>
+        <button class="toc-btn" onclick="jumpEpisode('fb3')" style="border-color:var(--gold);"><strong>回憶序章 III</strong>火海暴雨與折斷王室銀印</button>
+        <button class="toc-btn" onclick="jumpEpisode('fb4')" style="border-color:var(--gold);"><strong>回憶序章 IV</strong>宮門雨影與蒼銀庇護契</button>
         <button class="toc-btn" onclick="jumpEpisode('ep10')"><strong>EP 10 · 第三章</strong>三點半的修羅場與無署名信</button>
         <button class="toc-btn" onclick="jumpEpisode('ep11')"><strong>EP 11 · 第三章</strong>白銀峽谷夜宴與精靈誤會</button>
         <button class="toc-btn" onclick="jumpEpisode('ep12')"><strong>EP 12 · 第三章</strong>古道伏擊與昔日摯友對決</button>
@@ -502,10 +506,6 @@
         <button class="toc-btn" onclick="jumpEpisode('ep15')" style="border-color:var(--gold);"><strong>EP 15 · 第四章 NEW</strong>奧莉薇亞暗棋與四尾靈狐</button>
         <button class="toc-btn" onclick="jumpEpisode('ep16')" style="border-color:var(--gold);"><strong>EP 16 · 第四章 NEW</strong>浮游銀刃陣列與覺醒蒼銀霜龍</button>
         <button class="toc-btn" onclick="jumpEpisode('ep17')" style="border-color:var(--gold);"><strong>EP 17 · 第四章 NEW</strong>王都破曉露台與縮小團子</button>
-        <button class="toc-btn" onclick="jumpEpisode('fb1')" style="border-color:var(--gold);"><strong>回憶序章 I</strong>雪夜北境歸途與白塔密令</button>
-        <button class="toc-btn" onclick="jumpEpisode('fb2')" style="border-color:var(--gold);"><strong>回憶序章 II</strong>王都地下三層與古龍心核</button>
-        <button class="toc-btn" onclick="jumpEpisode('fb3')" style="border-color:var(--gold);"><strong>回憶序章 III</strong>火海暴雨與折斷王室銀印</button>
-        <button class="toc-btn" onclick="jumpEpisode('fb4')" style="border-color:var(--gold);"><strong>回憶序章 IV</strong>宮門雨影與蒼銀庇護契</button>
       </div>
       <div class="bookmark-banner" id="bookmarkBanner"></div>
     </div>
@@ -575,12 +575,14 @@
       <div class="route-switcher">
         <h4>第一卷 全 4 結局路線圖（已解鎖 <span id="unlockedCount">0</span> / 4 · 可自由切換重溫）</h4>
         <div class="route-pills">
-          <button class="route-pill" id="rp-A" onclick="showEnding('A', true)"><strong>ENDING A · 艾琳娜線</strong>晨光藥園的約定（含專屬彩頁 CG 09）</button>
-          <button class="route-pill" id="rp-B" onclick="showEnding('B', true)"><strong>ENDING B · 莉薇亞線</strong>只有兩人知道的毛茸茸秘密</button>
-          <button class="route-pill" id="rp-C" onclick="showEnding('C', true)"><strong>ENDING C · 塞蕾絲汀線</strong>卸下鎧甲的舊約重續</button>
-          <button class="route-pill" id="rp-D" onclick="showEnding('D', true)"><strong>TRUE ENDING D · 真路線</strong>灰燼指揮官的暗影同盟（接續第二卷）</button>
+          <div style="grid-column:1/-1;font-size:11.5px;font-weight:700;letter-spacing:0.08em;color:var(--ink-muted);margin:2px 0 -4px;">第一卷・個人分歧線（專屬彩頁）</div>
+          <button class="route-pill" id="rp-A" onclick="showEnding('A', true)"><strong>ENDING A · 艾琳娜線</strong>晨光藥園的約定（專屬彩頁 CG 09）</button>
+          <button class="route-pill" id="rp-B" onclick="showEnding('B', true)"><strong>ENDING B · 莉薇亞線</strong>只有兩人知道的毛茸茸秘密（專屬彩頁 CG 30）</button>
+          <button class="route-pill" id="rp-C" onclick="showEnding('C', true)"><strong>ENDING C · 塞蕾絲汀線</strong>卸下鎧甲的舊約重續（專屬彩頁 CG 31）</button>
+          <div style="grid-column:1/-1;font-size:11.5px;font-weight:700;letter-spacing:0.08em;color:var(--gold);margin:8px 0 -4px;">Arc 1《王國灰印篇》・主線章節終幕</div>
+          <button class="route-pill" id="rp-D" onclick="showEnding('D', true)"><strong>TRUE ENDING D · 第一卷真路線</strong>灰燼指揮官的暗影同盟（接續回憶序章・CG 32）</button>
           <button class="route-pill" id="rp-E" onclick="showEnding('E', true)" style="border-color:var(--gold);"><strong>CH.03 FINALE · 第三章終幕</strong>破曉前的灰燼密約（接續第四章王都篇）</button>
-          <button class="route-pill" id="rp-F" onclick="showEnding('F', true)" style="border-color:var(--gold);background:var(--gold-soft);"><strong>VOL.2 GRAND FINALE · 第四章大結局 NEW</strong>王都破曉・灰燼與新世紀的誓言</button>
+          <button class="route-pill" id="rp-F" onclick="showEnding('F', true)" style="border-color:var(--gold);background:var(--gold-soft);"><strong>ARC 1 FINALE · 王都篇終幕</strong>王都破曉・灰燼與新世紀的誓言（接續 Arc 2 精靈聖樹篇）</button>
         </div>
         <button class="btn-secondary" onclick="switchView('gallery')">前往典藏畫廊（含夏日泳裝特典 CG 10）</button>
       </div>

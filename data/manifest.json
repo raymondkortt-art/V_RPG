@@ -1,5 +1,5 @@
 {
-  "version": "6.0",
+  "version": "6.4",
   "edition": "HKD 188 Collector's Edition · Multi-Volume Modular PWA",
   "chapters": [
     {
@@ -32,6 +32,20 @@
       "size_kb": 40
     },
     {
+      "id": "prologue_fb",
+      "arc": "Arc 1 · 特別回憶篇",
+      "short": "回憶序章",
+      "title": "回憶序章　兩年前倒弋之夜：折斷的銀印與灰燼之雨",
+      "episodes": [
+        "fb1",
+        "fb2",
+        "fb3",
+        "fb4"
+      ],
+      "file": "data/chapters/prologue_fb.json",
+      "size_kb": 44
+    },
+    {
       "id": "ch03",
       "arc": "Arc 1 · 王國灰印篇",
       "short": "第三章",
@@ -58,20 +72,6 @@
       ],
       "file": "data/chapters/ch04.json",
       "size_kb": 42
-    },
-    {
-      "id": "prologue_fb",
-      "arc": "Arc 1 · 特別回憶篇",
-      "short": "回憶序章",
-      "title": "回憶序章　兩年前倒弋之夜：折斷的銀印與灰燼之雨",
-      "episodes": [
-        "fb1",
-        "fb2",
-        "fb3",
-        "fb4"
-      ],
-      "file": "data/chapters/prologue_fb.json",
-      "size_kb": 44
     }
   ],
   "assets": {
