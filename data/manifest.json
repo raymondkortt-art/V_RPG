@@ -1,5 +1,5 @@
 {
-  "version": "7.0",
+  "version": "7.0.1",
   "edition": "HKD 188 Collector's Edition · Multi-Volume Modular PWA",
   "chapters": [
     {
@@ -14,7 +14,7 @@
         "ep4"
       ],
       "file": "data/chapters/ch01.json",
-      "size_kb": 40
+      "size_kb": 42
     },
     {
       "id": "ch02",
@@ -29,7 +29,7 @@
         "ep9"
       ],
       "file": "data/chapters/ch02.json",
-      "size_kb": 40
+      "size_kb": 42
     },
     {
       "id": "prologue_fb",
@@ -57,7 +57,7 @@
         "ep13"
       ],
       "file": "data/chapters/ch03.json",
-      "size_kb": 41
+      "size_kb": 42
     },
     {
       "id": "ch04",
@@ -71,7 +71,7 @@
         "ep17"
       ],
       "file": "data/chapters/ch04.json",
-      "size_kb": 42
+      "size_kb": 44
     },
     {
       "id": "ch05",
@@ -85,7 +85,7 @@
         "ep21"
       ],
       "file": "data/chapters/ch05.json",
-      "size_kb": 46
+      "size_kb": 43
     }
   ],
   "assets": {
