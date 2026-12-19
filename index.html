@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>灰燼助教 — 三十五萬字完全典藏版 (HKD 188 單主線典藏版 v11.0.0)</title>
+<title>灰燼助教 — 三十五萬字完全典藏版 (HKD 188 單主線典藏版 v11.1.0)</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#22354D">
 <style>
@@ -763,7 +763,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand" onclick="switchView('cover')">
-      灰燼助教 <span class="edition-pill">HKD 188 單主線典藏版 · v11.0.0</span>
+      灰燼助教 <span class="edition-pill">HKD 188 單主線典藏版 · v11.1.0</span>
     </div>
     <nav class="nav-tabs">
       <button class="nav-btn active" data-tab="cover" onclick="switchView('cover')">封面</button>
@@ -835,10 +835,10 @@
   <section class="cover-card">
     <div class="cover-img-wrap" data-lightbox-asset="cover">
       <img data-asset="cover" alt="灰燼助教 典藏版封面">
-      <div class="cover-spine-tag">V11.0.0 · 單主線輕小說典藏版</div>
+      <div class="cover-spine-tag">V11.1.0 · 單主線輕小說典藏版</div>
     </div>
     <div class="cover-meta">
-      <div class="eyebrow">Vol.1–6 · 26 Chapters · 133 Gallery CGs · 單主線正史版 · v11.0.0</div>
+      <div class="eyebrow">Vol.1–6 · 26 Chapters · 133 Gallery CGs · 單主線正史版 · v11.1.0</div>
       <h1 class="book-title">灰燼助教</h1>
       <div class="book-sub">退役王子的低調學園生活，與無處可逃的邊境暗流</div>
       <p class="book-desc">
@@ -1410,7 +1410,7 @@ const EP_TO_CH = {ep1:"ch01",ep1_s2:"ch01",ep1_s3:"ch01",ep1_s4:"ch01",ep1b:"v1_
 const CH_ORDER = ["ch01","v1_ch02","v1_ch03","v1_ch04","v1_ch05","ch02","interlude_01","v2_ch02","v2_ch03","v2_ch04","v2_ch05","ch03","interlude_02","v3_ch02","v3_ch03","v3_ch04","ch04","prologue_fb","interlude_03","ch05","v4_ch02","v4_ch03","v4_ch04","interlude_04","ch06","ch07"];
 const CH_TITLES = {ch01:"Vol.1 第 1 章｜四點下班的戰術助教與雨後檔案室",v1_ch02:"Vol.1 第 2 章｜情報販子的等價交換與運河夜雨",v1_ch03:"Vol.1 第 3 章｜北方來的白銀馬車與議長引薦信",v1_ch04:"Vol.1 第 4 章｜海岸山道四日行與灰色明珠艾斯特蘭",v1_ch05:"Vol.1 第 5 章｜雨夜藍寶石誤會與鐘樓下的狐耳",ch02:"Vol.1 第 6 章｜暴風碼頭的最小傷亡戰與銀白新房客",interlude_01:"Vol.2 第 1 章｜口袋裡的偷吃賊與藥草溫室的提問",v2_ch02:"Vol.2 第 2 章｜北麓魔獸實訓、三分鐘快棋與三點半修羅場",v2_ch03:"Vol.2 第 3 章｜盤山石道、灰杉鎮夜襲與白銀峽谷要塞",v2_ch04:"Vol.2 第 4 章｜迎賓夜宴的試婚風暴與露台密圖",v2_ch05:"Vol.2 第 5 章｜引水古道潛行與紅披風的舊友",ch03:"Vol.2 第 6 章｜破曉醫務室與情報員的無聲拼圖",interlude_02:"Vol.3 第 1 章｜流言風暴、深夜研究室與雙女茶會",v3_ch02:"Vol.3 第 2 章｜冬日官道、水車磨坊與半真情報",v3_ch03:"Vol.3 第 3 章｜王宮靜默之夜、背叛者與四尾解放",v3_ch04:"Vol.3 第 4 章｜大教堂的兩種救國論與蒼銀霜龍",ch04:"Vol.3 第 5 章｜破曉露台的坦白與新的起點",prologue_fb:"Vol.3 特別篇｜兩年前倒弋之夜",interlude_03:"Vol.4 幕間｜冬末交流祭與演武場的三招教鞭",ch05:"Vol.4 第 1 章｜翠霧聖樹與卸甲的護衛長",v4_ch02:"Vol.4 第 2 章｜古樹吞魔巨蟒與霧林中的師承之雷",v4_ch03:"Vol.4 第 3 章｜長老議會的試婚風暴與聖樹根脈決戰",v4_ch04:"Vol.4 第 4 章｜鐵面終局、卸下試婚之約與指向矮人山脈的破曉",interlude_04:"Vol.5 幕間｜微寒左腕與暴風前夜",ch06:"Vol.5 第 1 章｜卡爾德熔爐與黑曜孤狼",ch07:"Vol.6 第 1 章｜霜壁雪關與銀槍壓境"};
 let ENDINGS = {};
-const APP_VERSION = '11.0.0';
+const APP_VERSION = '11.1.0';
 const SAVE_KEY = 'ash_instructor_vol1_hkd188_v2';
 
 const DEFAULT_STATE = {
@@ -2475,7 +2475,7 @@ async function forceAppUpdate() {
 
 
 // === v9.9.2 Offline Mode Engine ===
-const OFFLINE_CACHE_NAME = 'ashen-instructor-v11.0.0';
+const OFFLINE_CACHE_NAME = 'ashen-instructor-v11.1.0';
 let offlineDownloading = false;
 
 function openOfflinePanel() {
