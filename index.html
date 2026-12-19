@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>灰燼助教 — 十三萬字完全典藏版 (HKD 188 Collector's Edition v9.7.4)</title>
+<title>灰燼助教 — 十三萬字完全典藏版 (HKD 188 Collector's Edition v9.7.5)</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#22354D">
 <style>
@@ -524,7 +524,7 @@
   .ch-pager button.next-btn { background: var(--accent); color: #fff; }
   [data-theme="night"] .ch-pager button.next-btn { color: #11141A; }
 
-  /* 5-Slot Save/Load Manager (v9.7.4) */
+  /* 5-Slot Save/Load Manager (v9.7.5) */
   .slots-modal-backdrop { position: fixed; inset: 0; background: rgba(15,18,24,0.62); backdrop-filter: blur(4px); z-index: 2600; display: none; align-items: center; justify-content: center; padding: 16px; }
   .slots-modal-backdrop.open { display: flex; }
   .slots-modal { width: 100%; max-width: 520px; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; background: var(--card); color: var(--ink); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.38); padding: 0; }
@@ -551,7 +551,7 @@
   .slot-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
 
-/* === v9.7.4 Mobile-Friendly 2-Tier Volume -> Chapter Index === */
+/* === v9.7.5 Mobile-Friendly 2-Tier Volume -> Chapter Index === */
 .vol-nav-shell {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -687,7 +687,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand" onclick="switchView('cover')">
-      灰燼助教 <span class="edition-pill">HKD 188 典藏版 · v9.7.4</span>
+      灰燼助教 <span class="edition-pill">HKD 188 典藏版 · v9.7.5</span>
     </div>
     <nav class="nav-tabs">
       <button class="nav-btn active" data-tab="cover" onclick="switchView('cover')">封面</button>
@@ -743,7 +743,7 @@
       <div class="cover-spine-tag">V9.1.0 · 130K COLLECTOR'S EDITION</div>
     </div>
     <div class="cover-meta">
-      <div class="eyebrow">Arc 1–2 · Ch01–07 + 4 Academy Interludes + Flashback · 109 CGs · v9.7.4</div>
+      <div class="eyebrow">Arc 1–2 · Ch01–07 + 4 Academy Interludes + Flashback · 109 CGs · v9.7.5</div>
       <h1 class="book-title">灰燼助教</h1>
       <div class="book-sub">退役王子的低調學園生活，與無處可逃的邊境暗流</div>
       <p class="book-desc">
@@ -841,7 +841,7 @@
     </div>
     <div class="vol-ch-list" id="volChList"></div>
     <details class="ep-drawer" id="epDrawer">
-      <summary><span>▾ 進階節點直達（EP 01–21 ／ 幕間 ／ 回憶 ／ 結局）</span><span style="font-size:11px;opacity:.8">點擊展開</span></summary>
+      <summary><span id="epDrawerTitle">▾ 本章節次直達（第 1 節起）</span><span style="font-size:11px;opacity:.8">點擊展開</span></summary>
       <div class="ep-drawer-grid" id="volQuickNavGrid"></div>
     </details>
   </nav>
@@ -1534,6 +1534,7 @@ async function loadChapter(chId, targetEpId) {
     const ch = await fetchChapterData(chId);
     CHOICES = Object.assign({}, CHOICES, ch.choices || {});
     mount.innerHTML = ch.html;
+    if (typeof renderCurrentVolQuickNav === 'function') renderCurrentVolQuickNav(chId);
     mount.querySelectorAll('img[data-asset]').forEach(img => { if (!img.getAttribute('src') && ASSETS[img.dataset.asset]) img.src = ASSETS[img.dataset.asset]; });
     // Bind lightbox on newly mounted CGs
     mount.querySelectorAll('[data-lightbox-asset]').forEach(el => {
@@ -1959,15 +1960,47 @@ const VOL_CHAPTER_GROUPS = [
     { id: 'ch07', label: 'Vol.6 第 1 章' }
   ]}
 ];
+function jumpToSection(secId) {
+  const el = document.getElementById(secId);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const d = document.getElementById('epDrawer');
+    if (d) d.open = false;
+  }
+}
+
 function renderCurrentVolQuickNav(chId) {
   const grid = document.getElementById('volQuickNavGrid');
+  const titleEl = document.getElementById('epDrawerTitle');
   if (!grid) return;
   const cur = chId || (state && state.currentChapter) || 'ch01';
+  const mount = document.getElementById('chapterMount');
   const grp = VOL_CHAPTER_GROUPS.find(g => g.chs.some(c => c.id === cur)) || VOL_CHAPTER_GROUPS[0];
-  grid.innerHTML = grp.chs.map(c => {
-    const isActive = c.id === cur;
-    const style = isActive ? 'background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700;' : '';
-    return `<button type="button" class="ep-jump" style="${style}" onclick="loadChapter('${c.id}', true)">${c.label}</button>`;
+  const chMeta = grp.chs.find(c => c.id === cur);
+  const chLabel = chMeta ? chMeta.label : (CH_TITLES[cur] || cur).split('　')[0];
+
+  const secs = mount ? Array.from(mount.querySelectorAll('.ep-header, section.episode')) : [];
+  if (titleEl) {
+    titleEl.textContent = secs.length > 0
+      ? `▾ 本章節次直達（${chLabel} · 共 ${secs.length} 節）`
+      : `▾ 本章節次直達（${chLabel}）`;
+  }
+
+  if (secs.length === 0) {
+    grid.innerHTML = `<button type="button" class="ep-jump" onclick="window.scrollTo({top:0,behavior:'smooth'})">第 1 節</button>`
+      + `<button type="button" class="ep-jump" onclick="jumpEpisode('endingPanel')">結局</button>`;
+    return;
+  }
+
+  grid.innerHTML = secs.map((el, i) => {
+    const num = i + 1;
+    if (!el.id) el.id = `sec-${cur}-${num}`;
+    const h = el.querySelector('h2, h3, .ep-title');
+    const rawT = h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
+    const shortT = rawT.length > 10 ? rawT.slice(0, 10) + '…' : rawT;
+    const label = shortT ? `第 ${num} 節 · ${shortT}` : `第 ${num} 節`;
+    const safeTitle = rawT.replace(/"/g, '&quot;');
+    return `<button type="button" class="ep-jump" title="${safeTitle}" onclick="jumpToSection('${el.id}')">${label}</button>`;
   }).join('') + `<button type="button" class="ep-jump" onclick="jumpEpisode('endingPanel')">結局</button>`;
 }
 
@@ -2107,7 +2140,7 @@ window.addEventListener('DOMContentLoaded', renderPet);
   if (state.activeEnding && ENDINGS[state.activeEnding]) {
     showEnding(state.activeEnding, false);
   }
-  // ====== BULLETPROOF PWA AUTO-UPDATE ENGINE (v9.7.4) ======
+  // ====== BULLETPROOF PWA AUTO-UPDATE ENGINE (v9.7.5) ======
   try {
     const prevVer = localStorage.getItem('ashen_app_ver');
     if (prevVer && prevVer !== APP_VERSION) {
@@ -2150,7 +2183,7 @@ window.addEventListener('DOMContentLoaded', renderPet);
   }
 })();
 
-// ====== 5-SLOT SAVE/LOAD MANAGER (v9.7.4) ======
+// ====== 5-SLOT SAVE/LOAD MANAGER (v9.7.5) ======
 const SLOTS_KEY = 'ashen_instructor_save_slots_v1';
 const MAX_SAVE_SLOTS = 5;
 
@@ -2318,7 +2351,7 @@ async function forceAppUpdate() {
 
 </script>
 
-<!-- 5-SLOT SAVE/LOAD MODAL (v9.7.4) -->
+<!-- 5-SLOT SAVE/LOAD MODAL (v9.7.5) -->
 <div class="slots-modal-backdrop" id="saveSlotsModal" onclick="if(event.target===this)closeSaveSlotsModal()">
   <div class="slots-modal" role="dialog" aria-modal="true" aria-label="存檔槽管理">
     <div class="slots-modal-head">
