@@ -375,7 +375,7 @@
         {
           "id": "skill_zero_casualty_cmd",
           "cat": "戰技",
-          "name": "零傷亡極速撤離指揮"
+          "name": "平民優先撤離指揮"
         }
       ],
       "requires": [],
