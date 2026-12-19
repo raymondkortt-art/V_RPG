@@ -206,7 +206,13 @@
     },
     {
       "opt": "B",
-      "grants": [],
+      "grants": [
+        {
+          "id": "intel_fox_network",
+          "cat": "情報",
+          "name": "獸人地下情報網欠條"
+        }
+      ],
       "requires": [],
       "req_label": "",
       "delta": {
@@ -296,7 +302,7 @@
       "requires": [
         "intel_dragon_flaw"
       ],
-      "req_label": "需於回憶序章取得情報《古龍心核逆流破綻》",
+      "req_label": "需持有情報《古龍心核逆流破綻》（Vol.2 或回憶序章取得）",
       "delta": {
         "rational": 3
       }
@@ -417,7 +423,7 @@
         {
           "id": "skill_grey_counter",
           "cat": "戰技",
-          "name": "灰印逆流斬"
+          "name": "灰印逆流解構"
         }
       ],
       "requires": [],
@@ -570,7 +576,7 @@
       "requires": [
         "intel_white_tower_code"
       ],
-      "req_label": "需於回憶序章取得情報《白塔大司祭密道暗號》",
+      "req_label": "需持有情報《白塔大司祭密道暗號》（Vol.3 幕間或回憶序章取得）",
       "delta": {
         "rational": 3
       }
@@ -615,7 +621,7 @@
       "requires": [
         "intel_fox_network"
       ],
-      "req_label": "需於回憶序章取得情報《獸人地下情報網欠條》",
+      "req_label": "需持有情報《獸人地下情報網欠條》（Vol.2 或回憶序章取得）",
       "delta": {
         "livia": 3
       }
@@ -864,9 +870,32 @@
       "requires": [
         "item_mana_shard"
       ],
-      "req_label": "需於第一章持有道具《藍紫灰印魔石樣本》",
+      "req_label": "需於 Vol.1 第 2 章持有道具《藍紫灰印魔石樣本》",
       "delta": {
         "rational": 3
+      }
+    },
+    {
+      "opt": "D",
+      "grants": [
+        {
+          "id": "item_world_tree_leaf",
+          "cat": "道具",
+          "name": "世界樹翠金祈福葉"
+        },
+        {
+          "id": "intel_conclave_seats",
+          "cat": "情報",
+          "name": "灰燼議庭席次密匣"
+        }
+      ],
+      "requires": [
+        "item_purified_dragon_tear"
+      ],
+      "req_label": "需持有道具《純淨蒼銀龍淚晶核》（Vol.3 第 4 章取得）",
+      "delta": {
+        "elena": 2,
+        "silvia": 2
       }
     }
   ],
@@ -915,6 +944,30 @@
       "delta": {
         "rational": 2,
         "livia": 1
+      }
+    },
+    {
+      "opt": "D",
+      "grants": [
+        {
+          "id": "intel_mira_advance_notice",
+          "cat": "情報",
+          "name": "矮人山脈密報回執"
+        },
+        {
+          "id": "ally_silvia_vow",
+          "cat": "盟約",
+          "name": "護衛長並肩遠行之誓"
+        }
+      ],
+      "requires": [
+        "intel_logistics_chart"
+      ],
+      "req_label": "需持有情報《軍校秘傳・三線雪原補給圖譜》（Vol.3 幕間取得）",
+      "delta": {
+        "silvia": 2,
+        "livia": 1,
+        "lowkey": 1
       }
     }
   ],
@@ -1336,6 +1389,71 @@
           "name": "銀槍元帥的停火銀印"
         }
       ]
+    }
+  ],
+  "v2_c2a": [
+    {
+      "opt": "A",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    },
+    {
+      "opt": "B",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    },
+    {
+      "opt": "C",
+      "grants": [
+        {
+          "id": "intel_dragon_flaw",
+          "cat": "情報",
+          "name": "古龍心核逆流破綻"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {}
+    }
+  ],
+  "v3_c1a": [
+    {
+      "opt": "A",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "lowkey": 0
+      }
+    },
+    {
+      "opt": "B",
+      "grants": [
+        {
+          "id": "intel_white_tower_code",
+          "cat": "情報",
+          "name": "白塔大司祭密道暗號"
+        }
+      ],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "lowkey": 1
+      }
+    },
+    {
+      "opt": "C",
+      "grants": [],
+      "requires": [],
+      "req_label": "",
+      "delta": {
+        "livia": 1,
+        "lowkey": 1
+      }
     }
   ]
 }

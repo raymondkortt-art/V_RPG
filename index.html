@@ -1515,6 +1515,20 @@ function recalcStats() {
   if (c.c6==='A') s.celestine+=3; if (c.c6==='B') { s.celestine+=1; s.lowkey+=1; }
   if (c.c7==='A') s.silvia+=3; if (c.c7==='B') { s.silvia+=1; s.lowkey+=1; }
   if (c.c8==='A') s.livia+=3; if (c.c8==='B') { s.livia+=2; s.lowkey+=1; }
+  const baseIds = new Set(['c1','c2','c3','c4','c5','c6','c7','c8']);
+  Object.entries(c).forEach(([cid, opt]) => {
+    if (baseIds.has(cid)) return;
+    const chObj = CHOICES[cid];
+    if (!chObj || !chObj.options) return;
+    const optObj = chObj.options.find(o => o.opt === opt);
+    if (!optObj || !optObj.delta) return;
+    Object.entries(optObj.delta).forEach(([k, v]) => {
+      const key = (k === 'sylphia') ? 'silvia' : k;
+      if (typeof v === 'number' && Object.prototype.hasOwnProperty.call(s, key)) {
+        s[key] += v;
+      }
+    });
+  });
   stats = s;
   syncWorldFlags();
 }

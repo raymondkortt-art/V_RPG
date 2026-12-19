@@ -118,7 +118,16 @@
           ],
           "delta": {
             "lowkey": 1
-          }
+          },
+          "grants": [
+            {
+              "id": "intel_white_tower_code",
+              "type": "intel",
+              "cat": "情報",
+              "name": "白塔大司祭密道暗號",
+              "desc": "修改白塔術式備份時反推出來的底層權限與通風暗渠密道暗號，可無傷繞過王宮外圍防線。"
+            }
+          ]
         },
         {
           "opt": "C",
