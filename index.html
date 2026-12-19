@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>灰燼助教 — 十三萬字完全典藏版 (HKD 188 Collector's Edition v9.8.8)</title>
+<title>灰燼助教 — 十三萬字完全典藏版 (HKD 188 Collector's Edition v9.8.9)</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#22354D">
 <style>
@@ -524,7 +524,7 @@
   .ch-pager button.next-btn { background: var(--accent); color: #fff; }
   [data-theme="night"] .ch-pager button.next-btn { color: #11141A; }
 
-  /* 5-Slot Save/Load Manager (v9.8.8) */
+  /* 5-Slot Save/Load Manager (v9.8.9) */
   .slots-modal-backdrop { position: fixed; inset: 0; background: rgba(15,18,24,0.62); backdrop-filter: blur(4px); z-index: 2600; display: none; align-items: center; justify-content: center; padding: 16px; }
   .slots-modal-backdrop.open { display: flex; }
   .slots-modal { width: 100%; max-width: 520px; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; background: var(--card); color: var(--ink); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.38); padding: 0; }
@@ -551,7 +551,7 @@
   .slot-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
 
-/* === v9.8.8 Mobile-Friendly 2-Tier Volume -> Chapter Index === */
+/* === v9.8.9 Mobile-Friendly 2-Tier Volume -> Chapter Index === */
 .vol-nav-shell {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -681,7 +681,7 @@
 .char-hidden { display: none !important; }
 
 
-/* === v9.8.8 Offline Mode UI === */
+/* === v9.8.9 Offline Mode UI === */
 .offline-banner {
   display: none;
   background: linear-gradient(90deg, #7A2323, #9B2C2C);
@@ -763,7 +763,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand" onclick="switchView('cover')">
-      灰燼助教 <span class="edition-pill">HKD 188 典藏版 · v9.8.8</span>
+      灰燼助教 <span class="edition-pill">HKD 188 典藏版 · v9.8.9</span>
     </div>
     <nav class="nav-tabs">
       <button class="nav-btn active" data-tab="cover" onclick="switchView('cover')">封面</button>
@@ -838,7 +838,7 @@
       <div class="cover-spine-tag">V9.1.0 · 130K COLLECTOR'S EDITION</div>
     </div>
     <div class="cover-meta">
-      <div class="eyebrow">Arc 1–2 · Ch01–07 + 4 Academy Interludes + Flashback · 109 CGs · v9.8.8</div>
+      <div class="eyebrow">Arc 1–2 · Ch01–07 + 4 Academy Interludes + Flashback · 109 CGs · v9.8.9</div>
       <h1 class="book-title">灰燼助教</h1>
       <div class="book-sub">退役王子的低調學園生活，與無處可逃的邊境暗流</div>
       <p class="book-desc">
@@ -2243,7 +2243,7 @@ window.addEventListener('DOMContentLoaded', renderPet);
   if (state.activeEnding && ENDINGS[state.activeEnding]) {
     showEnding(state.activeEnding, false);
   }
-  // ====== BULLETPROOF PWA AUTO-UPDATE ENGINE (v9.8.8) ======
+  // ====== BULLETPROOF PWA AUTO-UPDATE ENGINE (v9.8.9) ======
   try {
     const prevVer = localStorage.getItem('ashen_app_ver');
     if (prevVer && prevVer !== APP_VERSION) {
@@ -2286,7 +2286,7 @@ window.addEventListener('DOMContentLoaded', renderPet);
   }
 })();
 
-// ====== 5-SLOT SAVE/LOAD MANAGER (v9.8.8) ======
+// ====== 5-SLOT SAVE/LOAD MANAGER (v9.8.9) ======
 const SLOTS_KEY = 'ashen_instructor_save_slots_v1';
 const MAX_SAVE_SLOTS = 5;
 
@@ -2453,8 +2453,8 @@ async function forceAppUpdate() {
 }
 
 
-// === v9.8.8 Offline Mode Engine ===
-const OFFLINE_CACHE_NAME = 'ashen-instructor-v9.8.8';
+// === v9.8.9 Offline Mode Engine ===
+const OFFLINE_CACHE_NAME = 'ashen-instructor-v9.8.9';
 let offlineDownloading = false;
 
 function openOfflinePanel() {
@@ -2580,7 +2580,7 @@ async function downloadForOffline(mode) {
     }
 
     localStorage.setItem('ashen_offline_meta', JSON.stringify({
-      version: '9.8.8', mode, total, failed, ts: Date.now()
+      version: '9.8.9', mode, total, failed, ts: Date.now()
     }));
     if (lbl) lbl.textContent = failed === 0
       ? `🎉 下載完成！共 ${total} 個檔案已儲存，飛航模式也能完整閱讀。`
@@ -2618,7 +2618,7 @@ window.addEventListener('load', () => {
 
 </script>
 
-<!-- 5-SLOT SAVE/LOAD MODAL (v9.8.8) -->
+<!-- 5-SLOT SAVE/LOAD MODAL (v9.8.9) -->
 <div class="slots-modal-backdrop" id="saveSlotsModal" onclick="if(event.target===this)closeSaveSlotsModal()">
   <div class="slots-modal" role="dialog" aria-modal="true" aria-label="存檔槽管理">
     <div class="slots-modal-head">
