@@ -1,6 +1,6 @@
-const APP_VERSION = '9.6.5';
-const CACHE_NAME = 'ashen-instructor-v9.7.5';
-const SHELL = ['./', './index.html', './manifest.json'];
+const APP_VERSION = '9.8.0';
+const CACHE_NAME = 'ashen-instructor-v9.8.0';
+const SHELL = ['./', './index.html', './manifest.json', './data/meta.json'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -33,23 +33,36 @@ self.addEventListener('fetch', e => {
   if (url.origin !== self.location.origin) return;
 
   const isAsset = url.pathname.includes('/assets/') || /\.(webp|png|jpg|jpeg|svg|woff2?)$/i.test(url.pathname);
+  const isChapter = url.pathname.includes('/data/');
+
   if (isAsset) {
-    // Stale-While-Revalidate so fixed/updated WebPs refresh automatically while staying instant offline
     e.respondWith(
       caches.open(CACHE_NAME).then(cache =>
-        cache.match(e.request).then(cached => {
-          const netFetch = fetch(e.request, { cache: 'no-cache' }).then(resp => {
+        cache.match(e.request, { ignoreSearch: true }).then(cached => {
+          if (cached) return cached;
+          return fetch(e.request).then(resp => {
             if (resp && resp.status === 200) cache.put(e.request, resp.clone());
             return resp;
           }).catch(() => cached);
-          return cached || netFetch;
         })
       )
     );
     return;
   }
 
-  // Network-First with cache: 'no-cache' for HTML, JS, SW & chapter JSONs
+  if (isChapter) {
+    e.respondWith(
+      fetch(e.request, { cache: 'no-cache' }).then(resp => {
+        if (resp && resp.status === 200) {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then(c => c.put(e.request, clone));
+        }
+        return resp;
+      }).catch(() => caches.match(e.request, { ignoreSearch: true }))
+    );
+    return;
+  }
+
   e.respondWith(
     fetch(e.request, { cache: 'no-cache' }).then(resp => {
       if (resp && resp.status === 200) {
@@ -57,6 +70,10 @@ self.addEventListener('fetch', e => {
         caches.open(CACHE_NAME).then(c => c.put(e.request, clone));
       }
       return resp;
-    }).catch(() => caches.match(e.request))
+    }).catch(() =>
+      caches.match(e.request, { ignoreSearch: true }).then(r =>
+        r || (e.request.mode === 'navigate' ? caches.match('./index.html') : undefined)
+      )
+    )
   );
 });
