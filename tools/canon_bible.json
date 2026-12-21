@@ -1,6 +1,6 @@
 {
   "project": "《灰燼助教》",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "chapters_ordered": [
     {
       "file": "ch01.json",
@@ -321,7 +321,8 @@
         "騎士",
         "不見半點華麗劍氣"
       ],
-      "reason": "Athrun 正典為無劍理解型魔法，不使用任何劍刃、冰刃、浮游刃或劍氣"
+      "reason": "Vol.1–Vol.4 (idx<25) Athrun 尚未獲贈《Justice》長劍，前期僅藏影色短刃或無劍赤手，禁用揮劍／劍氣／冰刃",
+      "max_idx_exclusive": 25
     },
     {
       "id": "victor_title",
@@ -425,6 +426,14 @@
         "Sylphia"
       ],
       "reason": "Gareth 正典武裝為圓盾與軍制近戰兵器"
+    },
+    {
+      "id": "shin_luna_not_siblings",
+      "entity": "Shin|Luna|Freed",
+      "forbidden": "兄妹|胞妹|親妹|妹妹|哥哥|兄長",
+      "window": 80,
+      "exclude_if_paragraph_has": [],
+      "reason": "Shin Freed 與 Luna 後期為情侶關係，絕非兄妹"
     }
   ],
   "knowledge_boundaries": [
@@ -495,20 +504,20 @@
       "reason": "Thalion 於 Vol.4 Ch.1 (idx=20) 艾爾芙蘭篇才正式登場"
     },
     {
-      "id": "no_early_shin_luna_reunion",
-      "max_idx_exclusive": 21,
-      "entity": "Shin",
-      "forbidden_in_same_paragraph": "兄妹重逢|終於找到妹妹|與Luna重逢",
-      "exclude_if_paragraph_has": [],
-      "reason": "Shin Freed 與 Luna 於 Vol.4 Ch.2 (idx=21) 才完成重逢"
-    },
-    {
       "id": "no_early_damian",
       "max_idx_exclusive": 24,
       "entity": "Damian",
       "forbidden_in_same_paragraph": "Damian",
       "exclude_if_paragraph_has": [],
       "reason": "Damian 於 Vol.5 Interlude (idx=24) 才正式進入主線視野"
+    },
+    {
+      "id": "no_early_justice_sword",
+      "max_idx_exclusive": 25,
+      "entity": "Athrun|Alex",
+      "forbidden_in_same_paragraph": "Justice",
+      "exclude_if_paragraph_has": [],
+      "reason": "專屬高級長劍《Justice》於 Vol.5 結尾 (idx=25) 卡爾德鍛造露台才正式授劍"
     }
   ],
   "characters_roster": [
@@ -521,7 +530,7 @@
       ],
       "role": "主角（前王國二王子，蒼銀學院助教）",
       "first_idx": 1,
-      "weapon": "無劍（赤手理解型魔法／結構拆解／術式反制）",
+      "weapon": "三階段演進：Vol.1 啞光影色短刃（過渡防身）→ Vol.2–4 無劍赤手理解型魔法 → Vol.5 結尾起專屬卡爾德秘銀星鐵長劍《Justice》",
       "attire": "深炭灰／深灰厚呢大衣（後期王都決戰換穿深紅戰袍），不戴眼鏡"
     },
     {
@@ -551,7 +560,7 @@
       ],
       "role": "王國騎士世家出身／蒼銀學院高材生",
       "first_idx": 2,
-      "weapon": "細劍（Rapier，不可寫作長劍）",
+      "weapon": "《晨星細劍》（王家秘銀細劍，不可寫作長劍）",
       "attire": "王國貴族騎士禮裝／輕甲"
     },
     {
@@ -561,7 +570,7 @@
       ],
       "role": "艾爾芙蘭精靈游擊手／遠近雙修斥候",
       "first_idx": 4,
-      "weapon": "精靈彎刀與精靈長弓／精靈短弓（不可寫作精靈長劍）",
+      "weapon": "《翠風精靈長弓》＋雙《月影精靈彎刀》（不可寫作精靈長劍）",
       "attire": "精靈林地輕裝披風"
     },
     {
@@ -571,7 +580,7 @@
       ],
       "role": "隨行靈獸／契約白獸（光影與黑炎形態）",
       "first_idx": 6,
-      "weapon": "利爪、牙咬與靈獸魔力（不持人類劍杖）",
+      "weapon": "《蒼銀逆流雙印》（光影／黑炎天賦核心，不持人類兵器）",
       "attire": "白毛靈獸形態"
     },
     {
@@ -580,9 +589,9 @@
         "Shin",
         "Freed"
       ],
-      "role": "失散兄長／前線戰士（與妹妹 Luna 失散，Vol.4 Ch.2 重逢）",
+      "role": "前學院王牌／帝國軍事參謀院新銳戰術家（與 Luna 後期為情侶，絕非兄妹）",
       "first_idx": 3,
-      "weapon": "長劍／長槍",
+      "weapon": "《雷楔長劍》（蓄電導流劍刃，呼應成名技《瞬步雷楔》）",
       "attire": "行旅與前線輕甲"
     },
     {
@@ -590,7 +599,7 @@
       "aliases": [
         "Luna"
       ],
-      "role": "Shin Freed 之妹／星靈感應體質",
+      "role": "星靈與古龍記憶感應體質少女（與 Shin Freed 後期為情侶，絕非兄妹）",
       "first_idx": 3,
       "weapon": "手杖／輔助術式",
       "attire": "簡樸旅袍"
@@ -602,7 +611,7 @@
       ],
       "role": "蒼銀學院院長（非王都學院）",
       "first_idx": 2,
-      "weapon": "無前線武裝（學者型高階法師）",
+      "weapon": "《蒼銀天秤權杖》（學院級中立結界與術式解析）",
       "attire": "院長法袍，配戴眼鏡"
     },
     {
@@ -622,7 +631,7 @@
       ],
       "role": "王國高階騎士／前線將領",
       "first_idx": 8,
-      "weapon": "騎士長劍與戰術指揮",
+      "weapon": "《獅心騎士劍》（軍團鬥氣共鳴增幅）",
       "attire": "重裝騎士鎧甲"
     },
     {
@@ -633,7 +642,7 @@
       ],
       "role": "第五席執行官（正典頭銜為執行官，非執政官）",
       "first_idx": 5,
-      "weapon": "高階禁咒與黑銀權術",
+      "weapon": "《黑銀六角權印》（高階禁咒與跨距干擾星盤／權戒）",
       "attire": "黑銀徽記官服"
     },
     {
@@ -653,7 +662,7 @@
       ],
       "role": "王室禁衛／高階武官（姓氏統一為 von Valheim，禁用克魯格）",
       "first_idx": 2,
-      "weapon": "長槍與軍制配弩",
+      "weapon": "帝國聖裝《銀槍・蒼穹貫》與軍制配弩",
       "attire": "王室禁衛軍服"
     },
     {
@@ -683,7 +692,7 @@
       ],
       "role": "高階法師／教廷與議會線關鍵人物",
       "first_idx": 12,
-      "weapon": "法杖",
+      "weapon": "《白塔律令法杖》（雙重詠唱壓縮）",
       "attire": "高階法師長袍"
     },
     {
@@ -725,8 +734,96 @@
       ],
       "role": "Vol.5–6 終盤主謀／王都政變與暗影核心",
       "first_idx": 24,
-      "weapon": "長劍與匕首／高階暗影術式",
+      "weapon": "《黑曜噬魔長劍》＋黑曜三核重甲",
       "attire": "王室暗色禮服"
     }
-  ]
+  ],
+  "tier_signature_gear": {
+    "rule": "所有 Tier 0 與 Tier 1 戰力皆擁有具備獨特戰術功能的專屬武器或裝備",
+    "tier_0": [
+      {
+        "character": "Athrun Ash",
+        "gear": [
+          "《蒼穹灰燼外袍》",
+          "《Justice》（Vol.5 結尾卡爾德授劍）"
+        ],
+        "early_transition": "Vol.1 啞光影色短刃（零魔力波動防偵測）→ Vol.2–4 無劍赤手",
+        "special_function": "外袍具雙層偽裝與高階術式折射導流；《Justice》以卡爾德秘銀星鐵鍛造，劍脊雙軌導流槽可與外袍雙源共鳴，將折射稜鏡壓縮於劍鋒形成零誤差偏折反震力場，並穩定左腕寒傷魔流。"
+      },
+      {
+        "character": "Sebastian von Valheim",
+        "gear": [
+          "《銀槍・蒼穹貫》"
+        ],
+        "special_function": "帝國聖裝長槍，附帶破魔震盪與超音速貫穿槍壓，單擊即可震碎大師級護體魔力與常規結界。"
+      },
+      {
+        "character": "Damian",
+        "gear": [
+          "《黑曜噬魔長劍》",
+          "黑曜三核重甲"
+        ],
+        "special_function": "劍身吞噬接觸魔力並轉化為重斬動能，胸甲三枚暗紫魔石可滿載過載壓制對手；弱點為高熱散熱閥懼怕低溫抑振粉霧。"
+      },
+      {
+        "character": "Victor Ashford",
+        "gear": [
+          "《黑銀六角權印》"
+        ],
+        "special_function": "跨距離干擾魔導陣列、強行覆寫中低階術式權限並催發《灰燼議庭》黑銀禁咒。"
+      },
+      {
+        "character": "Hermann",
+        "gear": [
+          "《蒼銀天秤權杖》"
+        ],
+        "special_function": "展開學院級絕對中立防禦結界與全域術式解析視野，專精防禦與反滲透。"
+      }
+    ],
+    "tier_1": [
+      {
+        "character": "Celestine",
+        "gear": [
+          "《晨星細劍》"
+        ],
+        "special_function": "王家秘銀細劍，高魔力導通率，配合步法可觸發多點連刺折光殘影與瞬間破防點刺。"
+      },
+      {
+        "character": "Sylphia",
+        "gear": [
+          "《翠風精靈長弓》",
+          "雙《月影精靈彎刀》"
+        ],
+        "special_function": "長弓搭《無風矢》可完全消除風切聲與魔力軌跡（超距靜默狙擊）；雙彎刀可導引林間風壓加速折返近戰。"
+      },
+      {
+        "character": "Shin Freed",
+        "gear": [
+          "《雷楔長劍》"
+        ],
+        "special_function": "蓄電導流劍刃，於極短拔刀距離內釋放麻痺脈衝與爆發突刺，呼應《瞬步雷楔》專破重甲節奏。"
+      },
+      {
+        "character": "Leonhart",
+        "gear": [
+          "《獅心騎士劍》"
+        ],
+        "special_function": "軍團鬥氣共鳴增幅，揮斬時同步穩定前排盾陣士氣與抗衝擊力。"
+      },
+      {
+        "character": "Valerius",
+        "gear": [
+          "《白塔律令法杖》"
+        ],
+        "special_function": "雙重詠唱壓縮，大幅縮短高階範圍禁錮術式的啟動時間。"
+      },
+      {
+        "character": "Shiro",
+        "gear": [
+          "《蒼銀逆流雙印》"
+        ],
+        "special_function": "自由切換零魔力偵測的小獸擬態與戰鬥形態，爪牙附帶吞噬雜質魔力的黑炎與光影瞬閃。"
+      }
+    ]
+  }
 }

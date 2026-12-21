@@ -185,6 +185,8 @@ def main():
 
             # Entity-proximity canon rules
             for er in bible["entity_proximity_rules"]:
+                if "max_idx_exclusive" in er and ch["idx"] >= er["max_idx_exclusive"]:
+                    continue
                 if any(ex in txt for ex in er.get("exclude_if_paragraph_has", [])):
                     continue
                 for em in re.finditer(er["entity"], txt):
