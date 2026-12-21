@@ -1,0 +1,347 @@
+{
+  "project": "《灰燼助教》",
+  "version": "1.0.0",
+  "chapters_ordered": [
+    {
+      "file": "ch01.json",
+      "vol": 1,
+      "idx": 1,
+      "label": "Vol.1 Ch.1"
+    },
+    {
+      "file": "v1_ch02.json",
+      "vol": 1,
+      "idx": 2,
+      "label": "Vol.1 Ch.2"
+    },
+    {
+      "file": "v1_ch03.json",
+      "vol": 1,
+      "idx": 3,
+      "label": "Vol.1 Ch.3"
+    },
+    {
+      "file": "v1_ch04.json",
+      "vol": 1,
+      "idx": 4,
+      "label": "Vol.1 Ch.4"
+    },
+    {
+      "file": "v1_ch05.json",
+      "vol": 1,
+      "idx": 5,
+      "label": "Vol.1 Ch.5"
+    },
+    {
+      "file": "ch02.json",
+      "vol": 1,
+      "idx": 6,
+      "label": "Vol.1 Ch.6"
+    },
+    {
+      "file": "interlude_01.json",
+      "vol": 2,
+      "idx": 7,
+      "label": "Vol.2 Ch.1"
+    },
+    {
+      "file": "v2_ch02.json",
+      "vol": 2,
+      "idx": 8,
+      "label": "Vol.2 Ch.2"
+    },
+    {
+      "file": "v2_ch03.json",
+      "vol": 2,
+      "idx": 9,
+      "label": "Vol.2 Ch.3"
+    },
+    {
+      "file": "v2_ch04.json",
+      "vol": 2,
+      "idx": 10,
+      "label": "Vol.2 Ch.4"
+    },
+    {
+      "file": "v2_ch05.json",
+      "vol": 2,
+      "idx": 11,
+      "label": "Vol.2 Ch.5"
+    },
+    {
+      "file": "ch03.json",
+      "vol": 2,
+      "idx": 12,
+      "label": "Vol.2 Ch.6"
+    },
+    {
+      "file": "interlude_02.json",
+      "vol": 3,
+      "idx": 13,
+      "label": "Vol.3 Ch.1"
+    },
+    {
+      "file": "v3_ch02.json",
+      "vol": 3,
+      "idx": 14,
+      "label": "Vol.3 Ch.2"
+    },
+    {
+      "file": "v3_ch03.json",
+      "vol": 3,
+      "idx": 15,
+      "label": "Vol.3 Ch.3"
+    },
+    {
+      "file": "v3_ch04.json",
+      "vol": 3,
+      "idx": 16,
+      "label": "Vol.3 Ch.4"
+    },
+    {
+      "file": "ch04.json",
+      "vol": 3,
+      "idx": 17,
+      "label": "Vol.3 Ch.5"
+    },
+    {
+      "file": "prologue_fb.json",
+      "vol": 3,
+      "idx": 18,
+      "label": "Vol.3 Special"
+    },
+    {
+      "file": "interlude_03.json",
+      "vol": 4,
+      "idx": 19,
+      "label": "Vol.4 Interlude"
+    },
+    {
+      "file": "ch05.json",
+      "vol": 4,
+      "idx": 20,
+      "label": "Vol.4 Ch.1"
+    },
+    {
+      "file": "v4_ch02.json",
+      "vol": 4,
+      "idx": 21,
+      "label": "Vol.4 Ch.2"
+    },
+    {
+      "file": "v4_ch03.json",
+      "vol": 4,
+      "idx": 22,
+      "label": "Vol.4 Ch.3"
+    },
+    {
+      "file": "v4_ch04.json",
+      "vol": 4,
+      "idx": 23,
+      "label": "Vol.4 Ch.4"
+    },
+    {
+      "file": "interlude_04.json",
+      "vol": 5,
+      "idx": 24,
+      "label": "Vol.5 Interlude"
+    },
+    {
+      "file": "ch06.json",
+      "vol": 5,
+      "idx": 25,
+      "label": "Vol.5 Ch.1"
+    },
+    {
+      "file": "ch07.json",
+      "vol": 6,
+      "idx": 26,
+      "label": "Vol.6 Ch.1"
+    }
+  ],
+  "limits": {
+    "max_paragraph_cjk": 149,
+    "stutter_min_cjk": 6,
+    "adjacent_overlap_cjk": 7
+  },
+  "preserved_cjk_latin_spaces": [
+    "Alex 助教",
+    "Alex 閣下",
+    "Alex 老師"
+  ],
+  "global_forbidden_terms": [
+    {
+      "pattern": "王都學院",
+      "reason": "學院正典名稱為「蒼銀學院」（位於銀城，非王都）"
+    },
+    {
+      "pattern": "半響",
+      "reason": "錯字，應為「半晌」"
+    },
+    {
+      "pattern": "黑鷗商行",
+      "reason": "舊版商行名殘留"
+    },
+    {
+      "pattern": "三號舊倉",
+      "reason": "艾斯特蘭商港倉庫應統一為「北側三號倉庫」或「三號貨倉」"
+    },
+    {
+      "pattern": "三號乾倉",
+      "reason": "艾斯特蘭商港倉庫應統一為「北側三號倉庫」或「三號貨倉」"
+    },
+    {
+      "pattern": "幹擾網",
+      "reason": "錯字，應為「干擾網」"
+    },
+    {
+      "pattern": "深灰藍",
+      "reason": "Athrun 大衣色系正典為「深炭灰／深灰厚呢」，禁混藍"
+    },
+    {
+      "pattern": "深灰海軍藍",
+      "reason": "Athrun 大衣色系正典為「深炭灰／深灰厚呢」，禁混藍"
+    },
+    {
+      "pattern": "深灰雨衣",
+      "reason": "Athrun 外套應為「深灰大衣／深炭灰大衣」"
+    },
+    {
+      "pattern": "最高高等",
+      "reason": "疊字語病"
+    },
+    {
+      "pattern": "在一頓時",
+      "reason": "錯字語病"
+    },
+    {
+      "pattern": "咸苦",
+      "reason": "簡體字殘留，應為「鹹苦」"
+    },
+    {
+      "pattern": "核心利益",
+      "reason": "現代職場詞彙，應改為奇幻世界觀用語"
+    },
+    {
+      "pattern": "時間表",
+      "reason": "現代職場詞彙，應改為「日程／時程」"
+    },
+    {
+      "pattern": "執行力",
+      "reason": "現代職場詞彙"
+    },
+    {
+      "pattern": "流程圖",
+      "reason": "現代職場詞彙"
+    },
+    {
+      "pattern": "落地執行",
+      "reason": "現代職場詞彙"
+    },
+    {
+      "pattern": "核心系統",
+      "reason": "現代科技詞彙，應改為「核心術式／中樞陣列」"
+    },
+    {
+      "pattern": "六角晶格",
+      "reason": "已廢棄視覺設定，應改為「淡銀魔力絲線／折射稜鏡」"
+    },
+    {
+      "pattern": "凝冰魔劍",
+      "reason": "Athrun 無劍正典禁忌詞"
+    },
+    {
+      "pattern": "半個時辰",
+      "reason": "中式計時單位，應改為西式「半小時／半個鐘頭」"
+    },
+    {
+      "pattern": "[ABS] 級",
+      "reason": "現代遊戲評級詞，應改為「高階／甲級／乙級」"
+    }
+  ],
+  "simplified_only_chars": "发视阵应经这时样虽为还没过现声觉转头轻终刚确当许边点颗条张场双缕层团脸钟热湿强剧严关简复难显认怀担惧紧兴乐绝愤厌爱护顾帮协对击进继结败胜输赢剑铁银风气体国学长门开间问话说请让给从来个们会无与实动战机术卫师龙灵兽",
+  "entity_proximity_rules": [
+    {
+      "id": "celestine_rapier",
+      "entity": "Celestine",
+      "forbidden": "長劍",
+      "window": 65,
+      "exclude_if_paragraph_has": [
+        "不佩",
+        "沒有張揚的長劍",
+        "重型長劍",
+        "沒有騎士長劍",
+        "未配長劍"
+      ],
+      "reason": "Celestine 正典武器為「細劍」，不可寫作「長劍」"
+    },
+    {
+      "id": "cedric_rapier",
+      "entity": "Cedric",
+      "forbidden": "長劍",
+      "window": 65,
+      "exclude_if_paragraph_has": [
+        "不佩"
+      ],
+      "reason": "Cedric 正典武器為「細劍」，不可寫作「長劍」"
+    },
+    {
+      "id": "sylphia_weapons",
+      "entity": "Sylphia",
+      "forbidden": "精靈長劍",
+      "window": 65,
+      "exclude_if_paragraph_has": [],
+      "reason": "Sylphia 正典武器為「精靈彎刀」與「精靈短弓」"
+    },
+    {
+      "id": "athrun_no_glasses",
+      "entity": "Athrun|Alex",
+      "forbidden": "眼鏡|鏡片",
+      "window": 55,
+      "exclude_if_paragraph_has": [
+        "Hermann",
+        "議長",
+        "老人",
+        "Clarissa",
+        "教授",
+        "Edwin",
+        "視網膜"
+      ],
+      "reason": "Athrun 不戴眼鏡（眼鏡屬於 Hermann 或學者）"
+    },
+    {
+      "id": "athrun_unarmed",
+      "entity": "Athrun|Alex",
+      "forbidden": "揮劍|橫劍|劍氣",
+      "window": 55,
+      "exclude_if_paragraph_has": [
+        "Celestine",
+        "Cedric",
+        "Leonhart",
+        "騎士",
+        "不見半點華麗劍氣"
+      ],
+      "reason": "Athrun 正典為無劍理解型魔法，不使用劍氣或揮劍"
+    },
+    {
+      "id": "victor_title",
+      "entity": "Victor|Ashford|Vargo",
+      "forbidden": "執政官",
+      "window": 80,
+      "exclude_if_paragraph_has": [],
+      "reason": "Victor Ashford 正典頭銜為「第五席執行官」，非「執政官」"
+    }
+  ],
+  "knowledge_boundaries": [
+    {
+      "id": "celestine_no_early_identity",
+      "max_idx_exclusive": 15,
+      "entity": "Celestine",
+      "forbidden_in_same_paragraph": "二王子|Athrun殿下|阿斯蘭",
+      "reason": "Celestine 在 Vol.3 Ch.3 (idx=15) 偽裝碎裂前尚未識破 Athrun 真身",
+      "exclude_if_paragraph_has": [
+        "公開講座"
+      ]
+    }
+  ]
+}
