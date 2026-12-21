@@ -1,6 +1,6 @@
 {
   "project": "《灰燼助教》",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "chapters_ordered": [
     {
       "file": "ch01.json",
@@ -291,7 +291,7 @@
       "forbidden": "精靈長劍",
       "window": 65,
       "exclude_if_paragraph_has": [],
-      "reason": "Sylphia 正典武器為「精靈彎刀」與「精靈短弓」"
+      "reason": "Sylphia 正典武器為「精靈彎刀」與「精靈長弓／精靈短弓」，不可寫作精靈長劍"
     },
     {
       "id": "athrun_no_glasses",
@@ -312,7 +312,7 @@
     {
       "id": "athrun_unarmed",
       "entity": "Athrun|Alex",
-      "forbidden": "揮劍|橫劍|劍氣",
+      "forbidden": "揮劍|橫劍|劍氣|凝冰魔劍|冰刃|浮游刃",
       "window": 55,
       "exclude_if_paragraph_has": [
         "Celestine",
@@ -321,7 +321,7 @@
         "騎士",
         "不見半點華麗劍氣"
       ],
-      "reason": "Athrun 正典為無劍理解型魔法，不使用劍氣或揮劍"
+      "reason": "Athrun 正典為無劍理解型魔法，不使用任何劍刃、冰刃、浮游刃或劍氣"
     },
     {
       "id": "victor_title",
@@ -330,6 +330,101 @@
       "window": 80,
       "exclude_if_paragraph_has": [],
       "reason": "Victor Ashford 正典頭銜為「第五席執行官」，非「執政官」"
+    },
+    {
+      "id": "athrun_coat_color",
+      "entity": "Athrun|Alex",
+      "forbidden": "深灰藍|深灰海軍藍|海軍藍大衣|深藍大衣|深藍身影",
+      "window": 60,
+      "exclude_if_paragraph_has": [],
+      "reason": "Athrun 大衣色系正典為「深炭灰／深灰厚呢」，禁混藍或海軍藍"
+    },
+    {
+      "id": "elena_no_blade",
+      "entity": "Elena",
+      "forbidden": "揮劍|拔劍|雙刀|重斧",
+      "window": 50,
+      "exclude_if_paragraph_has": [
+        "Celestine",
+        "Cedric",
+        "Sylphia",
+        "騎士",
+        "沒有拔劍"
+      ],
+      "reason": "Elena 正典武器為法杖，不使用劍刃或重斧"
+    },
+    {
+      "id": "livia_no_heavy_weapon",
+      "entity": "Livia",
+      "forbidden": "揮舞巨劍|重斧|騎槍|長槍",
+      "window": 50,
+      "exclude_if_paragraph_has": [
+        "衛兵",
+        "騎士",
+        "Sebastian"
+      ],
+      "reason": "Livia 為魔導工學技師（探針／符石／短匕），不使用重型冷兵器"
+    },
+    {
+      "id": "shiro_no_weapon",
+      "entity": "Shiro",
+      "forbidden": "拔劍|揮劍|法杖",
+      "window": 45,
+      "exclude_if_paragraph_has": [
+        "Elena",
+        "Celestine",
+        "Athrun",
+        "Valerius"
+      ],
+      "reason": "Shiro 為契約靈獸，以爪牙與魔力戰鬥，不持人類兵器"
+    },
+    {
+      "id": "sebastian_surname",
+      "entity": "Sebastian",
+      "forbidden": "克魯格|馮・克魯格",
+      "window": 80,
+      "exclude_if_paragraph_has": [],
+      "reason": "Sebastian 正典全名為「Sebastian von Valheim」，禁用舊姓克魯格"
+    },
+    {
+      "id": "valerius_no_melee",
+      "entity": "Valerius",
+      "forbidden": "巨劍|戰斧|彎刀",
+      "window": 55,
+      "exclude_if_paragraph_has": [],
+      "reason": "Valerius 正典武器為法杖"
+    },
+    {
+      "id": "corvin_no_heavy",
+      "entity": "Corvin",
+      "forbidden": "巨劍|重錘|法杖",
+      "window": 55,
+      "exclude_if_paragraph_has": [],
+      "reason": "Corvin 正典武器為匕首"
+    },
+    {
+      "id": "dorn_no_staff",
+      "entity": "Dorn",
+      "forbidden": "細劍|法杖|長弓",
+      "window": 55,
+      "exclude_if_paragraph_has": [
+        "Celestine",
+        "Elena",
+        "Sylphia"
+      ],
+      "reason": "Dorn 正典武器為重錘"
+    },
+    {
+      "id": "gareth_no_staff",
+      "entity": "Gareth",
+      "forbidden": "細劍|法杖|彎刀",
+      "window": 55,
+      "exclude_if_paragraph_has": [
+        "Celestine",
+        "Elena",
+        "Sylphia"
+      ],
+      "reason": "Gareth 正典武裝為圓盾與軍制近戰兵器"
     }
   ],
   "knowledge_boundaries": [
@@ -342,6 +437,296 @@
       "exclude_if_paragraph_has": [
         "公開講座"
       ]
+    },
+    {
+      "id": "elena_no_early_identity",
+      "max_idx_exclusive": 15,
+      "entity": "Elena",
+      "forbidden_in_same_paragraph": "二王子|Athrun殿下|阿斯蘭",
+      "exclude_if_paragraph_has": [],
+      "reason": "Elena 在 Vol.3 Ch.3 (idx=15) 偽裝碎裂前尚未識破 Alex 即二王子 Athrun"
+    },
+    {
+      "id": "livia_no_early_identity",
+      "max_idx_exclusive": 12,
+      "entity": "Livia",
+      "forbidden_in_same_paragraph": "二王子|Athrun殿下|阿斯蘭",
+      "exclude_if_paragraph_has": [],
+      "reason": "Livia 在 Vol.2 Ch.6 (idx=12) 商港決戰前尚未知曉 Alex 的王室身分"
+    },
+    {
+      "id": "sylphia_no_early_identity",
+      "max_idx_exclusive": 15,
+      "entity": "Sylphia",
+      "forbidden_in_same_paragraph": "二王子|Athrun殿下|阿斯蘭",
+      "exclude_if_paragraph_has": [],
+      "reason": "Sylphia 在 Vol.3 Ch.3 (idx=15) 偽裝碎裂前尚未識破 Athrun 真身"
+    },
+    {
+      "id": "no_early_mira",
+      "max_idx_exclusive": 13,
+      "entity": "Mira",
+      "forbidden_in_same_paragraph": "Mira",
+      "exclude_if_paragraph_has": [],
+      "reason": "Mira 於 Vol.3 Ch.1 (idx=13) 才正式登場"
+    },
+    {
+      "id": "no_early_lunaria",
+      "max_idx_exclusive": 20,
+      "entity": "Lunaria",
+      "forbidden_in_same_paragraph": "Lunaria",
+      "exclude_if_paragraph_has": [],
+      "reason": "Lunaria 於 Vol.4 Ch.1 (idx=20) 艾爾芙蘭篇才正式登場"
+    },
+    {
+      "id": "no_early_cassian",
+      "max_idx_exclusive": 20,
+      "entity": "Cassian",
+      "forbidden_in_same_paragraph": "Cassian",
+      "exclude_if_paragraph_has": [],
+      "reason": "Cassian 於 Vol.4 Ch.1 (idx=20) 艾爾芙蘭篇才正式登場"
+    },
+    {
+      "id": "no_early_thalion",
+      "max_idx_exclusive": 20,
+      "entity": "Thalion",
+      "forbidden_in_same_paragraph": "Thalion",
+      "exclude_if_paragraph_has": [],
+      "reason": "Thalion 於 Vol.4 Ch.1 (idx=20) 艾爾芙蘭篇才正式登場"
+    },
+    {
+      "id": "no_early_shin_luna_reunion",
+      "max_idx_exclusive": 21,
+      "entity": "Shin",
+      "forbidden_in_same_paragraph": "兄妹重逢|終於找到妹妹|與Luna重逢",
+      "exclude_if_paragraph_has": [],
+      "reason": "Shin Freed 與 Luna 於 Vol.4 Ch.2 (idx=21) 才完成重逢"
+    },
+    {
+      "id": "no_early_damian",
+      "max_idx_exclusive": 24,
+      "entity": "Damian",
+      "forbidden_in_same_paragraph": "Damian",
+      "exclude_if_paragraph_has": [],
+      "reason": "Damian 於 Vol.5 Interlude (idx=24) 才正式進入主線視野"
+    }
+  ],
+  "characters_roster": [
+    {
+      "name": "Athrun / Alex",
+      "aliases": [
+        "Alex Ash",
+        "Alex 助教",
+        "二王子"
+      ],
+      "role": "主角（前王國二王子，蒼銀學院助教）",
+      "first_idx": 1,
+      "weapon": "無劍（赤手理解型魔法／結構拆解／術式反制）",
+      "attire": "深炭灰／深灰厚呢大衣（後期王都決戰換穿深紅戰袍），不戴眼鏡"
+    },
+    {
+      "name": "Livia",
+      "aliases": [
+        "Livia Vance"
+      ],
+      "role": "魔導工學技師／精密測繪與術式分析核心",
+      "first_idx": 2,
+      "weapon": "精密魔導探針、符石與防身短匕（非重裝近戰）",
+      "attire": "工坊實務服飾與測繪工具袋"
+    },
+    {
+      "name": "Elena",
+      "aliases": [
+        "Elena"
+      ],
+      "role": "蒼銀學院魔法學生／治癒與光系法師",
+      "first_idx": 1,
+      "weapon": "白木法杖／法杖（不使用劍刃或重武器）",
+      "attire": "蒼銀學院制式制服"
+    },
+    {
+      "name": "Celestine",
+      "aliases": [
+        "Celestine"
+      ],
+      "role": "王國騎士世家出身／蒼銀學院高材生",
+      "first_idx": 2,
+      "weapon": "細劍（Rapier，不可寫作長劍）",
+      "attire": "王國貴族騎士禮裝／輕甲"
+    },
+    {
+      "name": "Sylphia",
+      "aliases": [
+        "Sylphia"
+      ],
+      "role": "艾爾芙蘭精靈游擊手／遠近雙修斥候",
+      "first_idx": 4,
+      "weapon": "精靈彎刀與精靈長弓／精靈短弓（不可寫作精靈長劍）",
+      "attire": "精靈林地輕裝披風"
+    },
+    {
+      "name": "Shiro",
+      "aliases": [
+        "Shiro"
+      ],
+      "role": "隨行靈獸／契約白獸（光影與黑炎形態）",
+      "first_idx": 6,
+      "weapon": "利爪、牙咬與靈獸魔力（不持人類劍杖）",
+      "attire": "白毛靈獸形態"
+    },
+    {
+      "name": "Shin Freed",
+      "aliases": [
+        "Shin",
+        "Freed"
+      ],
+      "role": "失散兄長／前線戰士（與妹妹 Luna 失散，Vol.4 Ch.2 重逢）",
+      "first_idx": 3,
+      "weapon": "長劍／長槍",
+      "attire": "行旅與前線輕甲"
+    },
+    {
+      "name": "Luna",
+      "aliases": [
+        "Luna"
+      ],
+      "role": "Shin Freed 之妹／星靈感應體質",
+      "first_idx": 3,
+      "weapon": "手杖／輔助術式",
+      "attire": "簡樸旅袍"
+    },
+    {
+      "name": "Hermann",
+      "aliases": [
+        "Hermann 院長"
+      ],
+      "role": "蒼銀學院院長（非王都學院）",
+      "first_idx": 2,
+      "weapon": "無前線武裝（學者型高階法師）",
+      "attire": "院長法袍，配戴眼鏡"
+    },
+    {
+      "name": "Cedric",
+      "aliases": [
+        "Cedric"
+      ],
+      "role": "王國貴族騎士／Celestine 同儕",
+      "first_idx": 4,
+      "weapon": "細劍（不可寫作長劍）",
+      "attire": "貴族騎士服"
+    },
+    {
+      "name": "Leonhart",
+      "aliases": [
+        "Leonhart"
+      ],
+      "role": "王國高階騎士／前線將領",
+      "first_idx": 8,
+      "weapon": "騎士長劍與戰術指揮",
+      "attire": "重裝騎士鎧甲"
+    },
+    {
+      "name": "Victor Ashford",
+      "aliases": [
+        "Victor",
+        "Ashford"
+      ],
+      "role": "第五席執行官（正典頭銜為執行官，非執政官）",
+      "first_idx": 5,
+      "weapon": "高階禁咒與黑銀權術",
+      "attire": "黑銀徽記官服"
+    },
+    {
+      "name": "Vargo",
+      "aliases": [
+        "Vargo"
+      ],
+      "role": "商港黑市與走私線關鍵反派",
+      "first_idx": 2,
+      "weapon": "手杖與手弩暗器",
+      "attire": "商賈暗色長袍"
+    },
+    {
+      "name": "Sebastian von Valheim",
+      "aliases": [
+        "Sebastian"
+      ],
+      "role": "王室禁衛／高階武官（姓氏統一為 von Valheim，禁用克魯格）",
+      "first_idx": 2,
+      "weapon": "長槍與軍制配弩",
+      "attire": "王室禁衛軍服"
+    },
+    {
+      "name": "Gareth",
+      "aliases": [
+        "Gareth"
+      ],
+      "role": "銀城與王都前線老兵／防線指揮",
+      "first_idx": 6,
+      "weapon": "圓盾與近戰軍械",
+      "attire": "舊式軍裝與重盾"
+    },
+    {
+      "name": "Mira",
+      "aliases": [
+        "Mira"
+      ],
+      "role": "Vol.3 登場的前線重盾／支援戰友",
+      "first_idx": 13,
+      "weapon": "塔盾與軍用弩",
+      "attire": "前線重裝防具"
+    },
+    {
+      "name": "Valerius",
+      "aliases": [
+        "Valerius"
+      ],
+      "role": "高階法師／教廷與議會線關鍵人物",
+      "first_idx": 12,
+      "weapon": "法杖",
+      "attire": "高階法師長袍"
+    },
+    {
+      "name": "Corvin",
+      "aliases": [
+        "Corvin"
+      ],
+      "role": "Vol.3 暗影線刺客／密探",
+      "first_idx": 14,
+      "weapon": "匕首",
+      "attire": "暗色潛行服"
+    },
+    {
+      "name": "Dorn",
+      "aliases": [
+        "Dorn"
+      ],
+      "role": "Vol.2 商港線重裝戰力",
+      "first_idx": 8,
+      "weapon": "重錘",
+      "attire": "重裝護甲"
+    },
+    {
+      "name": "Lunaria / Cassian / Thalion",
+      "aliases": [
+        "Lunaria",
+        "Cassian",
+        "Thalion"
+      ],
+      "role": "Vol.4 艾爾芙蘭精靈篇核心角色",
+      "first_idx": 20,
+      "weapon": "精靈法杖、符石與精靈弩",
+      "attire": "艾爾芙蘭精靈儀服"
+    },
+    {
+      "name": "Damian",
+      "aliases": [
+        "Damian"
+      ],
+      "role": "Vol.5–6 終盤主謀／王都政變與暗影核心",
+      "first_idx": 24,
+      "weapon": "長劍與匕首／高階暗影術式",
+      "attire": "王室暗色禮服"
     }
   ]
 }
