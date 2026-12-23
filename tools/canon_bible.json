@@ -1,0 +1,527 @@
+{
+  "schema_version": "2.0.0",
+  "project": "《灰燼助教》 (Ashen Instructor)",
+  "baseline_commit": "8198c8f4e766b673b76eadcde46f1d06b4a96da9",
+  "approved_by_user": true,
+  "approved_date": "2026-12-23",
+  "global_rules": [
+    {
+      "id": "R01",
+      "name": "Tier 0 / Tier 1 專屬武裝通則",
+      "rule": "所有 Tier 0 與 Tier 1 戰力角色皆配備具備獨特戰術功能的專屬武器、防具或魔導具。"
+    },
+    {
+      "id": "R02",
+      "name": "非慣用武器極端例外通則",
+      "rule": "所有角色的非慣用或禁用武器在極端緊急劇情下仍可破例使用；Linter 必須支援明確標註之劇情例外（canon-exception）。"
+    },
+    {
+      "id": "R03",
+      "name": "高階法師固有魔法通則",
+      "rule": "高階法師可自創綁定自身魔力頻率與認知的專屬『固有魔法』，僅創作者本人可使用，無法被他人直接複製。"
+    },
+    {
+      "id": "R04",
+      "name": "劍士施法邊界與 Athrun 例外通則",
+      "rule": "劍士與近戰武者普遍皆可運用魔法，但極少施放廣域大範圍魔法；主流為元素附魔斬擊（火、雷／電、霜等）及近身小範圍土／水地形干涉。Athrun（C01）為魔武雙絕例外，最強本命屬性為冰（Ice），隱瞞身份時主力改用風（Wind，用於身體強化、加速與偏折）。"
+    }
+  ],
+  "terminology_and_formatting_rules": {
+    "preserved_space_titles": [
+      "Alex 助教",
+      "Alex 老師",
+      "Alex 閣下",
+      "Alex 前輩"
+    ],
+    "forbidden_substitutions": [
+      {
+        "pattern": "Alex(助教|老師|閣下|前輩)",
+        "reason": "Alex 化名敬稱必須保留半形空格（如 Alex 助教）",
+        "severity": "error"
+      },
+      {
+        "pattern": "(赫曼|Hermann)[^。！？\\n]{0,12}院長|蒼銀[^。！？\\n]{0,6}院長",
+        "reason": "Hermann 職稱一律為『蒼銀最高議長』，禁止稱『院長』",
+        "severity": "error"
+      },
+      {
+        "pattern": "(維克多|Victor|Ashford)[^。！？\\n]{0,12}執政官|第五執政官",
+        "reason": "Victor Ashford 職稱一律為『第五執行官』，禁止寫成『執政官』",
+        "severity": "error"
+      },
+      {
+        "pattern": "克魯格",
+        "reason": "Sebastian 姓氏統一為 von Valheim，禁止殘留『克魯格』",
+        "severity": "error"
+      },
+      {
+        "pattern": "白獸",
+        "reason": "Shiro 種族一律為『蒼銀霜龍』（偽裝態為白貓），禁止寫成『白獸』",
+        "severity": "error"
+      },
+      {
+        "pattern": "(四點整準時收傘|準時下班|多一分鐘都算學院佔便宜|摸魚喝茶)",
+        "reason": "已核准移除 Athrun 準時下班摸魚喜劇人設，統一為冷靜克制務實戰術家",
+        "severity": "warning"
+      },
+      {
+        "pattern": "(Shin|辛)[^。！？\\n]{0,15}(兄妹|親妹|親妹妹|妹妹)[^。！？\\n]{0,15}(Luna|露娜)|(Luna|露娜)[^。！？\\n]{0,15}(兄妹|親哥|親哥哥)[^。！？\\n]{0,15}(Shin|辛)",
+        "reason": "Shin Freed 與 Luna 後期為情侶／戀人關係，嚴禁寫成兄妹",
+        "severity": "error"
+      }
+    ]
+  },
+  "knowledge_boundaries": {
+    "athrun_true_identity": {
+      "always_knows_from_vol1": ["C09", "C10", "C11", "C13", "C16"],
+      "privately_deduces_vol3_plays_dumb": ["C19"],
+      "unaware_before_v3_ch3": ["C04", "C05"],
+      "pre_v3_ch3_chapters": [
+        "ch01.json", "v1_ch02.json", "v1_ch03.json", "v1_ch04.json", "v1_ch05.json", "ch02.json",
+        "interlude_01.json", "v2_ch02.json", "v2_ch03.json", "v2_ch04.json", "v2_ch05.json", "ch03.json",
+        "interlude_02.json", "v3_ch02.json"
+      ]
+    }
+  },
+  "characters": [
+    {
+      "id": "C01",
+      "name": "Athrun Aurelia",
+      "aliases": ["Alex Ash", "Alex 助教", "緋紅彗星"],
+      "cast_tier": "major",
+      "race": "人類",
+      "age": "約 23 歲（比 Leonhart 小 1 歲）",
+      "role": "奧瑞利亞前二皇子／蒼銀學院戰術科助教",
+      "appearance": "深藍短髮＋碧綠眼眸；凡偽裝時皆壓暗／染深髮色（不限助教身份）；不戴眼鏡；Vol.4–5 起左腕留有持續性『封魔寒傷』。",
+      "personality": "冷靜、克制、務實的戰術家（已移除準時下班／摸魚喝茶／改考卷喜劇人設）。",
+      "tiers": {"combat": "Tier 0", "strategy": "Tier 0"},
+      "magic_affinity": {
+        "primary": "冰（Ice，最強本命屬性）",
+        "disguise": "風（Wind，偽裝時主力，用於身體強化、加速與偏折）",
+        "notes": "魔武雙絕例外，不受一般劍士少用廣域魔法之限制。"
+      },
+      "signature_gear": [
+        {
+          "name": "《蒼穹灰燼外袍》",
+          "function": "單一外袍依魔力輸入動態變色：低魔力呈深炭灰、高魔力化為熾烈深紅（緋紅戰袍）；可折射分散高階魔法與反魔衝擊波（Vol.5 經 Mira 以卡爾德秘銀絲強化）。"
+        },
+        {
+          "name": "啞光影色短刃（早期→中期近戰基底）",
+          "function": "Vol.1–2 貼身藏匿近戰武器；Vol.3–5 過渡期保留短刃作近戰基底，疊加銀色魔力絲、《蒼穹折射・灰域結界》與緋紅外袍解放。"
+        },
+        {
+          "name": "《Justice》（方案 B：零點解構・斷術長劍，Vol.5 末–Vol.6）",
+          "function": "霧黑星鋼長劍，出鞘無聲，注魔時刃口閃爍微弱銀藍電紋；接觸敵方結界、聖裝或鬥氣魔力迴路節點時可直接切斷使其短暫失效，須配合精密解析而非蠻力。"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "name": "Livia",
+      "cast_tier": "major",
+      "race": "四尾金焰靈狐族",
+      "age": "19 歲",
+      "role": "情報網核心／暗線偵察與刺客",
+      "appearance": "蜜棕色微捲及肩短髮＋金琥珀色眼眸。",
+      "tiers": {
+        "normal_backup_intel": "Tier 1",
+        "normal_combat": "Tier 3",
+        "four_tail_liberation_combat": "Tier 1"
+      },
+      "signature_gear": [
+        {
+          "name": "《隱狐緋結》",
+          "function": "暗紅緞帶髮飾：壓制並隱匿狐耳、四尾與魔力，內建異常魔力熱感預警迴路；解開後解放超常聽覺與四尾金焰型態。"
+        },
+        {
+          "name": "《緋影雙匕》（方案 B）",
+          "function": "銀質雙匕首；常態 Tier 3 下只要劃破皮肉即留下無形溫熱追蹤印記（3 公里內與《隱狐緋結》連動）；四尾解放時可遠距引爆印記化作金焰。"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "name": "Elena",
+      "cast_tier": "major",
+      "race": "人類（身懷潛在古代翠脈血脈）",
+      "age": "18 歲",
+      "role": "治癒科研修生／團隊主力治癒與淨化師",
+      "appearance": "軟捲玫瑰栗色長髮（淺藍髮帶）＋淡藍紫色眼眸，乳白／藍灰治癒披肩，珍藏 Athrun 所贈藍銀胸針。",
+      "tiers": {
+        "combat": "Tier 4",
+        "heal_backup_early": "Tier 2",
+        "heal_backup_awakened_vol4": "Tier 1"
+      },
+      "signature_gear": [
+        {
+          "name": "《古代血脈殘卷》（方案 A，Vol.4 傳承自 Lunaria）",
+          "function": "大幅降低《翠脈共鳴》魔力消耗，壓制封魔寒傷並開啟廣域淨化；日常仍搭配一般治癒手杖與醫藥箱。"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "name": "Celestine Claude",
+      "cast_tier": "major",
+      "race": "人類",
+      "age": "18 歲",
+      "role": "克勞德騎士名門千金／王國特使",
+      "appearance": "鉑金長髮＋湛藍眼眸，白藍騎士披風／深藍旅途斗篷。",
+      "tiers": {"combat": "Tier 1"},
+      "signature_gear": [
+        {
+          "name": "《霜星細劍》（方案 E）",
+          "function": "修長寒銀細劍，劍尖刻有停滯符文；精準點刺手腕、關節或兵器接縫時觸發 3–5 秒局部魔力停滯與手部麻痺，專攻不殺繳械。"
+        }
+      ],
+      "knowledge_boundary": "Vol.3 Ch.3 前絕不知曉 Athrun 真實身份。"
+    },
+    {
+      "id": "C05",
+      "name": "Sylphia",
+      "cast_tier": "major",
+      "race": "銀葉精靈族",
+      "age": "118 歲（外貌約 21 歲）",
+      "role": "艾爾芙蘭銀葉護衛隊長",
+      "appearance": "及腰銀白長髮＋側邊翠綠髮辮＋翡翠眼眸；珍藏 Vol.1 Ch.5 Athrun 贈予的藍寶石魔石。",
+      "tiers": {"combat": "Tier 1"},
+      "signature_gear": [
+        {
+          "name": "《翠風長弓》＋《月影彎刀》（方案 A）",
+          "function": "長弓配合《無風矢》抹除風聲與魔力尾跡進行超距盲區狙擊；月影彎刀引導森林風壓實現瞬間近身切轉。"
+        }
+      ],
+      "knowledge_boundary": "Vol.3 Ch.3 前絕不知曉 Athrun 真實身份。"
+    },
+    {
+      "id": "C06",
+      "name": "Shiro",
+      "cast_tier": "major",
+      "race": "蒼銀霜龍（古代霜龍幼龍，未滿 1 歲）",
+      "age": "< 1 歲",
+      "role": "Athrun 的龍族夥伴／預警偵測與緊急爆發王牌",
+      "appearance": "淡藍圓眼，愛吃蜂蜜與蘋果乾，常窩在 Athrun 右側外袍口袋；覺醒時化為兩丈半透明極光翼霜龍（Vol.3 Ch.4）。",
+      "tiers": {
+        "normal_detection_backup": "Tier 1",
+        "normal_combat": "Tier 4",
+        "awakened_burst_combat": "Tier 1（幼齡限時短爆發）"
+      },
+      "signature_gear": [
+        {
+          "name": "《銀霧幻環》（方案 A）",
+          "function": "100% 壓制古代龍威並維持白貓偽裝；內環緩慢儲存 Athrun 周身銀色魔力，作為臨時龍化解放的安全緩衝閥。"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "name": "Shin Freed",
+      "cast_tier": "major",
+      "race": "人類",
+      "age": "19 歲",
+      "role": "軍戶子弟／二年級實戰科首席→迷霧谷流亡→帝國參謀部",
+      "appearance": "紅褐短髮＋琥珀褐眼眸。",
+      "relationship": "後期與 Luna（C08）成為情侶／戀人（嚴禁寫成兄妹）。",
+      "tiers": {
+        "early_academy": "Tier 2",
+        "mid_mist_valley": "爆發交鋒可硬撼 Tier 1，但戰術決策與細節掌控仍為 Tier 2（易犯小錯）",
+        "late_imperial_staff": "穩固 Tier 1"
+      },
+      "signature_gear": [
+        {
+          "name": "學院首席制式長劍（早期 Tier 2）",
+          "function": "實戰科首席配發之優良制式長劍。"
+        },
+        {
+          "name": "《銀弧・迅霆》（後期 Tier 1）",
+          "function": "高機動、高攻擊、短爆發騎士長劍；主職 1v1–1v5 菁英戰，副功能可施展雷弧橫掃清場，但群掃僅對 <= Tier 3 高效。"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "name": "Luna",
+      "cast_tier": "major",
+      "race": "人類（帶古代龍族記憶與封印共鳴體質）",
+      "age": "18 歲",
+      "role": "特殊感應與共鳴術師",
+      "appearance": "微捲酒紅及肩髮＋藍紫眼眸，白毛邊斗篷，珍藏 Athrun 粉筆標記木符。",
+      "relationship": "後期與 Shin Freed（C07）成為情侶／戀人。",
+      "tiers": {
+        "combat_early": "Tier 3",
+        "combat_late": "Tier 2",
+        "resonance_backup": "Tier 1"
+      },
+      "inherent_magic": "《靜月緩流》等個人固有魔法（依規則 R03）。",
+      "signature_gear": [
+        {
+          "name": "中階水紋短魔杖（無特殊聖裝能力）＋粉筆木符",
+          "function": "一般中階施法短杖。"
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "name": "Hermann von Kramer",
+      "cast_tier": "major",
+      "race": "人類",
+      "age": "58 歲",
+      "role": "蒼銀最高議長（嚴禁稱院長）",
+      "appearance": "銀灰髮＋灰藍眼＋金邊眼鏡。",
+      "tiers": {"command_politics": "Tier 0", "personal_combat": "Tier 1（結界大法師）"},
+      "inherent_magic": "《憲章・靜域》（強制將結界內破壞性魔法效率壓低至 30% 以下）。",
+      "signature_gear": [
+        {
+          "name": "《蒼銀天秤權杖》（方案 A）",
+          "function": "胡桃木與星銀權杖，頂端懸浮微型天秤；插地即可展開建築／校區級絕對中立結界與反滲透雷達。"
+        }
+      ],
+      "knowledge_boundary": "Vol.1 起已知 Athrun 真實身份。"
+    },
+    {
+      "id": "C10",
+      "name": "Olivia Aurelia",
+      "cast_tier": "major",
+      "race": "人類",
+      "age": "Athrun 之姊",
+      "role": "奧瑞利亞第一公主→攝政王→女王",
+      "appearance": "深藍長髮＋冷冽碧綠眼眸，紅金王室禮袍。",
+      "personality": "冷靜果決的統治者；私下愛取笑弟弟處理感情的方式，會和心儀 Athrun 的女主們討論此事，偏心 Celestine 純粹因為性格合拍（不關身份、不介意門當戶對）。",
+      "tiers": {"politics_command": "Tier 0", "personal_combat": "Tier 2（無專屬聖裝）"},
+      "knowledge_boundary": "全程知曉 Athrun 真實身份。"
+    },
+    {
+      "id": "C11",
+      "name": "Sebastian von Valheim",
+      "cast_tier": "major",
+      "race": "人類",
+      "age": "35 歲",
+      "role": "瓦爾海姆帝國『銀槍元帥』（姓氏統一 von Valheim，刪除克魯格）",
+      "appearance": "銀灰短髮＋銀灰眼眸，銀色重甲＋猩紅披風。",
+      "tiers": {"command": "Tier 0", "combat": "Tier 0"},
+      "signature_gear": [
+        {
+          "name": "《銀槍・蒼穹貫》",
+          "function": "反魔衝擊波與雷霆貫穿重壓；與 Athrun 的《Justice》交鋒時，其反魔衝擊迴路節點可被精準斬斷而短暫中斷。"
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "name": "Damian Kraus",
+      "cast_tier": "major",
+      "race": "人類",
+      "role": "《灰燼議庭》第三執行官『黑曜孤狼』",
+      "appearance": "黑髮，冷靜重義的理性勁敵（Vol.6 冰裂谷刻意留線索給 Athrun）。",
+      "tiers": {
+        "season1_vol5_6": "智力 Tier 0／戰鬥 Tier 1 頂點（靠四日備戰與反法師武裝壓制未持劍受限的 Athrun）",
+        "season2_mid_late": "突破至智力 Tier 0＋戰鬥 Tier 0（與 Athrun 平起平坐的真正勁敵）"
+      },
+      "signature_gear": [
+        {
+          "name": "《黑曜噬魔長劍》＋黑曜三核重甲",
+          "function": "重甲散熱口懼低溫阻尼粉，三核節點亦可被《Justice》精準斬斷。"
+        },
+        {
+          "name": "封魔短刃（副武器，Vol.5 幕間 p966）",
+          "function": "嚴格限單體近身格殺／暗殺副武器，非大範圍掃蕩兵器。"
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "name": "Victor Ashford",
+      "cast_tier": "major",
+      "race": "人類",
+      "age": "38 歲",
+      "role": "《灰燼議庭》第五執行官（嚴禁寫成執政官）",
+      "appearance": "鬢角銀霜＋灰藍眼＋炭灰羊毛禮服＋銀懷錶鍊。",
+      "tiers": {"intel": "Tier 0（全書智力最強前三位之一）", "combat": "Tier 2"},
+      "inherent_magic": "《情緒天平・失衡》（方案 C，非打鬥向）：透過談話節奏與桌角黃銅天平／銀懷錶微弱魔力波紋，撥動他人情緒砝碼以套取情報、挑動倒戈與內訌、或抽空己方棋子恐懼使其死戰；無法強行違背目標核心信念。"
+    },
+    {
+      "id": "C14",
+      "name": "Gareth Ironshield",
+      "cast_tier": "supporting",
+      "race": "人類",
+      "role": "退休工兵百夫長",
+      "tiers": {"combat": "Tier 2"},
+      "signature_gear": [{"name": "制式鐵圓盾與短斧", "function": "一般軍用防具，無專屬聖裝。"}],
+      "fate": "於 Vol.6 冰裂谷戰役陣亡（ch07.json:p735b）。"
+    },
+    {
+      "id": "C15",
+      "name": "Mira",
+      "cast_tier": "supporting",
+      "race": "矮人族",
+      "role": "卡爾德／艾斯特蘭鍛造大師學徒（Balin 弟子）",
+      "appearance": "紅棕雙辮＋黃銅護目鏡。",
+      "tiers": {"combat": "Tier 3", "craft_backup": "Tier 1"},
+      "signature_gear": [{"name": "一般矮人鍛造大扳手與工坊工具", "function": "日常鍛造與修復工具，無專屬 Tier 1 聖裝。"}]
+    },
+    {
+      "id": "C16",
+      "name": "Leonhart Walhart",
+      "cast_tier": "supporting",
+      "race": "人類",
+      "age": "24 歲（比 Athrun 大 1 歲）",
+      "role": "奧瑞利亞王國第一近衛騎士團長／Athrun 摯友",
+      "appearance": "銀灰短髮＋猩紅披風。",
+      "tiers": {"combat": "Tier 1"},
+      "signature_gear": [
+        {
+          "name": "《誓盾・白鐵王劍》（方案 A）",
+          "function": "劍身略寬厚、護手呈對稱雙翼盾紋的白銀騎士長劍；以劍面硬擋高階斬擊或魔法衝擊時，護手符文吸收部分動能並轉化為下一次揮斬的爆發推力，敵攻越猛反擊越沉重。"
+        }
+      ],
+      "knowledge_boundary": "全程知曉 Athrun 真實身份。"
+    },
+    {
+      "id": "C17",
+      "name": "Cedric Vance",
+      "cast_tier": "supporting",
+      "race": "人類",
+      "age": "約 40+ 歲",
+      "role": "艾斯特蘭港務副長（任職 17 年，黑眼圈深重；絕非貴族細劍騎士）",
+      "tiers": {"combat": "Tier 4（非戰鬥文官）"}
+    },
+    {
+      "id": "C18",
+      "name": "Arch-Pontiff Valerius",
+      "cast_tier": "supporting",
+      "race": "人類",
+      "age": "64 歲",
+      "role": "白塔教會大司祭",
+      "appearance": "金白教袍。",
+      "tiers": {"combat": "Tier 1"},
+      "signature_gear": [{"name": "《白塔律令法杖》", "function": "雙重詠唱壓縮法杖。"}],
+      "fate": "Vol.3 末遭剝奪魔力並收押王室地牢（ch04.json:p417）。"
+    },
+    {
+      "id": "C19",
+      "name": "Clarissa Valens",
+      "cast_tier": "major",
+      "race": "人類",
+      "age": "22 歲",
+      "role": "瓦倫斯侯爵家千金／蒼銀學院最年輕高階魔導術式首席正教授（主角群純法師）",
+      "appearance": "淡銀紫色長直髮＋清冷紫羅蘭藍眸＋金線象牙白正教授長袍；細銀鏡框眼鏡『只在研究／看圖紙時才戴』，平時外出與實戰不戴。",
+      "personality": "對外冰山權威，關門後愛喝隔夜冷咖啡、只對 Athrun 卸下防備；Vol.3 被救後動心，會以數據／論文藉口黏著 Athrun 並偶爾吃醋，但本人渾然不覺自己喜歡他。",
+      "tiers": {
+        "formula_analysis_counter": "Tier 0",
+        "combat_base": "Tier 2（空間／折射系高階純法師，能控場對轟、精於陣法與反干擾，單挑較弱）",
+        "combat_with_artifact": "Tier 1"
+      },
+      "signature_gear": [
+        {
+          "name": "《星軌折疊儀・活頁法典》（方案 B）",
+          "function": "腕側懸浮星軌環＋活頁法典，可預存 3 組高階空間折射／阻尼術式瞬發，裝備後使其實戰達 Tier 1。"
+        }
+      ],
+      "inherent_magic": "《星穹折界・零點歸束》（需長時間完整吟唱與構築，由隊友掩護拖延時間，作『Athrun 不在場時』主角團最終底牌；雙模可擇一釋放【廣域折裂・星雨】或【焦點歸束・貫界光】，施放後魔力近乎見底）。",
+      "knowledge_boundary": "Vol.3 被救時已憑觀察力與帳冊細節私下猜到八九成，出於理智與保護他選擇裝作不知道，直到後來才挑明。"
+    },
+    {
+      "id": "C20",
+      "name": "Lunaria",
+      "cast_tier": "supporting",
+      "race": "精靈族",
+      "role": "艾爾芙蘭聖樹巫女候補",
+      "appearance": "銀綠長髮，持聖樹制式法杖。",
+      "tiers": {"heal_backup": "Tier 1–2（候補）", "combat": "Tier 3"}
+    },
+    {
+      "id": "C21",
+      "name": "Julian Vane",
+      "cast_tier": "supporting",
+      "race": "人類",
+      "role": "蒼銀學院騎士科四年級首席",
+      "tiers": {"combat": "Tier 2（雷風附魔與身體加速《瞬步雷楔》，制式騎士長劍）"}
+    },
+    {
+      "id": "C22",
+      "name": "Edwin Rockwell",
+      "cast_tier": "supporting",
+      "race": "人類",
+      "age": "31 歲",
+      "role": "蒼銀學院戰術科首席教席",
+      "appearance": "眼鏡、沉靜灰眸、常抱古戰史卷宗。",
+      "tiers": {"tactics_intel": "Tier 1", "combat": "Tier 3"}
+    },
+    {
+      "id": "C23",
+      "name": "Bella Hopkins",
+      "cast_tier": "supporting",
+      "race": "人類",
+      "role": "蒼銀學院戰術科正式講師",
+      "appearance": "茶色高馬尾、深藍教職員外套。",
+      "tiers": {"tactics": "Tier 2", "combat": "Tier 2"}
+    },
+    {
+      "id": "C24",
+      "name": "Balin",
+      "cast_tier": "supporting",
+      "race": "矮人族",
+      "role": "卡爾德工坊首席長老／Mira 師父",
+      "tiers": {"craft": "Tier 0", "combat": "Tier 2"}
+    },
+    {
+      "id": "C25",
+      "name": "Vargo",
+      "cast_tier": "supporting",
+      "race": "人類",
+      "role": "《黑潮商會》大管事／聖冠王國邊境騎兵團退伍軍官",
+      "appearance": "右臉眉骨至下顎斜疤、黑軍用雨氅、重刀與防風黃銅懷錶。",
+      "tiers": {"combat": "Tier 2"}
+    },
+    {
+      "id": "C26",
+      "name": "Count Aldric Dorn",
+      "cast_tier": "supporting",
+      "race": "人類",
+      "age": "近 50 歲",
+      "role": "奧瑞利亞主戰派貴族領袖",
+      "tiers": {"politics": "Tier 2", "combat": "Tier 4"}
+    },
+    {
+      "id": "C27",
+      "name": "Major Kaelen",
+      "cast_tier": "supporting",
+      "race": "人類",
+      "role": "多恩伯爵麾下邊防輜重營少校",
+      "tiers": {"combat": "Tier 3"}
+    },
+    {
+      "id": "C28",
+      "name": "Corvin",
+      "cast_tier": "supporting",
+      "race": "人類",
+      "role": "王都下城區煙霧酒館情報掮客",
+      "tiers": {"underworld_intel": "Tier 2", "combat": "Tier 3"}
+    },
+    {
+      "id": "C29",
+      "name": "Cassian",
+      "aliases": ["鐵面卡西安"],
+      "cast_tier": "supporting",
+      "race": "人類",
+      "role": "《灰燼議庭》第五執行官麾下精銳外勤隊長",
+      "appearance": "冰冷鐵面具、紫黑晶石共振護手。",
+      "tiers": {"combat": "Tier 1（中下段）", "stealth_disruption": "Tier 1"},
+      "signature_gear": [
+        {
+          "name": "《紫黑共振護手》",
+          "function": "鑲嵌紫黑晶石的共振護手，可釋放干擾震波震散長詠唱與近身震盪重擊。"
+        }
+      ]
+    },
+    {
+      "id": "C30",
+      "name": "Elder Thalion",
+      "cast_tier": "supporting",
+      "race": "精靈族",
+      "role": "艾爾芙蘭外貿派首席長老",
+      "appearance": "金邊森綠長袍。",
+      "tiers": {"politics": "Tier 2", "combat": "Tier 3"}
+    }
+  ]
+}
