@@ -870,15 +870,15 @@
         <button class="toc-btn" onclick="jumpEpisode('ep7')"><strong>Vol.1 · 第 5 章 · 第 1 節</strong>雨夜旅店的試探與藍寶石誓約</button>
         <button class="toc-btn" onclick="jumpEpisode('ep8')"><strong>Vol.1 · 第 5 章 · 第 4 節</strong>月下鐘樓天台與無聲誓約</button>
         <button class="toc-btn" onclick="jumpEpisode('ep9')"><strong>Vol.1 · 第 6 章</strong>暴風碼頭最小傷亡戰與破曉霜龍</button>
-        <button class="toc-btn" onclick="jumpEpisode('int1_1')"><strong>Vol.2 · 第 1 章 · 第 1 節</strong>雨過商港的午後紅茶與口袋裡的偷吃賊</button>
-        <button class="toc-btn" onclick="jumpEpisode('int1_2')"><strong>Vol.2 · 第 1 章 · 第 2 節</strong>藥草溫室的薄荷蒸汽與不肯再退讓的提問</button>
-        <button class="toc-btn" onclick="jumpEpisode('int1_3')"><strong>Vol.2 · 第 2 章 · 第 1 節</strong>北麓岩林的碎石口令與走廊窗台的三分鐘快棋</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep10')"><strong>Vol.2 · 第 2 章 · 第 2 節</strong>三點半的修羅場與無署名銀線信</button>
+        <button class="toc-btn" onclick="jumpEpisode('int1_1')"><strong>Vol.2 · 第 1 章 · 第 1 節</strong>東翼檔案室的午後陽光與銀白偷吃賊</button>
+        <button class="toc-btn" onclick="jumpEpisode('int1_2')"><strong>Vol.2 · 第 1 章 · 第 3 節</strong>藥草溫室的淡翠微光與兩年前的舊疤</button>
+        <button class="toc-btn" onclick="jumpEpisode('int1_3')"><strong>Vol.2 · 第 2 章 · 第 1 節</strong>北麓岩林實訓——三枚碎石與《瞬步雷楔》</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep10')"><strong>Vol.2 · 第 2 章 · 第 3 節</strong>午後三點半的東翼檔案室與無署名銀線信</button>
         <button class="toc-btn" onclick="jumpEpisode('v2_ep3a')"><strong>Vol.2 · 第 3 章 · 第 1 節</strong>盤山石道、自由冒險者與灰杉鎮的異常風向</button>
         <button class="toc-btn" onclick="jumpEpisode('v2_ep3b')"><strong>Vol.2 · 第 3 章 · 第 2 節</strong>灰杉鎮夜襲防衛戰與白銀峽谷要塞的陰影</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep11')"><strong>Vol.2 · 第 4 章</strong>白銀峽谷的迎賓夜宴與精靈族的「未婚夫」傳聞</button>
-        <button class="toc-btn" onclick="switchChapter('v2_ch05')"><strong>Vol.2 第 5 章</strong>引水古道潛行與紅披風的舊友</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep13')"><strong>Vol.2 · 第 6 章</strong>破曉前的灰燼密約與晨光醫務室</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep11')"><strong>Vol.2 · 第 4 章</strong>迎賓夜宴的試婚風暴與二樓紅披風</button>
+        <button class="toc-btn" onclick="switchChapter('v2_ch05')"><strong>Vol.2 · 第 5 章</strong>引水古道、紅披風舊友與逆向停機閥</button>
+        <button class="toc-btn" onclick="jumpEpisode('ep13')"><strong>Vol.2 · 第 6 章</strong>議事廳攤牌、破曉醫務室與無聲拼圖</button>
         <button class="toc-btn" onclick="jumpEpisode('int2_1')"><strong>Vol.3 · 第 1 章 · 第 1 節</strong>席捲蒼銀學院的「試婚伴侶」流言與講堂旁聽生</button>
         <button class="toc-btn" onclick="jumpEpisode('v3_ep1b')"><strong>Vol.3 · 第 1 章 · 第 2 節</strong>演武場的三招教鞭與陽光學長（Julian）</button>
         <button class="toc-btn" onclick="jumpEpisode('int2_2')"><strong>Vol.3 · 第 1 章 · 第 3 節</strong>東翼檔案室雙女茶會與迴廊暗影（Cedric）</button>
@@ -1408,7 +1408,7 @@ let CODEX_META = {};
 const CHAPTER_CACHE = {};
 const EP_TO_CH = {ep1:"ch01",ep1_s2:"ch01",ep1_s3:"ch01",ep1_s4:"ch01",ep1b:"v1_ch02",ep2:"v1_ch02",ep3:"v1_ch02",ep4:"v1_ch03",ep5:"v1_ch03",ep6:"v1_ch04",ep7:"v1_ch05",ep8:"v1_ch05",ep9:"ch02",int1_1:"interlude_01",int1_2:"interlude_01",int1_3:"v2_ch02",ep10:"v2_ch02",v2_ep3a:"v2_ch03",v2_ep3b:"v2_ch03",ep11:"v2_ch04",ep13:"ch03",int2_1:"interlude_02",int2_2:"interlude_02",int2_3:"interlude_02",v3_ep1b:"interlude_02",v3_ep1d:"interlude_02",ep14:"v3_ch02",v3_ep2a:"v3_ch02",v3_ep2b:"v3_ch02",v3_ep2c:"v3_ch02",v3_ep2d:"v3_ch02",v3_ep3a:"v3_ch03",v3_ep3b:"v3_ch03",ep15:"v3_ch03",v3_ep3d:"v3_ch03",v3_ep3e:"v3_ch03",v3_ep4a:"v3_ch04",v3_ep4b:"v3_ch04",ep16:"v3_ch04",ep17:"ch04",fb1:"prologue_fb",fb2:"prologue_fb",fb3:"prologue_fb",fb4:"prologue_fb",int3_1:"interlude_03",int3_2:"interlude_03",int3_3:"interlude_03",ep18:"ch05",ep19:"ch05",v4c3_ep1:"v4_ch03",v4c3_ep2:"v4_ch03",ep20:"v4_ch03",v4c3_ep4:"v4_ch03",v4c4_ep1:"v4_ch04",v4c4_ep2:"v4_ch04",v4c4_ep3:"v4_ch04",ep21:"v4_ch04",int4_1:"interlude_04",int4_2:"interlude_04",int4_3:"interlude_04",ep26:"ch07",ep27:"ch07",ep28:"ch07",ep29:"ch07"};
 const CH_ORDER = ["ch01","v1_ch02","v1_ch03","v1_ch04","v1_ch05","ch02","interlude_01","v2_ch02","v2_ch03","v2_ch04","v2_ch05","ch03","interlude_02","v3_ch02","v3_ch03","v3_ch04","ch04","prologue_fb","interlude_03","ch05","v4_ch02","v4_ch03","v4_ch04","interlude_04","ch06","ch07"];
-const CH_TITLES = {ch01:"Vol.1 第 1 章｜秋雨前的三號講堂與藍銀胸針",v1_ch02:"Vol.1 第 2 章｜東翼檔案室、最高議長與夜雨運河橋",v1_ch03:"Vol.1 第 3 章｜魔劍課堂、王國特使與海岸啟程",v1_ch04:"Vol.1 第 4 章｜艾斯特蘭港霧與高牆上的銀葉精靈",v1_ch05:"Vol.1 第 5 章｜藍寶石誓約、天平茶室與月下狐影",ch02:"Vol.1 第 6 章｜暴風碼頭最小傷亡戰與破曉霜龍",interlude_01:"Vol.2 第 1 章｜口袋裡的偷吃賊與藥草溫室的提問",v2_ch02:"Vol.2 第 2 章｜北麓魔獸實訓、三分鐘快棋與三點半修羅場",v2_ch03:"Vol.2 第 3 章｜盤山石道、灰杉鎮夜襲與白銀峽谷要塞",v2_ch04:"Vol.2 第 4 章｜迎賓夜宴的試婚風暴與露台密圖",v2_ch05:"Vol.2 第 5 章｜引水古道潛行與紅披風的舊友",ch03:"Vol.2 第 6 章｜破曉醫務室與情報員的無聲拼圖",interlude_02:"Vol.3 第 1 章｜流言風暴、深夜研究室與雙女茶會",v3_ch02:"Vol.3 第 2 章｜冬日官道、水車磨坊與半真情報",v3_ch03:"Vol.3 第 3 章｜王宮靜默之夜、背叛者與四尾解放",v3_ch04:"Vol.3 第 4 章｜大教堂的兩種救國論與蒼銀霜龍",ch04:"Vol.3 第 5 章｜破曉露台的坦白與新的起點",prologue_fb:"Vol.3 特別篇｜兩年前倒弋之夜",interlude_03:"Vol.4 幕間｜冬末交流祭與演武場的三招教鞭",ch05:"Vol.4 第 1 章｜翠霧聖樹與卸甲的護衛長",v4_ch02:"Vol.4 第 2 章｜古樹吞魔巨蟒與霧林中的師承之雷",v4_ch03:"Vol.4 第 3 章｜長老議會的試婚風暴與聖樹根脈決戰",v4_ch04:"Vol.4 第 4 章｜鐵面終局、卸下試婚之約與指向矮人山脈的破曉",interlude_04:"Vol.5 幕間｜微寒左腕與暴風前夜",ch06:"Vol.5 第 1 章｜卡爾德熔爐與黑曜孤狼",ch07:"Vol.6 第 1 章｜霜壁雪關與銀槍壓境"};
+const CH_TITLES = {ch01:"Vol.1 第 1 章｜秋雨前的三號講堂與藍銀胸針",v1_ch02:"Vol.1 第 2 章｜東翼檔案室、最高議長與夜雨運河橋",v1_ch03:"Vol.1 第 3 章｜魔劍課堂、王國特使與海岸啟程",v1_ch04:"Vol.1 第 4 章｜艾斯特蘭港霧與高牆上的銀葉精靈",v1_ch05:"Vol.1 第 5 章｜藍寶石誓約、天平茶室與月下狐影",ch02:"Vol.1 第 6 章｜暴風碼頭最小傷亡戰與破曉霜龍",interlude_01:"Vol.2 第 1 章｜檔案室的霜龍新房客與溫室微光",v2_ch02:"Vol.2 第 2 章｜北麓實訓、三線快陣與無署名銀線信",v2_ch03:"Vol.2 第 3 章｜盤山石道、灰杉鎮夜襲與白銀峽谷要塞",v2_ch04:"Vol.2 第 4 章｜迎賓夜宴的試婚風暴與二樓紅披風",v2_ch05:"Vol.2 第 5 章｜引水古道、紅披風舊友與逆向停機閥",ch03:"Vol.2 第 6 章｜議事廳攤牌、破曉醫務室與無聲拼圖",interlude_02:"Vol.3 第 1 章｜流言風暴、深夜研究室與雙女茶會",v3_ch02:"Vol.3 第 2 章｜冬日官道、水車磨坊與半真情報",v3_ch03:"Vol.3 第 3 章｜王宮靜默之夜、背叛者與四尾解放",v3_ch04:"Vol.3 第 4 章｜大教堂的兩種救國論與蒼銀霜龍",ch04:"Vol.3 第 5 章｜破曉露台的坦白與新的起點",prologue_fb:"Vol.3 特別篇｜兩年前倒弋之夜",interlude_03:"Vol.4 幕間｜冬末交流祭與演武場的三招教鞭",ch05:"Vol.4 第 1 章｜翠霧聖樹與卸甲的護衛長",v4_ch02:"Vol.4 第 2 章｜古樹吞魔巨蟒與霧林中的師承之雷",v4_ch03:"Vol.4 第 3 章｜長老議會的試婚風暴與聖樹根脈決戰",v4_ch04:"Vol.4 第 4 章｜鐵面終局、卸下試婚之約與指向矮人山脈的破曉",interlude_04:"Vol.5 幕間｜微寒左腕與暴風前夜",ch06:"Vol.5 第 1 章｜卡爾德熔爐與黑曜孤狼",ch07:"Vol.6 第 1 章｜霜壁雪關與銀槍壓境"};
 let ENDINGS = {};
 const APP_VERSION = '11.1.0';
 const SAVE_KEY = 'ash_instructor_vol1_hkd188_v2';
@@ -1578,20 +1578,20 @@ async function fetchChapterData(chId) {
 
 const VOL_META = {
   1: { label: 'VOLUME 01 · 商業文庫完全版（約 9 萬字）', title: '蒼銀助教與灰色商港', chapters: [
-    { id: 'ch01', label: '第 1 章｜秋雨講堂與藍銀胸針', badge: 'v2重寫' },
-    { id: 'v1_ch02', label: '第 2 章｜檔案室與夜雨運河橋', badge: 'v2重寫' },
-    { id: 'v1_ch03', label: '第 3 章｜魔劍課堂與海岸啟程', badge: 'v2重寫' },
-    { id: 'v1_ch04', label: '第 4 章｜港霧與銀葉精靈', badge: 'v2重寫' },
-    { id: 'v1_ch05', label: '第 5 章｜天平茶室與月下狐影', badge: 'v2重寫' },
-    { id: 'ch02', label: '第 6 章｜暴風碼頭與破曉霜龍', badge: 'v2重寫' }
+    { id: 'ch01', label: '第 1 章｜秋雨講堂與藍銀胸針', badge: 'v2.1重寫' },
+    { id: 'v1_ch02', label: '第 2 章｜檔案室與夜雨運河橋', badge: 'v2.1重寫' },
+    { id: 'v1_ch03', label: '第 3 章｜魔劍課堂與海岸啟程', badge: 'v2.1重寫' },
+    { id: 'v1_ch04', label: '第 4 章｜港霧與銀葉精靈', badge: 'v2.1重寫' },
+    { id: 'v1_ch05', label: '第 5 章｜天平茶室與月下狐影', badge: 'v2.1重寫' },
+    { id: 'ch02', label: '第 6 章｜暴風碼頭與破曉霜龍', badge: 'v2.1重寫' }
   ]},
   2: { label: 'VOLUME 02 · 商業文庫完全版（約 8.8 萬字）', title: '白銀峽谷與無署名舊信', chapters: [
-    { id: 'interlude_01', label: '第 1 章｜口袋偷吃賊與藥草溫室', badge: '完稿' },
-    { id: 'v2_ch02', label: '第 2 章｜北麓實訓與三點半修羅場', badge: '完稿' },
-    { id: 'v2_ch03', label: '第 3 章｜盤山石道與灰杉鎮夜襲', badge: '完稿' },
-    { id: 'v2_ch04', label: '第 4 章｜迎賓夜宴與露台密圖', badge: '完稿' },
-    { id: 'v2_ch05', label: '第 5 章｜引水古道與紅披風舊友', badge: '完稿' },
-    { id: 'ch03', label: '第 6 章｜破曉醫務室與無聲拼圖', badge: '完稿' }
+    { id: 'interlude_01', label: '第 1 章｜霜龍新房客與溫室微光', badge: 'v2.1重寫' },
+    { id: 'v2_ch02', label: '第 2 章｜北麓實訓與三線快陣', badge: 'v2.1重寫' },
+    { id: 'v2_ch03', label: '第 3 章｜盤山石道與灰杉鎮夜襲', badge: 'v2.1重寫' },
+    { id: 'v2_ch04', label: '第 4 章｜迎賓夜宴與二樓紅披風', badge: 'v2.1重寫' },
+    { id: 'v2_ch05', label: '第 5 章｜引水古道與逆向停機閥', badge: 'v2.1重寫' },
+    { id: 'ch03', label: '第 6 章｜議事廳攤牌與無聲拼圖', badge: 'v2.1重寫' }
   ]},
   3: { label: 'VOLUME 03 · 商業文庫六卷版', title: '王都地下三層與蒼銀覺醒', chapters: [
     { id: 'interlude_02', label: '幕間｜檔案室修羅場與星夜折衣' },

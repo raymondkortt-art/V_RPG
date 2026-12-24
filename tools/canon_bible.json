@@ -73,13 +73,35 @@
   },
   "knowledge_boundaries": {
     "athrun_true_identity": {
-      "always_knows_from_vol1": ["C09", "C10", "C11", "C13", "C16"],
-      "privately_deduces_vol3_plays_dumb": ["C19"],
-      "unaware_before_v3_ch3": ["C04", "C05"],
+      "always_knows_from_vol1": [
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C16"
+      ],
+      "privately_deduces_vol3_plays_dumb": [
+        "C19"
+      ],
+      "unaware_before_v3_ch3": [
+        "C04",
+        "C05"
+      ],
       "pre_v3_ch3_chapters": [
-        "ch01.json", "v1_ch02.json", "v1_ch03.json", "v1_ch04.json", "v1_ch05.json", "ch02.json",
-        "interlude_01.json", "v2_ch02.json", "v2_ch03.json", "v2_ch04.json", "v2_ch05.json", "ch03.json",
-        "interlude_02.json", "v3_ch02.json"
+        "ch01.json",
+        "v1_ch02.json",
+        "v1_ch03.json",
+        "v1_ch04.json",
+        "v1_ch05.json",
+        "ch02.json",
+        "interlude_01.json",
+        "v2_ch02.json",
+        "v2_ch03.json",
+        "v2_ch04.json",
+        "v2_ch05.json",
+        "ch03.json",
+        "interlude_02.json",
+        "v3_ch02.json"
       ]
     }
   },
@@ -87,14 +109,21 @@
     {
       "id": "C01",
       "name": "Athrun Aurelia",
-      "aliases": ["Alex Ash", "Alex 助教", "緋紅彗星"],
+      "aliases": [
+        "Alex Ash",
+        "Alex 助教",
+        "緋紅彗星"
+      ],
       "cast_tier": "major",
       "race": "人類",
       "age": "約 23 歲（比 Leonhart 小 1 歲）",
       "role": "奧瑞利亞前二皇子／蒼銀學院戰術科助教",
       "appearance": "深藍短髮＋碧綠眼眸；凡偽裝時皆壓暗／染深髮色（不限助教身份）；不戴眼鏡；Vol.4–5 起左腕留有持續性『封魔寒傷』。",
-      "personality": "冷靜、克制、務實的戰術家（已移除準時下班／摸魚喝茶／改考卷喜劇人設）。",
-      "tiers": {"combat": "Tier 0", "strategy": "Tier 0"},
+      "personality": "本質渴望無權無責、遠離政爭與重擔的悠閒生活，能偷懶絕不多操一份心，對王權與大局毫無留戀；但極度護短、真心希望身邊重視的人安好不受傷，結果總在心裡暗自嫌麻煩的同時，身體與頭腦卻比誰都努力、次次接管最繁瑣的計算與全場指揮（呈現『想偷懶卻因護短而拼命』的自然反差溫柔，但仍避免機械式重複『四點整準時收傘』的廉價口號梗）。",
+      "tiers": {
+        "combat": "Tier 0",
+        "strategy": "Tier 0"
+      },
       "magic_affinity": {
         "primary": "冰（Ice，最強本命屬性）",
         "disguise": "風（Wind，偽裝時主力，用於身體強化、加速與偏折）",
@@ -167,7 +196,9 @@
       "age": "18 歲",
       "role": "克勞德騎士名門千金／王國特使",
       "appearance": "鉑金長髮＋湛藍眼眸，白藍騎士披風／深藍旅途斗篷。",
-      "tiers": {"combat": "Tier 1"},
+      "tiers": {
+        "combat": "Tier 1"
+      },
       "signature_gear": [
         {
           "name": "《霜星細劍》（方案 E）",
@@ -184,7 +215,9 @@
       "age": "118 歲（外貌約 21 歲）",
       "role": "艾爾芙蘭銀葉護衛隊長",
       "appearance": "及腰銀白長髮＋側邊翠綠髮辮＋翡翠眼眸；珍藏 Vol.1 Ch.5 Athrun 贈予的藍寶石魔石。",
-      "tiers": {"combat": "Tier 1"},
+      "tiers": {
+        "combat": "Tier 1"
+      },
       "signature_gear": [
         {
           "name": "《翠風長弓》＋《月影彎刀》（方案 A）",
@@ -268,7 +301,10 @@
       "age": "58 歲",
       "role": "蒼銀最高議長（嚴禁稱院長）",
       "appearance": "銀灰髮＋灰藍眼＋金邊眼鏡。",
-      "tiers": {"command_politics": "Tier 0", "personal_combat": "Tier 1（結界大法師）"},
+      "tiers": {
+        "command_politics": "Tier 0",
+        "personal_combat": "Tier 1（結界大法師）"
+      },
       "inherent_magic": "《憲章・靜域》（強制將結界內破壞性魔法效率壓低至 30% 以下）。",
       "signature_gear": [
         {
@@ -287,7 +323,10 @@
       "role": "奧瑞利亞第一公主→攝政王→女王",
       "appearance": "深藍長髮＋冷冽碧綠眼眸，紅金王室禮袍。",
       "personality": "冷靜果決的統治者；私下愛取笑弟弟處理感情的方式，會和心儀 Athrun 的女主們討論此事，偏心 Celestine 純粹因為性格合拍（不關身份、不介意門當戶對）。",
-      "tiers": {"politics_command": "Tier 0", "personal_combat": "Tier 2（無專屬聖裝）"},
+      "tiers": {
+        "politics_command": "Tier 0",
+        "personal_combat": "Tier 2（無專屬聖裝）"
+      },
       "knowledge_boundary": "全程知曉 Athrun 真實身份。"
     },
     {
@@ -298,7 +337,10 @@
       "age": "35 歲",
       "role": "瓦爾海姆帝國『銀槍元帥』（姓氏統一 von Valheim，刪除克魯格）",
       "appearance": "銀灰短髮＋銀灰眼眸，銀色重甲＋猩紅披風。",
-      "tiers": {"command": "Tier 0", "combat": "Tier 0"},
+      "tiers": {
+        "command": "Tier 0",
+        "combat": "Tier 0"
+      },
       "signature_gear": [
         {
           "name": "《銀槍・蒼穹貫》",
@@ -336,7 +378,10 @@
       "age": "38 歲",
       "role": "《灰燼議庭》第五執行官（嚴禁寫成執政官）",
       "appearance": "鬢角銀霜＋灰藍眼＋炭灰羊毛禮服＋銀懷錶鍊。",
-      "tiers": {"intel": "Tier 0（全書智力最強前三位之一）", "combat": "Tier 2"},
+      "tiers": {
+        "intel": "Tier 0（全書智力最強前三位之一）",
+        "combat": "Tier 2"
+      },
       "inherent_magic": "《情緒天平・失衡》（方案 C，非打鬥向）：透過談話節奏與桌角黃銅天平／銀懷錶微弱魔力波紋，撥動他人情緒砝碼以套取情報、挑動倒戈與內訌、或抽空己方棋子恐懼使其死戰；無法強行違背目標核心信念。"
     },
     {
@@ -345,8 +390,15 @@
       "cast_tier": "supporting",
       "race": "人類",
       "role": "退休工兵百夫長",
-      "tiers": {"combat": "Tier 2"},
-      "signature_gear": [{"name": "制式鐵圓盾與短斧", "function": "一般軍用防具，無專屬聖裝。"}],
+      "tiers": {
+        "combat": "Tier 2"
+      },
+      "signature_gear": [
+        {
+          "name": "制式鐵圓盾與短斧",
+          "function": "一般軍用防具，無專屬聖裝。"
+        }
+      ],
       "fate": "於 Vol.6 冰裂谷戰役陣亡（ch07.json:p735b）。"
     },
     {
@@ -356,8 +408,16 @@
       "race": "矮人族",
       "role": "卡爾德／艾斯特蘭鍛造大師學徒（Balin 弟子）",
       "appearance": "紅棕雙辮＋黃銅護目鏡。",
-      "tiers": {"combat": "Tier 3", "craft_backup": "Tier 1"},
-      "signature_gear": [{"name": "一般矮人鍛造大扳手與工坊工具", "function": "日常鍛造與修復工具，無專屬 Tier 1 聖裝。"}]
+      "tiers": {
+        "combat": "Tier 3",
+        "craft_backup": "Tier 1"
+      },
+      "signature_gear": [
+        {
+          "name": "一般矮人鍛造大扳手與工坊工具",
+          "function": "日常鍛造與修復工具，無專屬 Tier 1 聖裝。"
+        }
+      ]
     },
     {
       "id": "C16",
@@ -367,7 +427,9 @@
       "age": "24 歲（比 Athrun 大 1 歲）",
       "role": "奧瑞利亞王國第一近衛騎士團長／Athrun 摯友",
       "appearance": "銀灰短髮＋猩紅披風。",
-      "tiers": {"combat": "Tier 1"},
+      "tiers": {
+        "combat": "Tier 1"
+      },
       "signature_gear": [
         {
           "name": "《誓盾・白鐵王劍》（方案 A）",
@@ -383,7 +445,9 @@
       "race": "人類",
       "age": "約 40+ 歲",
       "role": "艾斯特蘭港務副長（任職 17 年，黑眼圈深重；絕非貴族細劍騎士）",
-      "tiers": {"combat": "Tier 4（非戰鬥文官）"}
+      "tiers": {
+        "combat": "Tier 4（非戰鬥文官）"
+      }
     },
     {
       "id": "C18",
@@ -393,8 +457,15 @@
       "age": "64 歲",
       "role": "白塔教會大司祭",
       "appearance": "金白教袍。",
-      "tiers": {"combat": "Tier 1"},
-      "signature_gear": [{"name": "《白塔律令法杖》", "function": "雙重詠唱壓縮法杖。"}],
+      "tiers": {
+        "combat": "Tier 1"
+      },
+      "signature_gear": [
+        {
+          "name": "《白塔律令法杖》",
+          "function": "雙重詠唱壓縮法杖。"
+        }
+      ],
       "fate": "Vol.3 末遭剝奪魔力並收押王室地牢（ch04.json:p417）。"
     },
     {
@@ -427,7 +498,10 @@
       "race": "精靈族",
       "role": "艾爾芙蘭聖樹巫女候補",
       "appearance": "銀綠長髮，持聖樹制式法杖。",
-      "tiers": {"heal_backup": "Tier 1–2（候補）", "combat": "Tier 3"}
+      "tiers": {
+        "heal_backup": "Tier 1–2（候補）",
+        "combat": "Tier 3"
+      }
     },
     {
       "id": "C21",
@@ -435,7 +509,9 @@
       "cast_tier": "supporting",
       "race": "人類",
       "role": "蒼銀學院騎士科四年級首席",
-      "tiers": {"combat": "Tier 2（雷風附魔與身體加速《瞬步雷楔》，制式騎士長劍）"}
+      "tiers": {
+        "combat": "Tier 2（雷風附魔與身體加速《瞬步雷楔》，制式騎士長劍）"
+      }
     },
     {
       "id": "C22",
@@ -445,7 +521,10 @@
       "age": "31 歲",
       "role": "蒼銀學院戰術科首席教席",
       "appearance": "眼鏡、沉靜灰眸、常抱古戰史卷宗。",
-      "tiers": {"tactics_intel": "Tier 1", "combat": "Tier 3"}
+      "tiers": {
+        "tactics_intel": "Tier 1",
+        "combat": "Tier 3"
+      }
     },
     {
       "id": "C23",
@@ -454,7 +533,10 @@
       "race": "人類",
       "role": "蒼銀學院戰術科正式講師",
       "appearance": "茶色高馬尾、深藍教職員外套。",
-      "tiers": {"tactics": "Tier 2", "combat": "Tier 2"}
+      "tiers": {
+        "tactics": "Tier 2",
+        "combat": "Tier 2"
+      }
     },
     {
       "id": "C24",
@@ -462,7 +544,10 @@
       "cast_tier": "supporting",
       "race": "矮人族",
       "role": "卡爾德工坊首席長老／Mira 師父",
-      "tiers": {"craft": "Tier 0", "combat": "Tier 2"}
+      "tiers": {
+        "craft": "Tier 0",
+        "combat": "Tier 2"
+      }
     },
     {
       "id": "C25",
@@ -471,7 +556,9 @@
       "race": "人類",
       "role": "《黑潮商會》大管事／聖冠王國邊境騎兵團退伍軍官",
       "appearance": "右臉眉骨至下顎斜疤、黑軍用雨氅、重刀與防風黃銅懷錶。",
-      "tiers": {"combat": "Tier 2"}
+      "tiers": {
+        "combat": "Tier 2"
+      }
     },
     {
       "id": "C26",
@@ -480,7 +567,10 @@
       "race": "人類",
       "age": "近 50 歲",
       "role": "奧瑞利亞主戰派貴族領袖",
-      "tiers": {"politics": "Tier 2", "combat": "Tier 4"}
+      "tiers": {
+        "politics": "Tier 2",
+        "combat": "Tier 4"
+      }
     },
     {
       "id": "C27",
@@ -488,7 +578,9 @@
       "cast_tier": "supporting",
       "race": "人類",
       "role": "多恩伯爵麾下邊防輜重營少校",
-      "tiers": {"combat": "Tier 3"}
+      "tiers": {
+        "combat": "Tier 3"
+      }
     },
     {
       "id": "C28",
@@ -496,17 +588,25 @@
       "cast_tier": "supporting",
       "race": "人類",
       "role": "王都下城區煙霧酒館情報掮客",
-      "tiers": {"underworld_intel": "Tier 2", "combat": "Tier 3"}
+      "tiers": {
+        "underworld_intel": "Tier 2",
+        "combat": "Tier 3"
+      }
     },
     {
       "id": "C29",
       "name": "Cassian",
-      "aliases": ["鐵面卡西安"],
+      "aliases": [
+        "鐵面卡西安"
+      ],
       "cast_tier": "supporting",
       "race": "人類",
       "role": "《灰燼議庭》第五執行官麾下精銳外勤隊長",
       "appearance": "冰冷鐵面具、紫黑晶石共振護手。",
-      "tiers": {"combat": "Tier 1（中下段）", "stealth_disruption": "Tier 1"},
+      "tiers": {
+        "combat": "Tier 1（中下段）",
+        "stealth_disruption": "Tier 1"
+      },
       "signature_gear": [
         {
           "name": "《紫黑共振護手》",
@@ -521,7 +621,11 @@
       "race": "精靈族",
       "role": "艾爾芙蘭外貿派首席長老",
       "appearance": "金邊森綠長袍。",
-      "tiers": {"politics": "Tier 2", "combat": "Tier 3"}
+      "tiers": {
+        "politics": "Tier 2",
+        "combat": "Tier 3"
+      }
     }
-  ]
+  ],
+  "version": "2.1.0"
 }
