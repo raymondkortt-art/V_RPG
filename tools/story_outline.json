@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.4.2",
   "project": "《灰燼助教》 (Ashen Instructor)",
   "approved_by_user": true,
-  "approved_date": "2026-12-23",
+  "approved_date": "2026-12-24",
   "benchmark_pacing": "《精靈幻想記》等級四部曲長篇史詩（全 25 卷）",
   "romance_ending": {
     "type": "full_harem",
@@ -43,18 +43,35 @@
         },
         {
           "vol": 3,
-          "title": "王都危城政變篇",
+          "title": "王都危城政變篇（上）",
+          "target_chars": "70000-75000",
           "spotlight": [
             "Clarissa",
-            "Livia",
-            "Shiro",
-            "Olivia"
+            "Olivia",
+            "Alistair",
+            "Theo",
+            "Livia"
           ],
-          "status": "written",
-          "notes": "破門救 Clarissa（私下猜到八九成並動心不自知）；Shiro 覺醒、大衣轉深紅、身份公開；Valerius 收押地牢。"
+          "status": "ready_to_write",
+          "notes": "上卷聚焦王都三派暗湧（Olivia 派／Athrun 軍官舊部／Alistair 古舊貪官派）、Clarissa 深夜研究室與紅蠟傳票、Livia×Kaelen 酒館暗帳、Olivia×Theo 王宮棋局、樞密院拍書釘死馬爾科子爵並破門救 Clarissa，尾聲 Victor 以《情緒天平・失衡》點燃封城政變第一槍（附兩年前北境雪夜三派起源特別篇）。"
         },
         {
           "vol": 4,
+          "title": "王都危城政變篇（下）",
+          "target_chars": "75000-85000",
+          "spotlight": [
+            "Athrun",
+            "Celestine",
+            "Shiro",
+            "Elena",
+            "Olivia",
+            "Victor"
+          ],
+          "status": "planned_after_v3",
+          "notes": "下卷全面爆發政變終局：Cedric 擋箭救贖、Livia 四尾解放、暗廊向 Celestine 揭露前二皇子身分、索恩准將率北境軍官舊部反包圍、白塔大教堂血親對質與 Valerius 辯論、Shiro 覺醒與深紅銀紋外袍公開；Victor 從容奪走密庫古物並逼出底牌；老王詔書定調 Olivia 攝政與 Alistair 軟禁北塔；雪地露台對 Elena 坦白與黎明啟程。"
+        },
+        {
+          "vol": 5,
           "title": "翠霧聖樹篇",
           "spotlight": [
             "Elena",
@@ -65,7 +82,7 @@
           "notes": "Elena 古代翠脈覺醒獲《古代血脈殘卷》；Clarissa 拆雙層干擾網；Athrun 左腕留封魔寒傷；Shin×Luna 赴迷霧谷。"
         },
         {
-          "vol": 5,
+          "vol": 6,
           "title": "卡爾德熔爐篇",
           "spotlight": [
             "Mira",
@@ -76,7 +93,7 @@
           "notes": "Mira 秘銀絲強化外袍；Damian（智 T0／武 T1 頂點）四日備戰壓制受限 Athrun；卷末解封本命長劍《Justice》。"
         },
         {
-          "vol": 6,
+          "vol": 7,
           "title": "霜壁雪關篇",
           "spotlight": [
             "Gareth",
@@ -93,7 +110,7 @@
       "title": "第二部：群雄博弈與女主故鄉篇",
       "volumes": [
         {
-          "vol": 7,
+          "vol": 8,
           "title": "王都新政與天平暗影",
           "spotlight": [
             "Olivia",
@@ -104,7 +121,7 @@
           "notes": "Olivia 穩固王權、調侃 Athrun 感情線（偏心 Celestine、看穿 Clarissa）；Victor Ashford 首度以《情緒天平・失衡》暗中策反邊境官員。"
         },
         {
-          "vol": 8,
+          "vol": 9,
           "title": "克勞德騎士領與銀劍誓約",
           "spotlight": [
             "Celestine",
@@ -114,7 +131,7 @@
           "notes": "Celestine 個人主場：平定貴族殘黨與家門壓力，展現《霜星細劍》不殺繳械美學；Olivia 暗中助攻。"
         },
         {
-          "vol": 9,
+          "vol": 10,
           "title": "赤狐故里・金焰秘境",
           "spotlight": [
             "Livia"
@@ -123,7 +140,7 @@
           "notes": "Livia 個人主場：四尾金焰靈狐族故鄉，揭開《隱狐緋結》與《緋影雙匕》身世與過往心結。"
         },
         {
-          "vol": 10,
+          "vol": 11,
           "title": "迷霧谷與雷弧之誓",
           "spotlight": [
             "Shin Freed",
@@ -133,7 +150,7 @@
           "notes": "副 CP 雙主場：確立情侶關係；Luna 固有魔法《靜月緩流》；Shin 獲配《銀弧・迅霆》穩固 Tier 1 並轉入帝國參謀部。"
         },
         {
-          "vol": 11,
+          "vol": 12,
           "title": "星穹折界・無盾之夜",
           "spotlight": [
             "Clarissa",
@@ -146,7 +163,7 @@
           "notes": "無 Athrun 絕境戰：Victor 調虎離山；四女主死守拖時間，Clarissa 配《星軌折疊儀・活頁法典》長時間完整吟唱釋放《星穹折界・零點歸束》一戰封神。"
         },
         {
-          "vol": 12,
+          "vol": 13,
           "title": "瓦爾海姆紅雪・雙雄突破",
           "spotlight": [
             "Athrun",
@@ -157,7 +174,7 @@
           "notes": "Athrun 深入帝國查假報告黑幕，冰系本命全面解放；Damian 正式突破雙 T0（智力 T0＋武力 T0），與 Athrun 旗鼓相當激戰。"
         },
         {
-          "vol": 13,
+          "vol": 14,
           "title": "失衡之宴・智者對決",
           "spotlight": [
             "Victor",
@@ -175,7 +192,7 @@
       "title": "第三部：議庭高層與古代秘域篇",
       "volumes": [
         {
-          "vol": 14,
+          "vol": 15,
           "title": "外海劣化古卷與翠脈起源",
           "spotlight": [
             "Elena",
@@ -186,7 +203,7 @@
           "notes": "回收 Vol.4 外海劣化密卷伏筆，出海探尋古代翠脈與古龍封印起源。"
         },
         {
-          "vol": 15,
+          "vol": 16,
           "title": "上位執行官與瓦倫斯清算",
           "spotlight": [
             "Clarissa",
@@ -196,7 +213,7 @@
           "notes": "議庭第二、第四執行官登場；瓦倫斯侯爵家舊帳徹底清算，Clarissa 斬斷家族束縛。"
         },
         {
-          "vol": 16,
+          "vol": 17,
           "title": "蒼銀中立防衛戰",
           "spotlight": [
             "Hermann",
@@ -207,7 +224,7 @@
           "notes": "議庭奇襲蒼銀學院與王都門戶；Hermann 展開《蒼銀天秤權杖》＋《憲章・靜域》；Leonhart 持《誓盾・白鐵王劍》動能反殺。"
         },
         {
-          "vol": 17,
+          "vol": 18,
           "title": "帝國政變與銀槍之義",
           "spotlight": [
             "Sebastian",
@@ -218,7 +235,7 @@
           "notes": "議庭瓦解帝國陰謀；Athrun 與 Sebastian 首次並肩平亂，Shin 與 Athrun 師徒戰場聯手。"
         },
         {
-          "vol": 18,
+          "vol": 19,
           "title": "北境雪夜的真正黑幕",
           "spotlight": [
             "Athrun",
@@ -228,7 +245,7 @@
           "notes": "兩年前北境倒弋真相完全曝光，議庭第一執行官現身；左腕封魔寒傷與古龍心核深層秘密揭曉。"
         },
         {
-          "vol": 19,
+          "vol": 20,
           "title": "三強終戰・孤狼抉擇",
           "spotlight": [
             "Athrun",
@@ -245,7 +262,7 @@
       "title": "第四部：古龍心核與蒼銀新紀元",
       "volumes": [
         {
-          "vol": 20,
+          "vol": 21,
           "title": "極寒裂縫與霜龍試煉",
           "spotlight": [
             "Shiro",
@@ -256,7 +273,7 @@
           "notes": "古龍心核災厄降臨，Shiro 面對同源古龍威壓試煉；Elena 與 Luna 聯手壓制 Athrun 寒傷反噬。"
         },
         {
-          "vol": 21,
+          "vol": 22,
           "title": "天平崩解・第五執行官終局",
           "spotlight": [
             "Victor",
@@ -267,7 +284,7 @@
           "notes": "Victor 最後的心理分化奇襲，因主角團歷經 20 卷淬鍊的絕對信任而徹底失效，智鬥線收官。"
         },
         {
-          "vol": 22,
+          "vol": 23,
           "title": "灰燼議庭總部突入戰",
           "spotlight": [
             "Celestine",
@@ -280,7 +297,7 @@
           "notes": "多國同盟總攻；五位核心女主分線迎戰議庭高階幹部展現全盛實力。"
         },
         {
-          "vol": 23,
+          "vol": 24,
           "title": "蒼穹與古龍的終焉",
           "spotlight": [
             "Athrun",
@@ -291,7 +308,7 @@
           "notes": "Athrun 冰系本命＋《Justice》全開、Shiro 完全態短暫覺醒，與第一執行官及失控古龍心核最終決戰。"
         },
         {
-          "vol": 24,
+          "vol": 25,
           "title": "和平憲章與新時代黎明",
           "spotlight": [
             "Olivia",
@@ -304,7 +321,7 @@
           "notes": "戰後大陸重整，簽署新紀元和平憲章，各國與配角歸宿完整交代。"
         },
         {
-          "vol": 25,
+          "vol": 26,
           "title": "蒼銀後日談・心之所向",
           "spotlight": [
             "Athrun",
