@@ -1,9 +1,9 @@
 {
-  "schema_version": "2.4.3",
+  "schema_version": "2.6.3",
   "project": "《灰燼助教》 (Ashen Instructor)",
   "approved_by_user": true,
   "approved_date": "2026-12-24",
-  "benchmark_pacing": "《精靈幻想記》等級四部曲長篇史詩（全 25 卷）",
+  "benchmark_pacing": "《精靈幻想記》級 40 卷超長篇模組化史詩（採「已定卷鎖號＋中後期模組化大篇章彈性擴充」架構，任何大篇拆上下卷或插入支線均不影響已寫卷數）",
   "romance_ending": {
     "type": "full_harem",
     "heroines": [
@@ -13,12 +13,13 @@
       "C02 Livia",
       "C19 Clarissa Valens"
     ],
-    "notes": "五位核心女主各自找到相處平衡、全部圓滿歸宿；Olivia（C10）偏心 Celestine 純粹因性格合拍、不介意門當戶對，並會在 Vol.25 神助攻遲鈍的 Clarissa 驚覺自己早就愛上 Athrun。"
+    "notes": "五位核心女主（Celestine、Sylphia、Elena、Livia、Clarissa）於大結局皆獲圓滿歸宿；Olivia（C10）偏心 Celestine 純粹因性格合拍且有老王親定婚約，並在終章後日談神助攻遲鈍的 Clarissa 驚覺自己早就愛上 Athrun。"
   },
   "parts": [
     {
-      "part": 1,
-      "title": "第一部：王國暗流與灰燼潛龍",
+      "part_id": "Season 1",
+      "title": "第一部：潛龍在淵・小國歷練與王都危城（Vol.1–Vol.8｜共 8 卷）",
+      "est_vol_range": "Vol.1-Vol.8",
       "volumes": [
         {
           "vol": 1,
@@ -28,7 +29,7 @@
             "Sylphia"
           ],
           "status": "written",
-          "notes": "風系＋影色短刃偽裝助教，拆解黑潮商會灰印魔石。"
+          "notes": "團隊初成，觸及灰印走私冰山一角。"
         },
         {
           "vol": 2,
@@ -39,307 +40,338 @@
             "Julian"
           ],
           "status": "written",
-          "notes": "指導 Clarissa《三線快陣》、Julian《瞬步雷楔》，挫敗主戰派 Dorn。"
+          "notes": "三國會盟、Leonhart 重逢、Olivia 終章確認弟弟在蒼銀。"
         },
         {
           "vol": 3,
-          "title": "王都危城政變篇（上）",
+          "title": "諾爾蘭自由騎士公國篇",
           "target_chars": "70000-75000",
           "spotlight": [
+            "Celestine",
+            "Elena",
+            "Livia",
             "Clarissa",
-            "Olivia",
-            "Alistair",
-            "Theo",
-            "Livia"
+            "Shin Freed",
+            "Luna"
           ],
           "status": "ready_to_write",
-          "notes": "上卷聚焦王都三派暗湧（Olivia 派／遭打壓的 Athrun 軍官舊部／Alistair 古舊貪官派）、Clarissa 深夜研究室與紅蠟傳票、Livia×Kaelen 酒館暗帳、Olivia×Theo 王宮棋局、樞密院拍書釘死馬爾科子爵並破門救 Clarissa，尾聲 Victor 以《情緒天平・失衡》點燃封城政變第一槍（附特別篇：兩年前北境雪夜死守發現世界隱情、僅留信物予 Leonhart 轉交 Olivia 便下落不明以秘密特工調查，起初傳為戰死卻遭 Alistair 惡意散播成叛國背鍋之真相）。"
+          "notes": "全新小國歷練①（實教規則戰導入）：蒼銀×諾爾蘭聯合實地評核（帶積分與條約紅線），與 Julian 貴族組同場較勁、Shin 作為前線強攻打手嘴硬不服 Alex 卻在實戰中暗自服氣。暗線為邊境領主勾結 Alistair 派引魔獸壓境，設下『蒼銀學生越境出手＝違反中立條約並嫁禍奧瑞利亞』的法理死局；敵方雙線告急導致隊友真實掛彩後，揭曉 Athrun 早在 Ch.2 透過 Livia 調包軍需封蠟與簽到簿，由台前的 Celestine 憑合法授權反殺翻盤。"
         },
         {
           "vol": 4,
-          "title": "王都危城政變篇（下）",
-          "target_chars": "75000-85000",
-          "spotlight": [
-            "Athrun",
-            "Celestine",
-            "Shiro",
-            "Elena",
-            "Olivia",
-            "Victor"
-          ],
-          "status": "planned_after_v3",
-          "notes": "下卷全面爆發政變終局：Cedric 擋箭救贖、Livia 四尾解放、暗廊向 Celestine 揭露前二皇子身分、索恩准將率北境軍官舊部反包圍、白塔大教堂血親對質與 Valerius 辯論、Shiro 覺醒與深紅銀紋外袍公開；Victor 從容奪走密庫古物並逼出底牌；老王詔書定調 Olivia 攝政與 Alistair 軟禁北塔；雪地露台對 Elena 坦白與黎明啟程。"
-        },
-        {
-          "vol": 5,
           "title": "翠霧聖樹篇",
+          "target_chars": "70000-75000",
           "spotlight": [
             "Elena",
             "Sylphia",
             "Clarissa"
           ],
-          "status": "written",
-          "notes": "Elena 古代翠脈覺醒獲《古代血脈殘卷》；Clarissa 拆雙層干擾網；Athrun 左腕留封魔寒傷；Shin×Luna 赴迷霧谷。"
+          "status": "rewrite_planned",
+          "notes": "艾爾芙蘭精靈王庭（古禮仲裁規則戰）：情敵 Aerion 拿 Vol.1 藍寶石誤會聯手保守派發難，在『禁止人類攻擊魔法』的聖樹禁令下發起三場試煉逼 Sylphia 卸職定親。Athrun 幫 Elena 與 Clarissa 抓出保守派污染地脈的暗手，以精靈古禮自身矛盾反將一軍；同時《灰燼議庭》趁亂引爆魔素劣化造成實質戰損，逼出 Elena 治癒覺醒。"
+        },
+        {
+          "vol": 5,
+          "title": "阿爾卡迪亞法塔與索爾維亞前線篇",
+          "target_chars": "70000-75000",
+          "spotlight": [
+            "Clarissa",
+            "Livia",
+            "Elena",
+            "Celestine"
+          ],
+          "status": "planned",
+          "notes": "小國雙線歷練②（學術聽證圍剿×前線內鬼排查）：情敵 Valen 在阿爾卡迪亞法塔公開質疑 Clarissa 陣法有致命漏洞企圖剝奪首席並逼婚，Athrun 僅遞出三行粉筆推演讓 Clarissa 親自在聽證會反向拆穿 Valen 的篡改陷阱；索爾維亞前線透過假軍情流向釣出雙面間諜，首度窺見『魔族守門人對抗大型魔獸潮』真相。"
         },
         {
           "vol": 6,
-          "title": "卡爾德熔爐篇",
+          "title": "王都危城政變篇（上）",
+          "target_chars": "70000-75000",
+          "spotlight": [
+            "Olivia",
+            "Theo",
+            "Celestine",
+            "Clarissa",
+            "Duke Roland Claude",
+            "Old Sergeant Bram"
+          ],
+          "status": "planned",
+          "notes": "王都 72 小時心理戰（上）：Clarissa 紅蠟傳票與 Cedric 押送帳冊作證本身是 Victor 設下的陽謀（來不來都入局）；Lucian 藉報紙與社交場對 Celestine 輿論施壓；同時立體刻畫女主們與 Olivia／Theo／克勞德公爵／老布拉姆士官的互動及王都與北境的民心撕裂。"
+        },
+        {
+          "vol": 7,
+          "title": "王都危城政變篇（中）",
+          "target_chars": "70000-75000",
+          "spotlight": [
+            "Clarissa",
+            "Livia",
+            "Alistair",
+            "Victor",
+            "Theo"
+          ],
+          "status": "planned",
+          "notes": "王都 72 小時心理戰（中）：煙霧酒館情報與馬爾科子爵軍需黑帳、樞密院拍書破門營救 Clarissa（私下猜到八九成動心不自知）；Victor 動用《情緒天平》製造全城證據羅生門；Athrun 不摘馬甲，靠雙結折痕與數字暗號與 Olivia／Theo 隔空無聲聯手封鎖 Alistair 退路。"
+        },
+        {
+          "vol": 8,
+          "title": "王都危城政變篇（下）",
+          "target_chars": "75000-85000",
+          "spotlight": [
+            "Athrun",
+            "Olivia",
+            "Livia",
+            "Shiro",
+            "Victor",
+            "Alistair"
+          ],
+          "status": "planned",
+          "notes": "王都 72 小時心理戰（下｜第一部終極高潮）：Cedric 擋箭重傷瀕死獲救、Livia 四尾突圍、索恩准將率北境舊部憑舊暗號反包圍、兜帽深紅身影破局（保住『Alex 助教』馬甲）；但 Victor 算準 Athrun 護短必先救人，趁 30 秒空檔親自奪走王室密庫古物撤離（反派實質得分）；老王詔書定調 Olivia 攝政與 Alistair 軟禁北塔。"
+        }
+      ]
+    },
+    {
+      "part_id": "Season 2",
+      "title": "第二部：列國博弈、女主故鄉與分段揭面（Vol.9–Vol.20｜共 12 卷）",
+      "est_vol_range": "Vol.9-Vol.20",
+      "modular_arcs": [
+        {
+          "arc_id": "S2_A1",
+          "title": "Vol.9 卡爾德山脈熔爐篇（矮人領）",
+          "est_vols": "1 卷",
           "spotlight": [
             "Mira",
             "Balin",
             "Damian"
           ],
-          "status": "expand_to_full_vol",
-          "notes": "Mira 秘銀絲強化外袍；Damian（智 T0／武 T1 頂點）四日備戰壓制受限 Athrun；卷末解封本命長劍《Justice》。"
+          "notes": "初戰 Damian；修復《蒼穹灰燼外袍》古織法抗性＋打造高階星鋼短刃與隊友專屬進階武裝（《Justice》仍在 Leonhart 手上，由 Balin 脫口埋下昔日鍛劍伏筆）。"
         },
         {
-          "vol": 7,
-          "title": "霜壁雪關篇",
+          "arc_id": "S2_A2",
+          "title": "Vol.10 霜壁雪關篇（奧瑞利亞×瓦爾海姆邊境）",
+          "est_vols": "1 卷",
           "spotlight": [
             "Gareth",
             "Sebastian",
             "Leonhart"
-          ],
-          "status": "expand_to_full_vol",
-          "notes": "Gareth 冰裂谷壯烈陣亡；Athrun 持《Justice》初撼 Sebastian《銀槍・蒼穹貫》；Damian 暗留冰裂線索；第一部完。"
-        }
-      ]
-    },
-    {
-      "part": 2,
-      "title": "第二部：群雄博弈與女主故鄉篇",
-      "volumes": [
+          ]
+        },
         {
-          "vol": 8,
-          "title": "王都新政與天平暗影",
+          "arc_id": "S2_A3",
+          "title": "Vol.11 王都新政與天平暗影篇（老王禪讓／Olivia 加冕女王）",
+          "est_vols": "1 卷",
           "spotlight": [
             "Olivia",
-            "Celestine",
-            "Clarissa"
-          ],
-          "status": "planned",
-          "notes": "Olivia 穩固王權、調侃 Athrun 感情線（偏心 Celestine、看穿 Clarissa）；Victor Ashford 首度以《情緒天平・失衡》暗中策反邊境官員。"
+            "Theo",
+            "Victor"
+          ]
         },
         {
-          "vol": 9,
-          "title": "克勞德騎士領與銀劍誓約",
+          "arc_id": "S2_A4",
+          "title": "Vol.12 聖冠商貿聯邦篇（南方海權自由商邦＋Seraphina 外交線）",
+          "est_vols": "1 卷",
+          "spotlight": [
+            "Seraphina",
+            "Livia"
+          ]
+        },
+        {
+          "arc_id": "S2_A5",
+          "title": "Vol.13–14 克勞德騎士領與銀劍誓約篇（上／下）",
+          "est_vols": "2 卷",
           "spotlight": [
             "Celestine",
+            "Duke Roland Claude",
             "Leonhart"
           ],
-          "status": "planned",
-          "notes": "Celestine 個人主場：平定貴族殘黨與家門壓力，展現《霜星細劍》不殺繳械美學；Olivia 暗中助攻。"
+          "notes": "★ Season 2 中段核心核爆：Leonhart 和解拋還本命 T0 劍《Justice》＋向未婚妻 Celestine 正式揭面（啟用封存 CG cg_v3_ch3_celestine_reveal）。"
         },
         {
-          "vol": 10,
-          "title": "赤狐故里・金焰秘境",
+          "arc_id": "S2_A6",
+          "title": "Vol.15–16 赤狐故里・金焰秘境篇（上／下｜西境亞人自治聯邦）",
+          "est_vols": "2 卷",
           "spotlight": [
-            "Livia"
+            "Livia",
+            "Elena"
           ],
-          "status": "planned",
-          "notes": "Livia 個人主場：四尾金焰靈狐族故鄉，揭開《隱狐緋結》與《緋影雙匕》身世與過往心結。"
+          "notes": "Livia 身世與四尾源流；向 Livia 與 Elena 親口坦白真實身分（啟用封存 CG cg_v3_ch5_elena_confession）。"
         },
         {
-          "vol": 11,
-          "title": "迷霧谷與雷弧之誓",
+          "arc_id": "S2_A7",
+          "title": "Vol.17 迷霧谷與雷弧之誓篇",
+          "est_vols": "1 卷",
           "spotlight": [
             "Shin Freed",
             "Luna"
           ],
-          "status": "planned",
-          "notes": "副 CP 雙主場：確立情侶關係；Luna 固有魔法《靜月緩流》；Shin 獲配《銀弧・迅霆》穩固 Tier 1 並轉入帝國參謀部。"
+          "notes": "Shin Freed 與 Luna 專屬高光卷：Shin 以正常智力＋極致實戰直覺與爆發力，手握《銀弧・迅霆》搭配 Luna 的 Tier 1 感應補位，在絕境中硬撼強敵並確立『帝國前線直屬突擊隊王牌打手／破陣尖刀』定位（不走謀士智將路線）。"
         },
         {
-          "vol": 12,
-          "title": "星穹折界・無盾之夜",
+          "arc_id": "S2_A8",
+          "title": "Vol.18 星穹折界・瓦倫斯清算篇",
+          "est_vols": "1 卷",
           "spotlight": [
             "Clarissa",
-            "Celestine",
-            "Sylphia",
-            "Livia",
-            "Elena"
-          ],
-          "status": "planned",
-          "notes": "無 Athrun 絕境戰：Victor 調虎離山；四女主死守拖時間，Clarissa 配《星軌折疊儀・活頁法典》長時間完整吟唱釋放《星穹折界・零點歸束》一戰封神。"
+            "Marquis Gilbert Valens"
+          ]
         },
         {
-          "vol": 13,
-          "title": "瓦爾海姆紅雪・雙雄突破",
-          "spotlight": [
-            "Athrun",
-            "Damian",
-            "Sebastian"
-          ],
-          "status": "planned",
-          "notes": "Athrun 深入帝國查假報告黑幕，冰系本命全面解放；Damian 正式突破雙 T0（智力 T0＋武力 T0），與 Athrun 旗鼓相當激戰。"
-        },
-        {
-          "vol": 14,
-          "title": "失衡之宴・智者對決",
+          "arc_id": "S2_A9",
+          "title": "Vol.19–20 失衡之宴・多國峰會篇（上／下）",
+          "est_vols": "2 卷",
           "spotlight": [
             "Victor",
             "Athrun",
+            "Olivia",
             "Hermann",
-            "Olivia"
+            "Sylphia"
           ],
-          "status": "planned",
-          "notes": "三國密約峰會心理戰：破局《情緒天平・失衡》策反網，逼出議庭上位執行官與外海劣化遺跡線索；第二部完。"
+          "notes": "多國談判桌明暗籌碼戰（席次投票、條約陷阱、臨場背叛與反背叛）；Sylphia 得知身分；正面破局 Victor 策反網，鎖定外海與魔族裂隙線索。"
         }
       ]
     },
     {
-      "part": 3,
-      "title": "第三部：議庭高層與古代秘域篇",
-      "volumes": [
+      "part_id": "Season 3",
+      "title": "第三部：帝國紅雪、魔族防線與北境真相（Vol.21–Vol.30｜共 10 卷）",
+      "est_vol_range": "Vol.21-Vol.30",
+      "modular_arcs": [
         {
-          "vol": 15,
-          "title": "外海劣化古卷與翠脈起源",
+          "arc_id": "S3_A1",
+          "title": "Vol.21–22 瓦爾海姆紅雪與帝國政變篇（上／下）",
+          "est_vols": "2 卷",
+          "spotlight": [
+            "Athrun",
+            "Sebastian",
+            "Damian",
+            "Shin Freed",
+            "Luna"
+          ],
+          "notes": "Sebastian 交鋒認出宿敵、Damian 突破 T0。"
+        },
+        {
+          "arc_id": "S3_A2",
+          "title": "Vol.23–24 外海劣化古卷與翠脈起源篇（上／下）",
+          "est_vols": "2 卷",
           "spotlight": [
             "Elena",
             "Lunaria",
             "Shiro"
           ],
-          "status": "planned",
-          "notes": "回收 Vol.4 外海劣化密卷伏筆，出海探尋古代翠脈與古龍封印起源。"
+          "notes": "Elena 治癒完全覺醒，徹底修復 Athrun 左肩深層暗傷。"
         },
         {
-          "vol": 16,
-          "title": "上位執行官與瓦倫斯清算",
+          "arc_id": "S3_A3",
+          "title": "Vol.25–26 北方焦土荒原・魔族防線篇（上／下）",
+          "est_vols": "2 卷",
           "spotlight": [
-            "Clarissa",
-            "Sylphia"
+            "Athrun",
+            "Sylphia",
+            "Livia"
           ],
-          "status": "planned",
-          "notes": "議庭第二、第四執行官登場；瓦倫斯侯爵家舊帳徹底清算，Clarissa 斬斷家族束縛。"
+          "notes": "正面直擊戰爭級大型魔獸潮，與魔族理性派達成跨種族停戰密約。"
         },
         {
-          "vol": 17,
-          "title": "蒼銀中立防衛戰",
+          "arc_id": "S3_A4",
+          "title": "Vol.27–28 蒼銀中立防衛戰篇（上／下）",
+          "est_vols": "2 卷",
           "spotlight": [
             "Hermann",
-            "Leonhart",
-            "Julian"
-          ],
-          "status": "planned",
-          "notes": "議庭奇襲蒼銀學院與王都門戶；Hermann 展開《蒼銀天秤權杖》＋《憲章・靜域》；Leonhart 持《誓盾・白鐵王劍》動能反殺。"
+            "Clarissa",
+            "Julian",
+            "Leonhart"
+          ]
         },
         {
-          "vol": 18,
-          "title": "帝國政變與銀槍之義",
-          "spotlight": [
-            "Sebastian",
-            "Shin Freed",
-            "Luna"
-          ],
-          "status": "planned",
-          "notes": "議庭瓦解帝國陰謀；Athrun 與 Sebastian 首次並肩平亂，Shin 與 Athrun 師徒戰場聯手。"
-        },
-        {
-          "vol": 19,
-          "title": "北境雪夜的真正黑幕",
+          "arc_id": "S3_A5",
+          "title": "Vol.29–30 北境雪夜終極真相篇（上／下）",
+          "est_vols": "2 卷",
           "spotlight": [
             "Athrun",
-            "Olivia"
+            "Olivia",
+            "Alistair",
+            "Leonhart"
           ],
-          "status": "planned",
-          "notes": "兩年前北境倒弋真相完全曝光，議庭第一執行官現身；左腕封魔寒傷與古龍心核深層秘密揭曉。"
-        },
-        {
-          "vol": 20,
-          "title": "三強終戰・孤狼抉擇",
-          "spotlight": [
-            "Athrun",
-            "Sebastian",
-            "Damian"
-          ],
-          "status": "planned",
-          "notes": "三大雙 T0 理念碰撞與宿命決戰；Damian 看清第一執行官企圖後作出關鍵抉擇；古龍封印裂縫全面開啟；第三部完。"
+          "notes": "兩年前圍攻 Athrun 的三大得力手下全貌曝光、Alistair 醒悟贖罪、Athrun Zala 對全大陸公開身分。"
         }
       ]
     },
     {
-      "part": 4,
-      "title": "第四部：古龍心核與蒼銀新紀元",
-      "volumes": [
+      "part_id": "Season 4",
+      "title": "第四部：古龍心核、討伐議庭與蒼銀新紀元（Vol.31–Vol.40｜共 10 卷）",
+      "est_vol_range": "Vol.31-Vol.40",
+      "modular_arcs": [
         {
-          "vol": 21,
-          "title": "極寒裂縫與霜龍試煉",
+          "arc_id": "S4_A1",
+          "title": "Vol.31 三強終戰・孤狼抉擇篇",
+          "est_vols": "1 卷",
+          "spotlight": [
+            "Athrun",
+            "Sebastian",
+            "Damian"
+          ]
+        },
+        {
+          "arc_id": "S4_A2",
+          "title": "Vol.32–33 極寒裂縫與霜龍試煉篇（上／下）",
+          "est_vols": "2 卷",
           "spotlight": [
             "Shiro",
             "Elena",
             "Luna"
-          ],
-          "status": "planned",
-          "notes": "古龍心核災厄降臨，Shiro 面對同源古龍威壓試煉；Elena 與 Luna 聯手壓制 Athrun 寒傷反噬。"
+          ]
         },
         {
-          "vol": 22,
-          "title": "天平崩解・第五執行官終局",
+          "arc_id": "S4_A3",
+          "title": "Vol.34–35 天平崩解・第五執行官終局篇（上／下）",
+          "est_vols": "2 卷",
           "spotlight": [
             "Victor",
             "Livia",
+            "Olivia",
             "Athrun"
-          ],
-          "status": "planned",
-          "notes": "Victor 最後的心理分化奇襲，因主角團歷經 20 卷淬鍊的絕對信任而徹底失效，智鬥線收官。"
+          ]
         },
         {
-          "vol": 23,
-          "title": "灰燼議庭總部突入戰",
+          "arc_id": "S4_A4",
+          "title": "Vol.36–37 灰燼議庭要塞・三大手下討伐戰（上／下）",
+          "est_vols": "2 卷",
           "spotlight": [
             "Celestine",
             "Sylphia",
             "Livia",
             "Elena",
             "Clarissa"
-          ],
-          "status": "planned",
-          "notes": "多國同盟總攻；五位核心女主分線迎戰議庭高階幹部展現全盛實力。"
+          ]
         },
         {
-          "vol": 24,
-          "title": "蒼穹與古龍的終焉",
+          "arc_id": "S4_A5",
+          "title": "Vol.38–39 蒼穹與古龍的終焉（上／下）",
+          "est_vols": "2 卷",
           "spotlight": [
             "Athrun",
             "Shiro",
-            "Damian"
-          ],
-          "status": "planned",
-          "notes": "Athrun 冰系本命＋《Justice》全開、Shiro 完全態短暫覺醒，與第一執行官及失控古龍心核最終決戰。"
+            "Damian",
+            "Sebastian"
+          ]
         },
         {
-          "vol": 25,
-          "title": "和平憲章與新時代黎明",
-          "spotlight": [
-            "Olivia",
-            "Hermann",
-            "Sebastian",
-            "Shin Freed",
-            "Luna"
-          ],
-          "status": "planned",
-          "notes": "戰後大陸重整，簽署新紀元和平憲章，各國與配角歸宿完整交代。"
-        },
-        {
-          "vol": 26,
-          "title": "蒼銀後日談・心之所向",
+          "arc_id": "S4_A6",
+          "title": "Vol.40 和平憲章與蒼銀後日談（大結局全後宮圓滿）",
+          "est_vols": "1 卷",
           "spotlight": [
             "Athrun",
+            "Olivia",
             "Celestine",
             "Sylphia",
             "Elena",
             "Livia",
             "Clarissa"
-          ],
-          "status": "planned",
-          "notes": "全收後宮圓滿大結局：Clarissa 在 Olivia 神助攻下驚覺自己早就愛上 Athrun，五位核心女主各自找到平衡幸福歸宿。"
+          ]
         }
       ]
     }
   ],
   "volume_length_policy": {
     "standard_volume_cjk_chars": "70,000-75,000 繁中字（標準文庫本俐落節奏，如 Vol.1、Vol.2）",
-    "climax_volume_cjk_chars": "85,000-95,000 繁中字（厚磚高潮卷規格，如 Vol.3 王都危城篇、Vol.5-6 大戰卷及各部終章）",
+    "climax_volume_cjk_chars": "80,000-95,000 繁中字（大型高潮卷規格；若事件極密則拆為上下兩卷各 70,000-80,000 字）",
     "marked_at": "2026-12-24"
   },
   "character_deployment_notes": {
@@ -347,5 +379,20 @@
     "C07_Shin_C08_Luna": "Vol.3 可跟隨主角團活動，透過近距離觀察 Athrun 處事與戰術指揮自然學習成長（不一定正式授課）。",
     "C10_Olivia": "於 Vol.2 終章尾聲安排短暫驚豔出場（王宮批閱白銀峽谷戰報），Vol.3 起正式登場並於後續卷數間歇性活躍（不一定每卷登場）。",
     "C01_Athrun_Backstory": "補齊為何選擇擔任蒼銀中立學院『戰術科助教』的雙重動機（三國治外法權清靜避風港＋無行政重擔＋合法閱覽公開戰報確認王都與邊境安全＋與最高議長 Hermann 的默契交易）。"
-  }
+  },
+  "total_target_volumes": 40,
+  "modular_expansion_policy": {
+    "design_principle": "前段進行中篇章（Part 1）鎖定確切卷號；Part 2 至 Part 5 採用『里程碑大篇章（Arc Block）＋彈性卷數槽位（Expansion Slots）』設計，開寫前才鎖定該篇具體卷號與拆卷數，永遠不會牽一髮動全身。",
+    "expandable_slot_types": [
+      "雙卷／三卷拆分槽（如大政變、大戰役隨時拆上／中／下）",
+      "女主個人故鄉／深挖專屬卷（Celestine、Livia、Elena、Clarissa、Sylphia、Olivia）",
+      "跨國勢力／學院日常／外海與古代秘境過渡卷",
+      "反派視角與最終 Boss 三大得力手下逐一揭露卷"
+    ]
+  },
+  "world_races_summary": "六大種族（人類六國［2大4中小］、精靈、矮人、獸人亞人、古龍、魔族守門人）＋三中立機能勢力（蒼銀學院、白塔教會、地下商會）＋《灰燼議庭》",
+  "athrun_core_growth_theme": "前期只願與 Olivia／Hermann 分擔世界隱情、獨自背負重擔 → 隨 40 卷歷練學會信任並把重擔分享給五位女主與 Leonhart。",
+  "mindgame_and_crisis_policy": "事件結構採《實力至上主義的教室》式明暗規則戰、情報投毒延遲反轉與真實危機戰損，但嚴格遵守『幕後兜底×台前成全』以維護 Athrun 護短本色；Shin 鎖定為正常智力＋頂級前線打手，不走智將路線。",
+  "event_redesign_policy": "經作者核准：包含 Vol.1–Vol.2 在內之所有卷數，其事件架構、規則陷阱、鬥智反轉與危機戰損皆可依 Canon v2.6.7（實教級明暗規則戰＋護短底線「幕後兜底×台前成全」＋真實戰損與反派得分＋Shin 正常智力前線打手定位）自由重寫升級。",
+  "shin_luna_faction_arc": "Season 1 尾（Vol.8 尾聲）被迫出走流亡保護 Luna → Season 2（Vol.10–20）暫入帝國前線突擊隊任灰方打手（暗留粉筆木符示警）→ Season 3（Vol.21–22 紅雪政變）看穿議庭陰謀正式回歸 → Vol.29–30 認出 Alex＝童年偶像《緋紅彗星》心結大核爆。"
 }

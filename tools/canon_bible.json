@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.6.7",
   "project": "《灰燼助教》 (Ashen Instructor)",
   "baseline_commit": "8198c8f4e766b673b76eadcde46f1d06b4a96da9",
   "approved_by_user": true,
@@ -24,6 +24,11 @@
       "id": "R04",
       "name": "劍士施法邊界與 Athrun 例外通則",
       "rule": "劍士與近戰武者普遍皆可運用魔法，但極少施放廣域大範圍魔法；主流為元素附魔斬擊（火、雷／電、霜等）及近身小範圍土／水地形干涉。Athrun（C01）為魔武雙絕例外，最強本命屬性為冰（Ice），隱瞞身份時主力改用風（Wind，用於身體強化、加速與偏折）。"
+    },
+    {
+      "id": "R_ART_01",
+      "name": "全 CG 與人設圖外表／身材嚴格遵守 Canon 設定通則（強制鐵律）",
+      "rule": "所有遊戲 CG、事件插畫與角色三視立繪／服裝設定卡，其角色外表（臉型、髮色、髮型、瞳色、傷疤、眼鏡開關、專屬飾品如胸針／墜飾／緞帶）與身材體態（身高頭身比、體重、三圍與罩杯體積、肩寬、腰臀比、腿長與體型差異）必須 100% 嚴格遵守 Canon SSOT 設定。多角色同場或同系列服裝時，必須透過體態比例與剪裁明確呈現角色間的身材差異（例如 Elena 161cm/I 罩杯肉感豐滿、Olivia 170cm/G 罩杯高挑沙漏、Celestine 167cm/F 罩杯修長端莊、Clarissa 166cm/F 罩杯纖腰冷豔、Livia 158cm/E 罩杯嬌小靈動、Luna 155cm/G 罩杯嬌小反差），嚴禁套用千篇一律的通用動漫體型或壓平角色曲線。【Athrun 髮色場合鐵律】凡偽裝成「Alex Ash 助教」之場合（Vol.1–Vol.5 學院、小國歷練、白銀峽谷夜宴等）一律為染黑的炭黑髮色（無眼鏡）；凡解除偽裝以「薩拉第二皇子」身分登場之場合（兩年前倒弋回憶篇、Vol.6–Vol.8 王都正式晚宴與王宮主線等）一律為天然深王室藍髮（無眼鏡）。"
     }
   ],
   "terminology_and_formatting_rules": {
@@ -69,25 +74,35 @@
         "reason": "Shin Freed 與 Luna 後期為情侶／戀人關係，嚴禁寫成兄妹",
         "severity": "error"
       }
-    ]
+    ],
+    "athrun_cn_name_lock": "Athrun Zala 中文譯名嚴格統一為「阿斯蘭・薩拉」（簡稱「阿斯蘭」），嚴禁寫作「亞瑟」或「亞瑟倫」。",
+    "name_language_lock": "【人名格式鐵律】正文、設定表與對白中所有角色人名一律以英文原名為主（Athrun / Alex / Elena / Livia / Celestine / Sylphia / Clarissa / Olivia / Shin / Luna / Leonhart / Alistair 等）；僅於需要中文譯名時，Athrun Zala 統一譯作「阿斯蘭・薩拉」（嚴禁亞瑟／亞瑟倫）。"
   },
   "knowledge_boundaries": {
     "athrun_true_identity": {
-      "always_knows_from_vol1": [
-        "C09",
-        "C10",
-        "C11",
-        "C13",
-        "C16"
+      "policy": "40 卷長篇『分段揭面』鐵律：Vol.3–4 王都政變期間 Athrun 繼續保住『Alex 助教』公開馬甲（關鍵時刻以兜帽／暗號／透過 Olivia 與 Leonhart 暗中翻盤），絕不提前在 Vol.4 公開向全王都攤牌，以保留 10+ 卷特工潛伏與未婚妻馬甲張力。",
+      "stage1_vol1": [
+        "C09 Hermann（唯一自始知情並提供蒼銀掩護者）"
       ],
-      "privately_deduces_vol3_plays_dumb": [
-        "C19"
+      "stage2_vol2": [
+        "C16 Leonhart（Vol.2 Ch.5 引水古道交手確認，代為保密）",
+        "C10 Olivia（Vol.2 Ch.6 終章憑密報筆法與雙結折痕確認，默契配合不點破）"
       ],
-      "unaware_before_v3_ch3": [
-        "C04",
-        "C05"
+      "stage3_vol3_4_capital_coup": [
+        "C19 Clarissa（Vol.3 破門獲救時憑頂級觀察力私下猜到八九成，出於保護選擇裝傻不說破）",
+        "C33 Theo（Vol.3–4 由 Olivia 默許暗中知情，充當宮廷暗線窗口）",
+        "C13 Victor（Vol.4 終局對『Alex 助教』產生高度懷疑與試探，但尚未取得 100% 公開鐵證）"
       ],
-      "pre_v3_ch3_chapters": [
+      "stage4_season2_mid_vol11_15": [
+        "C04 Celestine（Season 2 中段克勞德騎士領／王國危機篇：累積 10+ 卷『對助教心動卻愧對未婚夫』的張力後，由 Athrun 親口揭面核爆）",
+        "C02 Livia & C03 Elena（Season 2 中段隨生死危機與暗傷治療先後由 Athrun 親口坦白）",
+        "C05 Sylphia（Season 2 中後段跨國戰場見證本源實力時得知）"
+      ],
+      "stage5_season2_end_to_season3": [
+        "C11 Sebastian（Season 2 末–Season 3 初正面交鋒認出劍路與冰系本源，宿敵相認）",
+        "全大陸公開（Season 3 中後段北境雪夜三大手下黑幕徹底揭開、無須再隱匿特工身分時）"
+      ],
+      "season1_pre_reveal_chapters": [
         "ch01.json",
         "v1_ch02.json",
         "v1_ch03.json",
@@ -101,14 +116,17 @@
         "v2_ch05.json",
         "ch03.json",
         "interlude_02.json",
-        "v3_ch02.json"
+        "v3_ch02.json",
+        "v3_ch03.json",
+        "v3_ch04.json",
+        "ch04.json"
       ]
     }
   },
   "characters": [
     {
       "id": "C01",
-      "name": "Athrun Aurelia",
+      "name": "Athrun Zala",
       "aliases": [
         "Alex Ash",
         "Alex 助教",
@@ -119,7 +137,7 @@
       "age": "約 23 歲（比 Leonhart 小 1 歲）",
       "role": "奧瑞利亞前二皇子／蒼銀學院戰術科助教",
       "appearance": "深藍短髮（基準造型鎖定 s_athrun／s_athrun_crimson：中短分層、中分微斜瀏海＋貼頰修長鬢角＋及領後髮尾，非少年短刺髮）＋碧綠眼眸；凡偽裝時皆壓暗／染深髮色（不限助教身份）；不戴眼鏡；Vol.4–5 起左腕留有持續性『封魔寒傷』。",
-      "personality": "本質渴望無權無責、遠離政爭與重擔的悠閒生活，能偷懶絕不多操一份心，對王權與大局毫無留戀；但極度護短、真心希望身邊重視的人安好不受傷，結果總在心裡暗自嫌麻煩的同時，身體與頭腦卻比誰都努力、次次接管最繁瑣的計算與全場指揮（呈現『想偷懶卻因護短而拼命』的自然反差溫柔，但仍避免機械式重複『四點整準時收傘』的廉價口號梗）。",
+      "personality": "表裡雙層一體：天性厭煩權謀、渴望無權無責的清靜生活，能省事絕不多攬責；但兩年前北境遭最終 Boss 三名得力手下圍攻後發現世界隱情，遂刻意看中蒼銀學院『三國治外法權＋全大陸戰報檔案庫＋Hermann 掩護』的優勢，以懶散戰術科助教作保護色暗中特工查案，並因極度護短而次次接管最繁瑣的精算與全場指揮。",
       "tiers": {
         "combat": "Tier 0",
         "strategy": "Tier 0"
@@ -150,7 +168,12 @@
       },
       "why_teaching_assistant": "兩年前離開奧瑞利亞王權漩渦後，只想找個無權無責的清靜避風港。蒼銀中立學院擁有三國治外法權，正教授太忙太捲、純路人缺掩護又查不到公開戰報；『戰術科助教』包薪水食宿、不用開行政會議、能合法進出東翼檔案室遠遠確認姊姊 Olivia 與邊境動態，更是他與最高議長 Hermann 的默契交易——議長給他合法清靜身分，他偶爾替學生教幾堂能保命的實戰課。",
       "arc_guidance": "Vol.4 起善用左腕封魔寒傷作為真實代價；偶爾在親近女主面前展露『真的累了想靠一下』的脆弱瞬間，平衡無敵感與人情味。",
-      "royal_family_order": "奧瑞利亞王室五子女排行第三（次子）：長女 Olivia(26) → 長子 Alistair(25, 奪權內奸/T1.5) → 次子 Athrun(23) → 次女 Seraphina(21, 外交線) → 么子 Theo(18, 務實耳目)"
+      "royal_family_order": "薩拉王室（House Zala）五子女排行：長子 Alistair(28, 曾為好大哥/T1.5) → 長女 Olivia(26, T0) → 次子 Athrun(23, T0) → 次女 Seraphina(21, 外交線) → 么子 Theo(18, 務實耳目)",
+      "engagement": "與克勞德家千金 C04 Celestine Claude 訂有老國王親定之王室婚約（因克勞德家屬軍方 Athrun 派）；Athrun 過去一直把她當妹妹，對感情尚無閒情深究，但知對國家有益故不反感。",
+      "combat_nerf_curve": "中前期（Vol.1–Vol.6+）因本命 T0 劍《Justice》留給 Leonhart 作偽死憑證＋兩年前遭三名上位強敵圍攻留下的深層暗傷／左腕封魔寒傷，無法長時維持 T0 全開，被迫以低階影刃＋銀線＋極致智謀作戰；待取回《Justice》與治癒暗傷後逐步重返並突破 T0 巔峰。",
+      "crimson_comet_attitude": "本人非常討厭『緋紅彗星』這個稱號：一來覺得太中二羞恥，二來外袍染成深紅代表大量魔力輸出、意味著不得不殺敵或重創他人，本質厭惡無謂流血；Olivia 偏偏最愛私下拿『緋紅彗星／國民男神』笑他。",
+      "prior_contact_with_clarissa": "過去長期駐守軍校與北境戰線，與極少出席貴族宴會的 Clarissa 從未見過面，雙方僅聽聞過彼此的盛名。",
+      "cn_name": "阿斯蘭・薩拉"
     },
     {
       "id": "C02",
@@ -196,7 +219,7 @@
       "tiers": {
         "combat": "Tier 4",
         "heal_backup_early": "Tier 2",
-        "heal_backup_awakened_vol4": "Tier 1"
+        "heal_backup_awakened_elf_arc": "Tier 1（翠霧聖樹篇覺醒，後續亦成為修復 Athrun 深層暗傷的關鍵）"
       },
       "signature_gear": [
         {
@@ -231,7 +254,7 @@
           "function": "修長寒銀細劍，劍尖刻有停滯符文；精準點刺手腕、關節或兵器接縫時觸發 3–5 秒局部魔力停滯與手部麻痺，專攻不殺繳械。"
         }
       ],
-      "knowledge_boundary": "Vol.3 Ch.3 前絕不知曉 Athrun 真實身份。",
+      "knowledge_boundary": "Season 1（Vol.1–Vol.7）全程不知曉 Alex 助教＝未婚夫 Athrun Zala（僅在 Vol.4 政變暗處對那抹冰系魔力與背影產生強烈既視感與動搖）；直到 Season 2 中段（約 Vol.11–13 克勞德騎士領篇）才正式迎來揭面情感核爆。",
       "personality": "正統王道名門女騎士，自尊強、責任感重、骨子裡藏著直球傲嬌與少女笨拙；在王室同盟壓力與個人心意之間掙扎，面對 Athrun 時常被 Olivia 私下撮合而手足無措。",
       "physical_profile": {
         "height_cm": 167,
@@ -240,7 +263,8 @@
         "cup": "F",
         "build": "修長緊實的騎士名門黃金比例，肩背挺直、雙腿修長，鎧甲與禮服皆撐得起氣場"
       },
-      "arc_guidance": "Vol.3 相認後切入『直球傲嬌＋王室責任與戀心拉鋸』，搭配 Olivia 撮合喜劇，與 Sylphia 徹底區隔。"
+      "arc_guidance": "Vol.3 相認後切入『直球傲嬌＋王室責任與戀心拉鋸』，搭配 Olivia 撮合喜劇，與 Sylphia 徹底區隔。",
+      "engagement": "與前二皇子 Athrun Zala 訂有老國王親定之王室婚約（克勞德家屬 Athrun 派）；本人對此婚約打從心底高興並暗中珍視。"
     },
     {
       "id": "C05",
@@ -259,7 +283,7 @@
           "function": "長弓配合《無風矢》抹除風聲與魔力尾跡進行超距盲區狙擊；月影彎刀引導森林風壓實現瞬間近身切轉。"
         }
       ],
-      "knowledge_boundary": "Vol.3 Ch.3 前絕不知曉 Athrun 真實身份。",
+      "knowledge_boundary": "Season 1 全程不知曉 Athrun 真實皇子身分；於 Season 2 中後段跨國戰場上得知。",
       "heroine_tier": "T1.5（非長期常駐主角小隊，依精靈族職責與重大篇章會合）",
       "personality": "清冷端莊、重信守諾的百年銀葉精靈護衛長，武藝與弓術兼修；唯獨面對 Athrun 贈予的藍寶石誤會與長壽種族的孤獨感時，會露出反差極大的慌張與執著。",
       "physical_profile": {
@@ -305,13 +329,13 @@
       "cast_tier": "major",
       "race": "人類",
       "age": "19 歲",
-      "role": "軍戶子弟／二年級實戰科首席→迷霧谷流亡→帝國參謀部",
+      "role": "軍戶子弟／二年級實戰科首席→迷霧谷流亡→帝國前線直屬突擊隊王牌打手",
       "appearance": "紅褐短髮＋琥珀褐眼眸。",
       "relationship": "後期與 Luna（C08）成為情侶／戀人（嚴禁寫成兄妹）。",
       "tiers": {
         "early_academy": "Tier 2",
-        "mid_mist_valley": "爆發交鋒可硬撼 Tier 1，但戰術決策與細節掌控仍為 Tier 2（易犯小錯）",
-        "late_imperial_staff": "穩固 Tier 1"
+        "mid_mist_valley": "爆發交鋒可硬撼 Tier 1；智力維持正常水準（不走智將路線），戰術細節仍易吃虧，靠 Luna 感應補位",
+        "late_imperial_vanguard": "穩固 Tier 1（純粹前線突擊打手／破陣尖刀，非參謀智將）"
       },
       "signature_gear": [
         {
@@ -323,13 +347,15 @@
           "function": "高機動、高攻擊、短爆發騎士長劍；主職 1v1–1v5 菁英戰，副功能可施展雷弧橫掃清場，但群掃僅對 <= Tier 3 高效。"
         }
       ],
-      "personality": "軍戶出身的熱血務實青年，重視同袍與承諾，對貴族腐敗深惡痛絕；歷經觀察學習與現實衝擊後，從理想派學生淬鍊為冷靜堅毅的帝國參謀部新星。",
+      "personality": "軍戶出身的熱血務實青年，智力屬正常水準、不擅長權謀算計，但實戰直覺與正面突破力極強；重視同袍與承諾，對貴族腐敗深惡痛絕，後期淬鍊為帝國前線直屬突擊隊的王牌打手與破陣尖刀。",
       "physical_profile": {
         "height_cm": 177,
         "weight_kg": 70,
         "build": "軍戶出身的精壯青年體格，肩寬厚實，後期更顯精悍"
       },
-      "arc_guidance": "Vol.3 可隨主角團活動，透過近距離觀察 Athrun 處事與指揮而成長（不一定要正式授課），並鋪墊目睹貴族腐敗的痛點，使日後陣營分歧更具說服力。"
+      "arc_guidance": "定位為『正常智力＋頂級實戰打手』，絕不轉職為智將或謀士；Vol.3 隨主角團活動時透過近距離實戰磨練劍技與基礎戰場常識，並鋪墊目睹貴族腐敗的痛點，與 Luna 形成『前線打手×後方感應』最佳拍檔。",
+      "idol_betrayal_conflict": "更年幼時（約 6–7 年前，年僅 12–13 歲隨軍戶家人駐守北境前線補給站遇險時），曾受當時初露鋒芒的少年英雄《緋紅彗星》Athrun 救命之恩，從小便將其視為一生追隨的唯一偶像與光；直到兩年前王都宣稱二皇子叛國倒弋，信念徹底崩塌而因愛生恨，對『緋紅彗星 Athrun』痛恨入骨。與此同時，對偽裝身分的『Alex 助教』則是典型的「口嫌體正直」：外在極度看不慣他平日懶散敷衍又總在一旁指指點點、經常忍不住頂嘴吐槽，內在卻不得不服氣並暗自認同他深不可測的實戰眼力與實力，私下仍老實照著對方點破的細節苦練——渾然不知自己最看不慣的懶散助教，正是童年救命偶像兼痛恨對象本尊。",
+      "faction_arc_s1_to_s3": "Season 1 尾（Vol.8 尾聲）因目睹王國貴族腐敗且為保護 Luna 體內古龍封印不被保守派與《灰燼議庭》奪走，被迫攜 Luna 出走迷霧谷流亡 → Season 2（Vol.10–20）為換取庇護與壓制封印資源，暫入瓦爾海姆帝國前線直屬突擊隊擔任灰方王牌打手（非邪惡反派，仍暗中留粉筆木符向 Alex 示警）→ Season 3（Vol.21–22 紅雪政變）看穿帝國主戰派與議庭欲奪 Luna 當祭品後果斷反水正式回歸，並於 Vol.29–30 認出 Alex＝童年救命偶像《緋紅彗星》本尊，徹底解開心結。"
     },
     {
       "id": "C08",
@@ -392,13 +418,13 @@
     },
     {
       "id": "C10",
-      "name": "Olivia Aurelia",
+      "name": "Olivia Zala",
       "cast_tier": "major",
       "race": "人類",
       "age": "26 歲（Athrun 之姊，大 3 歲）",
       "role": "奧瑞利亞第一公主→攝政王→女王",
       "appearance": "深藍長髮＋冷冽碧綠眼眸，紅金王室禮袍。",
-      "personality": "冷靜果決的統治者；私下愛取笑弟弟處理感情的方式，會和心儀 Athrun 的女主們討論此事，偏心 Celestine 純粹因為性格合拍（不關身份、不介意門當戶對）。",
+      "personality": "冷靜果決的統治者；私下極愛拿『緋紅彗星』『奧瑞利亞國民男神』調侃弟弟 Athrun，也愛和心儀他的女主們討論此事（偏心 Celestine 純粹因性格合拍且有老王親定婚約）；對曾經疼愛弟妹卻走偏的大哥 Alistair 懷有複雜的失望與不忍。",
       "tiers": {
         "politics_command": "Tier 0",
         "personal_combat": "Tier 2（無專屬聖裝）"
@@ -412,7 +438,8 @@
         "build": "高挑成熟、具王室威嚴與典雅曲線的統治者體態"
       },
       "arc_guidance": "於 Vol.2 終章設計短暫驚豔出場（王宮批閱白銀峽谷戰報、一眼認出弟弟手法並毒舌調侃），Vol.3 起正式登場並於後續卷數間歇性活躍（不強制每卷硬塞）。",
-      "royal_family_order": "奧瑞利亞王室五子女排行第一（長女）：長女 Olivia(26) → 長子 Alistair(25, 奪權內奸/T1.5) → 次子 Athrun(23) → 次女 Seraphina(21, 外交線) → 么子 Theo(18, 務實耳目)"
+      "royal_family_order": "薩拉王室（House Zala）五子女排行：長子 Alistair(28, 曾為好大哥/T1.5) → 長女 Olivia(26, T0) → 次子 Athrun(23, T0) → 次女 Seraphina(21, 外交線) → 么子 Theo(18, 務實耳目)",
+      "crown_rule": "絕大部分日常、書房辦公與私下場合皆不配戴王冠；僅於王都國宴或正式登基／國事大典時才配戴小王冠。"
     },
     {
       "id": "C11",
@@ -438,7 +465,8 @@
         "weight_kg": 89,
         "build": "魁梧如鐵塔的帝國重甲統帥體格，穿銀色重甲與猩紅披風極具壓迫感"
       },
-      "arc_guidance": "Vol.1–4 維持只聞其名、戰報如雷的傳說壓迫感，Vol.6 雪橋正面交鋒一戰封神。"
+      "arc_guidance": "Vol.1–4 維持只聞其名、戰報如雷的傳說壓迫感，Vol.6 雪橋正面交鋒一戰封神。",
+      "knowledge_boundary": "於 Season 2 末至 Season 3 初與 Athrun 正面交鋒時，憑劍路與冰系本源親眼認出昔日宿敵『緋紅彗星』。"
     },
     {
       "id": "C12",
@@ -446,10 +474,10 @@
       "cast_tier": "major",
       "race": "人類",
       "role": "《灰燼議庭》第三執行官『黑曜孤狼』",
-      "appearance": "黑髮，冷靜重義的理性勁敵（Vol.6 冰裂谷刻意留線索給 Athrun）。",
+      "appearance": "及頸不羈黑髮低束狼尾馬尾、銳利鋼灰眸、下顎俐落胡渣與左頰細長舊戰疤；身著黑曜三核戰術半甲與淡紫反魔紋長外套，佩黑曜長劍與後腰封魔短刃（冷靜重義的理性勁敵）。",
       "tiers": {
-        "season1_vol5_6": "智力 Tier 0／戰鬥 Tier 1 頂點（靠四日備戰與反法師武裝壓制未持劍受限的 Athrun）",
-        "season2_mid_late": "突破至智力 Tier 0＋戰鬥 Tier 0（與 Athrun 平起平坐的真正勁敵）"
+        "part1_forge_and_snow_arc": "智力 Tier 0／戰鬥 Tier 1 頂點（靠四日備戰與反法師武裝壓制帶傷且未持《Justice》的 Athrun）",
+        "mid_late_saga": "突破至智力 Tier 0＋戰鬥 Tier 0（與完全體 Athrun 平起平坐的真正勁敵）"
       },
       "signature_gear": [
         {
@@ -489,7 +517,8 @@
         "weight_kg": 71,
         "build": "舉止從容、肩線俐落的紳士體格，炭灰羊毛禮服永遠一絲不苟"
       },
-      "arc_guidance": "避免淪為套路反派；Vol.3 必須讓他真正贏走一兩個關鍵籌碼（例如迫使 Athrun 暴露身分或奪走關鍵古物），建立長期忌憚感。"
+      "arc_guidance": "避免淪為套路反派；Vol.3 必須讓他真正贏走一兩個關鍵籌碼（例如迫使 Athrun 暴露身分或奪走關鍵古物），建立長期忌憚感。",
+      "knowledge_boundary": "Vol.3–4 政變後對『Alex 助教』產生高度懷疑並展開貓鼠試探，於 Season 2 中後段徹底確認其為 Athrun Zala。"
     },
     {
       "id": "C14",
@@ -506,7 +535,14 @@
           "function": "一般軍用防具，無專屬聖裝。"
         }
       ],
-      "fate": "於 Vol.6 冰裂谷戰役陣亡（ch07.json:p735b）。"
+      "fate": "於 Vol.6 冰裂谷戰役陣亡（ch07.json:p735b）。",
+      "age": "46 歲",
+      "appearance": "粗獷灰褐短髮、濃眉方臉帶舊刀疤、厚實工兵皮甲與腰掛工程錘。",
+      "physical_profile": {
+        "height_cm": 182,
+        "weight_kg": 86,
+        "build": "厚實強壯的沙場老工兵體格"
+      }
     },
     {
       "id": "C15",
@@ -524,7 +560,15 @@
           "name": "一般矮人鍛造大扳手與工坊工具",
           "function": "日常鍛造與修復工具，無專屬 Tier 1 聖裝。"
         }
-      ]
+      ],
+      "age": "17 歲",
+      "physical_profile": {
+        "height_cm": 152,
+        "weight_kg": 46,
+        "bwh_cm": "84 / 56 / 84",
+        "cup": "D",
+        "build": "嬌小俐落卻手腕極有力氣的鍛造少女"
+      }
     },
     {
       "id": "C16",
@@ -543,7 +587,12 @@
           "function": "劍身略寬厚、護手呈對稱雙翼盾紋的白銀騎士長劍；以劍面硬擋高階斬擊或魔法衝擊時，護手符文吸收部分動能並轉化為下一次揮斬的爆發推力，敵攻越猛反擊越沉重。"
         }
       ],
-      "knowledge_boundary": "兩年前親手接下 Athrun 託付轉交給 Olivia 的王室信物，因對方未加解釋而誤以為摯友受挫逃避或累了，積壓兩年的失望、不解與賭氣；直到 Vol.2 Ch.5 引水古道重逢交手仍未得知全部世界隱情。"
+      "knowledge_boundary": "兩年前親手接下 Athrun 留作『偽死』與託付轉交給 Olivia 的王室信物及本命 T0 佩劍《Justice》（由其代為秘密保管／封存）；因未獲解釋而誤以為摯友受挫逃避，積壓兩年失望與賭氣，直到 Vol.2 Ch.5 引水古道交手確認其仍活著，並察覺他左肩舊傷未癒。",
+      "physical_profile": {
+        "height_cm": 184,
+        "weight_kg": 79,
+        "build": "挺拔寬肩、線條分明的頂尖王衛騎士體格，銀白鎧甲配深紅長披風"
+      }
     },
     {
       "id": "C17",
@@ -554,6 +603,13 @@
       "role": "艾斯特蘭港務副長（任職 17 年，黑眼圈深重；絕非貴族細劍騎士）",
       "tiers": {
         "combat": "Tier 4（非戰鬥文官）"
+      },
+      "arc_guidance": "Vol.3（上）奉命押送艾斯特蘭七號碼頭走私帳冊赴王都樞密院作證，成為 Alistair 派（馬爾科子爵）滅口目標；Vol.4（下）為護住證據與平民挺身擋箭重傷（由 Elena 搶救生還）。",
+      "appearance": "略顯凌亂的灰褐短髮、深重黑眼圈、皺巴巴的深藍港務官制服與成疊夾著羽毛筆的帳本，絕非貴族細劍騎士。",
+      "physical_profile": {
+        "height_cm": 173,
+        "weight_kg": 66,
+        "build": "長年熬夜核帳的瘦削實務文官體格"
       }
     },
     {
@@ -573,7 +629,12 @@
           "function": "雙重詠唱壓縮法杖。"
         }
       ],
-      "fate": "Vol.3 末遭剝奪魔力並收押王室地牢（ch04.json:p417）。"
+      "fate": "Vol.3 末遭剝奪魔力並收押王室地牢（ch04.json:p417）。",
+      "physical_profile": {
+        "height_cm": 176,
+        "weight_kg": 68,
+        "build": "瘦削威嚴、白金教袍一絲不苟的高齡大司祭"
+      }
     },
     {
       "id": "C19",
@@ -604,7 +665,8 @@
         "cup": "F",
         "build": "修長纖細、比例勻稱的知性體態，寬大象牙白正教授長袍下藏著俐落 F 罩杯曲線"
       },
-      "arc_guidance": "Vol.3 開篇即安排深夜研究室冷咖啡＋《三線快陣》後續互動，讓她對 Athrun 的依賴在侯爵府破門救人前就已悄悄生根。"
+      "arc_guidance": "Vol.3 開篇即安排深夜研究室冷咖啡＋《三線快陣》後續互動，讓她對 Athrun 的依賴在侯爵府破門救人前就已悄悄生根。",
+      "noble_background_and_prior_contact": "雖出身高階貴族（瓦倫斯侯爵家千金），但從小專注魔導術式、極不愛出席貴族社交場合（僅出席推不掉的極少數場合），平時在學院也從不主動提及自身顯赫家世，直到王都篇見到 Olivia 時才因宮廷禮節顯露其高級貴族身分與王室淵源。因 Athrun 當年長期在軍校與北境前線駐守、Clarissa 則足不出戶埋首研究，雙方過去從未見過面——彼此僅停留在傳聞層面（Clarissa 只聽過外界盛讚「薩拉家二皇子極為出色」，Athrun 也只聽過「瓦倫斯侯爵家千金天賦異稟」），因此她在學院才完全認不出 Alex 助教，直到日後才憑推理私下猜出八九成。"
     },
     {
       "id": "C20",
@@ -616,6 +678,14 @@
       "tiers": {
         "heal_backup": "Tier 1–2（候補）",
         "combat": "Tier 3"
+      },
+      "age": "96 歲（外貌約 17 歲）",
+      "physical_profile": {
+        "height_cm": 159,
+        "weight_kg": 47,
+        "bwh_cm": "85 / 55 / 85",
+        "cup": "D",
+        "build": "空靈纖雅的聖樹巫女體態"
       }
     },
     {
@@ -626,6 +696,21 @@
       "role": "蒼銀學院騎士科四年級首席",
       "tiers": {
         "combat": "Tier 2（雷風附魔與身體加速《瞬步雷楔》，制式騎士長劍）"
+      },
+      "age": "21 歲",
+      "appearance": "俐落金棕短髮、爽朗銳利的琥珀眼、蒼銀學院騎士科白金鑲邊制服配制式長劍。",
+      "physical_profile": {
+        "height_cm": 181,
+        "weight_kg": 74,
+        "build": "標準高大挺拔的學院首席騎士體格"
+      },
+      "rival_profile": {
+        "type": "學院正面情敵／騎士科首席",
+        "target_heroines": [
+          "C04 Celestine Claude",
+          "C03 Elena"
+        ],
+        "arc": "Vol.3–Vol.4 以騎士名門繼承人身分公開追求Celestine並質疑平民助教 Alex 的資格；演武場遭Athrun三招教鞭點破劍路破綻後徹底心服，後期轉化為尊重Athrun的硬派戰友。"
       }
     },
     {
@@ -639,6 +724,11 @@
       "tiers": {
         "tactics_intel": "Tier 1",
         "combat": "Tier 3"
+      },
+      "physical_profile": {
+        "height_cm": 178,
+        "weight_kg": 69,
+        "build": "戴圓銀細框眼鏡、姿態端正的青年學者軍師體格"
       }
     },
     {
@@ -651,6 +741,14 @@
       "tiers": {
         "tactics": "Tier 2",
         "combat": "Tier 2"
+      },
+      "age": "27 歲",
+      "physical_profile": {
+        "height_cm": 168,
+        "weight_kg": 56,
+        "bwh_cm": "92 / 58 / 89",
+        "cup": "F",
+        "build": "高挑幹練、氣場成熟的學院女講師"
       }
     },
     {
@@ -662,6 +760,13 @@
       "tiers": {
         "craft": "Tier 0",
         "combat": "Tier 2"
+      },
+      "age": "142 歲（矮人盛年長老）",
+      "appearance": "編著銅環的濃密銀白長鬍、銅褐色粗壯手臂、深紅耐火鍛造長圍裙。",
+      "physical_profile": {
+        "height_cm": 144,
+        "weight_kg": 76,
+        "build": "矮壯如鐵砧的矮人傳奇宗師體格"
       }
     },
     {
@@ -673,6 +778,12 @@
       "appearance": "右臉眉骨至下顎斜疤、黑軍用雨氅、重刀與防風黃銅懷錶。",
       "tiers": {
         "combat": "Tier 2"
+      },
+      "age": "41 歲",
+      "physical_profile": {
+        "height_cm": 185,
+        "weight_kg": 85,
+        "build": "魁梧沉穩、具退役邊境騎兵氣勢的商會大管事"
       }
     },
     {
@@ -685,6 +796,12 @@
       "tiers": {
         "politics": "Tier 2",
         "combat": "Tier 4"
+      },
+      "appearance": "梳理整齊的鐵灰背頭、鷹視狼顧的冷峻眼眸、深黑暗金繡紋主戰派伯爵軍禮服。",
+      "physical_profile": {
+        "height_cm": 177,
+        "weight_kg": 75,
+        "build": "氣勢強硬、身形微壯的老牌貴族權臣"
       }
     },
     {
@@ -695,6 +812,13 @@
       "role": "多恩伯爵麾下邊防輜重營少校",
       "tiers": {
         "combat": "Tier 3"
+      },
+      "age": "31 歲",
+      "appearance": "微亂深褐短髮、帶點痞氣卻藏著軍人銳利的綠眸、舊皮風衣配橄欖綠軍用背心。",
+      "physical_profile": {
+        "height_cm": 180,
+        "weight_kg": 75,
+        "build": "精壯耐操的邊防實務軍官體格"
       }
     },
     {
@@ -706,6 +830,13 @@
       "tiers": {
         "underworld_intel": "Tier 2",
         "combat": "Tier 3"
+      },
+      "age": "35 歲",
+      "appearance": "低垂帽簷遮住半張臉的瘦削灰衣酒客、指間常轉著一枚磨光的舊銀幣。",
+      "physical_profile": {
+        "height_cm": 172,
+        "weight_kg": 61,
+        "build": "極易混入人群的瘦削情報掮客"
       }
     },
     {
@@ -727,7 +858,13 @@
           "name": "《紫黑共振護手》",
           "function": "鑲嵌紫黑晶石的共振護手，可釋放干擾震波震散長詠唱與近身震盪重擊。"
         }
-      ]
+      ],
+      "age": "29 歲",
+      "physical_profile": {
+        "height_cm": 179,
+        "weight_kg": 72,
+        "build": "修長敏捷、重心極低的暗殺與外勤隊長體格"
+      }
     },
     {
       "id": "C30",
@@ -739,11 +876,17 @@
       "tiers": {
         "politics": "Tier 2",
         "combat": "Tier 3"
+      },
+      "age": "280 歲（外貌約 45 歲）",
+      "physical_profile": {
+        "height_cm": 180,
+        "weight_kg": 67,
+        "build": "修長溫雅、帶商務精明氣質的精靈長老"
       }
     },
     {
       "id": "C31",
-      "name": "Alistair Aurelia",
+      "name": "Alistair Zala",
       "aliases": [
         "亞歷斯泰爾",
         "第一皇子",
@@ -751,21 +894,26 @@
       ],
       "cast_tier": "major",
       "race": "人類",
-      "age": "25 歲（Olivia 之弟、Athrun 之兄，奧瑞利亞五子女中排行第二／長子）",
+      "age": "28 歲（薩拉王室五子女中排行第一／最年長長子，比 Olivia 大 2 歲、比 Athrun 大 5 歲）",
       "role": "奧瑞利亞第一皇子／奪權內奸與宮廷政變推手",
       "appearance": "深藍偏墨長瀏海梳整為王室貴族背頭、銳利淺綠眼眸、金銀刺繡深紅王儲禮服與佩劍，舉止高傲卻眼底藏著焦躁陰影。",
-      "personality": "重視正統男嗣繼承權與王室顏面，才能優於常人卻長期活在姊姊 Olivia 的政治威望與弟弟 Athrun「緋紅彗星」的戰功陰影下；極度好勝、容易被 Victor Ashford 以《情緒天平・失衡》撬動自卑與猜忌。",
+      "personality": "絕非無腦蠢蛋（智力 T1.5，放諸尋常王室已是優秀儲君）；從小其實是個真誠疼愛弟妹、拼命讀書練劍的好大哥，母后早逝後亦盡力照顧弟妹。直到親妹妹 Olivia（政軍 T0）與親弟弟 Athrun（全能 T0＋國民男神）在才能與民心上大幅超越自己，這份『最努力卻被兩個怪物弟妹碾壓』的深層委屈與嫉妒，才被 Victor Ashford 以《情緒天平・失衡》精準撬動而走上奪權歧途。",
       "tiers": {
         "intel": "Tier 1.5（高於多恩伯爵等傳統權臣，足以借合法程序與密約攪動王都政局，但劣於 Tier 0 的 Olivia／Athrun／Victor）",
         "politics": "Tier 1.5",
         "combat": "Tier 2"
       },
       "knowledge_boundary": "與兩年前北境雪夜斷糧密令有直接牽連；見 Athrun 戰後下落不明（起初傳為戰死），趁機透過古舊派與貪官散播「叛國逃亡」流言讓弟弟背鍋，並打壓軍中 Athrun 派。",
-      "arc_guidance": "Vol.1–2 僅透過王室書信、北境舊案餘波與 Olivia 批閱奏報時一筆點出存在（不搶戲）；Vol.3《王都危城政變篇》正式現身成為結盟多恩伯爵與白塔教會的王室內應，敗後被軟禁或潛逃，成為 Vol.7 與 Vol.18 揭開北境真相的關鍵活口與伏筆。"
+      "arc_guidance": "Vol.1–2 僅透過王室書信、北境舊案餘波與 Olivia 批閱奏報時一筆點出存在（不搶戲）；Vol.3《王都危城政變篇》正式現身成為結盟多恩伯爵與白塔教會的王室內應，敗後被軟禁或潛逃，成為 Vol.7 與 Vol.18 揭開北境真相的關鍵活口與伏筆。",
+      "physical_profile": {
+        "height_cm": 182,
+        "weight_kg": 75,
+        "build": "肩寬挺拔、具標準王儲威儀的長兄體格，深藍貴族背頭與金銀繡紋深紅禮服"
+      }
     },
     {
       "id": "C32",
-      "name": "Seraphina Aurelia",
+      "name": "Seraphina Zala",
       "aliases": [
         "塞拉菲娜",
         "第二公主",
@@ -773,7 +921,7 @@
       ],
       "cast_tier": "supporting",
       "race": "人類",
-      "age": "21 歲（Athrun 之妹，奧瑞利亞五子女中排行第四／次女）",
+      "age": "21 歲（Athrun 之妹，薩拉王室五子女中排行第四／次女）",
       "role": "奧瑞利亞第二公主／外交與邊境盟邦特使",
       "appearance": "優雅深藍及腰微捲長髮、溫和而精明的翡翠綠眼眸、銀藍宮廷旅行禮裝，舉手投足兼具王室儀態與外交官的圓融。",
       "personality": "聰慧世故、善於周旋各國宮廷與商會，深知自己無意爭奪王位，選擇以駐外特使／外交聯結者的身分替王國守住邊境與盟邦籌碼；對二哥 Athrun 的「裝懶護短」看得一清二楚。",
@@ -782,27 +930,39 @@
         "combat": "Tier 4"
       },
       "knowledge_boundary": "對二哥兩年前下落不明一事始終不信其「叛國」，直到 Vol.3–4 前後才透過 Olivia 密信確認二哥仍活著並在暗中查案。",
-      "arc_guidance": "Vol.2 終章可由 Olivia 一句帶過其駐外動向；Part 2–3（Vol.8–17 跨國峰會與帝國線）作為奧瑞利亞對外外交與盟國情資的天然血親橋樑正式登場。"
+      "arc_guidance": "Vol.2 終章可由 Olivia 一句帶過其駐外動向；Part 2–3（Vol.8–17 跨國峰會與帝國線）作為奧瑞利亞對外外交與盟國情資的天然血親橋樑正式登場。",
+      "physical_profile": {
+        "height_cm": 166,
+        "weight_kg": 54,
+        "bwh_cm": "90 / 57 / 88",
+        "cup": "F",
+        "build": "優雅高挑、具外交官從容氣韻的薩拉王室次女"
+      }
     },
     {
       "id": "C33",
-      "name": "Theo Aurelia",
+      "name": "Theo Zala",
       "aliases": [
         "西奧",
         "第三皇子"
       ],
       "cast_tier": "supporting",
       "race": "人類",
-      "age": "18 歲（奧瑞利亞五子女中排行第五／么弟）",
+      "age": "18 歲（薩拉王室五子女中排行第五／么弟）",
       "role": "奧瑞利亞第三皇子／務實中立派・宮廷商政與暗線耳目",
-      "appearance": "略顯隨性的深藍短髮、帶著幾分狡黠笑意的碧綠眼眸、偏愛低調深灰剪裁便裝或學者披風，與大哥的華麗王儲派頭截然不同。",
+      "appearance": "蓬鬆微捲深藍短髮與俏皮呆毛、單側小耳釘、配戴細金絲八角形眼鏡、帶著狡黠笑意的碧綠眼眸；身著捲袖白襯衫、翠綠領巾、炭灰懷錶馬甲與不對稱單肩短連帽學者披肩，手持宮廷帳冊與羽毛筆。",
       "personality": "毫無奪位野心、極度務實，嘴毒又愛吐槽（常私下吐槽大哥 Alistair 太急躁、二哥 Athrun 太會裝死）；專精帳冊、商路與宮廷人事耳目，是 Olivia 在王宮與貴族圈最信任的眼睛。",
       "tiers": {
         "intel_logistics": "Tier 1.5",
         "combat": "Tier 3"
       },
       "knowledge_boundary": "在 Olivia 默許下於 Vol.3 前後知曉 Athrun 的真實動向，負責替姊兄傳遞非正式情報。",
-      "arc_guidance": "Vol.3 起於王都線登場協助 Olivia 與 Athrun 清理宮廷帳冊與內應耳目，並於 Vol.7 王都新政篇成為日常幽默與政治後勤要角。"
+      "arc_guidance": "Vol.3 起於王都線登場協助 Olivia 與 Athrun 清理宮廷帳冊與內應耳目，並於 Vol.7 王都新政篇成為日常幽默與政治後勤要角。",
+      "physical_profile": {
+        "height_cm": 174,
+        "weight_kg": 63,
+        "build": "修長俐落、帶著少年狡黠感的薩拉王室么子"
+      }
     },
     {
       "id": "C34",
@@ -821,7 +981,12 @@
         "politics": "Tier 2",
         "combat": "Tier 4"
       },
-      "faction": "Olivia 派"
+      "faction": "Olivia 派",
+      "physical_profile": {
+        "height_cm": 174,
+        "weight_kg": 67,
+        "build": "瘦硬清廉的老派文官"
+      }
     },
     {
       "id": "C35",
@@ -840,7 +1005,14 @@
         "politics": "Tier 3",
         "combat": "Tier 3"
       },
-      "faction": "Olivia 派"
+      "faction": "Olivia 派",
+      "physical_profile": {
+        "height_cm": 169,
+        "weight_kg": 56,
+        "bwh_cm": "88 / 58 / 88",
+        "cup": "E",
+        "build": "英姿颯爽的王都治安女伯爵"
+      }
     },
     {
       "id": "C36",
@@ -859,7 +1031,12 @@
         "tactics": "Tier 2",
         "combat": "Tier 2"
       },
-      "faction": "Athrun 派"
+      "faction": "Athrun 派",
+      "physical_profile": {
+        "height_cm": 186,
+        "weight_kg": 88,
+        "build": "魁梧剛猛的北境重騎老將"
+      }
     },
     {
       "id": "C37",
@@ -877,7 +1054,12 @@
         "tactics": "Tier 3",
         "combat": "Tier 3"
       },
-      "faction": "Athrun 派"
+      "faction": "Athrun 派",
+      "physical_profile": {
+        "height_cm": 178,
+        "weight_kg": 71,
+        "build": "筆挺幹練的少壯軍官"
+      }
     },
     {
       "id": "C38",
@@ -896,7 +1078,12 @@
         "politics": "Tier 3",
         "combat": "Tier 4"
       },
-      "faction": "第一皇子 Alistair 派"
+      "faction": "第一皇子 Alistair 派",
+      "physical_profile": {
+        "height_cm": 170,
+        "weight_kg": 82,
+        "build": "養尊處優、微胖的軍需貪官"
+      }
     },
     {
       "id": "C39",
@@ -915,13 +1102,164 @@
         "politics": "Tier 2",
         "combat": "Tier 4"
       },
-      "faction": "第一皇子 Alistair 派"
+      "faction": "第一皇子 Alistair 派",
+      "physical_profile": {
+        "height_cm": 175,
+        "weight_kg": 64,
+        "build": "瘦削陰鷙的古舊派老男爵"
+      }
+    },
+    {
+      "id": "C40",
+      "name": "Duke Roland Claude",
+      "aliases": [
+        "羅蘭・克勞德公爵",
+        "克勞德公爵"
+      ],
+      "cast_tier": "supporting",
+      "race": "人類",
+      "age": "48 歲",
+      "role": "Celestine 之父／克勞德騎士公爵家家主（Athrun 派頂級貴族盟友）",
+      "appearance": "銀金微霜短髮、堅毅深藍眼眸、深藍銀紋騎士公爵禮服，身姿挺拔如松。",
+      "personality": "重視騎士名譽、極度疼愛女兒，硬骨頭絕不信準女婿 Athrun 叛國；與老國王交情深厚，在王都篇與 Season 2 克勞德騎士領篇扮演關鍵長輩支柱。",
+      "tiers": {
+        "politics": "Tier 2",
+        "combat": "Tier 1（王國資深大騎士）"
+      },
+      "faction": "Athrun 派",
+      "physical_profile": {
+        "height_cm": 184,
+        "weight_kg": 80,
+        "build": "威嚴沉穩的克勞德大騎士公爵"
+      }
+    },
+    {
+      "id": "C41",
+      "name": "Old Sergeant Bram",
+      "aliases": [
+        "老布拉姆",
+        "老布拉姆士官"
+      ],
+      "cast_tier": "supporting",
+      "race": "人類",
+      "age": "52 歲",
+      "role": "王都下城區『紅燭酒館』老闆／北境退役老士官（國民民心視角代表）",
+      "appearance": "斷去半截左耳、微跛右腿、永遠繫著圍裙擦拭木杯的爽朗老兵。",
+      "personality": "曾在北境雪線受二皇子救命之恩，至今在冬夜點紅燭紀念『二殿下』；聽到貴族或教會造謠 Athrun 叛國必拍桌大罵，是王都篇呈現真實民心與 Athrun 近鄉情怯情感張力的靈魂配角。",
+      "tiers": {
+        "combat": "Tier 4（退役傷兵）"
+      },
+      "faction": "民間／北境舊兵",
+      "physical_profile": {
+        "height_cm": 176,
+        "weight_kg": 78,
+        "build": "壯實豪爽、微跛右腿的退役北境老士官"
+      }
+    },
+    {
+      "id": "C42",
+      "name": "Marquis Gilbert Valens",
+      "aliases": [
+        "吉爾伯特・瓦倫斯侯爵",
+        "瓦倫斯侯爵"
+      ],
+      "cast_tier": "supporting",
+      "race": "人類",
+      "age": "55 歲",
+      "role": "Clarissa 之父／瓦倫斯魔導世家家主",
+      "appearance": "銀灰長鬢、儒雅學者型貴族禮袍、鼻樑架著單片金絲鏡。",
+      "personality": "精於魔導技術卻不善權謀攻防，深愛女兒 Clarissa 卻屢受朝堂保守派與 Alistair 派逼宮施壓，讓王都篇 Clarissa 面對的家族壓力更具實感。",
+      "tiers": {
+        "politics": "Tier 3",
+        "combat": "Tier 3"
+      },
+      "faction": "中立技術貴族（遭 Alistair 派施壓）",
+      "physical_profile": {
+        "height_cm": 175,
+        "weight_kg": 66,
+        "build": "儒雅瘦削的學者型侯爵"
+      }
+    },
+    {
+      "id": "C43",
+      "name": "Viscount Lucian Sterling",
+      "cn_name": "盧西恩・斯特林子爵",
+      "cast_tier": "supporting",
+      "race": "人類",
+      "role": "奧瑞利亞王都貴族聯姻派新銳騎士／塞蕾絲汀名義未婚夫候選（王都情敵）",
+      "tiers": {
+        "combat": "Tier 2（王都宮廷細劍術《白薔薇連刺》、家族銀紋輕甲）"
+      },
+      "age": "25 歲",
+      "appearance": "修剪精緻的香檳金分髮、冷峻藍灰眼、象牙白×酒紅金線宮廷貴族雙排扣禮服與佩劍細劍，談吐優雅卻帶高傲貴族優越感。",
+      "physical_profile": {
+        "height_cm": 181,
+        "weight_kg": 72,
+        "build": "修長挺拔的宮廷細劍貴族體格"
+      },
+      "rival_profile": {
+        "type": "王都政治聯姻情敵（Alistair 派拉攏克勞德公爵家的棋子）",
+        "target_heroines": [
+          "C04 Celestine Claude"
+        ],
+        "arc": "Vol.6–Vol.8 王都晚宴與政治角力中以「門當戶對的公爵家聯姻對象」姿態向Celestine施壓，輕視偽裝助教；待Athrun以第二皇子本尊＋壓倒性實力正面擊潰其算計後體面退場。"
+      }
+    },
+    {
+      "id": "C44",
+      "name": "Lord Aerion Silverleaf",
+      "cn_name": "艾里昂・銀葉",
+      "cast_tier": "supporting",
+      "race": "高等精靈",
+      "role": "艾爾芙蘭精靈王庭青年近衛貴公子／希爾菲雅純血求婚者（精靈線情敵）",
+      "tiers": {
+        "combat": "Tier 1.5（精靈風刃彎劍《翠嵐流影》、自然風壓結界）"
+      },
+      "age": "112 歲（外表約 22–23 歲）",
+      "appearance": "銀金色長髮束成高半馬尾配翠玉金扣、銳利翡翠琥珀眼、修長尖耳，身著象牙白×森綠金葉刺繡精靈王庭貴族禮裝與纖細精靈彎劍。",
+      "physical_profile": {
+        "height_cm": 178,
+        "weight_kg": 66,
+        "build": "高挑纖韌的精靈王庭近衛劍士體格"
+      },
+      "rival_profile": {
+        "type": "精靈王庭純血派情敵（強烈反對人類成為Sylphia「試婚伴侶」）",
+        "target_heroines": [
+          "C05 Sylphia"
+        ],
+        "arc": "Vol.4《艾爾芙蘭聖樹篇》登場，無法接受銀葉護衛長將試婚魔石歸於人類助教，於聖樹長老議會提出精靈古禮決鬥；見識Athrun護住聖樹根脈與真心尊重Sylphia後，傲嬌承認其資格。"
+      }
+    },
+    {
+      "id": "C45",
+      "name": "Lord Valen Ashbourne",
+      "cn_name": "瓦倫・阿什伯恩",
+      "cast_tier": "supporting",
+      "race": "人類",
+      "role": "阿爾卡迪亞魔導塔年輕首席學者／瓦倫斯侯爵家世交追求者（Clarissa 專屬情敵）",
+      "tiers": {
+        "combat": "Tier 2（高階幾何符文術式《星環矩陣》、魔導水晶短杖）"
+      },
+      "age": "24 歲",
+      "appearance": "修長斯文的銀灰微捲中短髮、金絲單片眼鏡、深紫紅×白金刺繡魔導塔貴族學者長袍與水晶短杖，舉止優雅帶知識分子傲氣。",
+      "physical_profile": {
+        "height_cm": 180,
+        "weight_kg": 68,
+        "build": "修長清瘦的魔導塔貴族學者體格"
+      },
+      "rival_profile": {
+        "type": "魔導塔學術世家情敵（以術式才華與門當戶對追求 Clarissa）",
+        "target_heroines": [
+          "C19 Clarissa Valens"
+        ],
+        "arc": "Vol.5–Vol.7 登場，以魔導塔天才學者姿態追求 Clarissa 並輕視「只會帶兵的戰術科助教」；結果被 Athrun 三行粉筆隨手點破其得意論文的魔力共振致命漏洞，親眼見識 Clarissa 眼裡只剩 Athrun 後震驚退場，反成推動遲鈍的 Clarissa 察覺心意的關鍵助攻。"
+      }
     }
   ],
-  "version": "2.4.3",
+  "version": "2.6.7",
   "updated_at": "2026-12-24",
   "aurelia_royal_family": {
-    "dynasty": "奧瑞利亞王室（House Aurelia）",
+    "dynasty": "薩拉王室（House Zala，統治奧瑞利亞王國）",
     "king": {
       "status": "在世但久病靜養、無法親政（非高頻活躍角色）",
       "details": "兩年前北境變故加上次子 Athrun 戰後下落不明、一度傳出戰死與叛國流言的雙重打擊，疊加早年舊傷（暗線伏筆遭《灰燼議庭》微量慢性藥石拖垮），近年臥病深宮由長女 Olivia 代行監國與攝政。平時僅存於御醫奏報與王室詔書中，於 Vol.4 政變平定或 Vol.8 禪讓／駕崩交接時短暫露面 1–2 幕即可。",
@@ -932,11 +1270,11 @@
       "details": "於么弟 Theo 幼年時離世；不設繼后或外戚太后宮鬥支線，避免稀釋王都主線，同時自然深化 Olivia『長姊如母』扛起王室與弟妹的責任感與對 Alistair 恨鐵不成鋼的複雜心結。"
     },
     "five_siblings_order": [
-      "1. C10 Olivia Aurelia（26 歲，長女／第一公主→攝政王→女王，政軍 T0）",
-      "2. C31 Alistair Aurelia（25 歲，長子／第一皇子・奪權內奸，智力 T1.5／戰力 T2）",
-      "3. C01 Athrun Aurelia（23 歲，次子／前二皇子・蒼銀助教，全能 T0）",
-      "4. C32 Seraphina Aurelia（21 歲，次女／第二公主・駐外外交特使，外交 T1.5）",
-      "5. C33 Theo Aurelia（18 歲，么子／第三皇子・務實中立宮廷帳房與耳目，情報後勤 T1.5）"
+      "1. C31 Alistair Zala（28 歲，長子／第一皇子・曾是疼愛弟妹且努力上進的好大哥，智力 T1.5／戰力 T2，遭弟妹雙 T0 才能與民心輾壓後被 Victor 撬動嫉妒）",
+      "2. C10 Olivia Zala（26 歲，長女／第一公主→攝政王→女王，政軍 T0，最愛私下拿『緋紅彗星／國民男神』調侃 Athrun）",
+      "3. C01 Athrun Zala（23 歲，次子／前二皇子・蒼銀助教，全能 T0，極度討厭『緋紅彗星』稱號：一來太中二、二來深紅代表大量魔力輸出與傷殺敵人）",
+      "4. C32 Seraphina Zala（21 歲，次女／第二公主・駐外外交特使，外交 T1.5）",
+      "5. C33 Theo Zala（18 歲，么子／第三皇子・務實中立宮廷帳房與耳目，情報後勤 T1.5）"
     ],
     "succession_factions_2yrs_ago": {
       "overview": "兩年前老國王健康初現惡化時，奧瑞利亞王國針對下一任王位繼承原本存在三股旗鼓相當的大聲音；北境雪夜後 Athrun 為暗中調查世界隱情而僅留信物下落不明，起初傳為戰死，後被第一皇子 Alistair 惡意散播成「叛國背鍋」，軍中 Athrun 派遭打壓發配邊防，Olivia 派遂獨力與 Alistair 的古舊貪腐集團周旋。",
@@ -944,7 +1282,7 @@
         {
           "id": "faction_olivia",
           "name": "Olivia 派（務實文官・法理改革派）",
-          "leader": "C10 Olivia Aurelia（輔以 C33 Theo、C32 Seraphina）",
+          "leader": "C10 Olivia Zala（輔以 C33 Theo、C32 Seraphina）",
           "base": "樞密院務實文官、財政清流、中堅改革貴族、王都內城治安系",
           "key_t2_t4_members": [
             "C34 Lord Harlan Mercer（財政與樞密副長，T2）",
@@ -954,7 +1292,7 @@
         {
           "id": "faction_athrun",
           "name": "Athrun 派（北境實戰軍官・少壯騎士派）",
-          "leader": "C01 Athrun Aurelia（兩年前為暗中特工調查而不告而別、下落不明；軍中舊部仍暗懷忠誠）",
+          "leader": "C01 Athrun Zala（兩年前為暗中特工調查而不告而別、下落不明；軍中舊部仍暗懷忠誠）",
           "base": "北境實戰軍官團、第一近衛騎士團（C16 Leonhart）、克勞德騎士家（C04 Celestine）、少壯實幹軍官",
           "key_t2_t4_members": [
             "C36 Brigadier Marcus Thorne（原北境第三重騎聯隊副指揮，T2）",
@@ -964,7 +1302,7 @@
         {
           "id": "faction_alistair",
           "name": "第一皇子 Alistair 派（古舊法統・貪官・灰燼內奸派）",
-          "leader": "C31 Alistair Aurelia（智力 T1.5，暗中被 C13 Victor Ashford 操盤）",
+          "leader": "C31 Alistair Zala（智力 T1.5，暗中被 C13 Victor Ashford 操盤）",
           "base": "古舊男嗣保守派貴族、吃空餉軍需貪官、主戰派多恩伯爵（C26）、白塔教會鷹派（C18 Valerius）與灰燼內奸",
           "key_t2_t4_members": [
             "C38 Viscount Gregor Malcor（王室軍需庫總管／斷糧白手套，T3）",
@@ -980,7 +1318,115 @@
         "Leonhart": "未獲解釋，誤以為 Athrun 因北境失利受挫一蹶不振或累了想逃避責任，心中積滿失望、不解與賭氣（直到 Vol.2 Ch.5 引水古道交手才稍見端倪）。",
         "Olivia": "收到信物後選擇信任弟弟必有苦衷，未隨流言定罪，直至 Vol.2 終章憑白銀峽谷密報的雙結折痕與算術筆法，才確認他潛伏在蒼銀學院。",
         "public_and_Alistair": "起初王國上下以為二皇子戰死於北境雪夜；第一皇子 Alistair 趁機透過古舊派與貪官喉舌將「下落不明」惡意散播扭曲成「臨陣逃亡／通敵叛國」，既把北境失利的黑鍋甩給 Athrun，又順勢打壓軍中的 Athrun 派。"
-      }
+      },
+      "ambush_by_three_lieutenants": "兩年前北境雪夜死守後，Athrun 遭最終 Boss 麾下 3 名頂級得力手下（《灰燼議庭》上位執行官級）聯手圍攻；他憑極限戰術重創／逼退敵方並殺出重圍，卻因此確信北境戰火背後藏著顛覆世界的幕後黑手，且在該戰留下深層魔力迴路暗傷與左肩／左腕『封魔寒傷』。",
+      "fake_death_gear_handoff": "為確保偽死逼真並切斷追蹤，Athrun 將自己絕不離身的本命 T0 專屬佩劍《Justice》（霧黑星鋼長劍）連同王室信物一併交給 Leonhart 託其轉交／封存，未加解釋即下落不明；外界見《Justice》與沾血信物被帶回遂確信二皇子戰死（後遭第一皇子 Alistair 扭曲為叛國逃亡）。",
+      "early_mid_combat_nerf_reason": "中前期戰力明顯下降的雙重硬核原因：(1) 本命 T0 專屬武裝《Justice》留作偽死憑證不在身邊，僅能使用普通霧黑暗影短刃與銀線；(2) 遭三名上位強敵圍攻留下的深層暗傷與封魔寒傷尚未痊癒，無法長時間維持 T0 全力爆發。隨 40 卷長線推進（Elena 治癒覺醒、Shiro 成長、與 Leonhart 解開心結取回《Justice》），戰力逐步回歸並突破巔峰。"
+    },
+    "celestine_engagement_canon": {
+      "status": "正式恢復並鎖定（老國王親定）",
+      "reason": "克勞德騎士公爵家為兩年前軍方 Athrun 派核心支柱，由老國王生病前親自促成並定下 Athrun Zala × Celestine Claude 王室婚約。",
+      "athrun_attitude": "本人對此婚約並無特別情緒起伏——從小一直把 Celestine 當成乖巧可靠的妹妹看待；一來忙於北境與軍務對男女之情尚未有閒情深入理解，二來深知這樁聯姻有助穩固軍心與王國局勢，因此並不反感。",
+      "celestine_attitude": "打從心底感到高興並極為珍視這份婚約；兩年前 Athrun 下落不明並遭汙名化後，她始終不信其叛國，對身邊低調的 Alex 助教更是頻頻產生無法解釋的心悸與既視感。"
+    },
+    "public_sentiment_two_regions": {
+      "two_years_ago_popularity": "Athrun 駐守北境時以極致精算壓低傷亡、嚴禁擾民，曾於暴雪中救下多座邊城，在北境百姓與基層軍人心中幾乎是『活著的守護神』，亦是第一皇子 Alistair 嫉妒發狂的根源。",
+      "after_treason_rumor_capital": "王都（上城貴族與受教會報紙影響的市民）：起初哀悼戰死；Alistair 聯手白塔教會放出偽造證據改口『通敵叛逃』後，輿論分裂——古舊貴族踩踏、不明真相的年輕市民錯愕失望，但下城區退役老兵與市井商販私下暗罵朝廷造謠。",
+      "after_treason_rumor_north": "北境邊城與實戰軍營（親身受恩之地）：完全不信叛國鬼話！百姓冬夜仍私下點紅燭祭拜『緋紅彗星』、把通緝告示糊上泥巴；北境舊部對王都徹底寒心，遂於政變夜一見舊訊號便毫不猶豫殺回王都。"
     }
+  },
+  "long_arc_craft_pillars": {
+    "three_final_boss_lieutenants_archetypes": [
+      "原型一（術式／劣化型 T0）：魔素剝離與『封魔寒傷』施加者，正是兩年前將左肩深層暗傷打入 Athrun 體內的元凶。",
+      "原型二（武力／獵龍型 T0）：壓倒性近戰與古龍血脈獵殺者，後期與完全體 Athrun、Shiro 及銀槍元帥形成極限武力對決。",
+      "原型三（認知／歷史操弄型 T0）：幻象、記憶與史料篡改者，負責遮蔽古代秘域與古龍心核真相。"
+    ],
+    "leonhart_justice_bond": "兩年來 Leonhart 嘴上賭氣失望，私下卻日日擦拭保管 Athrun 留下的本命 T0 佩劍《Justice》；待 Season 2 中段絕境大戰親手將劍拋還，達成前 20 卷最高燃的兄弟和解與戰力回歸。",
+    "alistair_pawn_to_redemption_arc": "Vol.4 政變潰敗軟禁北塔後不退場為龍套；於 Season 2–3 親眼發現當年自己簽下的北境斷糧密令實為《灰燼議庭》借刀害弟並拖垮父王的陷阱，從嫉妒野心家走向悔恨與自我救贖。",
+    "pacing_ratio": "每卷維持 70% 主線權謀／智鬥／戰鬥 ＋ 30% 蒼銀學院日常、女主情感互動與王室姊弟吐槽（Olivia 毒舌助攻、Theo 帳房吐槽、Shiro 萌寵日常）。",
+    "deferred_reveal_cgs": [
+      "cg_v3_ch3_celestine_reveal（保留封存至 Season 2 中段克勞德騎士領篇正式揭面使用）",
+      "cg_v3_ch5_elena_confession（保留封存至 Season 2 中段向 Elena 坦白真實身分後使用）"
+    ],
+    "cote_mindgame_and_crisis_rules": {
+      "core_philosophy": "事件與規則設計對標《實力至上主義的教室》（明規則×暗條件、情報投毒延遲反轉、隊內摩擦壓測），但嚴格守住 Athrun『極度護短、絕不拿隊友當棄子』的核心人設。",
+      "five_engines": [
+        "1. 明規則×暗條件：每卷事件具備公開條約／評核／律法紅線，硬打會犯規出局，須靠抓漏洞與法理反制翻盤。",
+        "2. 情報投毒與延遲反轉：雙向假情報博弈，讓反派以為勝券在握後，於終盤揭露前幾章早已埋下的底牌調包。",
+        "3. 幕後兜底×台前成全（嚴禁綾小路式冷血工具論）：文戲／法理／學術場由 Athrun 暗中掃雷並把舞台與尊嚴交給 Celestine、Clarissa、Olivia；武戲生死場絕不推隊友當餌，致命暗刀永遠由 Athrun 自己先攔。",
+        "4. 隊內摩擦與情敵規則圍堵：透過 Shin 外嫌內服的直球碰撞與四位情敵（Julian／Lucian／Aerion／Valen）在規則內的合法施壓，拉高心理與社會壓力。",
+        "5. 護短底線＝反派的兩難電車難題：Victor 等頂級智謀反派刻意利用 Athrun 絕不捨棄同伴的底線，製造『救同伴 vs 奪古物／抓黑手』的殘酷取捨。"
+      ],
+      "crisis_and_stakes_rules": [
+        "禁止連續無傷零傷亡通關：Vol.3 起透過『敵人強制雙線分割戰場』或『敵方未知禁術擊穿安全網』，讓主角團承擔真實負傷、裝備損毀與戰術受挫。",
+        "枷鎖實戰發作：無《Justice》＋左腕封魔寒傷＋保馬甲限制，須在戰鬥中段真實造成破綻或迫使隊友補位擋刀，不能只停留在戰後醫務室才滲血。",
+        "反派階段性得分：每 2–3 卷至少有一次讓《灰燼議庭》／Victor 帶走實質戰果（樣本、古物或逼退盟友），維持長篇壓迫感。"
+      ]
+    }
+  },
+  "world_macro_architecture": {
+    "world_secret_and_tribunal_motive": {
+      "core_truth": "大陸底層由遠古『古龍心核／魔素地脈』維穩；隨紀元推移地脈老化出現裂隙（魔素劣化），高濃濁魔素外洩將荒原野獸催生為全面戰爭級的『大型魔獸潮入侵』。",
+      "demon_gatekeepers": "魔族／魔人族（北方焦土荒原）世代駐守裂隙最前線、替全大陸扛下無數次大型魔獸潮（因此個體戰力極強）；近年因魔獸潮頻率與規模異常暴增，魔族內部出現主戰派與追查真相的理性派，絕非無腦反派。",
+      "ashen_tribunal_motive": "《灰燼議庭》並非純粹毀滅狂：(1) 趁大型魔獸潮與各國戰亂收割裂隙析出的『高純度灰燼魔核／古龍殘渣』，企圖奪取並重啟古龍心核支配權；(2) 最終 Boss 抱持殘酷的『淘汰重塑論』，認定割據各國只會內耗至滅世，主張先以可控戰火與魔獸潮打碎舊秩序、再建立鐵腕新世界。",
+      "two_years_ago_trigger": "Athrun 兩年前於北境雪夜撞見議庭『人為放水引導魔獸潮』的鐵證，遂遭最終 Boss 麾下三名上位得力手下聯手滅口，負傷留《Justice》偽死後展開特工暗查。"
+    },
+    "six_continental_races": [
+      {
+        "race": "人類（Humans）",
+        "polities": [
+          "奧瑞利亞王國（薩拉王室 House Zala）",
+          "瓦爾海姆帝國",
+          "聖冠商貿聯邦（中型｜南方海權自由商邦）",
+          "諾爾蘭自由騎士公國（小型｜北境夾縫緩衝國）",
+          "阿爾卡迪亞法塔城邦（小型｜高魔導學術中立國）",
+          "索爾維亞山嶺公國（中小型｜鄰近魔族防線與矮人山脈之戰備國）"
+        ]
+      },
+      {
+        "race": "精靈族（Elves）",
+        "polities": [
+          "艾爾芙蘭精靈王庭（封林派 vs. 外貿派；Sylphia、Lunaria、Thalion）"
+        ]
+      },
+      {
+        "race": "矮人族（Dwarves）",
+        "polities": [
+          "卡爾德山脈工坊聯盟（星鋼與反魔導鍛造；Balin、Mira）"
+        ]
+      },
+      {
+        "race": "獸人／亞人諸部（Beastkin）",
+        "polities": [
+          "西境亞人自治聯邦（赤狐金焰秘境 Livia、銀狼／戰熊部族、高崖翼族）"
+        ]
+      },
+      {
+        "race": "古代龍族／龍裔（Dragons）",
+        "polities": [
+          "極寒裂縫與外海古龍遺民（蒼銀霜龍 Shiro、古龍心核源流）"
+        ]
+      },
+      {
+        "race": "魔族／魔人族（Demons）",
+        "polities": [
+          "北方焦土荒原魔族領（替大陸擋災的守門強族；主戰派 vs. 真相追查派）"
+        ]
+      }
+    ],
+    "neutral_and_functional_factions": [
+      "蒼銀中立學院（Hermann、Clarissa、Edwin、Julian；三國治外法權＋全大陸戰報庫）",
+      "白塔教會（舊神權派 Valerius vs. 基層治癒修道派）",
+      "地下商會與情報網（黑潮商會 Vargo、煙霧酒館 Corvin、Livia 暗線）"
+    ],
+    "athrun_core_emotional_arc": {
+      "early_mindset": "前期極端習慣孤獨獨扛世界級重擔，潛意識裡只認為長姊 Olivia（政軍 T0）與最高議長 Hermann（老謀深算 T0）夠格分擔世界隱情；對 Leonhart 與五位女主則只想把她們護在身後、不讓她們沾上危險。",
+      "growth_trajectory": "隨 40 卷多國歷練、中小型國家危機與 Season 2 揭面，逐步看見五位女主與 Leonhart 各自無可取代的覺悟與力量，學會放下控制欲與孤獨重擔，真正把真相、弱點與後背交託給身邊所愛之人。"
+    },
+    "writing_guardrails_40_vols": [
+      "每卷焦點核心角色嚴格控制在 5–6 人，中小型國家採單元劇式聚焦不膨脹。",
+      "馬甲保留至 Season 2 中段採『層層剝洋蔥』設計，每 2 卷必給實質關係與情報進度。",
+      "全程死守戰術精算、地形、情報差與多族協同分工，嚴禁後期淪為單人無腦光波通膨。"
+    ]
   }
 }

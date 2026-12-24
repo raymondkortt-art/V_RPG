@@ -20,7 +20,7 @@ def lint_all():
         bible = json.load(fp)
 
     rules = bible["terminology_and_formatting_rules"]["forbidden_substitutions"]
-    pre_v3_ch3 = set(bible["knowledge_boundaries"]["athrun_true_identity"]["pre_v3_ch3_chapters"])
+    pre_reveal = set(bible["knowledge_boundaries"]["athrun_true_identity"].get("season1_pre_reveal_chapters", ["ch01.json","v1_ch02.json","v1_ch03.json","v1_ch04.json","v1_ch05.json","ch02.json","interlude_01.json","v2_ch02.json","v2_ch03.json","v2_ch04.json","v2_ch05.json","ch03.json"]))
 
     files = sorted(glob.glob(os.path.join(CHAPTERS_DIR, "*.json")))
     findings = []
@@ -54,13 +54,13 @@ def lint_all():
                     })
 
             # 2. Pre-Vol.3 Ch.3 identity leak check for Celestine / Sylphia
-            if fname in pre_v3_ch3:
-                if re.search(r"(Celestine|Sylphia)[^。！？\n]{0,25}(二皇子|緋紅彗星|Athrun Aurelia)", text):
+            if fname in pre_reveal:
+                if re.search(r"(Celestine|Sylphia)[^。！？\n]{0,25}(二皇子|緋紅彗星|Athrun Zala|Athrun Aurelia)", text):
                     findings.append({
                         "file": fname,
                         "pid": pid,
                         "severity": "warning",
-                        "rule": "Vol.3 Ch.3 前 Celestine / Sylphia 尚未得知 Athrun 真實身份（請人工確認是否為旁白視角）",
+                        "rule": "Season 1（Vol.1–7）Celestine / Sylphia 尚未得知 Athrun 真實身份（請人工確認是否為旁白視角）",
                         "match": "identity-boundary",
                         "snippet": text[:90],
                     })
