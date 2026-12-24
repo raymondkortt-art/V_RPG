@@ -174,6 +174,17 @@
       "cast_tier": "T0",
       "body": "167cm / 57kg / 91-58-90 (F)",
       "status": "已有",
+      "file": "s_celestine_uniform",
+      "occasion": "首席級蒼銀學院校園制服・方案5（淡銀灰敞開西裝＋珍珠白金邊馬甲＋紅藍雙色領結）",
+      "vols": "Vol.1-8",
+      "remarks": "現代輕小說王牌首席校服（純布料無鎧甲無武器）：淡銀灰金線滾邊敞開式西裝、白翻領與左胸校徽、珍珠白深藍金邊修身馬甲、紅藍雙色絲質細領結（呼應紅銀翼形髮夾）、側白褶金扣深藍百褶裙、白過膝襪與深藍綁帶高跟短靴"
+    },
+    {
+      "id": "C04",
+      "name": "Celestine",
+      "cast_tier": "T0",
+      "body": "167cm / 57kg / 91-58-90 (F)",
+      "status": "已有",
       "file": "s_celestine_travel",
       "occasion": "Canon指定深藍旅途斗篷",
       "vols": "Vol.3, 5",
@@ -327,7 +338,7 @@
       "name": "Shin Freed",
       "cast_tier": "T1",
       "body": "177cm / 70kg 軍戶精壯",
-      "status": "待確認入庫",
+      "status": "已有",
       "file": "s_shin",
       "occasion": "二年級實戰科首席制服",
       "vols": "Vol.1-3, 5",
@@ -598,6 +609,17 @@
       "remarks": "26歲高挑G罩杯、深酒紅×黑金露肩王室曳地晚禮服與鑽石王冠，壓場女王氣場"
     },
     {
+      "id": "C10",
+      "name": "Olivia Zala",
+      "cast_tier": "T1",
+      "body": "170cm / 60kg / 96-60-92 (G)",
+      "status": "已有",
+      "file": "s_olivia_study_robe",
+      "occasion": "白玫瑰王宮深夜私密書房・深紫金邊絲絨長袍（無王冠三視人設圖）",
+      "vols": "Vol.3, 6-8",
+      "remarks": "以 v3_ep23 彩頁為基礎繪製之正式三視人設圖：26歲高挑170cm G罩杯、深藍低側馬尾、珍珠耳墜、冷冽碧綠眼眸、左手無名指白玫瑰銀戒"
+    },
+    {
       "id": "C31",
       "name": "Alistair Zala",
       "cast_tier": "T1",
@@ -640,6 +662,195 @@
       "occasion": "阿爾卡迪亞魔導塔學者禮袍（Clarissa 線情敵）",
       "vols": "Vol.5-7",
       "remarks": "銀灰微捲中短髮、金絲單片眼鏡、紫紅白金學者袍，學術論戰遭 Athrun 三行粉筆完勝"
+    },
+    {
+      "id": "C19",
+      "name": "Clarissa",
+      "file": "s_clarissa_winter",
+      "occasion": "北境行軍／冬季遠征毛領長大衣",
+      "remarks": "不戴眼鏡、象牙白金邊毛領毛袖長呢大衣＋深藍針織圍巾＋皮革手套＋厚實深褐長襪＋毛邊綁帶冬靴＋腰掛法典皮袋"
+    }
+  ],
+  "expression_sheets": [
+    {
+      "id": "C01",
+      "name": "Athrun Zala / Alex 助教",
+      "file": "expr_athrun",
+      "layout": "4x3 (12 expressions)",
+      "grid": {
+        "r1c1": "平靜從容／端莊微笑 (Neutral)",
+        "r1c2": "開懷大笑／溫柔淺笑 (Joy)",
+        "r1c3": "害羞臉紅／錯愕微紅 (Blush / Flustered)",
+        "r1c4": "溫柔守護／愛慕凝視 (Tender)",
+        "r2c1": "驚訝錯愕 (Shocked)",
+        "r2c2": "冷靜警戒／凝重 (Alert / Serious)",
+        "r2c3": "冰冷怒視／凜然怒斥 (Angry)",
+        "r2c4": "戰鬥咬牙決意 (Battle Grit)",
+        "r3c1": "負傷忍痛／疲憊 (Wounded / Exhausted)",
+        "r3c2": "悲傷動搖／沉重 (Sorrow / Shaken)",
+        "r3c3": "策士冷笑／自信微笑 (Smug / Confident)",
+        "r3c4": "無奈死魚眼／鼓腮吐槽 (Deadpan / Pout)"
+      }
+    },
+    {
+      "id": "C04",
+      "name": "Celestine Claude",
+      "file": "expr_celestine",
+      "layout": "4x3 (12 expressions)",
+      "grid": {
+        "r1c1": "平靜從容／端莊微笑 (Neutral)",
+        "r1c2": "開懷大笑／溫柔淺笑 (Joy)",
+        "r1c3": "害羞臉紅／錯愕微紅 (Blush / Flustered)",
+        "r1c4": "溫柔守護／愛慕凝視 (Tender)",
+        "r2c1": "驚訝錯愕 (Shocked)",
+        "r2c2": "冷靜警戒／凝重 (Alert / Serious)",
+        "r2c3": "冰冷怒視／凜然怒斥 (Angry)",
+        "r2c4": "戰鬥咬牙決意 (Battle Grit)",
+        "r3c1": "負傷忍痛／疲憊 (Wounded / Exhausted)",
+        "r3c2": "悲傷動搖／沉重 (Sorrow / Shaken)",
+        "r3c3": "策士冷笑／自信微笑 (Smug / Confident)",
+        "r3c4": "無奈死魚眼／鼓腮吐槽 (Deadpan / Pout)"
+      }
+    },
+    {
+      "id": "C03",
+      "name": "Elena",
+      "file": "expr_elena",
+      "layout": "4x3 (12 expressions)",
+      "grid": {
+        "r1c1": "常態微笑 (Neutral)",
+        "r1c2": "開懷大笑 (Joy)",
+        "r1c3": "害羞臉紅 (Blush / Flustered)",
+        "r1c4": "溫柔凝視 (Tender)",
+        "r2c1": "驚訝錯愕 (Shocked)",
+        "r2c2": "警戒凝重 (Alert / Serious)",
+        "r2c3": "怒容斥責 (Angry)",
+        "r2c4": "戰鬥咬牙決意 (Battle Grit)",
+        "r3c1": "負傷疲憊忍痛 (Wounded / Exhausted)",
+        "r3c2": "悲傷動搖 (Sorrow / Shaken)",
+        "r3c3": "狡黠／自信壞笑 (Smug / Confident)",
+        "r3c4": "無奈死魚眼吐槽 (Deadpan / Sigh)"
+      }
+    },
+    {
+      "id": "C02",
+      "name": "Livia",
+      "file": "expr_livia",
+      "layout": "4x3 (12 expressions)",
+      "grid": {
+        "r1c1": "常態微笑 (Neutral)",
+        "r1c2": "開懷大笑 (Joy)",
+        "r1c3": "害羞臉紅 (Blush / Flustered)",
+        "r1c4": "溫柔凝視 (Tender)",
+        "r2c1": "驚訝錯愕 (Shocked)",
+        "r2c2": "警戒凝重 (Alert / Serious)",
+        "r2c3": "怒容斥責 (Angry)",
+        "r2c4": "戰鬥咬牙決意 (Battle Grit)",
+        "r3c1": "負傷疲憊忍痛 (Wounded / Exhausted)",
+        "r3c2": "悲傷動搖 (Sorrow / Shaken)",
+        "r3c3": "狡黠／自信壞笑 (Smug / Confident)",
+        "r3c4": "無奈死魚眼吐槽 (Deadpan / Sigh)"
+      }
+    },
+    {
+      "id": "C19",
+      "name": "Clarissa Valens",
+      "file": "expr_clarissa",
+      "layout": "4x3 (12 expressions)",
+      "grid": {
+        "r1c1": "常態微笑／平靜 (Neutral)",
+        "r1c2": "開懷大笑／罕見溫笑 (Joy)",
+        "r1c3": "害羞臉紅／慌亂微紅 (Blush / Flustered)",
+        "r1c4": "溫柔凝視 (Tender)",
+        "r2c1": "驚訝錯愕 (Shocked)",
+        "r2c2": "警戒審視 (Alert / Serious)",
+        "r2c3": "冰冷震怒 (Angry)",
+        "r2c4": "戰鬥／號令咬牙決意 (Battle Grit)",
+        "r3c1": "負傷疲憊 (Wounded / Exhausted)",
+        "r3c2": "悲傷落寞 (Sorrow / Shaken)",
+        "r3c3": "自信／腹黑半笑 (Smug / Confident)",
+        "r3c4": "無奈死魚眼嘆氣 (Deadpan / Sigh)"
+      }
+    },
+    {
+      "id": "C10",
+      "name": "Olivia Zala",
+      "file": "expr_olivia",
+      "layout": "4x3 (12 expressions)",
+      "grid": {
+        "r1c1": "常態微笑／平靜 (Neutral)",
+        "r1c2": "開懷大笑／罕見溫笑 (Joy)",
+        "r1c3": "害羞臉紅／慌亂微紅 (Blush / Flustered)",
+        "r1c4": "溫柔凝視 (Tender)",
+        "r2c1": "驚訝錯愕 (Shocked)",
+        "r2c2": "警戒審視 (Alert / Serious)",
+        "r2c3": "冰冷震怒 (Angry)",
+        "r2c4": "戰鬥／號令咬牙決意 (Battle Grit)",
+        "r3c1": "負傷疲憊 (Wounded / Exhausted)",
+        "r3c2": "悲傷落寞 (Sorrow / Shaken)",
+        "r3c3": "自信／腹黑半笑 (Smug / Confident)",
+        "r3c4": "無奈死魚眼嘆氣 (Deadpan / Sigh)"
+      }
+    },
+    {
+      "id": "C05",
+      "name": "Sylphia",
+      "file": "expr_sylphia",
+      "layout": "4x3 (12 expressions)",
+      "grid": {
+        "r1c1": "常態微笑 (Neutral)",
+        "r1c2": "開懷大笑 (Joy)",
+        "r1c3": "害羞臉紅 (Blush / Flustered)",
+        "r1c4": "溫柔凝視 (Tender)",
+        "r2c1": "驚訝錯愕 (Shocked)",
+        "r2c2": "警戒專注 (Alert / Serious)",
+        "r2c3": "怒容斥責 (Angry)",
+        "r2c4": "戰鬥咬牙決意 (Battle Grit)",
+        "r3c1": "負傷疲憊 (Wounded / Exhausted)",
+        "r3c2": "悲傷落寞 (Sorrow / Shaken)",
+        "r3c3": "自信／壞笑 (Smug / Confident)",
+        "r3c4": "無奈死魚眼／天然呆 (Deadpan / Sigh)"
+      }
+    },
+    {
+      "id": "C07",
+      "name": "Shin Freed",
+      "file": "expr_shin",
+      "layout": "4x3 (12 expressions)",
+      "grid": {
+        "r1c1": "常態微笑 (Neutral)",
+        "r1c2": "開懷大笑 (Joy)",
+        "r1c3": "害羞臉紅 (Blush / Flustered)",
+        "r1c4": "溫柔凝視 (Tender)",
+        "r2c1": "驚訝錯愕 (Shocked)",
+        "r2c2": "警戒專注 (Alert / Serious)",
+        "r2c3": "怒容斥責 (Angry)",
+        "r2c4": "戰鬥咬牙決意 (Battle Grit)",
+        "r3c1": "負傷疲憊 (Wounded / Exhausted)",
+        "r3c2": "悲傷落寞 (Sorrow / Shaken)",
+        "r3c3": "自信／壞笑 (Smug / Confident)",
+        "r3c4": "無奈死魚眼／天然呆 (Deadpan / Sigh)"
+      }
+    },
+    {
+      "id": "C08",
+      "name": "Luna",
+      "file": "expr_luna",
+      "layout": "4x3 (12 expressions)",
+      "grid": {
+        "r1c1": "常態微笑 (Neutral)",
+        "r1c2": "開懷大笑 (Joy)",
+        "r1c3": "害羞臉紅 (Blush / Flustered)",
+        "r1c4": "溫柔凝視 (Tender)",
+        "r2c1": "驚訝錯愕 (Shocked)",
+        "r2c2": "警戒專注 (Alert / Serious)",
+        "r2c3": "怒容斥責 (Angry)",
+        "r2c4": "戰鬥咬牙決意 (Battle Grit)",
+        "r3c1": "負傷疲憊 (Wounded / Exhausted)",
+        "r3c2": "悲傷落寞 (Sorrow / Shaken)",
+        "r3c3": "自信／壞笑 (Smug / Confident)",
+        "r3c4": "無奈死魚眼／天然呆 (Deadpan / Sigh)"
+      }
     }
   ]
 }
