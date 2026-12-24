@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.4.2",
+  "schema_version": "2.4.3",
   "project": "《灰燼助教》 (Ashen Instructor)",
   "approved_by_user": true,
   "approved_date": "2026-12-24",
@@ -53,7 +53,7 @@
             "Livia"
           ],
           "status": "ready_to_write",
-          "notes": "上卷聚焦王都三派暗湧（Olivia 派／Athrun 軍官舊部／Alistair 古舊貪官派）、Clarissa 深夜研究室與紅蠟傳票、Livia×Kaelen 酒館暗帳、Olivia×Theo 王宮棋局、樞密院拍書釘死馬爾科子爵並破門救 Clarissa，尾聲 Victor 以《情緒天平・失衡》點燃封城政變第一槍（附兩年前北境雪夜三派起源特別篇）。"
+          "notes": "上卷聚焦王都三派暗湧（Olivia 派／遭打壓的 Athrun 軍官舊部／Alistair 古舊貪官派）、Clarissa 深夜研究室與紅蠟傳票、Livia×Kaelen 酒館暗帳、Olivia×Theo 王宮棋局、樞密院拍書釘死馬爾科子爵並破門救 Clarissa，尾聲 Victor 以《情緒天平・失衡》點燃封城政變第一槍（附特別篇：兩年前北境雪夜死守發現世界隱情、僅留信物予 Leonhart 轉交 Olivia 便下落不明以秘密特工調查，起初傳為戰死卻遭 Alistair 惡意散播成叛國背鍋之真相）。"
         },
         {
           "vol": 4,
