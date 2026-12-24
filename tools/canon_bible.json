@@ -805,6 +805,25 @@
       "arc_guidance": "Vol.3 起於王都線登場協助 Olivia 與 Athrun 清理宮廷帳冊與內應耳目，並於 Vol.7 王都新政篇成為日常幽默與政治後勤要角。"
     }
   ],
-  "version": "2.4.0",
-  "updated_at": "2026-12-24"
+  "version": "2.4.1",
+  "updated_at": "2026-12-24",
+  "aurelia_royal_family": {
+    "dynasty": "奧瑞利亞王室（House Aurelia）",
+    "king": {
+      "status": "在世但久病靜養、無法親政（非高頻活躍角色）",
+      "details": "兩年前北境變故與次子 Athrun 棄權離宮的雙重打擊，疊加早年舊傷（暗線可伏筆遭《灰燼議庭》微量慢性藥石拖垮），近年臥病深宮由長女 Olivia 代行監國與攝政。平時僅存於御醫奏報與王室詔書中，於 Vol.3 政變平定或 Vol.7 禪讓／駕崩交接時短暫露面 1–2 幕即可。",
+      "plot_function": "解釋 Olivia 為何先任『攝政王』再登基為『女王』，並給第一皇子 Alistair 在 Vol.3 趁老王久病不朝、高舉『長子監國／清君側』旗號逼宮的合法政治空間。"
+    },
+    "queen": {
+      "status": "早年已病逝（五子女同母，生前與老王感情甚篤，其後未再立后）",
+      "details": "於么弟 Theo 幼年時離世；不設繼后或外戚太后宮鬥支線，避免稀釋王都主線，同時自然深化 Olivia『長姊如母』扛起王室與弟妹的責任感與對 Alistair 恨鐵不成鋼的複雜心結。"
+    },
+    "five_siblings_order": [
+      "1. C10 Olivia Aurelia（26 歲，長女／第一公主→攝政王→女王，政軍 T0）",
+      "2. C31 Alistair Aurelia（25 歲，長子／第一皇子・奪權內奸，智力 T1.5／戰力 T2）",
+      "3. C01 Athrun Aurelia（23 歲，次子／前二皇子・蒼銀助教，全能 T0）",
+      "4. C32 Seraphina Aurelia（21 歲，次女／第二公主・駐外外交特使，外交 T1.5）",
+      "5. C33 Theo Aurelia（18 歲，么子／第三皇子・務實中立宮廷帳房與耳目，情報後勤 T1.5）"
+    ]
+  }
 }
