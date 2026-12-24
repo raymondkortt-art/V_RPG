@@ -803,9 +803,122 @@
       },
       "knowledge_boundary": "在 Olivia 默許下於 Vol.3 前後知曉 Athrun 的真實動向，負責替姊兄傳遞非正式情報。",
       "arc_guidance": "Vol.3 起於王都線登場協助 Olivia 與 Athrun 清理宮廷帳冊與內應耳目，並於 Vol.7 王都新政篇成為日常幽默與政治後勤要角。"
+    },
+    {
+      "id": "C34",
+      "name": "Lord Harlan Mercer",
+      "aliases": [
+        "哈蘭・默瑟尚書",
+        "默瑟副長"
+      ],
+      "cast_tier": "supporting",
+      "race": "人類",
+      "age": "54 歲",
+      "role": "Olivia 派核心｜王國財政與樞密副長",
+      "appearance": "銀灰短髮、深色官袍、眉間常年鎖著算帳的刻痕。",
+      "personality": "清廉鐵面、只認帳冊與法理，替 Olivia 頂住老派貴族的預算掣肘，與么弟 Theo 默契搭檔。",
+      "tiers": {
+        "politics": "Tier 2",
+        "combat": "Tier 4"
+      },
+      "faction": "Olivia 派"
+    },
+    {
+      "id": "C35",
+      "name": "Lady Isolde Rowan",
+      "aliases": [
+        "伊索爾德女伯爵",
+        "羅文監察官"
+      ],
+      "cast_tier": "supporting",
+      "race": "人類",
+      "age": "36 歲",
+      "role": "Olivia 派實幹幹部｜王都內城治安監察官",
+      "appearance": "栗髮束高馬尾、深藍輕甲披風、配製式長劍。",
+      "personality": "冷靜果決，掌握內城巡防隊，Vol.3 政變夜死守老國王寢宮外圍。",
+      "tiers": {
+        "politics": "Tier 3",
+        "combat": "Tier 3"
+      },
+      "faction": "Olivia 派"
+    },
+    {
+      "id": "C36",
+      "name": "Brigadier Marcus Thorne",
+      "aliases": [
+        "馬庫斯・索恩准將",
+        "索恩准將"
+      ],
+      "cast_tier": "supporting",
+      "race": "人類",
+      "age": "42 歲",
+      "role": "Athrun 派軍官代表｜原北境第三重騎聯隊副指揮（現駐王都外郊要塞）",
+      "appearance": "臉頰帶北境舊疤、短鬍、鐵灰軍大衣，嗓門粗獷卻極度講究軍紀。",
+      "personality": "兩年前北境雪橋受 Athrun 救命之恩，對 Alistair 派剋扣軍糧恨之入骨；Vol.3 聽聞緋紅彗星歸來，第一時間率舊部反包圍政變私兵。",
+      "tiers": {
+        "tactics": "Tier 2",
+        "combat": "Tier 2"
+      },
+      "faction": "Athrun 派"
+    },
+    {
+      "id": "C37",
+      "name": "Captain Renaud Hale",
+      "aliases": [
+        "雷諾・黑爾上尉"
+      ],
+      "cast_tier": "supporting",
+      "race": "人類",
+      "age": "28 歲",
+      "role": "Athrun 派少壯軍官｜王都衛戍參謀上尉",
+      "appearance": "俐落黑褐短髮、筆挺軍裝與作戰地圖筒。",
+      "personality": "軍中少壯實戰派縮影，對王都腐敗極度失望卻仍守著軍人底線，Vol.3 協助 Leonhart 與 Kaelen 串聯軍營。",
+      "tiers": {
+        "tactics": "Tier 3",
+        "combat": "Tier 3"
+      },
+      "faction": "Athrun 派"
+    },
+    {
+      "id": "C38",
+      "name": "Viscount Gregor Malcor",
+      "aliases": [
+        "格雷戈爾・馬爾科子爵",
+        "馬爾科總管"
+      ],
+      "cast_tier": "supporting",
+      "race": "人類",
+      "age": "49 歲",
+      "role": "Alistair 派貪官核心｜王室軍需庫總管",
+      "appearance": "微胖、金絲鑲邊華麗絨袍、指間滿是寶石戒指，笑裡藏刀。",
+      "personality": "兩年前北境斷糧延援的具體白手套，靠吃空餉與倒賣北境鐵料供養 Alistair 派系資金；Vol.3 聽證會遭 Athrun 與 Theo 以鐵帳釘死。",
+      "tiers": {
+        "politics": "Tier 3",
+        "combat": "Tier 4"
+      },
+      "faction": "第一皇子 Alistair 派"
+    },
+    {
+      "id": "C39",
+      "name": "Baron Oswald Grey",
+      "aliases": [
+        "奧斯瓦爾德・格雷男爵",
+        "格雷元老"
+      ],
+      "cast_tier": "supporting",
+      "race": "人類",
+      "age": "63 歲",
+      "role": "Alistair 派古舊法統喉舌｜樞密院資深男爵（暗通灰燼商線）",
+      "appearance": "瘦削鷹鉤鼻、傳統黑金禮袍、手持象牙禮杖。",
+      "personality": "表面高喊祖制長子繼承、女子不得長期攝政的古板衛道士，實則暗收 Victor Ashford 轉手密資，替 Alistair 在樞密院煽動法理逼宮。",
+      "tiers": {
+        "politics": "Tier 2",
+        "combat": "Tier 4"
+      },
+      "faction": "第一皇子 Alistair 派"
     }
   ],
-  "version": "2.4.1",
+  "version": "2.4.2",
   "updated_at": "2026-12-24",
   "aurelia_royal_family": {
     "dynasty": "奧瑞利亞王室（House Aurelia）",
@@ -824,6 +937,41 @@
       "3. C01 Athrun Aurelia（23 歲，次子／前二皇子・蒼銀助教，全能 T0）",
       "4. C32 Seraphina Aurelia（21 歲，次女／第二公主・駐外外交特使，外交 T1.5）",
       "5. C33 Theo Aurelia（18 歲，么子／第三皇子・務實中立宮廷帳房與耳目，情報後勤 T1.5）"
-    ]
+    ],
+    "succession_factions_2yrs_ago": {
+      "overview": "兩年前老國王健康初現惡化時，奧瑞利亞王國針對下一任王位繼承原本存在三股旗鼓相當的大聲音；Athrun 棄權離宮表面上是厭倦政爭，實質上也避免了自己麾下的軍官派與 Olivia 派內耗火併，讓 Olivia 能集中精力壓制 Alistair 的古舊貪腐集團。",
+      "factions": [
+        {
+          "id": "faction_olivia",
+          "name": "Olivia 派（務實文官・法理改革派）",
+          "leader": "C10 Olivia Aurelia（輔以 C33 Theo、C32 Seraphina）",
+          "base": "樞密院務實文官、財政清流、中堅改革貴族、王都內城治安系",
+          "key_t2_t4_members": [
+            "C34 Lord Harlan Mercer（財政與樞密副長，T2）",
+            "C35 Lady Isolde Rowan（王都內城治安監察官，T3）"
+          ]
+        },
+        {
+          "id": "faction_athrun",
+          "name": "Athrun 派（北境實戰軍官・少壯騎士派）",
+          "leader": "C01 Athrun Aurelia（本人主動棄權退場；精神支柱仍深植軍中）",
+          "base": "北境實戰軍官團、第一近衛騎士團（C16 Leonhart）、克勞德騎士家（C04 Celestine）、少壯實幹軍官",
+          "key_t2_t4_members": [
+            "C36 Brigadier Marcus Thorne（原北境第三重騎聯隊副指揮，T2）",
+            "C37 Captain Renaud Hale（少壯派參謀軍官，T3）"
+          ]
+        },
+        {
+          "id": "faction_alistair",
+          "name": "第一皇子 Alistair 派（古舊法統・貪官・灰燼內奸派）",
+          "leader": "C31 Alistair Aurelia（智力 T1.5，暗中被 C13 Victor Ashford 操盤）",
+          "base": "古舊男嗣保守派貴族、吃空餉軍需貪官、主戰派多恩伯爵（C26）、白塔教會鷹派（C18 Valerius）與灰燼內奸",
+          "key_t2_t4_members": [
+            "C38 Viscount Gregor Malcor（王室軍需庫總管／斷糧白手套，T3）",
+            "C39 Baron Oswald Grey（古舊法統派元老／內奸喉舌，T2）"
+          ]
+        }
+      ]
+    }
   }
 }
