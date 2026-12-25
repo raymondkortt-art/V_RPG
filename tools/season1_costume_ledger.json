@@ -669,6 +669,39 @@
       "file": "s_clarissa_winter",
       "occasion": "北境行軍／冬季遠征毛領長大衣",
       "remarks": "不戴眼鏡、象牙白金邊毛領毛袖長呢大衣＋深藍針織圍巾＋皮革手套＋厚實深褐長襪＋毛邊綁帶冬靴＋腰掛法典皮袋"
+    },
+    {
+      "id": "C04",
+      "name": "Celestine",
+      "cast_tier": "T0",
+      "body": "167cm / 57kg / 91-58-90 (F)",
+      "status": "已有",
+      "file": "s_celestine_diplomatic",
+      "occasion": "王室外交軍政禮服（白銀峽谷議事廳／正式會談）",
+      "vols": "Vol.2, 6-8",
+      "remarks": "海軍藍金線剪裁外套＋象牙白領結與半盤髮紅銀翼形髮夾，嚴格鎖定 167cm / 91-58-90 F-cup 黃金比例"
+    },
+    {
+      "id": "C05",
+      "name": "Sylphia",
+      "cast_tier": "T0",
+      "body": "172cm / 58kg / 89-57-88 (E)",
+      "status": "已有",
+      "file": "s_silvia_banquet",
+      "occasion": "白銀峽谷迎賓夜宴・翠綠銀絲精靈晚禮服",
+      "vols": "Vol.2, 6-8",
+      "remarks": "深翠綠絲綢銀絲葉紋露肩晚禮服（零金屬鎧甲），鎖定 172cm / 89-57-88 E-cup 修長高挑精靈體態"
+    },
+    {
+      "id": "C10",
+      "name": "Olivia Zala",
+      "cast_tier": "T1",
+      "body": "170cm / 60kg / 96-60-92 (G)",
+      "status": "已有",
+      "file": "s_olivia_crimson_study",
+      "occasion": "白塔晨光書房・紅金絲絨王室禮袍（無王冠三視人設圖）",
+      "vols": "Vol.2, 6-8",
+      "remarks": "對應 Vol.2 第 6 章尾聲紅金王室禮袍：26 歲 170cm / 96-60-92 G-cup、深藍低側馬尾、珍珠耳墜、嚴格無王冠"
     }
   ],
   "expression_sheets": [
