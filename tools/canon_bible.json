@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.6.7",
+  "schema_version": "2.6.8",
   "project": "《灰燼助教》 (Ashen Instructor)",
   "baseline_commit": "8198c8f4e766b673b76eadcde46f1d06b4a96da9",
   "approved_by_user": true,
@@ -24,6 +24,11 @@
       "id": "R04",
       "name": "劍士施法邊界與 Athrun 例外通則",
       "rule": "劍士與近戰武者普遍皆可運用魔法，但極少施放廣域大範圍魔法；主流為元素附魔斬擊（火、雷／電、霜等）及近身小範圍土／水地形干涉。Athrun（C01）為魔武雙絕例外，最強本命屬性為冰（Ice），隱瞞身份時主力改用風（Wind，用於身體強化、加速與偏折）。"
+    },
+    {
+      "id": "R05",
+      "name": "魔劍士（Spellblade）稀缺與高戰力定位通則",
+      "rule": "能同時修成正規高階武技與屬性魔力導引（屬性劍技＋魔力身體強化）的『魔劍士』在世界觀中屬於罕見精英，在單挑與小隊實戰中的綜合戰力普遍強於同階純劍士或純法師，但常規魔劍士仍受限於精力分配，難以兼修廣域高階大魔法。全書代表：超規格例外 Athrun（冰本命＋風偽裝，T0）、Sebastian（雷＋反魔衝擊，T0）；頂尖魔劍士 Celestine（高冰親和細劍，T1）、Shin Freed（雷系劍技＋身體強化突擊打手，後期 T1）；精銳魔劍士 Aerion（精靈風刃，T1.5）、Julian Vane（雷風加速，T2）、Vargo（雷＋水壓，T2）。"
     },
     {
       "id": "R_ART_01",
@@ -143,9 +148,11 @@
         "strategy": "Tier 0"
       },
       "magic_affinity": {
-        "primary": "冰（Ice，最強本命屬性）",
-        "disguise": "風（Wind，偽裝時主力，用於身體強化、加速與偏折）",
-        "notes": "魔武雙絕例外，不受一般劍士少用廣域魔法之限制。"
+        "primary": "冰（Ice，本命最強）",
+        "disguise": "風（Wind，偽裝主力：身體強化、加速、偏折與《靜默斷弧》）",
+        "combat_archetype": "超規格魔劍士（魔武雙絕例外）",
+        "vfx_color": "冰晶銀藍（本命）／淡青無形風軌（偽裝）",
+        "notes": "打破常規魔劍士無法施放高階廣域魔法的限制，亦精於《蒼穹折射》與斷術解構。"
       },
       "signature_gear": [
         {
@@ -206,7 +213,13 @@
         "cup": "E",
         "build": "嬌小纖細卻具彈性爆發力的刺客體態，腰線極細、重心低且靈巧"
       },
-      "arc_guidance": "避免工具人化；中期加強靈狐族孤獨背景與爭取 Athrun 偏心的主動情感攻勢。"
+      "arc_guidance": "避免工具人化；中期加強靈狐族孤獨背景與爭取 Athrun 偏心的主動情感攻勢。",
+      "magic_affinity": {
+        "primary": "火（金焰，四尾解放限定）＋熱感追蹤",
+        "combat_archetype": "暗線情報／刺客（解放型異能）",
+        "vfx_color": "溫熱微紅印記（常態）／熾烈金焰（四尾解放）",
+        "notes": "常態不放元素大招，僅以《緋影雙匕》留無形追蹤印；四尾解放後可遠距引爆金焰。"
+      }
     },
     {
       "id": "C03",
@@ -235,7 +248,13 @@
         "cup": "I",
         "build": "溫潤柔和、極具存在感的治癒系豐滿曲線，披肩寬鬆時顯清純，貼身時反差驚人"
       },
-      "arc_guidance": "強化她『溫柔下的固執核心』防止邊緣化，並在 Vol.4 古代翠脈覺醒給予決定性高光。"
+      "arc_guidance": "強化她『溫柔下的固執核心』防止邊緣化，並在 Vol.4 古代翠脈覺醒給予決定性高光。",
+      "magic_affinity": {
+        "primary": "生命／木（翠脈治癒與淨化）",
+        "combat_archetype": "純治癒與淨化師",
+        "vfx_color": "柔和翠綠微光",
+        "notes": "幾乎無攻擊魔法（戰鬥 Tier 4），翠霧聖樹篇覺醒古代翠脈血脈後治癒與淨化達 Tier 1。"
+      }
     },
     {
       "id": "C04",
@@ -264,7 +283,13 @@
         "build": "修長緊實的騎士名門黃金比例，肩背挺直、雙腿修長，鎧甲與禮服皆撐得起氣場"
       },
       "arc_guidance": "Vol.3 相認後切入『直球傲嬌＋王室責任與戀心拉鋸』，搭配 Olivia 撮合喜劇，與 Sylphia 徹底區隔。",
-      "engagement": "與前二皇子 Athrun Zala 訂有老國王親定之王室婚約（克勞德家屬 Athrun 派）；本人對此婚約打從心底高興並暗中珍視。"
+      "engagement": "與前二皇子 Athrun Zala 訂有老國王親定之王室婚約（克勞德家屬 Athrun 派）；本人對此婚約打從心底高興並暗中珍視。",
+      "magic_affinity": {
+        "primary": "冰／霜（高親和天才）",
+        "combat_archetype": "魔劍士（高冰親和細劍名門）",
+        "vfx_color": "寒白冰晶與銀藍霜紋漣漪",
+        "notes": "自身冰系親和極高，配合《霜星細劍》將冰霜凝縮於劍尖點刺關節觸發 3–5 秒局部魔力停滯；以她的高天賦反襯 Athrun 冰系本命的超規格。"
+      }
     },
     {
       "id": "C05",
@@ -293,7 +318,13 @@
         "cup": "E",
         "build": "高挑修長、線條俐落的精靈弓手與劍士體態，雙腿筆直修長、身姿輕盈優雅"
       },
-      "arc_guidance": "定位為 T1.5 重要女主，不強制長期綁在主角團；Vol.4 聖樹篇將試婚誤會昇華為跨越壽命差距的正面告白。"
+      "arc_guidance": "定位為 T1.5 重要女主，不強制長期綁在主角團；Vol.4 聖樹篇將試婚誤會昇華為跨越壽命差距的正面告白。",
+      "magic_affinity": {
+        "primary": "風（森林風壓／自然）",
+        "combat_archetype": "精靈游俠（弓劍雙修）",
+        "vfx_color": "淡青無聲風紋",
+        "notes": "風系專用於《無風矢》消音狙擊與《月影彎刀》近身風壓切轉。"
+      }
     },
     {
       "id": "C06",
@@ -321,7 +352,13 @@
         "awakened_wingspan_m": 6.0,
         "build": "《銀霧幻環》偽裝時為可放進口袋的小白貓體型；覺醒時化為兩丈半透明極光翼霜龍"
       },
-      "arc_guidance": "嚴格控制覺醒次數與冷卻代價，避免削弱人類戰術博弈張力。"
+      "arc_guidance": "嚴格控制覺醒次數與冷卻代價，避免削弱人類戰術博弈張力。",
+      "magic_affinity": {
+        "primary": "冰／霜（古代霜龍極光）",
+        "combat_archetype": "龍族夥伴（偵測／限時爆發）",
+        "vfx_color": "蒼銀極光與冰藍霜霧",
+        "notes": "常態受《銀霧幻環》壓制為白貓無戰鬥魔法；覺醒時化為極光翼霜龍短時爆發。"
+      }
     },
     {
       "id": "C07",
@@ -355,7 +392,13 @@
       },
       "arc_guidance": "定位為『正常智力＋頂級實戰打手』，絕不轉職為智將或謀士；Vol.3 隨主角團活動時透過近距離實戰磨練劍技與基礎戰場常識，並鋪墊目睹貴族腐敗的痛點，與 Luna 形成『前線打手×後方感應』最佳拍檔。",
       "idol_betrayal_conflict": "更年幼時（約 6–7 年前，年僅 12–13 歲隨軍戶家人駐守北境前線補給站遇險時），曾受當時初露鋒芒的少年英雄《緋紅彗星》Athrun 救命之恩，從小便將其視為一生追隨的唯一偶像與光；直到兩年前王都宣稱二皇子叛國倒弋，信念徹底崩塌而因愛生恨，對『緋紅彗星 Athrun』痛恨入骨。與此同時，對偽裝身分的『Alex 助教』則是典型的「口嫌體正直」：外在極度看不慣他平日懶散敷衍又總在一旁指指點點、經常忍不住頂嘴吐槽，內在卻不得不服氣並暗自認同他深不可測的實戰眼力與實力，私下仍老實照著對方點破的細節苦練——渾然不知自己最看不慣的懶散助教，正是童年救命偶像兼痛恨對象本尊。",
-      "faction_arc_s1_to_s3": "Season 1 尾（Vol.8 尾聲）因目睹王國貴族腐敗且為保護 Luna 體內古龍封印不被保守派與《灰燼議庭》奪走，被迫攜 Luna 出走迷霧谷流亡 → Season 2（Vol.10–20）為換取庇護與壓制封印資源，暫入瓦爾海姆帝國前線直屬突擊隊擔任灰方王牌打手（非邪惡反派，仍暗中留粉筆木符向 Alex 示警）→ Season 3（Vol.21–22 紅雪政變）看穿帝國主戰派與議庭欲奪 Luna 當祭品後果斷反水正式回歸，並於 Vol.29–30 認出 Alex＝童年救命偶像《緋紅彗星》本尊，徹底解開心結。"
+      "faction_arc_s1_to_s3": "Season 1 尾（Vol.8 尾聲）因目睹王國貴族腐敗且為保護 Luna 體內古龍封印不被保守派與《灰燼議庭》奪走，被迫攜 Luna 出走迷霧谷流亡 → Season 2（Vol.10–20）為換取庇護與壓制封印資源，暫入瓦爾海姆帝國前線直屬突擊隊擔任灰方王牌打手（非邪惡反派，仍暗中留粉筆木符向 Alex 示警）→ Season 3（Vol.21–22 紅雪政變）看穿帝國主戰派與議庭欲奪 Luna 當祭品後果斷反水正式回歸，並於 Vol.29–30 認出 Alex＝童年救命偶像《緋紅彗星》本尊，徹底解開心結。",
+      "magic_affinity": {
+        "primary": "雷（屬性劍技＋雷電身體強化）",
+        "combat_archetype": "魔劍士（前線突擊型打手）",
+        "vfx_color": "疾走銀白／藍白雷弧",
+        "notes": "罕見的雷系魔劍士，擅長雷電身體強化與屬性重斬；早期靠基礎雷強化硬拚（Tier 2），後期持《銀弧・迅雷》穩固 Tier 1 前線破陣王牌（維持普通智商，非智將）。"
+      }
     },
     {
       "id": "C08",
@@ -386,7 +429,13 @@
         "cup": "G",
         "build": "嬌小纖柔卻暗藏驚人曲線的反差身材，平時藏在寬鬆白毛邊斗篷下"
       },
-      "arc_guidance": "Vol.3 隨主角團同行並近距離觀察學習；強化日常小個性與和 Shin 的情侶互動，避免淪為純劇情雷達。"
+      "arc_guidance": "Vol.3 隨主角團同行並近距離觀察學習；強化日常小個性與和 Shin 的情侶互動，避免淪為純劇情雷達。",
+      "magic_affinity": {
+        "primary": "水／共鳴感應（特殊系）",
+        "combat_archetype": "感應共鳴輔助術師",
+        "vfx_color": "靜謐月藍水紋",
+        "notes": "固有魔法《靜月緩流》，具古代龍族記憶與封印共鳴體質，專精偵測與補位。"
+      }
     },
     {
       "id": "C09",
@@ -414,7 +463,13 @@
         "weight_kg": 74,
         "build": "挺拔清瘦的長者體格，穿銀灰議長袍不怒自威"
       },
-      "arc_guidance": "偶爾展現身為最高議長的冷硬算計，避免流於單純發任務 NPC。"
+      "arc_guidance": "偶爾展現身為最高議長的冷硬算計，避免流於單純發任務 NPC。",
+      "magic_affinity": {
+        "primary": "結界／無屬性律令（空間壓制）",
+        "combat_archetype": "結界大法師",
+        "vfx_color": "蒼銀幾何結界紋",
+        "notes": "固有魔法《憲章・靜域》壓制結界內破壞性魔法至 30% 以下，配《蒼銀天秤權杖》。"
+      }
     },
     {
       "id": "C10",
@@ -439,7 +494,13 @@
       },
       "arc_guidance": "於 Vol.2 終章設計短暫驚豔出場（王宮批閱白銀峽谷戰報、一眼認出弟弟手法並毒舌調侃），Vol.3 起正式登場並於後續卷數間歇性活躍（不強制每卷硬塞）。",
       "royal_family_order": "薩拉王室（House Zala）五子女排行：長子 Alistair(28, 曾為好大哥/T1.5) → 長女 Olivia(26, T0) → 次子 Athrun(23, T0) → 次女 Seraphina(21, 外交線) → 么子 Theo(18, 務實耳目)",
-      "crown_rule": "絕大部分日常、書房辦公與私下場合皆不配戴王冠；僅於王都國宴或正式登基／國事大典時才配戴小王冠。"
+      "crown_rule": "絕大部分日常、書房辦公與私下場合皆不配戴王冠；僅於王都國宴或正式登基／國事大典時才配戴小王冠。",
+      "magic_affinity": {
+        "primary": "冰／水（低調微弱親和・防身向）",
+        "combat_archetype": "統治者（王室護身劍術＋微弱寒系護身）",
+        "vfx_color": "極淡冰藍微芒（平時幾乎不動用）",
+        "notes": "承襲薩拉王室低調寒系血脈，平時極少顯露，僅作護身防禦與輔助王室劍術（戰鬥 Tier 2），重心全在統御與政治。"
+      }
     },
     {
       "id": "C11",
@@ -466,7 +527,13 @@
         "build": "魁梧如鐵塔的帝國重甲統帥體格，穿銀色重甲與猩紅披風極具壓迫感"
       },
       "arc_guidance": "Vol.1–4 維持只聞其名、戰報如雷的傳說壓迫感，Vol.6 雪橋正面交鋒一戰封神。",
-      "knowledge_boundary": "於 Season 2 末至 Season 3 初與 Athrun 正面交鋒時，憑劍路與冰系本源親眼認出昔日宿敵『緋紅彗星』。"
+      "knowledge_boundary": "於 Season 2 末至 Season 3 初與 Athrun 正面交鋒時，憑劍路與冰系本源親眼認出昔日宿敵『緋紅彗星』。",
+      "magic_affinity": {
+        "primary": "雷＋反魔衝擊（鬥氣主導）",
+        "combat_archetype": "超規格魔槍／魔劍士（帝國頂點武將）",
+        "vfx_color": "蒼銀雷霆與破魔衝擊波",
+        "notes": "配《銀槍・蒼穹貫》，兼具 Tier 0 統帥與 Tier 0 單挑破壞力。"
+      }
     },
     {
       "id": "C12",
@@ -496,7 +563,13 @@
         "weight_kg": 77,
         "build": "精瘦修長、如孤狼般充滿爆發力的實戰派體格"
       },
-      "arc_guidance": "明確其『內部制衡派』信念，與 Athrun 建立惺惺相惜的理性勁敵關係。"
+      "arc_guidance": "明確其『內部制衡派』信念，與 Athrun 建立惺惺相惜的理性勁敵關係。",
+      "magic_affinity": {
+        "primary": "無（反魔武裝＋純粹劍技）",
+        "combat_archetype": "純武技／反法師專家",
+        "vfx_color": "黑曜暗紫反魔紋（來自裝備）",
+        "notes": "不依賴元素魔法，專以《黑曜噬魔長劍》、黑曜三核重甲與精密戰術剋制法師與魔劍士。"
+      }
     },
     {
       "id": "C13",
@@ -518,7 +591,13 @@
         "build": "舉止從容、肩線俐落的紳士體格，炭灰羊毛禮服永遠一絲不苟"
       },
       "arc_guidance": "避免淪為套路反派；Vol.3 必須讓他真正贏走一兩個關鍵籌碼（例如迫使 Athrun 暴露身分或奪走關鍵古物），建立長期忌憚感。",
-      "knowledge_boundary": "Vol.3–4 政變後對『Alex 助教』產生高度懷疑並展開貓鼠試探，於 Season 2 中後段徹底確認其為 Athrun Zala。"
+      "knowledge_boundary": "Vol.3–4 政變後對『Alex 助教』產生高度懷疑並展開貓鼠試探，於 Season 2 中後段徹底確認其為 Athrun Zala。",
+      "magic_affinity": {
+        "primary": "精神／情緒干涉（非戰鬥系）",
+        "combat_archetype": "謀略智將（非元素異能）",
+        "vfx_color": "無形微弱金銅波紋",
+        "notes": "固有魔法《情緒天平・失衡》透過談話與天平撥動他人情緒，不走正面元素戰鬥。"
+      }
     },
     {
       "id": "C14",
@@ -542,6 +621,12 @@
         "height_cm": 182,
         "weight_kg": 86,
         "build": "厚實強壯的沙場老工兵體格"
+      },
+      "magic_affinity": {
+        "primary": "無（純武技）",
+        "combat_archetype": "純工兵武者",
+        "vfx_color": "無",
+        "notes": "傳統盾斧與工兵實戰派。"
       }
     },
     {
@@ -568,6 +653,12 @@
         "bwh_cm": "84 / 56 / 84",
         "cup": "D",
         "build": "嬌小俐落卻手腕極有力氣的鍛造少女"
+      },
+      "magic_affinity": {
+        "primary": "無（矮人鍛造金工）",
+        "combat_archetype": "魔導鍛造學徒",
+        "vfx_color": "無（爐火與秘銀加工）",
+        "notes": "不施法，專精魔導金屬鍛造與修繕。"
       }
     },
     {
@@ -592,6 +683,12 @@
         "height_cm": 184,
         "weight_kg": 79,
         "build": "挺拔寬肩、線條分明的頂尖王衛騎士體格，銀白鎧甲配深紅長披風"
+      },
+      "magic_affinity": {
+        "primary": "無（純武技＋符文武具）",
+        "combat_archetype": "純粹大騎士",
+        "vfx_color": "白銀動能衝擊光（來自《誓盾・白鐵王劍》）",
+        "notes": "不走元素魔法，純靠頂級騎士劍技與《誓盾・白鐵王劍》動能吸收反擊硬撼強敵。"
       }
     },
     {
@@ -610,6 +707,12 @@
         "height_cm": 173,
         "weight_kg": 66,
         "build": "長年熬夜核帳的瘦削實務文官體格"
+      },
+      "magic_affinity": {
+        "primary": "無",
+        "combat_archetype": "非戰鬥文官",
+        "vfx_color": "無",
+        "notes": "艾斯特蘭港務副長，純文職。"
       }
     },
     {
@@ -634,6 +737,12 @@
         "height_cm": 176,
         "weight_kg": 68,
         "build": "瘦削威嚴、白金教袍一絲不苟的高齡大司祭"
+      },
+      "magic_affinity": {
+        "primary": "光／律令（教會高階法師）",
+        "combat_archetype": "純法師（教會神術系）",
+        "vfx_color": "金白聖光律令陣",
+        "notes": "配《白塔律令法杖》施展雙重壓縮詠唱。"
       }
     },
     {
@@ -666,7 +775,13 @@
         "build": "修長纖細、比例勻稱的知性體態，寬大象牙白正教授長袍下藏著俐落 F 罩杯曲線"
       },
       "arc_guidance": "Vol.3 開篇即安排深夜研究室冷咖啡＋《三線快陣》後續互動，讓她對 Athrun 的依賴在侯爵府破門救人前就已悄悄生根。",
-      "noble_background_and_prior_contact": "雖出身高階貴族（瓦倫斯侯爵家千金），但從小專注魔導術式、極不愛出席貴族社交場合（僅出席推不掉的極少數場合），平時在學院也從不主動提及自身顯赫家世，直到王都篇見到 Olivia 時才因宮廷禮節顯露其高級貴族身分與王室淵源。因 Athrun 當年長期在軍校與北境前線駐守、Clarissa 則足不出戶埋首研究，雙方過去從未見過面——彼此僅停留在傳聞層面（Clarissa 只聽過外界盛讚「薩拉家二皇子極為出色」，Athrun 也只聽過「瓦倫斯侯爵家千金天賦異稟」），因此她在學院才完全認不出 Alex 助教，直到日後才憑推理私下猜出八九成。"
+      "noble_background_and_prior_contact": "雖出身高階貴族（瓦倫斯侯爵家千金），但從小專注魔導術式、極不愛出席貴族社交場合（僅出席推不掉的極少數場合），平時在學院也從不主動提及自身顯赫家世，直到王都篇見到 Olivia 時才因宮廷禮節顯露其高級貴族身分與王室淵源。因 Athrun 當年長期在軍校與北境前線駐守、Clarissa 則足不出戶埋首研究，雙方過去從未見過面——彼此僅停留在傳聞層面（Clarissa 只聽過外界盛讚「薩拉家二皇子極為出色」，Athrun 也只聽過「瓦倫斯侯爵家千金天賦異稟」），因此她在學院才完全認不出 Alex 助教，直到日後才憑推理私下猜出八九成。",
+      "magic_affinity": {
+        "primary": "空間／折射（高階純法師）",
+        "combat_archetype": "純法師（魔導術式首席）",
+        "vfx_color": "淡紫羅蘭星軌與銀白折光",
+        "notes": "主角群唯一高階純法師，固有魔法《星穹折界・零點歸束》，專精公式解析與陣法反制。"
+      }
     },
     {
       "id": "C20",
@@ -686,6 +801,12 @@
         "bwh_cm": "85 / 55 / 85",
         "cup": "D",
         "build": "空靈纖雅的聖樹巫女體態"
+      },
+      "magic_affinity": {
+        "primary": "生命／木（聖樹治癒與淨化）",
+        "combat_archetype": "聖樹治癒巫女",
+        "vfx_color": "銀綠聖樹微光",
+        "notes": "精靈聖樹巫女候補，Elena 的古血脈傳承導師。"
       }
     },
     {
@@ -711,6 +832,12 @@
           "C03 Elena"
         ],
         "arc": "Vol.3–Vol.4 以騎士名門繼承人身分公開追求Celestine並質疑平民助教 Alex 的資格；演武場遭Athrun三招教鞭點破劍路破綻後徹底心服，後期轉化為尊重Athrun的硬派戰友。"
+      },
+      "magic_affinity": {
+        "primary": "雷＋風（近戰附魔與加速）",
+        "combat_archetype": "魔劍士（學院騎士科首席）",
+        "vfx_color": "青白雷風電弧",
+        "notes": "以《瞬步雷楔》配合制式騎士長劍作高速突刺，屬於年輕一代罕見魔劍士好手。"
       }
     },
     {
@@ -729,6 +856,12 @@
         "height_cm": 178,
         "weight_kg": 69,
         "build": "戴圓銀細框眼鏡、姿態端正的青年學者軍師體格"
+      },
+      "magic_affinity": {
+        "primary": "無（僅基礎學術魔力）",
+        "combat_archetype": "戰術學者／參謀",
+        "vfx_color": "無",
+        "notes": "專攻戰史與軍略推演，非實戰施法者。"
       }
     },
     {
@@ -749,6 +882,12 @@
         "bwh_cm": "92 / 58 / 89",
         "cup": "F",
         "build": "高挑幹練、氣場成熟的學院女講師"
+      },
+      "magic_affinity": {
+        "primary": "無（純武技／戰術）",
+        "combat_archetype": "實戰講師",
+        "vfx_color": "無",
+        "notes": "基礎軍用武技與戰術教學。"
       }
     },
     {
@@ -767,6 +906,12 @@
         "height_cm": 144,
         "weight_kg": 76,
         "build": "矮壯如鐵砧的矮人傳奇宗師體格"
+      },
+      "magic_affinity": {
+        "primary": "無（矮人傳奇鍛造）",
+        "combat_archetype": "傳奇鍛造宗師",
+        "vfx_color": "無（爐火鍛光）",
+        "notes": "鍛造 Tier 0，專精魔導鋼與聖裝重鑄。"
       }
     },
     {
@@ -784,6 +929,12 @@
         "height_cm": 185,
         "weight_kg": 85,
         "build": "魁梧沉穩、具退役邊境騎兵氣勢的商會大管事"
+      },
+      "magic_affinity": {
+        "primary": "雷＋水壓（魔劍附魔）",
+        "combat_archetype": "魔劍士（退役邊境騎兵老將）",
+        "vfx_color": "紫藍雷弧＋高壓水刃",
+        "notes": "將雷電與水壓附魔於厚背重刀，屬實戰經驗老道的 Tier 2 魔劍士。"
       }
     },
     {
@@ -802,6 +953,12 @@
         "height_cm": 177,
         "weight_kg": 75,
         "build": "氣勢強硬、身形微壯的老牌貴族權臣"
+      },
+      "magic_affinity": {
+        "primary": "無",
+        "combat_archetype": "非戰鬥貴族權臣",
+        "vfx_color": "無",
+        "notes": "主戰派政治領袖。"
       }
     },
     {
@@ -819,6 +976,12 @@
         "height_cm": 180,
         "weight_kg": 75,
         "build": "精壯耐操的邊防實務軍官體格"
+      },
+      "magic_affinity": {
+        "primary": "無（純武技）",
+        "combat_archetype": "邊防實務軍官",
+        "vfx_color": "無",
+        "notes": "輜重與邊防軍務實幹派。"
       }
     },
     {
@@ -837,6 +1000,12 @@
         "height_cm": 172,
         "weight_kg": 61,
         "build": "極易混入人群的瘦削情報掮客"
+      },
+      "magic_affinity": {
+        "primary": "無",
+        "combat_archetype": "下城區情報掮客",
+        "vfx_color": "無",
+        "notes": "暗巷情報與人脈網。"
       }
     },
     {
@@ -864,6 +1033,12 @@
         "height_cm": 179,
         "weight_kg": 72,
         "build": "修長敏捷、重心極低的暗殺與外勤隊長體格"
+      },
+      "magic_affinity": {
+        "primary": "無／反魔震盪（靠魔導武具）",
+        "combat_archetype": "反法師外勤暗殺隊長",
+        "vfx_color": "紫黑共振波（來自護手）",
+        "notes": "靠《紫黑共振護手》震散敵方長詠唱。"
       }
     },
     {
@@ -882,6 +1057,12 @@
         "height_cm": 180,
         "weight_kg": 67,
         "build": "修長溫雅、帶商務精明氣質的精靈長老"
+      },
+      "magic_affinity": {
+        "primary": "風／自然（僅基礎精靈魔力）",
+        "combat_archetype": "精靈外交長老（非戰鬥向）",
+        "vfx_color": "無",
+        "notes": "精靈族固有微弱自然魔力，重心在商貿政治。"
       }
     },
     {
@@ -909,6 +1090,12 @@
         "height_cm": 182,
         "weight_kg": 75,
         "build": "肩寬挺拔、具標準王儲威儀的長兄體格，深藍貴族背頭與金銀繡紋深紅禮服"
+      },
+      "magic_affinity": {
+        "primary": "炎／火（低調微弱親和・灼熱鬥氣）",
+        "combat_archetype": "王室權謀家（王室長劍＋微弱炎系附魔）",
+        "vfx_color": "暗赤火星微芒（平時極少顯露）",
+        "notes": "偏燥烈剛猛的低調炎系親和，與冷靜深沉的冰系弟弟 Athrun 形成性格與氣質對比（戰鬥 Tier 2），重心在宮廷奪權。"
       }
     },
     {
@@ -937,6 +1124,12 @@
         "bwh_cm": "90 / 57 / 88",
         "cup": "F",
         "build": "優雅高挑、具外交官從容氣韻的薩拉王室次女"
+      },
+      "magic_affinity": {
+        "primary": "無（僅極微弱生活魔力）",
+        "combat_archetype": "非戰鬥外交特使",
+        "vfx_color": "無",
+        "notes": "重心在外交周旋與盟邦談判。"
       }
     },
     {
@@ -962,6 +1155,12 @@
         "height_cm": 174,
         "weight_kg": 63,
         "build": "修長俐落、帶著少年狡黠感的薩拉王室么子"
+      },
+      "magic_affinity": {
+        "primary": "無（僅極微弱生活魔力）",
+        "combat_archetype": "非戰鬥商政與情報皇子",
+        "vfx_color": "無",
+        "notes": "專精帳冊稽核與王都耳目網絡。"
       }
     },
     {
@@ -986,6 +1185,12 @@
         "height_cm": 174,
         "weight_kg": 67,
         "build": "瘦硬清廉的老派文官"
+      },
+      "magic_affinity": {
+        "primary": "無",
+        "combat_archetype": "非戰鬥財政文官",
+        "vfx_color": "無",
+        "notes": "王國財政與樞密副長。"
       }
     },
     {
@@ -1012,6 +1217,12 @@
         "bwh_cm": "88 / 58 / 88",
         "cup": "E",
         "build": "英姿颯爽的王都治安女伯爵"
+      },
+      "magic_affinity": {
+        "primary": "無（純武技）",
+        "combat_archetype": "治安武官",
+        "vfx_color": "無",
+        "notes": "內城巡防隊指揮與正規劍術。"
       }
     },
     {
@@ -1036,6 +1247,12 @@
         "height_cm": 186,
         "weight_kg": 88,
         "build": "魁梧剛猛的北境重騎老將"
+      },
+      "magic_affinity": {
+        "primary": "無（純武技／重騎統帥）",
+        "combat_archetype": "邊境重騎軍官",
+        "vfx_color": "無",
+        "notes": "北境重騎聯隊實戰老將。"
       }
     },
     {
@@ -1059,6 +1276,12 @@
         "height_cm": 178,
         "weight_kg": 71,
         "build": "筆挺幹練的少壯軍官"
+      },
+      "magic_affinity": {
+        "primary": "無（純武技／參謀）",
+        "combat_archetype": "衛戍參謀軍官",
+        "vfx_color": "無",
+        "notes": "王都衛戍實戰派少壯軍官。"
       }
     },
     {
@@ -1083,6 +1306,12 @@
         "height_cm": 170,
         "weight_kg": 82,
         "build": "養尊處優、微胖的軍需貪官"
+      },
+      "magic_affinity": {
+        "primary": "無",
+        "combat_archetype": "非戰鬥文官",
+        "vfx_color": "無",
+        "notes": "軍需庫總管。"
       }
     },
     {
@@ -1107,6 +1336,12 @@
         "height_cm": 175,
         "weight_kg": 64,
         "build": "瘦削陰鷙的古舊派老男爵"
+      },
+      "magic_affinity": {
+        "primary": "無",
+        "combat_archetype": "非戰鬥貴族元老",
+        "vfx_color": "無",
+        "notes": "樞密院保守派男爵。"
       }
     },
     {
@@ -1131,6 +1366,12 @@
         "height_cm": 184,
         "weight_kg": 80,
         "build": "威嚴沉穩的克勞德大騎士公爵"
+      },
+      "magic_affinity": {
+        "primary": "無（純大騎士劍術／基礎鬥氣）",
+        "combat_archetype": "純粹大騎士",
+        "vfx_color": "無",
+        "notes": "克勞德家老牌大騎士（戰鬥 Tier 1），以剛正騎士劍技著稱。"
       }
     },
     {
@@ -1154,6 +1395,12 @@
         "height_cm": 176,
         "weight_kg": 78,
         "build": "壯實豪爽、微跛右腿的退役北境老士官"
+      },
+      "magic_affinity": {
+        "primary": "無",
+        "combat_archetype": "退役傷兵／平民",
+        "vfx_color": "無",
+        "notes": "紅燭酒館老闆，非戰鬥角色。"
       }
     },
     {
@@ -1178,6 +1425,12 @@
         "height_cm": 175,
         "weight_kg": 66,
         "build": "儒雅瘦削的學者型侯爵"
+      },
+      "magic_affinity": {
+        "primary": "空間／符文理論（學者非實戰）",
+        "combat_archetype": "魔導技術貴族學者",
+        "vfx_color": "無",
+        "notes": "精於魔導理論與世家技術，非前線戰士。"
       }
     },
     {
@@ -1203,6 +1456,12 @@
           "C04 Celestine Claude"
         ],
         "arc": "Vol.6–Vol.8 王都晚宴與政治角力中以「門當戶對的公爵家聯姻對象」姿態向Celestine施壓，輕視偽裝助教；待Athrun以第二皇子本尊＋壓倒性實力正面擊潰其算計後體面退場。"
+      },
+      "magic_affinity": {
+        "primary": "無（純宮廷細劍術）",
+        "combat_archetype": "宮廷細劍騎士",
+        "vfx_color": "無",
+        "notes": "《白薔薇連刺》純技巧派貴族騎士。"
       }
     },
     {
@@ -1228,6 +1487,12 @@
           "C05 Sylphia"
         ],
         "arc": "Vol.4《艾爾芙蘭聖樹篇》登場，無法接受銀葉護衛長將試婚魔石歸於人類助教，於聖樹長老議會提出精靈古禮決鬥；見識Athrun護住聖樹根脈與真心尊重Sylphia後，傲嬌承認其資格。"
+      },
+      "magic_affinity": {
+        "primary": "風（精靈自然風刃與風壓結界）",
+        "combat_archetype": "魔劍士（精靈王庭貴公子）",
+        "vfx_color": "翠綠流風劍光",
+        "notes": "精靈族高階風系魔劍士（Tier 1.5），以《翠嵐流影》兼顧近戰與風壓結界。"
       }
     },
     {
@@ -1253,11 +1518,17 @@
           "C19 Clarissa Valens"
         ],
         "arc": "Vol.5–Vol.7 登場，以魔導塔天才學者姿態追求 Clarissa 並輕視「只會帶兵的戰術科助教」；結果被 Athrun 三行粉筆隨手點破其得意論文的魔力共振致命漏洞，親眼見識 Clarissa 眼裡只剩 Athrun 後震驚退場，反成推動遲鈍的 Clarissa 察覺心意的關鍵助攻。"
+      },
+      "magic_affinity": {
+        "primary": "無屬性幾何符文／星象魔導",
+        "combat_archetype": "純法師（魔導塔首席學者）",
+        "vfx_color": "白金星環幾何陣",
+        "notes": "《星環矩陣》高階幾何術式學者型法師。"
       }
     }
   ],
-  "version": "2.6.7",
-  "updated_at": "2026-12-24",
+  "version": "2.6.8",
+  "updated_at": "2026-12-25",
   "aurelia_royal_family": {
     "dynasty": "薩拉王室（House Zala，統治奧瑞利亞王國）",
     "king": {
