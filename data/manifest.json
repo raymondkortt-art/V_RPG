@@ -1,6 +1,6 @@
 {
   "version": "13.0.0",
-  "edition": "HKD 188 單主線典藏版 · Vol.1–3 (18 Chapters / 101 Gallery CGs)",
+  "edition": "HKD 188 單主線典藏版 · Vol.1–3 (18 Chapters / 105 Gallery CGs)",
   "chapters": [
     {
       "id": "ch01",
@@ -269,16 +269,20 @@
     "cg_v3_ch3_dual_entrust": "assets/cg_v3_ch3_dual_entrust.webp",
     "cg_v3_ch3_rockbear_rescue": "assets/cg_v3_ch3_rockbear_rescue.webp",
     "cg_v3_ch3_tent_briefing": "assets/cg_v3_ch3_tent_briefing.webp",
+    "cg_v3_ch3_west_duel": "assets/cg_v3_ch3_west_duel.webp",
     "cg_v3_ch4_blood_snow_line": "assets/cg_v3_ch4_blood_snow_line.webp",
     "cg_v3_ch4_cave_encirclement": "assets/cg_v3_ch4_cave_encirclement.webp",
+    "cg_v3_ch4_cave_return": "assets/cg_v3_ch4_cave_return.webp",
     "cg_v3_ch4_east_gorge_clarissa": "assets/cg_v3_ch4_east_gorge_clarissa.webp",
     "cg_v3_ch4_kaelen_cover": "assets/cg_v3_ch4_kaelen_cover.webp",
     "cg_v3_ch4_pontiff_debate": "assets/cg_v3_ch4_pontiff_debate.webp",
+    "cg_v3_ch4_rockbear_kill": "assets/cg_v3_ch4_rockbear_kill.webp",
     "cg_v3_ch4_west_furnace": "assets/cg_v3_ch4_west_furnace.webp",
     "cg_v3_ch5_corridor_envelope": "assets/cg_v3_ch5_corridor_envelope.webp",
     "cg_v3_ch5_elena_confession": "assets/cg_v3_ch5_elena_confession.webp",
     "cg_v3_ch5_evidence_reversal": "assets/cg_v3_ch5_evidence_reversal.webp",
     "cg_v3_ch5_infirmary_bandage": "assets/cg_v3_ch5_infirmary_bandage.webp",
+    "cg_v3_ch5_obsidian_sample": "assets/cg_v3_ch5_obsidian_sample.webp",
     "cg_v3_ch5_shiro_tea": "assets/cg_v3_ch5_shiro_tea.webp",
     "cg_v3_ch5_snow_court": "assets/cg_v3_ch5_snow_court.webp",
     "cg_v3_ch6_award_salute": "assets/cg_v3_ch6_award_salute.webp",
