@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.7.0",
+  "schema_version": "2.7.1",
   "project": "《灰燼助教》 (Ashen Instructor)",
   "baseline_commit": "8198c8f4e766b673b76eadcde46f1d06b4a96da9",
   "approved_by_user": true,
@@ -1528,7 +1528,7 @@
       }
     }
   ],
-  "version": "2.7.0",
+  "version": "2.7.1",
   "updated_at": "2026-12-25",
   "aurelia_royal_family": {
     "dynasty": "薩拉王室（House Zala，統治奧瑞利亞王國）",
@@ -1742,9 +1742,10 @@
         },
         {
           "faction": "北方焦土荒原・魔族領（守門強族）",
-          "slots": "1–2 席（未具名）",
+          "slots": "1 席 T0 ＋ 全大陸最厚實的 T1 守門戰將群",
           "roster": [
-            "魔族守門領袖／前線魔武大將（T0；長期被北方裂隙與大型魔獸潮牽制於最前線，Vol.25–26 達成停戰密約）"
+            "魔族鎮國守門領袖（未具名；1 席 T0，長期坐鎮最危險的北方裂隙核心斬殺災厄級魔獸王，無法輕易脫身南下）",
+            "魔族前線戰將群（多名 T1／T1 頂點；全大陸最厚實的 T1 軍團梯隊，內部分為主戰派與真相追查派，Vol.25–26 與 Athrun 達成跨種族停戰密約）"
           ]
         },
         {
