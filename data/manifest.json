@@ -1,6 +1,6 @@
 {
   "version": "13.0.0",
-  "edition": "HKD 188 單主線典藏版 · Vol.1–3 (18 Chapters / 96 Gallery CGs)",
+  "edition": "HKD 188 單主線典藏版 · Vol.1–3 (18 Chapters / 101 Gallery CGs)",
   "chapters": [
     {
       "id": "ch01",
@@ -208,7 +208,9 @@
     "cg_summer_bonus": "assets/cg_summer_bonus.webp",
     "cg_v1_ch1_canteen": "assets/cg_v1_ch1_canteen.webp",
     "cg_v1_ch1_clarissa_peek": "assets/cg_v1_ch1_clarissa_peek.webp",
+    "cg_v1_ch1_lecture_hall": "assets/cg_v1_ch1_lecture_hall.webp",
     "cg_v1_ch2_archive_desk": "assets/cg_v1_ch2_archive_desk.webp",
+    "cg_v1_ch2_canal_bridge": "assets/cg_v1_ch2_canal_bridge.webp",
     "cg_v1_ch2_map_deal": "assets/cg_v1_ch2_map_deal.webp",
     "cg_v1_ch3_council_room": "assets/cg_v1_ch3_council_room.webp",
     "cg_v1_ch3_lecture_hall": "assets/cg_v1_ch3_lecture_hall.webp",
@@ -216,8 +218,11 @@
     "cg_v1_ch4_estelan_mist_overlook": "assets/cg_v1_ch4_estelan_mist_overlook.webp",
     "cg_v1_ch4_port_ledger": "assets/cg_v1_ch4_port_ledger.webp",
     "cg_v1_ch5_belltower_roof": "assets/cg_v1_ch5_belltower_roof.webp",
+    "cg_v1_ch5_inn_corridor": "assets/cg_v1_ch5_inn_corridor.webp",
     "cg_v1_ch5_victor_tea": "assets/cg_v1_ch5_victor_tea.webp",
     "cg_v1_ch5_warehouse_shadow": "assets/cg_v1_ch5_warehouse_shadow.webp",
+    "cg_v1_ch6_celestine_disarm": "assets/cg_v1_ch6_celestine_disarm.webp",
+    "cg_v1_ch6_vargo_duel": "assets/cg_v1_ch6_vargo_duel.webp",
     "cg_v1_clinic_fire": "assets/cg_v1_clinic_fire.webp",
     "cg_v1_coast_camp": "assets/cg_v1_coast_camp.webp",
     "cg_v1_magic_class_shin_luna": "assets/cg_v1_magic_class_shin_luna.webp",
