@@ -396,46 +396,52 @@
   },
   "roadmap_arcs": [
     {
-      "arc": "Arc 1",
-      "title": "王國灰印篇（Ch01–04＋回憶序章）",
+      "arc": "Season 1 · Vol.1",
+      "title": "艾斯特蘭商港篇（第 1–6 章｜已完結）",
       "status": "live",
-      "spotlight": "艾琳娜・莉薇亞・塞蕾絲汀・雷歐奈特・小白"
+      "spotlight": "Alex (Athrun) · Elena · Livia · Celestine · Sylphia · Shiro"
     },
     {
-      "arc": "Arc 2",
-      "title": "精靈聖樹與試婚風波篇（Ch05 已上線・Ch06–10 連載中）",
+      "arc": "Season 1 · Vol.2",
+      "title": "白銀峽谷會盟篇（第 1–6 章｜已完結）",
       "status": "live",
-      "spotlight": "席爾菲亞主場・露娜莉亞高光"
+      "spotlight": "Alex (Athrun) · Celestine · Livia · Elena · Leonhart · Edwin · Olivia"
     },
     {
-      "arc": "Arc 3",
-      "title": "矮人山脈與古代兵裝篇（Ch11–16）",
-      "status": "planned",
-      "spotlight": "矮人王女米拉主場・銀槍元帥賽巴斯汀"
+      "arc": "Season 1 · Vol.3",
+      "title": "諾爾蘭邊防評核篇（第 1–6 章｜已完結）",
+      "status": "live",
+      "spotlight": "Alex (Athrun) · Clarissa · Celestine · Shin · Julian · Luna · Elena · Livia"
     },
     {
-      "arc": "Arc 4",
-      "title": "北方帝國遠征與宮廷暗戰篇（Ch17–23）",
-      "status": "planned",
-      "spotlight": "塞蕾絲汀・長姊奧莉薇亞・雷歐奈特"
+      "arc": "Season 1 · Vol.4",
+      "title": "翠霧聖樹與精靈王庭篇（籌備中）",
+      "status": "next",
+      "spotlight": "Sylphia 主場 · Clarissa（實戰成長）· Luna 感應高光 · Victor Ashford"
     },
     {
-      "arc": "Arc 5",
-      "title": "魔族領地與聖冠古史篇（Ch24–30）",
+      "arc": "Season 1 · Vol.5–10",
+      "title": "王都政變暗戰、卡爾德矮人山脈與周邊商邦篇（規劃中）",
       "status": "planned",
-      "spotlight": "莉薇亞四尾主場・艾琳娜治癒真源・伊芙琳"
+      "spotlight": "馬甲潛伏翻盤 · Olivia · Alistair 敗局 · Mira 強化外袍 · 聖冠商貿聯邦"
     },
     {
-      "arc": "Arc 6–7",
-      "title": "雙主線分歧：路線 B《魔力凍結》vs 路線 D《如果沒倒弋》",
+      "arc": "Season 2 · Vol.11–20",
+      "title": "帝國銀槍、中段揭面與《Justice》歸位篇（規劃中）",
       "status": "planned",
-      "spotlight": "全員決戰・見聞錄信物終極回收"
+      "spotlight": "Sebastian · Leonhart 拋劍和解 · Celestine／Elena 揭面 · Livia 亞人聯邦 · Clarissa 進階 T1"
     },
     {
-      "arc": "Arc 8",
-      "title": "終極真結局：方案 C《三年時間差・歸來的灰燼傳說》",
+      "arc": "Season 3 · Vol.21–30",
+      "title": "北方魔族守門線、大型魔獸潮與議庭總攻篇（規劃中）",
       "status": "planned",
-      "spotlight": "一方霸主重逢・全收與個人長篇後日談"
+      "spotlight": "魔族領守門陣線 · 索爾維亞防線 · Damian 突破 T0 · Alistair 救贖線"
+    },
+    {
+      "arc": "Season 4 · Vol.31–40",
+      "title": "古龍心核真相、六族聯合決戰與新秩序終章（規劃中）",
+      "status": "planned",
+      "spotlight": "Shiro 古龍源流 · Clarissa 突破 T0 大法師 · 決戰《灰燼議庭》議主 · 全線終極回收"
     }
   ],
   "canon_version": "2.7.1"
