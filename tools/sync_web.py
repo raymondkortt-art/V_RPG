@@ -21,7 +21,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP_VERSION = "13.0.0"
-CANON_VERSION = "2.6.7"
+CANON_VERSION = "2.7.1"
 
 VOLUME_DEFS = [
     {

@@ -7,126 +7,126 @@
       "vol": 1,
       "file": "data/chapters/ch01.json",
       "title": "第 1 章｜秋雨講堂與藍銀胸針",
-      "cjk": 9407
+      "cjk": 9389
     },
     {
       "id": "v1_ch02",
       "vol": 1,
       "file": "data/chapters/v1_ch02.json",
       "title": "第 2 章｜檔案室與夜雨運河橋",
-      "cjk": 11661
+      "cjk": 11631
     },
     {
       "id": "v1_ch03",
       "vol": 1,
       "file": "data/chapters/v1_ch03.json",
       "title": "第 3 章｜魔劍課堂與海岸啟程",
-      "cjk": 9255
+      "cjk": 9245
     },
     {
       "id": "v1_ch04",
       "vol": 1,
       "file": "data/chapters/v1_ch04.json",
       "title": "第 4 章｜港霧與銀葉精靈",
-      "cjk": 10449
+      "cjk": 10429
     },
     {
       "id": "v1_ch05",
       "vol": 1,
       "file": "data/chapters/v1_ch05.json",
       "title": "第 5 章｜天平茶室與月下狐影",
-      "cjk": 10754
+      "cjk": 10708
     },
     {
       "id": "ch02",
       "vol": 1,
       "file": "data/chapters/ch02.json",
       "title": "第 6 章｜暴風碼頭與破曉霜龍",
-      "cjk": 11954
+      "cjk": 11893
     },
     {
       "id": "interlude_01",
       "vol": 2,
       "file": "data/chapters/interlude_01.json",
       "title": "Vol.2 第 1 章｜口袋裡的偷吃賊與藥草溫室的提問",
-      "cjk": 9222
+      "cjk": 9208
     },
     {
       "id": "v2_ch02",
       "vol": 2,
       "file": "data/chapters/v2_ch02.json",
       "title": "Vol.2 第 2 章｜北麓魔獸實訓、三分鐘快棋與三點半修羅場",
-      "cjk": 10732
+      "cjk": 10657
     },
     {
       "id": "v2_ch03",
       "vol": 2,
       "file": "data/chapters/v2_ch03.json",
       "title": "Vol.2 第 3 章｜盤山石道、灰杉鎮夜襲與白銀峽谷要塞",
-      "cjk": 11889
+      "cjk": 11864
     },
     {
       "id": "v2_ch04",
       "vol": 2,
       "file": "data/chapters/v2_ch04.json",
       "title": "Vol.2 第 4 章｜迎賓夜宴的試婚風暴與露台密圖",
-      "cjk": 9943
+      "cjk": 9898
     },
     {
       "id": "v2_ch05",
       "vol": 2,
       "file": "data/chapters/v2_ch05.json",
       "title": "Vol.2 第 5 章｜引水古道潛行與紅披風的舊友",
-      "cjk": 9900
+      "cjk": 9885
     },
     {
       "id": "ch03",
       "vol": 2,
       "file": "data/chapters/ch03.json",
       "title": "Vol.2 第 6 章｜破曉醫務室與情報員的無聲拼圖",
-      "cjk": 10315
+      "cjk": 10274
     },
     {
       "id": "v3_ch01",
       "vol": 3,
       "file": "data/chapters/v3_ch01.json",
       "title": "Vol.3 第 1 章｜霜原公國的評核令與三招教鞭",
-      "cjk": 12549
+      "cjk": 12534
     },
     {
       "id": "v3_ch02",
       "vol": 3,
       "file": "data/chapters/v3_ch02.json",
       "title": "Vol.3 第 2 章｜鐵盾鎮的軍需帳冊與暗換封蠟",
-      "cjk": 11882
+      "cjk": 11864
     },
     {
       "id": "v3_ch03",
       "vol": 3,
       "file": "data/chapters/v3_ch03.json",
       "title": "Vol.3 第 3 章｜灰石界碑的假警報與雙線誘餌",
-      "cjk": 11419
+      "cjk": 11389
     },
     {
       "id": "v3_ch04",
       "vol": 3,
       "file": "data/chapters/v3_ch04.json",
       "title": "Vol.3 第 4 章｜血雪峽口與陣爐截擊",
-      "cjk": 11657
+      "cjk": 11643
     },
     {
       "id": "v3_ch05",
       "vol": 3,
       "file": "data/chapters/v3_ch05.json",
       "title": "Vol.3 第 5 章｜雙層封蠟與風雪法庭",
-      "cjk": 11532
+      "cjk": 11504
     },
     {
       "id": "v3_ch06",
       "vol": 3,
       "file": "data/chapters/v3_ch06.json",
       "title": "Vol.3 第 6 章｜雪後授獎與翠霧急信",
-      "cjk": 11476
+      "cjk": 11448
     }
   ],
   "assets": {
@@ -438,5 +438,5 @@
       "spotlight": "一方霸主重逢・全收與個人長篇後日談"
     }
   ],
-  "canon_version": "2.6.7"
+  "canon_version": "2.7.1"
 }
