@@ -1,6 +1,6 @@
 {
   "version": "13.0.0",
-  "edition": "HKD 188 單主線典藏版 · Vol.1–4 (19 Chapters / 105 Gallery CGs)",
+  "edition": "HKD 188 單主線典藏版 · Vol.1–4 (20 Chapters / 105 Gallery CGs)",
   "chapters": [
     {
       "id": "ch01",
@@ -134,6 +134,13 @@
       "file": "data/chapters/v4_ch01.json",
       "title": "Vol.4 第 1 章｜翠霧林界的銀葉迎賓與古禮發難",
       "cjk": 12270
+    },
+    {
+      "id": "v4_ch02",
+      "vol": 4,
+      "file": "data/chapters/v4_ch02.json",
+      "title": "Vol.4 第 2 章｜聖樹下層的翠光殘卷與暗脈異音",
+      "cjk": 11820
     }
   ],
   "assets": {
