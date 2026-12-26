@@ -1,6 +1,6 @@
 # 《灰燼助教》T0–T1 核心角色相互視點評價與專屬對白總表（英文人名統一版）
 
-> 適用範圍：Season 1（Vol.1–Vol.8）全體 T0–T1 主角群、王室成員、高層棋手與四大情敵（Julian / Lucian / Aerion / Valen）。所有角色人名統一採用英文原名。
+> 適用範圍：Season 1（Vol.1–Vol.9）全體 T0–T1 主角群、王室成員、高層棋手與四大情敵（Julian / Lucian / Aerion / Valen）。所有角色人名統一採用英文原名。
 
 ## C01 Athrun Zala (Alex Ash)（T0）
 
