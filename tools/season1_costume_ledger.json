@@ -702,6 +702,149 @@
       "occasion": "白塔晨光書房・紅金絲絨王室禮袍（無王冠三視人設圖）",
       "vols": "Vol.2, 6-8",
       "remarks": "對應 Vol.2 第 6 章尾聲紅金王室禮袍：26 歲 170cm / 96-60-92 G-cup、深藍低側馬尾、珍珠耳墜、嚴格無王冠"
+    },
+    {
+      "id": "C03",
+      "name": "Elena",
+      "cast_tier": "T0",
+      "body": "161cm / 56kg / 97-59-92 (H)",
+      "status": "已有",
+      "file": "s_elena_swimsuit",
+      "occasion": "夏日 SSR 純比基尼",
+      "vols": "Bonus / Summer",
+      "remarks": "乳白×天藍雙層蕾絲繞頸比基尼與藍銀墜飾（161cm H-97）"
+    },
+    {
+      "id": "C03",
+      "name": "Elena",
+      "cast_tier": "T0",
+      "body": "161cm / 56kg / 97-59-92 (H)",
+      "status": "已有",
+      "file": "s_elena_swimsuit_cover",
+      "occasion": "夏日 SSR 泳裝（蕾絲罩衫版）",
+      "vols": "Bonus / Summer",
+      "remarks": "同款純比基尼搭微滑肩半透白蕾絲長袖罩衫"
+    },
+    {
+      "id": "C08",
+      "name": "Luna",
+      "cast_tier": "T1",
+      "body": "155cm / 49kg / 92-55-86 (G)",
+      "status": "已有",
+      "file": "s_luna_swimsuit",
+      "occasion": "夏日 SSR 純比基尼",
+      "vols": "Bonus / Summer",
+      "remarks": "酒紅×象牙白蝴蝶結荷葉比基尼與新月吊飾、藍紫眸（155cm G-92）"
+    },
+    {
+      "id": "C08",
+      "name": "Luna",
+      "cast_tier": "T1",
+      "body": "155cm / 49kg / 92-55-86 (G)",
+      "status": "已有",
+      "file": "s_luna_swimsuit_cover",
+      "occasion": "夏日 SSR 泳裝（防曬連帽衫版）",
+      "vols": "Bonus / Summer",
+      "remarks": "同款純比基尼搭敞開微透白短版連帽防曬衫"
+    },
+    {
+      "id": "C10",
+      "name": "Olivia Zala",
+      "cast_tier": "T1",
+      "body": "170cm / 60kg / 92-60-92 (F)",
+      "status": "已有",
+      "file": "s_olivia_swimsuit",
+      "occasion": "夏日 SSR 純比基尼（無王冠）",
+      "vols": "Bonus / Summer",
+      "remarks": "深酒紅×黑金雙帶交叉比基尼與金腰鏈、嚴格無王冠（170cm F-92）"
+    },
+    {
+      "id": "C10",
+      "name": "Olivia Zala",
+      "cast_tier": "T1",
+      "body": "170cm / 60kg / 92-60-92 (F)",
+      "status": "已有",
+      "file": "s_olivia_swimsuit_cover",
+      "occasion": "夏日 SSR 泳裝（真絲披肩遮陽帽版）",
+      "vols": "Bonus / Summer",
+      "remarks": "同款純比基尼搭黑金真絲披肩與玫瑰寬簷遮陽帽（嚴格無王冠）"
+    },
+    {
+      "id": "C19",
+      "name": "Clarissa",
+      "cast_tier": "T0",
+      "body": "166cm / 55kg / 91-57-88 (F)",
+      "status": "已有",
+      "file": "s_clarissa_swimsuit",
+      "occasion": "夏日 SSR 純比基尼（零眼鏡）",
+      "vols": "Bonus / Summer",
+      "remarks": "深星夜藍極簡交叉繞頸比基尼、嚴格無眼鏡（166cm F-91）"
+    },
+    {
+      "id": "C19",
+      "name": "Clarissa",
+      "cast_tier": "T0",
+      "body": "166cm / 55kg / 91-57-88 (F)",
+      "status": "已有",
+      "file": "s_clarissa_swimsuit_cover",
+      "occasion": "夏日 SSR 泳裝（男友白襯衫版）",
+      "vols": "Bonus / Summer",
+      "remarks": "同款純比基尼搭敞開捲袖半透男友風白襯衫（嚴格無眼鏡）"
+    },
+    {
+      "id": "C04",
+      "name": "Celestine",
+      "cast_tier": "T0",
+      "body": "167cm / 57kg / 89-58-90 (E)",
+      "status": "已有",
+      "file": "s_celestine_swimsuit",
+      "occasion": "夏日 SSR 純比基尼",
+      "vols": "Bonus / Summer",
+      "remarks": "純白×皇家藍金邊平口繞頸比基尼與紅寶石翼夾（167cm E-89）"
+    },
+    {
+      "id": "C04",
+      "name": "Celestine",
+      "cast_tier": "T0",
+      "body": "167cm / 57kg / 89-58-90 (E)",
+      "status": "已有",
+      "file": "s_celestine_swimsuit_cover",
+      "occasion": "夏日 SSR 泳裝（草帽薄紗版）",
+      "vols": "Bonus / Summer",
+      "remarks": "白藍荷葉邊帕雷奧與藍帶草帽度假版"
+    },
+    {
+      "id": "C05",
+      "name": "Sylphia",
+      "cast_tier": "T0",
+      "body": "172cm / 58kg / 86-57-88 (D)",
+      "status": "已有",
+      "file": "s_silvia_swimsuit",
+      "occasion": "夏日 SSR 精靈純比基尼",
+      "vols": "Bonus / Summer",
+      "remarks": "雪白×森翠綠銀葉細帶比基尼、胸口嵌藍寶石、保留精靈耳與左翠綠辮（172cm D-86）"
+    },
+    {
+      "id": "C02",
+      "name": "Livia",
+      "cast_tier": "T0",
+      "body": "158cm / 49kg / 85-56-86 (D)",
+      "status": "已有",
+      "file": "s_livia_swimsuit",
+      "occasion": "夏日 SSR 純比基尼",
+      "vols": "Bonus / Summer",
+      "remarks": "緋紅×墨黑運動斜肩比基尼與墨鏡扶桑花（158cm D-85）"
+    },
+    {
+      "id": "C02",
+      "name": "Livia",
+      "cast_tier": "T0",
+      "body": "158cm / 49kg / 85-56-86 (D)",
+      "status": "已有",
+      "file": "s_livia_swimsuit_cover",
+      "occasion": "夏日 SSR 泳裝（牛仔熱褲版）",
+      "vols": "Bonus / Summer",
+      "remarks": "同款比基尼搭低腰刷破牛仔短褲與狐尾金鏈"
     }
   ],
   "expression_sheets": [
