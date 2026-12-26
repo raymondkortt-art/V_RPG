@@ -69,6 +69,16 @@ VOLUME_DEFS = [
             ("v3_ch06", "第 6 章｜雪後授獎與翠霧急信", "連載中"),
         ],
     },
+    {
+        "vol": 4,
+        "tab_label": "Vol.4 翠霧聖樹",
+        "title": "翠霧聖樹篇",
+        "gal_cat": "vol4",
+        "gal_label": "Vol.4・翠霧聖樹篇",
+        "chapters": [
+            ("v4_ch01", "第 1 章｜翠霧林界的銀葉迎賓與古禮發難", "連載中"),
+        ],
+    },
 ]
 
 BONUS_ITEMS = [
@@ -217,6 +227,7 @@ def build_gallery_html(active_vols):
         "vol1": "Vol.1",
         "vol2": "Vol.2",
         "vol3": "Vol.3",
+        "vol4": "Vol.4",
         "world": "場景與夥伴",
     }
     for cat, _, _, cards in groups:

@@ -1,6 +1,6 @@
 {
   "version": "13.0.0",
-  "edition": "HKD 188 單主線典藏版 · Vol.1–3 (18 Chapters / 105 Gallery CGs)",
+  "edition": "HKD 188 單主線典藏版 · Vol.1–4 (19 Chapters / 105 Gallery CGs)",
   "chapters": [
     {
       "id": "ch01",
@@ -127,6 +127,13 @@
       "file": "data/chapters/v3_ch06.json",
       "title": "Vol.3 第 6 章｜雪後授獎與翠霧急信",
       "cjk": 11448
+    },
+    {
+      "id": "v4_ch01",
+      "vol": 4,
+      "file": "data/chapters/v4_ch01.json",
+      "title": "Vol.4 第 1 章｜翠霧林界的銀葉迎賓與古禮發難",
+      "cjk": 12270
     }
   ],
   "assets": {
