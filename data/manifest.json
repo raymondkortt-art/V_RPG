@@ -1,6 +1,6 @@
 {
   "version": "13.0.0",
-  "edition": "HKD 188 單主線典藏版 · Vol.1–4 (20 Chapters / 105 Gallery CGs)",
+  "edition": "HKD 188 單主線典藏版 · Vol.1–4 (22 Chapters / 105 Gallery CGs)",
   "chapters": [
     {
       "id": "ch01",
@@ -141,6 +141,20 @@
       "file": "data/chapters/v4_ch02.json",
       "title": "Vol.4 第 2 章｜聖樹下層的翠光殘卷與暗脈異音",
       "cjk": 11820
+    },
+    {
+      "id": "v4_ch03",
+      "vol": 4,
+      "file": "data/chapters/v4_ch03.json",
+      "title": "Vol.4 第 3 章｜禁魔古禮三試煉與銀葉決鬥",
+      "cjk": 11968
+    },
+    {
+      "id": "v4_ch04",
+      "vol": 4,
+      "file": "data/chapters/v4_ch04.json",
+      "title": "Vol.4 第 4 章｜月下露台的百年之約與暗流突襲",
+      "cjk": 11776
     }
   ],
   "assets": {

@@ -849,14 +849,14 @@
       <div class="cover-spine-tag">V13.0.0 · 單主線輕小說典藏版</div>
     </div>
     <div class="cover-meta">
-      <div class="eyebrow">Vol.1–4 · 20 Chapters · 105 Gallery CGs · 單主線正史版 · v13.0.0</div>
+      <div class="eyebrow">Vol.1–4 · 22 Chapters · 105 Gallery CGs · 單主線正史版 · v13.0.0</div>
       <h1 class="book-title">灰燼助教</h1>
       <div class="book-sub">退役王子的低調學園生活，與無處可逃的邊境暗流</div>
       <p class="book-desc">
         曾為奧瑞利亞聖冠王國拚盡一切的頂尖指揮官Athrun，看透主戰派極端化與禁忌黑幕後倒弋隱退。如今他只是蒼銀中立學院裡把作業都打「乙上」、只想準時下班的學術派助教——直到雨夜運河橋的藍紫魔石、精靈古禮的驚天誤會、月下掉落的暗紅髮夾與暴風碼頭的戰火，將所有命運交織在一起。
       </p>
       <div class="collector-specs">
-        <div><div class="spec-num">4 卷 20 章</div><div class="spec-lbl">約22.0萬字正史連載</div></div>
+        <div><div class="spec-num">4 卷 22 章</div><div class="spec-lbl">約24.3萬字正史連載</div></div>
         <div><div class="spec-num">單主線</div><div class="spec-lbl">純粹正史輕小說</div></div>
         <div><div class="spec-num">Vol.3 連載</div><div class="spec-lbl">諾爾蘭自由騎士公國篇</div></div>
         <div><div class="spec-num">105 幅</div><div class="spec-lbl">彩頁・空鏡與設定</div></div>
@@ -1381,9 +1381,9 @@ const ASSETS = {"bg_archive": "assets/bg_archive.webp", "bg_capital_snowgate": "
 let CHOICES = {};
 let CODEX_META = {};
 const CHAPTER_CACHE = {};
-const EP_TO_CH = {"ep1": "ch01", "ep1_s2": "ch01", "ep1_s3": "ch01", "ep1_s4": "ch01", "ep1b": "v1_ch02", "ep2": "v1_ch02", "ep3": "v1_ch02", "v1_ch2_s4": "v1_ch02", "ep4": "v1_ch03", "v1_ep2_magic": "v1_ch03", "v1_ch3_s3": "v1_ch03", "v1_ch3_s4": "v1_ch03", "ep6": "v1_ch04", "v1_ch4_s2": "v1_ch04", "v1_ch4_s3": "v1_ch04", "v1_ch4_s4": "v1_ch04", "ep7": "v1_ch05", "v1_ch5_s2": "v1_ch05", "v1_ch5_s3": "v1_ch05", "ep8": "v1_ch05", "ep9": "ch02", "v1_ch6_s2": "ch02", "v1_ch6_s3": "ch02", "v1_ch6_s4": "ch02", "int1_1": "interlude_01", "v2_ch1_s2": "interlude_01", "int1_2": "interlude_01", "v2_ch1_s4": "interlude_01", "int1_3": "v2_ch02", "v2_ch2_s2": "v2_ch02", "ep10": "v2_ch02", "v2_ch2_s4": "v2_ch02", "v2_ep3a": "v2_ch03", "v2_ep3b": "v2_ch03", "v2_ch3_s3": "v2_ch03", "v2_ch3_s4": "v2_ch03", "ep11": "v2_ch04", "v2_ch4_s2": "v2_ch04", "v2_ch4_s3": "v2_ch04", "v2_ch4_s4": "v2_ch04", "v2_ch5_s1": "v2_ch05", "v2_ch5_s2": "v2_ch05", "v2_ch5_s3": "v2_ch05", "v2_ch5_s4": "v2_ch05", "ep13": "ch03", "v2_ch6_s2": "ch03", "v2_ch6_s3": "ch03", "v2_ch6_s4": "ch03", "v3_ep01": "v3_ch01", "v3_ep02": "v3_ch01", "v3_ep03": "v3_ch01", "v3_ep04": "v3_ch01", "v3_ep05": "v3_ch02", "v3_ep06": "v3_ch02", "v3_ep07": "v3_ch02", "v3_ep08": "v3_ch02", "v3_ep09": "v3_ch03", "v3_ep10": "v3_ch03", "v3_ep11": "v3_ch03", "v3_ep12": "v3_ch03", "v3_ep13": "v3_ch04", "v3_ep14": "v3_ch04", "v3_ep15": "v3_ch04", "v3_ep16": "v3_ch04", "v3_ep17": "v3_ch05", "v3_ep18": "v3_ch05", "v3_ep19": "v3_ch05", "v3_ep20": "v3_ch05", "v3_ep21": "v3_ch06", "v3_ep22": "v3_ch06", "v3_ep23": "v3_ch06", "v3_ep24": "v3_ch06", "v4_ep01": "v4_ch01", "v4_ep02": "v4_ch01", "v4_ep03": "v4_ch01", "v4_ep04": "v4_ch01", "v4_ep05": "v4_ch02", "v4_ep06": "v4_ch02", "v4_ep07": "v4_ch02", "v4_ep08": "v4_ch02"};
-const CH_ORDER = ["ch01", "v1_ch02", "v1_ch03", "v1_ch04", "v1_ch05", "ch02", "interlude_01", "v2_ch02", "v2_ch03", "v2_ch04", "v2_ch05", "ch03", "v3_ch01", "v3_ch02", "v3_ch03", "v3_ch04", "v3_ch05", "v3_ch06", "v4_ch01", "v4_ch02"];
-const CH_TITLES = {"ch01": "第 1 章｜秋雨講堂與藍銀胸針", "v1_ch02": "第 2 章｜檔案室與夜雨運河橋", "v1_ch03": "第 3 章｜魔劍課堂與海岸啟程", "v1_ch04": "第 4 章｜港霧與銀葉精靈", "v1_ch05": "第 5 章｜天平茶室與月下狐影", "ch02": "第 6 章｜暴風碼頭與破曉霜龍", "interlude_01": "Vol.2 第 1 章｜口袋裡的偷吃賊與藥草溫室的提問", "v2_ch02": "Vol.2 第 2 章｜北麓魔獸實訓、三分鐘快棋與三點半修羅場", "v2_ch03": "Vol.2 第 3 章｜盤山石道、灰杉鎮夜襲與白銀峽谷要塞", "v2_ch04": "Vol.2 第 4 章｜迎賓夜宴的試婚風暴與露台密圖", "v2_ch05": "Vol.2 第 5 章｜引水古道潛行與紅披風的舊友", "ch03": "Vol.2 第 6 章｜破曉醫務室與情報員的無聲拼圖", "v3_ch01": "Vol.3 第 1 章｜霜原公國的評核令與三招教鞭", "v3_ch02": "Vol.3 第 2 章｜鐵盾鎮的軍需帳冊與暗換封蠟", "v3_ch03": "Vol.3 第 3 章｜灰石界碑的假警報與雙線誘餌", "v3_ch04": "Vol.3 第 4 章｜血雪峽口與陣爐截擊", "v3_ch05": "Vol.3 第 5 章｜雙層封蠟與風雪法庭", "v3_ch06": "Vol.3 第 6 章｜雪後授獎與翠霧急信", "v4_ch01": "Vol.4 第 1 章｜翠霧林界的銀葉迎賓與古禮發難", "v4_ch02": "Vol.4 第 2 章｜聖樹下層的翠光殘卷與暗脈異音"};
+const EP_TO_CH = {"ep1": "ch01", "ep1_s2": "ch01", "ep1_s3": "ch01", "ep1_s4": "ch01", "ep1b": "v1_ch02", "ep2": "v1_ch02", "ep3": "v1_ch02", "v1_ch2_s4": "v1_ch02", "ep4": "v1_ch03", "v1_ep2_magic": "v1_ch03", "v1_ch3_s3": "v1_ch03", "v1_ch3_s4": "v1_ch03", "ep6": "v1_ch04", "v1_ch4_s2": "v1_ch04", "v1_ch4_s3": "v1_ch04", "v1_ch4_s4": "v1_ch04", "ep7": "v1_ch05", "v1_ch5_s2": "v1_ch05", "v1_ch5_s3": "v1_ch05", "ep8": "v1_ch05", "ep9": "ch02", "v1_ch6_s2": "ch02", "v1_ch6_s3": "ch02", "v1_ch6_s4": "ch02", "int1_1": "interlude_01", "v2_ch1_s2": "interlude_01", "int1_2": "interlude_01", "v2_ch1_s4": "interlude_01", "int1_3": "v2_ch02", "v2_ch2_s2": "v2_ch02", "ep10": "v2_ch02", "v2_ch2_s4": "v2_ch02", "v2_ep3a": "v2_ch03", "v2_ep3b": "v2_ch03", "v2_ch3_s3": "v2_ch03", "v2_ch3_s4": "v2_ch03", "ep11": "v2_ch04", "v2_ch4_s2": "v2_ch04", "v2_ch4_s3": "v2_ch04", "v2_ch4_s4": "v2_ch04", "v2_ch5_s1": "v2_ch05", "v2_ch5_s2": "v2_ch05", "v2_ch5_s3": "v2_ch05", "v2_ch5_s4": "v2_ch05", "ep13": "ch03", "v2_ch6_s2": "ch03", "v2_ch6_s3": "ch03", "v2_ch6_s4": "ch03", "v3_ep01": "v3_ch01", "v3_ep02": "v3_ch01", "v3_ep03": "v3_ch01", "v3_ep04": "v3_ch01", "v3_ep05": "v3_ch02", "v3_ep06": "v3_ch02", "v3_ep07": "v3_ch02", "v3_ep08": "v3_ch02", "v3_ep09": "v3_ch03", "v3_ep10": "v3_ch03", "v3_ep11": "v3_ch03", "v3_ep12": "v3_ch03", "v3_ep13": "v3_ch04", "v3_ep14": "v3_ch04", "v3_ep15": "v3_ch04", "v3_ep16": "v3_ch04", "v3_ep17": "v3_ch05", "v3_ep18": "v3_ch05", "v3_ep19": "v3_ch05", "v3_ep20": "v3_ch05", "v3_ep21": "v3_ch06", "v3_ep22": "v3_ch06", "v3_ep23": "v3_ch06", "v3_ep24": "v3_ch06", "v4_ep01": "v4_ch01", "v4_ep02": "v4_ch01", "v4_ep03": "v4_ch01", "v4_ep04": "v4_ch01", "v4_ep05": "v4_ch02", "v4_ep06": "v4_ch02", "v4_ep07": "v4_ch02", "v4_ep08": "v4_ch02", "v4_ep09": "v4_ch03", "v4_ep10": "v4_ch03", "v4_ep11": "v4_ch03", "v4_ep12": "v4_ch03", "v4_ep13": "v4_ch04", "v4_ep14": "v4_ch04", "v4_ep15": "v4_ch04", "v4_ep16": "v4_ch04"};
+const CH_ORDER = ["ch01", "v1_ch02", "v1_ch03", "v1_ch04", "v1_ch05", "ch02", "interlude_01", "v2_ch02", "v2_ch03", "v2_ch04", "v2_ch05", "ch03", "v3_ch01", "v3_ch02", "v3_ch03", "v3_ch04", "v3_ch05", "v3_ch06", "v4_ch01", "v4_ch02", "v4_ch03", "v4_ch04"];
+const CH_TITLES = {"ch01": "第 1 章｜秋雨講堂與藍銀胸針", "v1_ch02": "第 2 章｜檔案室與夜雨運河橋", "v1_ch03": "第 3 章｜魔劍課堂與海岸啟程", "v1_ch04": "第 4 章｜港霧與銀葉精靈", "v1_ch05": "第 5 章｜天平茶室與月下狐影", "ch02": "第 6 章｜暴風碼頭與破曉霜龍", "interlude_01": "Vol.2 第 1 章｜口袋裡的偷吃賊與藥草溫室的提問", "v2_ch02": "Vol.2 第 2 章｜北麓魔獸實訓、三分鐘快棋與三點半修羅場", "v2_ch03": "Vol.2 第 3 章｜盤山石道、灰杉鎮夜襲與白銀峽谷要塞", "v2_ch04": "Vol.2 第 4 章｜迎賓夜宴的試婚風暴與露台密圖", "v2_ch05": "Vol.2 第 5 章｜引水古道潛行與紅披風的舊友", "ch03": "Vol.2 第 6 章｜破曉醫務室與情報員的無聲拼圖", "v3_ch01": "Vol.3 第 1 章｜霜原公國的評核令與三招教鞭", "v3_ch02": "Vol.3 第 2 章｜鐵盾鎮的軍需帳冊與暗換封蠟", "v3_ch03": "Vol.3 第 3 章｜灰石界碑的假警報與雙線誘餌", "v3_ch04": "Vol.3 第 4 章｜血雪峽口與陣爐截擊", "v3_ch05": "Vol.3 第 5 章｜雙層封蠟與風雪法庭", "v3_ch06": "Vol.3 第 6 章｜雪後授獎與翠霧急信", "v4_ch01": "Vol.4 第 1 章｜翠霧林界的銀葉迎賓與古禮發難", "v4_ch02": "Vol.4 第 2 章｜聖樹下層的翠光殘卷與暗脈異音", "v4_ch03": "Vol.4 第 3 章｜禁魔古禮三試煉與銀葉決鬥", "v4_ch04": "Vol.4 第 4 章｜月下露台的百年之約與暗流突襲"};
 let ENDINGS = {};
 const APP_VERSION = '13.0.0';
 const SAVE_KEY = 'ash_instructor_vol1_hkd188_v2';
@@ -1576,12 +1576,14 @@ const VOL_META = {
     { id: 'v3_ch05', label: '第 5 章｜雙層封蠟與風雪法庭', badge: '連載中' },
     { id: 'v3_ch06', label: '第 6 章｜雪後授獎與翠霧急信', badge: '連載中' }
   ]},
-  4: { label: 'VOLUME 04 · 商業文庫正史版（約 2.4 萬字）', title: '翠霧聖樹篇', chapters: [
+  4: { label: 'VOLUME 04 · 商業文庫正史版（約 4.8 萬字）', title: '翠霧聖樹篇', chapters: [
     { id: 'v4_ch01', label: '第 1 章｜翠霧林界的銀葉迎賓與古禮發難', badge: '連載中' },
-    { id: 'v4_ch02', label: '第 2 章｜聖樹下層的翠光殘卷與暗脈異音', badge: '連載中' }
+    { id: 'v4_ch02', label: '第 2 章｜聖樹下層的翠光殘卷與暗脈異音', badge: '連載中' },
+    { id: 'v4_ch03', label: '第 3 章｜禁魔古禮三試煉與銀葉決鬥', badge: '連載中' },
+    { id: 'v4_ch04', label: '第 4 章｜月下露台的百年之約與暗流突襲', badge: '連載中' }
   ]},
 };
-const CH_TO_VOL = {"ch01": 1, "v1_ch02": 1, "v1_ch03": 1, "v1_ch04": 1, "v1_ch05": 1, "ch02": 1, "interlude_01": 2, "v2_ch02": 2, "v2_ch03": 2, "v2_ch04": 2, "v2_ch05": 2, "ch03": 2, "v3_ch01": 3, "v3_ch02": 3, "v3_ch03": 3, "v3_ch04": 3, "v3_ch05": 3, "v3_ch06": 3, "v4_ch01": 4, "v4_ch02": 4};
+const CH_TO_VOL = {"ch01": 1, "v1_ch02": 1, "v1_ch03": 1, "v1_ch04": 1, "v1_ch05": 1, "ch02": 1, "interlude_01": 2, "v2_ch02": 2, "v2_ch03": 2, "v2_ch04": 2, "v2_ch05": 2, "ch03": 2, "v3_ch01": 3, "v3_ch02": 3, "v3_ch03": 3, "v3_ch04": 3, "v3_ch05": 3, "v3_ch06": 3, "v4_ch01": 4, "v4_ch02": 4, "v4_ch03": 4, "v4_ch04": 4};
 let activeVolTab = 1;
 
 function selectVolTab(volNum, autoLoadFirst) {
