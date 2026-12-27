@@ -1,6 +1,6 @@
 {
   "version": "13.0.0",
-  "edition": "HKD 188 單主線典藏版 · Vol.1–4 (22 Chapters / 105 Gallery CGs)",
+  "edition": "HKD 188 單主線典藏版 · Vol.1–4 (24 Chapters / 105 Gallery CGs)",
   "chapters": [
     {
       "id": "ch01",
@@ -155,6 +155,20 @@
       "file": "data/chapters/v4_ch04.json",
       "title": "Vol.4 第 4 章｜月下露台的百年之約與暗流突襲",
       "cjk": 11776
+    },
+    {
+      "id": "v4_ch05",
+      "vol": 4,
+      "file": "data/chapters/v4_ch05.json",
+      "title": "Vol.4 第 5 章｜紫蝕根窟、封魔寒傷與〈翠脈共鳴〉",
+      "cjk": 12142
+    },
+    {
+      "id": "v4_ch06",
+      "vol": 4,
+      "file": "data/chapters/v4_ch06.json",
+      "title": "Vol.4 第 6 章｜翠葉新生、傲嬌認可與法塔密函",
+      "cjk": 9553
     }
   ],
   "assets": {
