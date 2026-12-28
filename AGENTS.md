@@ -6,6 +6,7 @@
 1. `tools/canon_bible.json`（v2.8.0+）：全角色 Canon 設定、世界觀與魔法詠唱系統（`world_and_magic_system`）、身高體重三圍罩杯、日系動漫比例鐵律（`R_ART_01`）、服裝與眼鏡開關。
 2. `tools/season1_costume_ledger.json`：第一季服裝與登場紀錄。
 3. `docs/WORLD_MAGIC_SYSTEM.md`：世界觀、幾何魔法陣視覺與《不正經》式詠唱分級／改寫詠唱總綱（與 `canon_bible.json` 同步）。
+   - 審查追蹤：`docs/CANON_AUDIT_TRACKER.md`（全卷 Vol.1–Vol.4 問題清單與修正狀態總表）。
 4. `docs/EVENT_PLANNING_MATRIX.md` & `docs/T0_T1_CHARACTER_PERSPECTIVES.md`：大綱與戰力視角設定。
 5. `tools/sync_web.py` & `tools/canon_linter.py`：網頁資產同步與正文 Canon 自動檢查器。
 
