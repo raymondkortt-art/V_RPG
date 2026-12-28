@@ -14,7 +14,7 @@
       "vol": 1,
       "file": "data/chapters/v1_ch02.json",
       "title": "第 2 章｜檔案室與夜雨運河橋",
-      "cjk": 11631
+      "cjk": 11636
     },
     {
       "id": "v1_ch03",
@@ -35,7 +35,7 @@
       "vol": 1,
       "file": "data/chapters/v1_ch05.json",
       "title": "第 5 章｜天平茶室與月下狐影",
-      "cjk": 10708
+      "cjk": 10712
     },
     {
       "id": "ch02",
@@ -168,7 +168,7 @@
       "vol": 4,
       "file": "data/chapters/v4_ch06.json",
       "title": "Vol.4 第 6 章｜翠葉新生、傲嬌認可與法塔密函",
-      "cjk": 10678
+      "cjk": 10680
     }
   ],
   "assets": {
