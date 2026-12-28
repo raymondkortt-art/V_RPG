@@ -7,7 +7,7 @@
       "vol": 1,
       "file": "data/chapters/ch01.json",
       "title": "第 1 章｜秋雨講堂與藍銀胸針",
-      "cjk": 9389
+      "cjk": 9413
     },
     {
       "id": "v1_ch02",
@@ -56,14 +56,14 @@
       "vol": 2,
       "file": "data/chapters/v2_ch02.json",
       "title": "Vol.2 第 2 章｜北麓魔獸實訓、三分鐘快棋與三點半修羅場",
-      "cjk": 10700
+      "cjk": 10694
     },
     {
       "id": "v2_ch03",
       "vol": 2,
       "file": "data/chapters/v2_ch03.json",
       "title": "Vol.2 第 3 章｜盤山石道、灰杉鎮夜襲與白銀峽谷要塞",
-      "cjk": 11908
+      "cjk": 11936
     },
     {
       "id": "v2_ch04",
@@ -147,7 +147,7 @@
       "vol": 4,
       "file": "data/chapters/v4_ch03.json",
       "title": "Vol.4 第 3 章｜禁魔古禮三試煉與銀葉決鬥",
-      "cjk": 12018
+      "cjk": 12017
     },
     {
       "id": "v4_ch04",
