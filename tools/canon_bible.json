@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.9.0",
+  "schema_version": "2.10.0",
   "project": "《灰燼助教》 (Ashen Instructor)",
   "baseline_commit": "8198c8f4e766b673b76eadcde46f1d06b4a96da9",
   "approved_by_user": true,
@@ -1584,8 +1584,8 @@
       "apex_release": "【人・固有境域】《王都星圖・禁制迴廊》（零必中）：在王宮範圍內大幅強化魔力雷達、干擾空間折躍並引導禁衛團合圍；逼使 Season 1 亞斯蘭在王都內必須極度克制魔力輸出並改走下城死角與地下排水道。"
     }
   ],
-  "version": "2.8.0",
-  "updated_at": "2026-12-28",
+  "version": "2.10.0",
+  "updated_at": "2026-12-29",
   "aurelia_royal_family": {
     "dynasty": "薩拉王室（House Zala，統治奧瑞利亞王國）",
     "king": {
@@ -2341,5 +2341,220 @@
         "use": "Athrun 專屬；偽裝白貓危難預警＋緊急解放 T1 短爆發"
       }
     ]
+  },
+  "travel_and_comms_matrix": {
+    "continent_width_km": 3600,
+    "strategic_map_ssot": "docs/location_sheets/loc_continent_strategic_map.webp",
+    "novel_frontispiece_map": "docs/location_sheets/loc_continent_novel_map.webp",
+    "routes_days": {
+      "ironshield_to_capital": {
+        "army_forced_march": 38,
+        "fast_horse": 14,
+        "courier_falcon": 3,
+        "snow_seal_day": 80
+      },
+      "capital_to_academy": {
+        "carriage": 7,
+        "fast_horse": 3,
+        "courier_falcon": 1
+      },
+      "academy_to_worldtree": {
+        "carriage": 9,
+        "fast_horse": 4,
+        "wind_eagle": 1.5
+      },
+      "academy_to_arcadia": {
+        "carriage": 6,
+        "fast_horse": 2.5,
+        "courier_falcon": 1
+      },
+      "arcadia_to_solvia": {
+        "carriage": 8,
+        "army_forced_march": 16,
+        "courier_falcon": 1.5
+      },
+      "ironshield_to_valheim": {
+        "army_march": 30,
+        "fast_horse": 10
+      }
+    },
+    "comms_tiers": {
+      "arcane_relay_tower": {
+        "speed": "數分鐘（要塞幹線）",
+        "encryption": false,
+        "hard_rule": "魔導中繼塔強制為開放明碼廣播、不可加密，任何持調頻水晶者皆可同步攔截竊聽；高機密指令必須改用信隼、急遞或密碼轉輪。"
+      },
+      "courier_falcon_or_wind_eagle": "日行 400–500 km（怕暴雪）",
+      "relay_cavalry": "日行 120–150 km",
+      "regular_army_march": "日行 25–35 km"
+    }
+  },
+  "medium_small_nations_and_sanctuaries": {
+    "nations": [
+      {
+        "name": "艾斯特蘭商港",
+        "region": "奧瑞利亞西岸",
+        "primary_vol": "Vol.1"
+      },
+      {
+        "name": "白銀峽谷",
+        "region": "奧瑞利亞東境礦脈",
+        "primary_vol": "Vol.2"
+      },
+      {
+        "name": "諾爾蘭騎士公國",
+        "region": "奧瑞利亞北境雪原",
+        "primary_vol": "Vol.3"
+      },
+      {
+        "name": "索爾維亞公國",
+        "region": "東南赤岩前線",
+        "primary_vol": "Vol.5"
+      },
+      {
+        "name": "卡爾德矮人工坊",
+        "region": "諾爾蘭雪脈南麓火山帶",
+        "primary_vol": "Vol.10"
+      },
+      {
+        "name": "聖冠商貿聯邦",
+        "region": "南岸海洋自由商邦",
+        "primary_vol": "Vol.13"
+      },
+      {
+        "name": "西境亞人自治聯邦",
+        "region": "大陸西北角高地與海岸",
+        "primary_vol": "Vol.16–17, Vol.20–21"
+      }
+    ],
+    "golden_flame_sanctuary": {
+      "name": "金焰秘境（赤狐故里）",
+      "parent_polity": "西境亞人自治聯邦",
+      "location": "大陸西北角西境亞人自治聯邦最深處、背靠西境海斷崖的赤楓地熱峽谷",
+      "tribes_in_federation": [
+        "銀狼／戰熊部族（前線重步與雪原騎兵）",
+        "高崖翼族（空域斥候與信使）",
+        "靈狐族（人數最少，掌管秘境地脈、結界與跨國情報網）"
+      ],
+      "livia_origin_hook": "族內多為一至二尾，僅隔代覺醒者能修成四尾金焰；莉薇雅因高純度血脈被長老院當成地脈容器而受孤立，近年因東南深淵魔潮引發全大陸魔脈紊亂、秘境火源異動，遂戴《隱狐緋結》潛入人類世界查案。"
+    }
+  },
+  "economy_and_fiscal_reference": {
+    "reference_mode": "soft_guideline_do_not_contradict_order_of_magnitude",
+    "currency_rates": "1 白金幣 = 100 金幣；1 金幣 = 10 銀幣 = 100 銅幣（1 金幣 ≈ HK$1,000）",
+    "key_prices_gold": {
+      "bread": "2–5 銅（封城期間 2–5 銀）",
+      "soldier_or_artisan_monthly": "3–5 金",
+      "athrun_ta_monthly": "18 金（另藏昔日功勳與戰利品折現之數千金隱藏應急備用金）",
+      "professor_monthly": "60–80 金",
+      "academy_tuition_yearly": "120–180 金（平民特優獎學金全免或減免 80%）",
+      "white_tower_healing": "基礎外傷 5–15 銀；重傷斷肢／高階解毒 30–100 金",
+      "tier1_magic_weapon": "300–600 金",
+      "rechargeable_basic_ring": "1,500–3,000 金",
+      "tier2_officer_weapon": "3,000–8,000 金",
+      "tier2_5_rare_armory": "15,000–50,000 金"
+    },
+    "monthly_fiscal_table_gold": {
+      "baron": {
+        "income": "500–1,200",
+        "outcome": "350–800",
+        "net": "+150–400"
+      },
+      "viscount": {
+        "income": "1,800–3,500",
+        "outcome": "1,300–2,300",
+        "net": "+500–1,200"
+      },
+      "count": {
+        "income": "6,000–14,000",
+        "outcome": "4,000–9,000",
+        "net": "+2,000–5,000"
+      },
+      "marquis": {
+        "income": "20,000–40,000",
+        "outcome": "14,000–25,000",
+        "net": "+6,000–15,000"
+      },
+      "duke": {
+        "income": "60,000–120,000",
+        "outcome": "40,000–70,000",
+        "net": "+20,000–50,000"
+      },
+      "silveria_academy": {
+        "income": "60,000–80,000",
+        "outcome": "40,000–50,000",
+        "net": "+20,000–30,000"
+      },
+      "white_tower_aurelia": {
+        "income": "140,000–180,000",
+        "outcome": "60,000–80,000",
+        "net": "+80,000–100,000"
+      },
+      "aurelia_crown": {
+        "income": "650,000–750,000",
+        "outcome": "550,000–600,000",
+        "net": "+80,000–150,000"
+      },
+      "valheim_empire": {
+        "income": "1,150,000–1,250,000",
+        "outcome": "1,200,000–1,300,000",
+        "net": "-50,000 to +30,000 (軍債承壓)"
+      }
+    }
+  },
+  "nobility_and_regency_law": {
+    "aurelia_nobility_tiers": {
+      "duke": {
+        "houses": 3,
+        "territory_army_cap": 3000,
+        "capital_guard_cap": 100
+      },
+      "marquis": {
+        "houses": "6–8",
+        "territory_army_cap": 1500,
+        "capital_guard_cap": 50
+      },
+      "count": {
+        "houses": "20–25",
+        "territory_army_cap": 600,
+        "capital_guard_cap": 30
+      },
+      "viscount": {
+        "houses": "40–50",
+        "territory_army_cap": 200,
+        "capital_guard_cap": 10
+      },
+      "baron": {
+        "houses": "100+",
+        "territory_army_cap": 50,
+        "capital_guard_cap": 5
+      }
+    },
+    "capital_troop_ban": "無王室國璽手諭，任何貴族正規私兵嚴禁入王都，由 C46 馬格納斯執法鎮壓。",
+    "regency_law_article_3": "國王無法視事滿 14 日，法定最年長直系繼承人（Alistair）自動任臨時攝政，並依法約束 C46/C47。",
+    "regency_law_article_9": "若出示謀害君主／勾結外敵開城／偽造國璽鐵證並獲 2 位以上公爵或樞密院過半連署，攝政權立即無效，C46/C47 依法倒向 Olivia。",
+    "white_tower_redlines": "享治癒壟斷與免稅權，但嚴禁於王都私建重型攻城結界或無王命調動千人以上聖殿騎士進城。"
+  },
+  "underworld_and_guilds": {
+    "merchant_guild_bills": "設於王都第四區與聖冠商貿聯邦，發行微量法陣防偽之跨國魔導匯票。",
+    "black_market_and_nameless_auction": "固定抽成 15%，第 2.5 階罕見通用魔導裝與違禁情報主要流通網（老布拉姆／科文暗線）。",
+    "mercenary_guild_ranks": [
+      "青銅",
+      "白銀",
+      "黃金（等價 T3）",
+      "白金（等價 T2）"
+    ]
+  },
+  "season2_3_core_truth_and_demon_pact": {
+    "five_gate_wall_orientation": "大陸東南方斷層闊谷，防禦結界朝向外域深淵荒原。",
+    "demon_envoy_intercept_truth": "百年來秘密古契補給持續運作；近 3–5 年深淵魔獸潮加劇，魔族持續派遣使者赴人類求援，但均在索爾維亞遭灰燼議庭內應截殺並掉包為偽造敵情（Vol.5 核心伏筆）。",
+    "corrosion_and_frost_origin": "灰燼議庭黑曜蝕紋與亞斯蘭封魔寒傷皆源於外域深淵逆相魔素。",
+    "royal_sibling_supply_diplomacy_arc": {
+      "vol_12": "老王禪讓交出古密約；王姊 Olivia 與 Athrun 秘密接觸倖存魔族密使，拍板重啟多國補給線。",
+      "vol_13": "聖冠商貿聯邦篇：Athrun ＋ 王姊 Olivia ＋ 王妹 Seraphina 與女主群同行（加冕後國事商貿出訪掩護），結合大量王姊王妹＆女主日常互動與暗盤談判教學局，首站打通南海補給。",
+      "vol_14_19": "王妹 Seraphina（外交特使）獨當一面，搭檔 Leonhart（軍方護運與騎士團信譽）及 Clarissa/Hermann 分線遊說各國與卡爾德矮人工坊；王弟 Theo 坐鎮王都搭檔王姊＆Harlan 負責秘密洗帳與後勤偽裝（維持少戲份精準高光）。",
+      "vol_20_21": "失衡之宴多國峰會：秘密補給盟約搬上大陸投票，遭灰燼議庭臨場背叛破局（反派大得分）。",
+      "vol_26_27": "東南焦土・五門魔族防線：補給缺口引發戰爭級深淵魔獸潮，Athrun 親赴前線與魔族守軍並肩開打協防。"
+    }
   }
 }
