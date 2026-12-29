@@ -21,7 +21,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP_VERSION = "13.0.0"
-CANON_VERSION = "2.7.1"
+CANON_VERSION = "2.10.1"
 
 VOLUME_DEFS = [
     {
@@ -61,12 +61,12 @@ VOLUME_DEFS = [
         "gal_cat": "vol3",
         "gal_label": "Vol.3・諾爾蘭自由騎士公國篇",
         "chapters": [
-            ("v3_ch01", "第 1 章｜蒼銀評核與北境封蠟", "連載中"),
-            ("v3_ch02", "第 2 章｜鐵盾軍需與暗室調包", "連載中"),
-            ("v3_ch03", "第 3 章｜灰石界碑與雙線誘餌", "連載中"),
-            ("v3_ch04", "第 4 章｜血雪峽口與陣爐截擊", "連載中"),
-            ("v3_ch05", "第 5 章｜雙層封蠟與風雪法庭", "連載中"),
-            ("v3_ch06", "第 6 章｜雪後授獎與翠霧急信", "連載中"),
+            ("v3_ch01", "第 1 章｜蒼銀評核與北境封蠟", "已完稿"),
+            ("v3_ch02", "第 2 章｜鐵盾軍需與暗室調包", "已完稿"),
+            ("v3_ch03", "第 3 章｜灰石界碑與雙線誘餌", "已完稿"),
+            ("v3_ch04", "第 4 章｜血雪峽口與陣爐截擊", "已完稿"),
+            ("v3_ch05", "第 5 章｜雙層封蠟與風雪法庭", "已完稿"),
+            ("v3_ch06", "第 6 章｜雪後授獎與翠霧急信", "已完稿"),
         ],
     },
     {
@@ -320,7 +320,7 @@ def sync_all(check_only=False):
             f'<div class="collector-specs">\n'
             f'        <div><div class="spec-num">{num_vols} 卷 {num_chs} 章</div><div class="spec-lbl">約{wan_str}正史連載</div></div>\n'
             f'        <div><div class="spec-num">單主線</div><div class="spec-lbl">純粹正史輕小說</div></div>\n'
-            f'        <div><div class="spec-num">Vol.3 連載</div><div class="spec-lbl">諾爾蘭自由騎士公國篇</div></div>\n'
+            f'        <div><div class="spec-num">Vol.4 完結</div><div class="spec-lbl">翠霧聖樹篇</div></div>\n'
             f'        <div><div class="spec-num">{total_gal} 幅</div><div class="spec-lbl">彩頁・空鏡與設定</div></div>\n'
             f'      </div>\n'
             f'      <div class="cover-cta">'
@@ -331,7 +331,7 @@ def sync_all(check_only=False):
     # Update CTA button pointing to stale ep18 -> v3_ep01
     new_index = re.sub(
         r'<button class="btn-primary" onclick="jumpEpisode\(\'[^\']+\'\)" style="background:var\(--gold\);border-color:var\(--gold\);">.*?</button>',
-        '<button class="btn-primary" onclick="jumpEpisode(\'v3_ep01\')" style="background:var(--gold);border-color:var(--gold);">直達 Vol.3《諾爾蘭公國篇》</button>',
+        '<button class="btn-primary" onclick="jumpEpisode(\'v4_ep01\')" style="background:var(--gold);border-color:var(--gold);">直達 Vol.4《翠霧聖樹篇》</button>',
         new_index,
         count=1,
     )
@@ -339,7 +339,7 @@ def sync_all(check_only=False):
     v3_count = len([c for c in all_chapters if c["vol"] == 3])
     new_index = re.sub(
         r'<div class="toc-coming-soon"[^>]*>.*?</div>',
-        f'<div class="toc-coming-soon" style="padding:10px 14px;font-size:12px;color:#9aa3b2;border-top:1px dashed rgba(255,255,255,0.12);margin-top:6px;">Vol.3《諾爾蘭自由騎士公國篇》已收錄第 1–{v3_count} 章（Canon v{CANON_VERSION} · 可於閱讀分頁切換 Vol.3）</div>',
+        f'<div class="toc-coming-soon" style="padding:10px 14px;font-size:12px;color:#9aa3b2;border-top:1px dashed rgba(255,255,255,0.12);margin-top:6px;">Vol.1–{num_vols}（共 {num_chs} 章）已全數完稿收錄（Canon v{CANON_VERSION} · Vol.5 籌備中）</div>',
         new_index,
         count=1,
     )
@@ -426,6 +426,24 @@ def sync_all(check_only=False):
     new_index = re.sub(
         r"const VOL_META = \{[\s\S]*?\};\s*const CH_TO_VOL = \{.*?\};",
         lambda _: vol_meta_js,
+        new_index,
+        count=1,
+    )
+
+    # Rebuild VOL_CHAPTER_GROUPS so quick-nav drawer never drifts to legacy chapter IDs
+    vcg_lines = ["const VOL_CHAPTER_GROUPS = ["]
+    for v_idx, v in enumerate(active_vols):
+        ch_items = ", ".join(
+            f"{{ id: '{ch['id']}', label: 'Vol.{v['vol']} 第 {ch['ch_num']} 章' }}"
+            for ch in v["chapters_loaded"]
+        )
+        v_comma = "," if v_idx < len(active_vols) - 1 else ""
+        vcg_lines.append(f"  {{ vol: 'Vol.{v['vol']}', label: 'Vol.{v['vol']}', chs: [{ch_items}] }}{v_comma}")
+    vcg_lines.append("];")
+    vcg_js = "\n".join(vcg_lines)
+    new_index = re.sub(
+        r"const VOL_CHAPTER_GROUPS = \[[\s\S]*?\];",
+        lambda _: vcg_js,
         new_index,
         count=1,
     )

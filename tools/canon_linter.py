@@ -53,14 +53,14 @@ def lint_all():
                         "snippet": snippet,
                     })
 
-            # 2. Pre-Vol.3 Ch.3 identity leak check for Celestine / Sylphia
+            # 2. Pre-Vol.15 identity leak check for Celestine / Sylphia (Season 1 Vol.1-9 + Vol.10-14)
             if fname in pre_reveal:
                 if re.search(r"(Celestine|Sylphia)[^。！？\n]{0,25}(二皇子|緋紅彗星|Athrun Zala|Athrun Aurelia)", text):
                     findings.append({
                         "file": fname,
                         "pid": pid,
                         "severity": "warning",
-                        "rule": "Season 1（Vol.1–7）Celestine / Sylphia 尚未得知 Athrun 真實身份（請人工確認是否為旁白視角）",
+                        "rule": "Vol.1–14（含 Season 1 全九卷）Celestine / Sylphia 尚未得知 Athrun 真實身份（請人工確認是否為旁白視角）",
                         "match": "identity-boundary",
                         "snippet": text[:90],
                     })

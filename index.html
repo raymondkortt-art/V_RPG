@@ -858,12 +858,12 @@
       <div class="collector-specs">
         <div><div class="spec-num">4 卷 24 章</div><div class="spec-lbl">約26.7萬字正史連載</div></div>
         <div><div class="spec-num">單主線</div><div class="spec-lbl">純粹正史輕小說</div></div>
-        <div><div class="spec-num">Vol.3 連載</div><div class="spec-lbl">諾爾蘭自由騎士公國篇</div></div>
+        <div><div class="spec-num">Vol.4 完結</div><div class="spec-lbl">翠霧聖樹篇</div></div>
         <div><div class="spec-num">105 幅</div><div class="spec-lbl">彩頁・空鏡與設定</div></div>
       </div>
       <div class="cover-cta">
         <button class="btn-primary" onclick="startReading(false)">從第一章開始閱讀</button>
-        <button class="btn-primary" onclick="jumpEpisode('v3_ep01')" style="background:var(--gold);border-color:var(--gold);">直達 Vol.3《諾爾蘭公國篇》</button>
+        <button class="btn-primary" onclick="jumpEpisode('v4_ep01')" style="background:var(--gold);border-color:var(--gold);">直達 Vol.4《翠霧聖樹篇》</button>
         <button class="btn-secondary" onclick="jumpEpisode('int1_1')">直達《蒼銀學院日常幕間》</button>
         <button class="btn-secondary" id="resumeBtn" style="display:none" onclick="startReading(true)">從上次書籤繼續</button>
       </div>
@@ -876,7 +876,7 @@
         <button class="toc-btn" onclick="jumpEpisode('ep2')"><strong>Vol.1 · 第 2 章 · 第 2 節</strong>蒼銀最高議長密室的深夜鑑定</button>
         <button class="toc-btn" onclick="jumpEpisode('ep3')"><strong>Vol.1 · 第 2 章 · 第 3 節</strong>東側運河橋夜雨伏擊與《靜默斷弧》</button>
         <button class="toc-btn" onclick="jumpEpisode('ep4')"><strong>Vol.1 · 第 3 章 · 第 1 節</strong>魔劍課堂、王國特使與海岸啟程</button>
-        <button class="toc-btn" onclick="jumpEpisode('ep5')"><strong>Vol.1 · 第 3 章 · 第 2 節</strong>深夜檔案室的筆記本與雙面後輩</button>
+        <button class="toc-btn" onclick="jumpEpisode('v1_ep2_magic')"><strong>Vol.1 · 第 3 章 · 第 2 節</strong>黃昏魔劍拆解課</button>
         <button class="toc-btn" onclick="jumpEpisode('ep6')"><strong>Vol.1 · 第 4 章</strong>艾斯特蘭港霧與高牆上的銀葉精靈</button>
         <button class="toc-btn" onclick="jumpEpisode('ep7')"><strong>Vol.1 · 第 5 章 · 第 1 節</strong>雨夜旅店的試探與藍寶石誓約</button>
         <button class="toc-btn" onclick="jumpEpisode('ep8')"><strong>Vol.1 · 第 5 章 · 第 4 節</strong>月下鐘樓天台與無聲誓約</button>
@@ -888,9 +888,9 @@
         <button class="toc-btn" onclick="jumpEpisode('v2_ep3a')"><strong>Vol.2 · 第 3 章 · 第 1 節</strong>盤山石道、自由冒險者與灰杉鎮的異常風向</button>
         <button class="toc-btn" onclick="jumpEpisode('v2_ep3b')"><strong>Vol.2 · 第 3 章 · 第 2 節</strong>灰杉鎮夜襲防衛戰與白銀峽谷要塞的陰影</button>
         <button class="toc-btn" onclick="jumpEpisode('ep11')"><strong>Vol.2 · 第 4 章</strong>迎賓夜宴的試婚風暴與二樓紅披風</button>
-        <button class="toc-btn" onclick="switchChapter('v2_ch05')"><strong>Vol.2 · 第 5 章</strong>引水古道、紅披風舊友與逆向停機閥</button>
+        <button class="toc-btn" onclick="jumpEpisode('v2_ch5_s1')"><strong>Vol.2 · 第 5 章</strong>引水古道、紅披風舊友與逆向停機閥</button>
         <button class="toc-btn" onclick="jumpEpisode('ep13')"><strong>Vol.2 · 第 6 章</strong>議事廳攤牌、破曉醫務室與無聲拼圖</button>
-        <div class="toc-coming-soon" style="padding:10px 14px;font-size:12px;color:#9aa3b2;border-top:1px dashed rgba(255,255,255,0.12);margin-top:6px;">Vol.3《諾爾蘭自由騎士公國篇》已收錄第 1–6 章（Canon v2.7.1 · 可於閱讀分頁切換 Vol.3）</div>
+        <div class="toc-coming-soon" style="padding:10px 14px;font-size:12px;color:#9aa3b2;border-top:1px dashed rgba(255,255,255,0.12);margin-top:6px;">Vol.1–4（共 24 章）已全數完稿收錄（Canon v2.10.1 · Vol.5 籌備中）</div>
       </div>
       <div class="bookmark-banner" id="bookmarkBanner"></div>
     </div>
@@ -1569,12 +1569,12 @@ const VOL_META = {
     { id: 'ch03', label: '第 6 章｜議事廳攤牌與無聲拼圖', badge: 'v2.1重寫' }
   ]},
   3: { label: 'VOLUME 03 · 商業文庫正史版（約 7.0 萬字）', title: '諾爾蘭自由騎士公國篇', chapters: [
-    { id: 'v3_ch01', label: '第 1 章｜蒼銀評核與北境封蠟', badge: '連載中' },
-    { id: 'v3_ch02', label: '第 2 章｜鐵盾軍需與暗室調包', badge: '連載中' },
-    { id: 'v3_ch03', label: '第 3 章｜灰石界碑與雙線誘餌', badge: '連載中' },
-    { id: 'v3_ch04', label: '第 4 章｜血雪峽口與陣爐截擊', badge: '連載中' },
-    { id: 'v3_ch05', label: '第 5 章｜雙層封蠟與風雪法庭', badge: '連載中' },
-    { id: 'v3_ch06', label: '第 6 章｜雪後授獎與翠霧急信', badge: '連載中' }
+    { id: 'v3_ch01', label: '第 1 章｜蒼銀評核與北境封蠟', badge: '已完稿' },
+    { id: 'v3_ch02', label: '第 2 章｜鐵盾軍需與暗室調包', badge: '已完稿' },
+    { id: 'v3_ch03', label: '第 3 章｜灰石界碑與雙線誘餌', badge: '已完稿' },
+    { id: 'v3_ch04', label: '第 4 章｜血雪峽口與陣爐截擊', badge: '已完稿' },
+    { id: 'v3_ch05', label: '第 5 章｜雙層封蠟與風雪法庭', badge: '已完稿' },
+    { id: 'v3_ch06', label: '第 6 章｜雪後授獎與翠霧急信', badge: '已完稿' }
   ]},
   4: { label: 'VOLUME 04 · 商業文庫正史版（約 7.1 萬字）', title: '翠霧聖樹篇', chapters: [
     { id: 'v4_ch01', label: '第 1 章｜翠霧林界的銀葉迎賓與古禮發難', badge: '已完稿' },
@@ -2045,30 +2045,10 @@ function toggleCharAffection() {
 
 
 const VOL_CHAPTER_GROUPS = [
-  { vol: 'Vol.1', label: 'Vol.1', chs: [
-    { id: 'ch01', label: 'Vol.1 第 1 章' }, { id: 'v1_ch02', label: 'Vol.1 第 2 章' },
-    { id: 'v1_ch03', label: 'Vol.1 第 3 章' }, { id: 'v1_ch04', label: 'Vol.1 第 4 章' },
-    { id: 'v1_ch05', label: 'Vol.1 第 5 章' }, { id: 'ch02', label: 'Vol.1 第 6 章' }
-  ]},
-  { vol: 'Vol.2', label: 'Vol.2', chs: [
-    { id: 'interlude_01', label: 'Vol.2 第 1 章' }, { id: 'v2_ch02', label: 'Vol.2 第 2 章' },
-    { id: 'v2_ch03', label: 'Vol.2 第 3 章' }, { id: 'v2_ch04', label: 'Vol.2 第 4 章' },
-    { id: 'v2_ch05', label: 'Vol.2 第 5 章' }, { id: 'ch03', label: 'Vol.2 第 6 章' }
-  ]},
-  { vol: 'Vol.3', label: 'Vol.3', chs: [
-    { id: 'interlude_02', label: 'Vol.3 第 1 章' }, { id: 'v3_ch02', label: 'Vol.3 第 2 章' },
-    { id: 'v3_ch03', label: 'Vol.3 第 3 章' }, { id: 'v3_ch04', label: 'Vol.3 第 4 章' },
-    { id: 'ch04', label: 'Vol.3 第 5 章' }, { id: 'prologue_fb', label: 'Vol.3 第 6 章（特別篇）' }
-  ]},
-  { vol: 'Vol.4', label: 'Vol.4', chs: [
-    { id: 'interlude_03', label: 'Vol.4 幕間' }, { id: 'ch05', label: 'Vol.4 第 1 章' }, { id: 'v4_ch02', label: 'Vol.4 第 2 章' }, { id: 'v4_ch03', label: 'Vol.4 第 3 章' }, { id: 'v4_ch04', label: 'Vol.4 第 4 章' }
-  ]},
-  { vol: 'Vol.5', label: 'Vol.5', chs: [
-    { id: 'interlude_04', label: 'Vol.5 幕間' }, { id: 'ch06', label: 'Vol.5 第 1 章' }
-  ]},
-  { vol: 'Vol.6', label: 'Vol.6', chs: [
-    { id: 'ch07', label: 'Vol.6 第 1 章' }
-  ]}
+  { vol: 'Vol.1', label: 'Vol.1', chs: [{ id: 'ch01', label: 'Vol.1 第 1 章' }, { id: 'v1_ch02', label: 'Vol.1 第 2 章' }, { id: 'v1_ch03', label: 'Vol.1 第 3 章' }, { id: 'v1_ch04', label: 'Vol.1 第 4 章' }, { id: 'v1_ch05', label: 'Vol.1 第 5 章' }, { id: 'ch02', label: 'Vol.1 第 6 章' }] },
+  { vol: 'Vol.2', label: 'Vol.2', chs: [{ id: 'interlude_01', label: 'Vol.2 第 1 章' }, { id: 'v2_ch02', label: 'Vol.2 第 2 章' }, { id: 'v2_ch03', label: 'Vol.2 第 3 章' }, { id: 'v2_ch04', label: 'Vol.2 第 4 章' }, { id: 'v2_ch05', label: 'Vol.2 第 5 章' }, { id: 'ch03', label: 'Vol.2 第 6 章' }] },
+  { vol: 'Vol.3', label: 'Vol.3', chs: [{ id: 'v3_ch01', label: 'Vol.3 第 1 章' }, { id: 'v3_ch02', label: 'Vol.3 第 2 章' }, { id: 'v3_ch03', label: 'Vol.3 第 3 章' }, { id: 'v3_ch04', label: 'Vol.3 第 4 章' }, { id: 'v3_ch05', label: 'Vol.3 第 5 章' }, { id: 'v3_ch06', label: 'Vol.3 第 6 章' }] },
+  { vol: 'Vol.4', label: 'Vol.4', chs: [{ id: 'v4_ch01', label: 'Vol.4 第 1 章' }, { id: 'v4_ch02', label: 'Vol.4 第 2 章' }, { id: 'v4_ch03', label: 'Vol.4 第 3 章' }, { id: 'v4_ch04', label: 'Vol.4 第 4 章' }, { id: 'v4_ch05', label: 'Vol.4 第 5 章' }, { id: 'v4_ch06', label: 'Vol.4 第 6 章' }] }
 ];
 function jumpToSection(secId) {
   const el = document.getElementById(secId);
@@ -2201,7 +2181,7 @@ function getPetStage(p) {
 }
 function isXiaobaiUnlocked() {
   const ch = (typeof state !== 'undefined' && state.currentChapter) ? state.currentChapter : 'ch01';
-  if (['ch01', 'v1_ch02', 'v1_ch03', 'v1_ch04', 'v1_ch05', 'prologue_fb'].includes(ch)) return false;
+  if (['ch01', 'v1_ch02', 'v1_ch03', 'v1_ch04', 'v1_ch05'].includes(ch)) return false;
   if (ch === 'ch02') return Boolean(state.choices && state.choices.c9);
   return true;
 }
