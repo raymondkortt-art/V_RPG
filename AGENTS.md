@@ -9,6 +9,7 @@
    - 審查追蹤：`docs/CANON_AUDIT_TRACKER.md`（全卷 Vol.1–Vol.4 問題清單與修正狀態總表）。
 4. `docs/EVENT_PLANNING_MATRIX.md`、`docs/T0_T1_CHARACTER_PERSPECTIVES.md` & `docs/location_sheets/README.md`（26 張鎖定地點與大陸地圖）：40 卷大綱、戰力視角與空間連戲基準。
 5. `tools/sync_web.py` & `tools/canon_linter.py`：網頁資產同步與正文 Canon 自動檢查器。
+6. `docs/NEW_VOLUME_SOP.md`：新卷標準作業程序（固定次序：**Background → Contents → CG → Sync & QA → Release**）。
 
 ## 2. 動工前強制「全前綴資產盤點」閘門（STRICT MUST）
 規劃或生成任何新圖前，必須先掃描 `assets/` **全部 5 類前綴**並檢視既有同系檔案格式，嚴禁只掃 `s_*`：

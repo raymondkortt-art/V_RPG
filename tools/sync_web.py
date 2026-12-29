@@ -20,7 +20,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APP_VERSION = "13.0.0"
+APP_VERSION = "13.1.0"
 CANON_VERSION = "2.10.1"
 
 VOLUME_DEFS = [
@@ -86,10 +86,27 @@ VOLUME_DEFS = [
     },
 ]
 
+COVER_ITEMS = [
+    ("cover", "全系列主視覺封面 · 《灰燼助教》典藏版", "Key Art"),
+    ("cover_vol1", "Vol.1 單卷封面 · 《灰色商港篇》", "Vol.1 Cover"),
+    ("cover_vol2", "Vol.2 單卷封面 · 《白銀峽谷篇》", "Vol.2 Cover"),
+    ("cover_vol3", "Vol.3 單卷封面 · 《諾爾蘭公國篇》", "Vol.3 Cover"),
+    ("cover_vol4", "Vol.4 單卷封面 · 《翠霧聖樹篇》", "Vol.4 Cover"),
+]
+
 BONUS_ITEMS = [
     ("cg_summer_bonus", "COLLECTOR'S BONUS · 艾斯特蘭夏日時光（Elena × Livia × Celestine）", "Bonus", True),
-    ("cover", "主視覺封面 · 《灰燼助教》典藏版", "Cover", False),
     ("bg_archive", "舞台背景 · 雨後蒼銀學院東翼檔案室", "Scene", False),
+]
+
+ARMORY_ITEMS = [
+    ("s_factions_crests", "紋章設定 01 · 大陸八大王室與核心陣營紋章資料集", "Heraldry"),
+    ("s_royal_noble_seals", "紋章設定 02 · 薩拉王室個人印記＆最高爵位家徽資料集", "Royal Seals"),
+    ("s_ashen_gear_magic", "裝備設定 01 · Athrun《蒼穹灰燼外袍》＆三大固有魔法設定表", "Gear"),
+    ("s_equip_athrun_weapons", "裝備設定 02 · Athrun 武器演進（啞光影色短刃／銀樺木杖／《JUSTICE》）", "Armory"),
+    ("s_equip_heroines_core", "裝備設定 03 · 核心女主專屬武裝（霜羽長劍／翠風弓刀／古代殘卷／星軌折疊儀）", "Armory"),
+    ("s_equip_allies_academy", "裝備設定 04 · 學院與聖樹盟友武裝（蒼銀天秤權杖／誓盾王劍／水紋杖／聖樹杖）", "Armory"),
+    ("s_equip_rivals_imperial", "裝備設定 05 · 帝國・王都勁敵與國寶神裝（銀槍蒼穹貫／黑曜三核／王冠聖盾大劍）", "Relics"),
 ]
 
 WORLD_ITEMS = [
@@ -168,6 +185,20 @@ def build_gallery_html(active_vols):
     # Deduplicate CGs within each volume preserving reading order
     groups = []
 
+    # Covers group (series + Vol.1–Vol.4 vertical bunko covers)
+    cover_cards = []
+    for asset_id, cap, badge in COVER_ITEMS:
+        if not os.path.exists(os.path.join(ROOT, "assets", f"{asset_id}.webp")):
+            continue
+        ecap = html_lib.escape(cap, quote=True)
+        cover_cards.append(
+            f'      <div class="gal-item tall" data-lightbox-asset="{asset_id}" data-lb-cat="單卷封面與主視覺">'
+            f'<img data-asset="{asset_id}" alt="{ecap}" loading="lazy">'
+            f'<div class="gal-cap"><span>{ecap}</span><span class="gal-badge">{badge}</span></div></div>'
+        )
+    if cover_cards:
+        groups.append(("covers", "單卷封面", "單卷文庫封面與主視覺", cover_cards))
+
     # Bonus group
     bonus_cards = []
     for asset_id, cap, badge, is_banner in BONUS_ITEMS:
@@ -208,6 +239,20 @@ def build_gallery_html(active_vols):
                 )
         groups.append((v["gal_cat"], v["gal_label"], f"Vol.{v['vol']}《{v['title']}》全彩插畫", cards))
 
+    # Armory & Heraldry group
+    armory_cards = []
+    for asset_id, cap, badge in ARMORY_ITEMS:
+        if not os.path.exists(os.path.join(ROOT, "assets", f"{asset_id}.webp")):
+            continue
+        ecap = html_lib.escape(cap, quote=True)
+        armory_cards.append(
+            f'      <div class="gal-item" data-lightbox-asset="{asset_id}" data-lb-cat="紋章與裝備設定">'
+            f'<img data-asset="{asset_id}" alt="{ecap}" loading="lazy">'
+            f'<div class="gal-cap"><span>{ecap}</span><span class="gal-badge">{badge}</span></div></div>'
+        )
+    if armory_cards:
+        groups.append(("armory", "紋章與裝備", "王室陣營紋章與全陣營武器裝備設定資料集", armory_cards))
+
     # World group
     world_cards = []
     for asset_id, cap, badge in WORLD_ITEMS:
@@ -228,7 +273,9 @@ def build_gallery_html(active_vols):
         f'      <button class="gal-pill active" data-gal-filter="all" onclick="filterGallery(\'all\')">全部典藏 <span class="gp-cnt" id="cnt-all">{total_items}</span></button>'
     ]
     pill_names = {
-        "bonus": "特典與主視覺",
+        "covers": "單卷封面",
+        "bonus": "特典與空鏡",
+        "armory": "紋章與裝備",
         "vol1": "Vol.1",
         "vol2": "Vol.2",
         "vol3": "Vol.3",

@@ -204,7 +204,8 @@
         },
         {
           "name": "《Justice》（唯一本命 T0 零點解構・斷術長劍：Vol.15–16 歸還，Vol.23–24 完全覺醒）",
-          "function": "全作唯一一把霧黑星鋼長劍，出鞘無聲，注魔時刃口閃爍微弱銀藍電紋；兩年前交由 Leonhart 保管作偽死憑證，Vol.15–16 克勞德騎士領篇由 Leonhart 親手歸還，Vol.23–24 瓦爾海姆紅雪政變完全覺醒對決 Sebastian。接觸敵方結界、聖裝或魔法陣／鬥氣迴路節點時可直接切斷使其短暫失效，須配合精密解析而非蠻力。"
+          "function": "全作唯一一把霧黑星鋼長劍，出鞘無聲，注魔時刃口閃爍微弱銀藍電紋；兩年前交由 Leonhart 保管作偽死憑證，Vol.15–16 克勞德騎士領篇由 Leonhart 親手歸還，Vol.23–24 瓦爾海姆紅雪政變完全覺醒對決 Sebastian。接觸敵方結界、聖裝或魔法陣／鬥氣迴路節點時可直接切斷使其短暫失效，須配合精密解析而非蠻力。",
+          "visual_design_locked": "霧黑星鋼雙刃配正義緋紅×銀鉑角形翼狀護手、護手正中鑲嵌翡翠綠核心，搭配霧黑與正義紅銀邊皇家劍鞘（參考 assets/s_equip_athrun_weapons.webp）。"
         }
       ],
       "physical_profile": {
@@ -2648,5 +2649,39 @@
         "Vol.27–28 親下密詔傾國庫馳援五門長城幕間"
       ]
     }
-  }
+  },
+  "heraldry_and_crests": {
+    "reference_sheets": [
+      "assets/s_factions_crests.webp",
+      "assets/s_royal_noble_seals.webp"
+    ],
+    "major_factions_8": [
+      "奧瑞利亞王國・薩拉王室（藍銀金拱冠雙劍星翼盾）",
+      "瓦爾海姆帝國（黑曜紅雙頭鐵鷹貫穿長槍盾）",
+      "聖冠王國（純白王金聖冠月桂盾）",
+      "蒼銀學院（深藍蒼銀天秤與交叉細劍羽毛筆圓徽）",
+      "銀葉精靈王庭（翠綠月銀大聖樹新月徽）",
+      "諾爾蘭公國（冰白鋼藍霜狼雪松盾）",
+      "白塔教廷（純白聖金尖塔光輪律令星盾）",
+      "灰燼議庭（斷裂黑銀六角框＋餘燼符文）"
+    ],
+    "house_zala_cadency": {
+      "king_great_seal": "完整金藍拱頂大王冠圓璽（連動《攝政法》第 9 條國璽法統）",
+      "alistair_1st_prince": "薩拉主紋＋三齒緋金長子標與紅寶石皇儲冠",
+      "olivia_1st_princess": "薩拉主紋＋六芒星印與月桂星冠（對應皇室星印胸針）",
+      "athrun_2nd_prince": "去王冠深藍×正義緋紅雙翼細劍個人印記（中央翡翠核心，印於《JUSTICE》劍鞘與信物）"
+    },
+    "high_nobility_crests": {
+      "duke_claude": "五葉金公爵冠＋寒銀冰羽細劍雪盾（瑟萊絲汀本家）",
+      "marquis_valens": "三葉珍珠侯爵冠＋深紫金星軌天球儀（克拉麗莎本家）"
+    },
+    "peerage_coronet_hierarchy": "國王拱冠 > 王儲星冠 > 公爵五葉冠 > 侯爵三葉珠冠 > 伯爵銀珠冠 > 子爵・男爵環冠"
+  },
+  "equipment_reference_sheets": [
+    "assets/s_ashen_gear_magic.webp",
+    "assets/s_equip_athrun_weapons.webp",
+    "assets/s_equip_heroines_core.webp",
+    "assets/s_equip_allies_academy.webp",
+    "assets/s_equip_rivals_imperial.webp"
+  ]
 }
