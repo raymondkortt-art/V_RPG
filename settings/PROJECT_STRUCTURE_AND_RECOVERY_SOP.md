@@ -1,154 +1,87 @@
-# 《灰燼助教》標準版本資料夾結構與還原點 SOP（v4.1.0+ / Canon v3.0.0）
+# 《灰燼助教》專案結構、GitHub Staging 自動化與還原點 SOP（v4.1.1+ / Canon v3.0.0）
 
-> **目的**：為每一個版本（`v14.0.0`、`v15.0.0`、`v16.0.0`…）建立統一、低維護成本且可擴展至 Vol.40（240 章）的標準目錄架構，並配套「防呆、可驗證、一鍵建檔／還原」的 **還原點（Recovery Points）** 機制。
-
----
-
-## 零、雙軌版本號標準（v4.1.0+ 正式啟用）
-
-為避免未來大型架構或設定重構導致版本號與小說卷數脫節，全專案自 `v4.1.0 (Canon v3.0.0)` 起正式啟用 **雙軌版本號制度**：
-
-1. **內容主版本 `v<Vol>.<Minor>.<Patch>`**（鎖定連載卷數，作為 GitHub／Drive／還原點目錄基準）：
-   - `<Vol>` **嚴格對應目前最新連載卷數**（例如 Vol.4 階段固定為 `v4.x.x`，唯有正式開啟 Vol.5 開發時才升至 `v5.0.0`）。
-   - `<Minor>` 對應同卷內的重大資產／CG／章節整合里程碑（例如 `v4.1.0`＝整合 Vol.4 完稿 11 幅 CG ＋ 全 27 位角色通用狀態參考圖 `cond_*.webp`）。
-   - `<Patch>` 對應同卷內的文字校對、排版微調或修圖補丁（例如 `v4.1.1`）。
-2. **架構／設定重構版 `Canon v<Major>.<Minor>.<Patch>`**（目前為 `Canon v3.0.0`）：
-   - 獨立追蹤世界觀 SSOT（`settings/canon_bible.json`）、目錄架構與閱讀器工程規格升級，不影響內容主版本號的卷數對齊（例如 `v4.2.0 (Canon v4.0.0)`）。
-3. **標準顯示格式**：`v4.1.0 (Canon v3.0.0)`（同步於 `index.html`、`sw.js`、`data/manifest.json` 與 `AGENTS.md`）。
+> **目的**：以最低維護成本與近乎零 Google Drive Allow 彈窗的方式，支援「**只用 Gemini App**」、「**只用 Antigravity**」與「**雙 AI 穿插協作**」，實現「連改 3–4 輪草稿、一次乾淨發佈正式站」且自動保留雲端＋離線雙重還原點。
 
 ---
 
-## 一、標準單版本資料夾結構（每個版本統一模板）
+## 零、雙軌版本號與單一版號來源
+
+1. **內容主版本 `v<Vol>.<Minor>.<Patch>`**：
+   - `<Vol>` 嚴格對齊目前最新連載卷數（Vol.4 階段固定 `v4.x.x`，開寫 Vol.5 才升 `v5.0.0`）。
+   - `<Minor>` 對應同卷重大資產／CG／章節整合里程碑（如 `v4.1.0`）。
+   - `<Patch>` 對應同卷文字校對、修圖或工具補丁（如 `v4.1.1`）。
+2. **Canon 架構版 `Canon v<Major>.<Minor>.<Patch>`**：獨立追蹤世界觀 SSOT 與工程規範（現行 `Canon v3.0.0`）。
+3. **單一版號來源**：`settings/canon_bible.json` 中的 `app_version` 與 `schema_version`。`tools/sync_web.py`、`tools/v14_qa_sync.mjs` 與 `tools/recovery_point.{mjs,py}` 皆自動讀取，不再多處寫死。
+
+---
+
+## 一、方案 A 單一工作區與雲端架構
 
 ```text
-灰燼助教/
-├── v14.0.0/                              # 當前工作版本（每個版本獨立資料夾）
-│   ├── AGENTS.md                         # AI 唯一入口規範
-│   ├── index.html                        # 主閱讀器（自動透過 CH_FILES 對應分卷路徑）
-│   ├── manifest.json                     # PWA 設定
-│   ├── sw.js                             # Service Worker
-│   ├── settings/                         # 【1. 統一設定資料夾】全部 SSOT、世界觀、SOP、審查與地點圖
-│   │   ├── canon_bible.json
-│   │   ├── season1_costume_ledger.json
-│   │   ├── NEW_VOLUME_SOP.md
-│   │   ├── EVENT_PLANNING_MATRIX.md
-│   │   ├── WORLD_MAGIC_SYSTEM.md
-│   │   ├── CORE_CHARACTER_PERSPECTIVES_S_A.md
-│   │   ├── SEASON1_CASUAL_WARDROBE_EXPANSION.md
-│   │   ├── CANON_AUDIT_TRACKER.md
-│   │   ├── GEMINI_APP_STORY_REVIEW_PROMPT.md
-│   │   ├── PROJECT_STRUCTURE_AND_RECOVERY_SOP.md
-│   │   └── location_sheets/
-│   ├── data/                             # 【2. 正史資料區（一卷一資料夾）】
-│   │   ├── manifest.json                 # 自動同步總表
-│   │   ├── codex_meta.json
-│   │   └── chapters/
-│   │       ├── vol01/                    # Vol.1（ch01..ch02）
-│   │       ├── vol02/                    # Vol.2（interlude_01..ch03）
-│   │       ├── vol03/                    # Vol.3（v3_ch01..v3_ch06）
-│   │       ├── vol04/                    # Vol.4（v4_ch01..v4_ch06）
-│   │       └── vol05/                    # 未來新卷每卷獨立一個資料夾
-│   ├── tools/                            # 【3. 純自動化腳本（不含設定 JSON）】
-│   │   ├── v14_qa_sync.mjs               # Node.js 同步 + Linter v3 + 前端六檢
-│   │   ├── sync_web.py                   # Python 同步器
-│   │   ├── canon_linter.py               # Python Linter v3
-│   │   └── recovery_point.mjs            # 還原點建立／查詢／校驗／還原／開新版本 CLI
-│   └── _temp/                            # 【4. 單版本暫存區（不進還原點、不進網頁部署）】
-│       ├── cg_drafts/                    # 候選 CG 圖
-│       ├── bg_drafts/                    # 候選地點／背景圖
-│       ├── scratch/                      # 臨時腳本、筆記與草稿
-│       └── README.md
-│
-├── v15.0.0/                              # 未來開新版本時直接複製相同結構
-│
-└── Recovery_Points/                      # 【5. 外部還原點金庫（與版本平級，嚴禁嵌套進版本資料夾）】
-    ├── README.md                         # 自動更新的總還原點清單與操作速查
-    ├── v14.0.0/
-    │   ├── index.json                    # 機器可讀還原點索引（含 SHA-256、章數、字數）
-    │   ├── RP00_2026-12-30_Pre_Structure_Refactor.zip
-    │   ├── RP01_2026-12-30_Structured_Baseline.zip
-    │   └── _safety_pre_restore/          # 執行還原時自動產生的防呆保險備份
-    └── v15.0.0/
-        ├── index.json
-        └── RP00_YYYY-MM-DD_Initial_Baseline.zip
-```
+GitHub: raymondkortt-art/V_RPG（唯一正式／草稿程式碼與 305+ 張完整資產庫）
+├── branch: staging                  # 【日常工作區】單／雙 AI 改 3–4 輪皆推此處（不動正式站）
+│   └── Actions: staging-qa.yml      # 每次 push 自動跑 Python + Node 全套六檢
+├── branch: main                     # 【正式上線版】綁定 GitHub Pages，僅透過 release-main.yml 更新
+└── Releases                         # 【雲端還原金庫】每次發佈自動附完整快照 ZIP + SHA-256
 
-### 為什麼這樣設計？
-1. **所有設定集中到 `settings/`**：AI（Antigravity / Gemini Task）只要掃描 `settings/` 就能拿到全部 Canon、大綱、SOP 與地點圖，不再分散在 `docs/` 與 `tools/`。
-2. **一卷一資料夾 `data/chapters/vol01/`…`vol40/`**：同時保留原本章節 ID（`ch01`、`ch02`、`interlude_01`、`ch03`），前端透過自動同步的 `CH_FILES` 載入，**100% 不破壞讀者書籤與離線快取**。
-3. **每個版本內建 `_temp/`**：候選 CG、草稿腳本與實驗資料只留在該版本內，打包還原點時預設自動排除，不會把草稿混進乾淨版本。
-4. **還原點獨立放在外部 `Recovery_Points/<version>/`**：避免「備份包住備份」造成檔案滾雪球暴漲，也讓每個版本都有自己的 `RP00`、`RP01`、`RP02` 時間軸。
+Google Drive: Ashen_assistant_Novel/（本機同步檢視、預覽圖與離線備份）
+├── SUMMARY.md                       # 唯一低 Token 狀態總覽與 Read Map
+├── current/                         # 單一原地工作區（不再複製 v14/v15 資料夾）
+│   ├── .github/workflows/           # staging-qa.yml + release-main.yml
+│   ├── AGENTS.md / .gitignore / index.html / manifest.json / sw.js
+│   ├── settings/                    # 全部 SSOT、大綱、SOP、審查紀錄與 location_sheets/
+│   ├── data/chapters/vol01..vol40/  # 一卷一資料夾，保留舊章節 ID（ch01/ch02/interlude_01/ch03）
+│   ├── assets/                      # 可存完整或稀疏 .webp（sync 工具自動與 manifest.json 合併）
+│   ├── handoff/                     # art_briefs/ 產圖簡報與 PUSH_CHECKLIST.md
+│   ├── tools/                       # sync_web.py / canon_linter.py / v14_qa_sync.mjs / recovery_point.{mjs,py}
+│   └── _temp/                       # 暫存草稿（不進 Git、不進還原點）
+└── Recovery_Points/                 # 外部離線還原點金庫（依版號分資料夾，如 v4.1.1/）
+```
 
 ---
 
-## 二、還原點（Recovery Point）標準設置與必建時機
+## 二、單／雙 AI 協作標準流程（0 次 Drive Allow）
 
-### 每個版本的黃金 4 個還原點時機
-| 編號慣例 | 建議 Tag | 建立時機 | 說明 |
-| :--- | :--- | :--- | :--- |
-| **`RP00`** | `Initial_Baseline` / `Pre_Refactor` | 開啟新版本或大重構**之前** | 初始起跑點，隨時可退回零修改狀態 |
-| **`RP01`** | `Gate2_Text_Locked` | 新卷 6 章正文寫完（Gate 2 完成） | 保留未動大改前的完整初稿 |
-| **`RP02`** | `Gate2_5_QA_Passed` | 劇情評審＋Tier A/B 修補通過（Gate 2.5 完成） | 確認正文與 SSOT 零錯誤、無漏接 |
-| **`RP03`** | `Gate5_Release_Final` | CG 嵌回＋六檢全過＋準備發版（Gate 5 封存） | 該版本最終黃金封存包（發佈後永久保留） |
+### 情境 1：只用 Gemini App（最常態）
+1. 雲端沙盒拉取 `staging` 分支（而非 `main`）。
+2. 進行改稿、生圖、跑 `python3 tools/sync_web.py` 與 `python3 tools/canon_linter.py`。
+3. 推上 **`staging`**（可連改 3–4 輪，正式讀者網頁完全不受影響，且 **0 次 Drive Allow**）；GitHub Actions `staging-qa.yml` 會自動把關。
+4. 累積滿意、獲使用者確認發佈後，觸發 **`release-main.yml`**，自動 Squash 成 1 個 commit 進 `main` 並建立 GitHub Release 還原包。
 
-> **黃金規則**：只要準備做「**跨多章大規模改稿**」、「**結構調整**」或「**讓 AI 自動修補劇情**」，動手前先跑一行 `create`，3 秒建立一個可驗證的還原點。
+### 情境 2：只用 Antigravity 或雙 AI 混用
+1. Antigravity 透過官方 GitHub Plugin 直接讀取／提交到 `staging`，與 Gemini App 共用同一條分支，徹底消滅 Drive `(1)` 重複檔與散落補丁包。
+2. 若需在本機 `current/` 編輯，完成後同樣送進 `staging`，並由 `staging-qa.yml` 驗證。
+3. **禁止事項**：嚴禁對 Drive `current/` 逐檔呼叫 `drive:create_file` 覆蓋同名檔，嚴禁在 `current/` 留存 `* (1).*`、`*.gdoc` 或 `*.zip`（Linter 會直接報錯攔截）。
 
 ---
 
-## 三、常用一鍵指令速查（在版本資料夾內執行）
+## 三、一鍵發佈與 GitHub Actions 操作速查
 
-請先在終端機切換到版本資料夾（例如 `v14.0.0/`），執行 `node tools/recovery_point.mjs <子指令>`：
-
-### 1. 建立還原點（Create）
-```powershell
-node tools/recovery_point.mjs create --tag "Gate2_5_Story_Review" --note "完成 Vol.1-4 劇情審查與 Tier A/B/C 修補"
-```
-- 預設會**自動排除 `_temp/`**，計算 **SHA-256 校驗碼**，記錄章節數與中文字數，並更新 `Recovery_Points/<version>/index.json` 與 `Recovery_Points/README.md`。
-- 如需連 `_temp/` 暫存檔一併打包，加上 `--include-temp`。
-
-### 2. 查看本版本所有還原點（List）
-```powershell
-node tools/recovery_point.mjs list
-```
-
-### 3. 驗證還原點檔案完整性（Verify SHA-256）
-```powershell
-node tools/recovery_point.mjs verify
-# 或指定單一還原點：
-node tools/recovery_point.mjs verify RP01
-```
-
-### 4. 安全還原到指定還原點（Restore）
-```powershell
-# 第一步：先預覽（Dry-Run，不會改動任何檔案）
-node tools/recovery_point.mjs restore RP01
-
-# 第二步：確認無誤後加上 --yes 正式還原
-node tools/recovery_point.mjs restore RP01 --yes
-```
-- **三重安全防呆**：
-  1. 還原前先驗證目標 ZIP 的 **SHA-256**，檔案損毀直接中止。
-  2. 還原前自動將當前工作區備份至 `Recovery_Points/<version>/_safety_pre_restore/`，就算後悔還原也能一秒反悔。
-  3. 預設**保留你當前的 `_temp/` 暫存草稿**（除非加 `--wipe-temp`），不會誤刪你剛畫好的草稿圖。
-- 還原完成後，請跑一次驗證確認零漂移：
+### 1. 手動或由 AI 觸發正式發佈（Squash `staging` → `main`）
+- **GitHub 網頁**：`Actions` → `Release Staging to Main (Squash & Tag)` → `Run workflow`。
+- **CLI（Antigravity `gh`）**：
   ```powershell
-  node tools/v14_qa_sync.mjs --check --lint
+  gh workflow run release-main.yml -R raymondkortt-art/V_RPG -f release_tag=v4.1.2 -f commit_summary="摘要說明" -f create_release=true
   ```
+- 若留空 `release_tag`，workflow 會自動讀取 `settings/canon_bible.json` 的 `app_version`。
 
-### 5. 從目前版本開啟全新大版本（Init New Version，例如 `v15.0.0`）
-當 `v14.0.0` 封存完成、準備開寫 Vol.5（`v15.0.0`）時，直接執行：
-```powershell
-node tools/recovery_point.mjs init-version v15.0.0 --note "從 v14.0.0 黃金基線開啟 v15.0.0（Vol.5 開發）"
-```
-此指令會自動完成：
-1. 在與 `v14.0.0/` 平級處建立 `../v15.0.0/`，完整複製 `settings/`、`data/`、`tools/` 與前端檔案，但建立**全新空白 `_temp/`**（不帶舊草稿垃圾）。
-2. 自動建立 `../v15.0.0/data/chapters/` 結構（之後寫 Vol.5 時建 `vol05/` 即可）。
-3. 自動把 `v15.0.0` 內的 `APP_VERSION` 升版為 `15.0.0` 並跑同步。
-4. 自動為 `v15.0.0` 建立 **`RP00_YYYY-MM-DD_Initial_Baseline.zip`** 初始還原點。
+### 2. 若 `staging` 需要自動跑一次同步
+- `Actions` → `Staging QA (Sync & Canon Linter)` → `Run workflow` → 勾選 `auto_sync = true`。
 
 ---
 
-## 四、清理與空間保留策略
-- **永久保留**：每個版本的 **`RP00`（初始基線）** 與 **最後封存版（Release Final）**。
-- **可定期清理**：開發過程中的中繼還原點（例如超過 5 個以上的臨時草稿點），可在確認版本封存無誤後手動移至資源回收筒，並更新索引。
-- **雲端同步優勢**：每個乾淨 ZIP 僅約 `0.9–1.5 MB`（不含大型未壓縮原圖），放在 Google Drive `Recovery_Points/` 幾乎不佔容量且自動享有雲端版本保護。
+## 四、離線還原點 CLI（Node / Python 完全對等）
+
+除了每次發佈自動生成的 **GitHub Release ZIP**，大改前也可在 `current/` 內建立離線還原點（自動以 `canon_bible.json` 的版號建立 `../Recovery_Points/vX.Y.Z/`，預設排除 `_temp/`、`*.zip`、`*.gdoc` 與 `(1)` 重複檔）：
+
+| 功能 | Node.js（本機無 Python） | Python（Gemini App／Linux） |
+| :--- | :--- | :--- |
+| 建立還原點 | `node tools/recovery_point.mjs create --tag "Gate2_5" --note "說明"` | `python3 tools/recovery_point.py create --tag "Gate2_5" --note "說明"` |
+| 查詢清單 | `node tools/recovery_point.mjs list` | `python3 tools/recovery_point.py list` |
+| 校驗 SHA-256 | `node tools/recovery_point.mjs verify` | `python3 tools/recovery_point.py verify` |
+| 安全還原（預覽→執行） | `node tools/recovery_point.mjs restore RP01` → 加 `--yes` | `python3 tools/recovery_point.py restore RP01` → 加 `--yes` |
+
+### 還原三重安全防呆
+1. 先比對目標 ZIP 的 **SHA-256**，損毀直接中止。
+2. 覆蓋前自動備份當前工作區至 `../Recovery_Points/<version>/_safety_pre_restore/`。
+3. 預設保留 `_temp/` 草稿夾（除非加 `--wipe-temp`）。

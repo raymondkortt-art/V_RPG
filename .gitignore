@@ -1,0 +1,28 @@
+# 《灰燼助教》 (Ashen Instructor / V_RPG) .gitignore
+
+# Local temporary drafts & scratch (never tracked or archived in recovery points)
+_temp/
+*.tmp
+*.bak
+*.orig
+*.log
+
+# Stray archives & Google Drive duplicate/shortcut artifacts
+*.zip
+*.gdoc
+* (1).*
+* (2).*
+
+# OS & editor artifacts
+desktop.ini
+Thumbs.db
+.DS_Store
+*.swp
+*.swo
+*~*
+
+# Node / Python caches
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/

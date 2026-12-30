@@ -38,10 +38,48 @@ def strip_html(html: str) -> str:
 
 
 def load_available_assets(manifest: dict) -> set:
+    assets = set((manifest.get("assets") or {}).keys())
     disk_webp = glob.glob(os.path.join(ASSETS_DIR, "*.webp"))
-    if disk_webp:
-        return {os.path.splitext(os.path.basename(p))[0] for p in disk_webp}
-    return set((manifest.get("assets") or {}).keys())
+    assets.update(os.path.splitext(os.path.basename(p))[0] for p in disk_webp)
+    return assets
+
+
+def scan_workspace_hygiene() -> list:
+    issues = []
+    skip_dirs = {"_temp", ".git", "node_modules", "__pycache__"}
+    dup_re = re.compile(r" \(\d+\)\.[^.]+$")
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = sorted(d for d in dirnames if d not in skip_dirs)
+        for fn in sorted(filenames):
+            rel = os.path.relpath(os.path.join(dirpath, fn), ROOT).replace("\\", "/")
+            if dup_re.search(fn):
+                issues.append({
+                    "file": rel,
+                    "pid": "hygiene",
+                    "severity": "error",
+                    "rule": "偵測到 Google Drive 重複副本檔 (* (1).*)，請移除並以單一基準同步",
+                    "match": fn,
+                    "snippet": rel,
+                })
+            elif fn.endswith(".gdoc"):
+                issues.append({
+                    "file": rel,
+                    "pid": "hygiene",
+                    "severity": "error",
+                    "rule": "偵測到殘留 Google Docs 捷徑檔 (*.gdoc)，請移除",
+                    "match": fn,
+                    "snippet": rel,
+                })
+            elif fn.endswith(".zip"):
+                issues.append({
+                    "file": rel,
+                    "pid": "hygiene",
+                    "severity": "error",
+                    "rule": "偵測到工作區內散落 ZIP 壓縮檔（應歸檔至 ../Recovery_Points/ 或 _temp/）",
+                    "match": fn,
+                    "snippet": rel,
+                })
+    return issues
 
 
 def build_chapter_vol_map(manifest: dict, bible: dict) -> dict:
@@ -96,7 +134,7 @@ def lint_all(json_out: bool = False) -> int:
     )
 
     files = collect_chapter_files()
-    findings = []
+    findings = scan_workspace_hygiene()
 
     for rel_name, base_name, fpath in files:
         fname = rel_name

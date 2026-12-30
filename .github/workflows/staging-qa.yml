@@ -1,0 +1,62 @@
+name: Staging QA (Sync & Canon Linter)
+
+on:
+  push:
+    branches:
+      - staging
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      auto_sync:
+        description: '若偵測到漂移，自動執行 sync_web.py 並寫回 staging'
+        required: false
+        default: 'false'
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  qa-six-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Optional Auto-Sync on staging
+        if: github.event_name == 'workflow_dispatch' && inputs.auto_sync == true && github.ref == 'refs/heads/staging'
+        run: |
+          python3 tools/sync_web.py
+          if [ -n "$(git status --porcelain index.html sw.js data/manifest.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html sw.js data/manifest.json
+            git commit -m "chore(staging): auto-sync manifest, index.html, and sw.js"
+            git push origin HEAD:staging
+          fi
+
+      - name: Python Sync Zero-Drift Check
+        run: python3 tools/sync_web.py --check
+
+      - name: Python Canon Linter v3
+        run: python3 tools/canon_linter.py
+
+      - name: Node.js Parity Sync & Frontend Integrity Check
+        run: node tools/v14_qa_sync.mjs --check --lint
+
+      - name: Verify Service Worker Syntax
+        run: node --check sw.js

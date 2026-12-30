@@ -1,0 +1,101 @@
+name: Release Staging to Main (Squash & Tag)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: '發佈版號 Tag（留空則自動讀取 canon_bible.json 的 app_version，例如 v4.1.2）'
+        required: false
+        default: ''
+        type: string
+      commit_summary:
+        description: '合併進 main 的單一精簡提交摘要（例如：Vol.4 CG 翻新與系統升級）'
+        required: false
+        default: 'Batch release from staging'
+        type: string
+      create_release:
+        description: '同時建立 GitHub Release 並附上乾淨快照 ZIP 還原包'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: staging
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run Full Six-Checks on staging before Release
+        run: |
+          python3 tools/sync_web.py --check
+          python3 tools/canon_linter.py
+          node tools/v14_qa_sync.mjs --check --lint
+          node --check sw.js
+
+      - name: Resolve Version Tag
+        id: ver
+        run: |
+          TAG="${{ inputs.release_tag }}"
+          if [ -z "$TAG" ]; then
+            APP_VER=$(python3 -c "import json; print(json.load(open('settings/canon_bible.json', encoding='utf-8')).get('app_version', '4.1.1'))")
+            TAG="v${APP_VER#v}"
+          fi
+          CANON_VER=$(python3 -c "import json; print(json.load(open('settings/canon_bible.json', encoding='utf-8')).get('schema_version', '3.0.0'))")
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "canon=$CANON_VER" >> "$GITHUB_OUTPUT"
+          echo "Resolved release tag: $TAG (Canon v$CANON_VER)"
+
+      - name: Squash Merge staging into main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main staging
+          git checkout -B main origin/main
+          if git diff --quiet origin/main..origin/staging; then
+            echo "No differences between main and staging; nothing to release."
+            exit 1
+          fi
+          git merge --squash origin/staging
+          git commit -m "release(${{ steps.ver.outputs.tag }}): ${{ inputs.commit_summary }} (Canon v${{ steps.ver.outputs.canon }})"
+          git push origin main
+
+          # Re-align staging to the squashed main commit so future drafts stay clean
+          git checkout -B staging main
+          git push origin staging --force-with-lease
+
+      - name: Create Tag & GitHub Release Snapshot ZIP
+        if: inputs.create_release == true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.ver.outputs.tag }}"
+          DATE_STR=$(date -u +%Y-%m-%d)
+          ZIP_NAME="V_RPG_${TAG}_${DATE_STR}_Release_Snapshot.zip"
+          git archive --format=zip --output="$ZIP_NAME" HEAD
+          sha256sum "$ZIP_NAME" > "${ZIP_NAME}.sha256"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; uploading asset with clobber."
+            gh release upload "$TAG" "$ZIP_NAME" "${ZIP_NAME}.sha256" --clobber
+          else
+            gh release create "$TAG" "$ZIP_NAME" "${ZIP_NAME}.sha256" \
+              --target main \
+              --title "《灰燼助教》 ${TAG} (Canon v${{ steps.ver.outputs.canon }})" \
+              --notes "${{ inputs.commit_summary }}（由 staging 自動六檢通過並 Squash 合併至 main，附完整快照 ZIP 與 SHA-256 校驗檔）"
+          fi

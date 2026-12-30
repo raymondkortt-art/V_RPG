@@ -20,8 +20,23 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APP_VERSION = "4.1.1"
-CANON_VERSION = "3.0.0"
+
+
+def load_version_ssot():
+    bible_path = os.path.join(ROOT, "settings", "canon_bible.json")
+    app_ver, canon_ver = "4.1.1", "3.0.0"
+    if os.path.exists(bible_path):
+        try:
+            with open(bible_path, encoding="utf-8") as fp:
+                bible = json.load(fp)
+            app_ver = str(bible.get("app_version") or app_ver)
+            canon_ver = str(bible.get("schema_version") or canon_ver)
+        except Exception:
+            pass
+    return app_ver, canon_ver
+
+
+APP_VERSION, CANON_VERSION = load_version_ssot()
 
 VOLUME_DEFS = [
     {
@@ -174,15 +189,21 @@ WORLD_ITEMS = [
 ]
 
 
-def discover_assets(existing_manifest: dict):
+def discover_assets(existing_manifest: dict, disk_only: bool = False):
+    merged = {} if disk_only else dict(existing_manifest.get("assets") or {})
     disk_files = sorted(glob.glob(os.path.join(ROOT, "assets", "*.webp")))
-    if disk_files:
-        return (
-            {os.path.splitext(os.path.basename(p))[0]: f"assets/{os.path.basename(p)}" for p in disk_files},
-            "disk",
-        )
-    preserved = dict(sorted((existing_manifest.get("assets") or {}).items()))
-    return preserved, "manifest_fallback"
+    for p in disk_files:
+        merged[os.path.splitext(os.path.basename(p))[0]] = f"assets/{os.path.basename(p)}"
+    sorted_map = dict(sorted(merged.items()))
+    if disk_only:
+        source = "disk_only"
+    elif disk_files and (existing_manifest.get("assets") or {}):
+        source = "merged"
+    elif disk_files:
+        source = "disk"
+    else:
+        source = "manifest_fallback"
+    return sorted_map, source
 
 
 def resolve_chapter_file(vol_num: int, cid: str):

@@ -18,8 +18,21 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.dirname(__dirname);
 
-const APP_VERSION = '4.1.0';
-const CANON_VERSION = '3.0.0';
+function loadVersionSsot() {
+  const biblePath = path.join(ROOT, 'settings', 'canon_bible.json');
+  let appVer = '4.1.1';
+  let canonVer = '3.0.0';
+  if (fs.existsSync(biblePath)) {
+    try {
+      const bible = JSON.parse(fs.readFileSync(biblePath, 'utf8'));
+      if (bible.app_version) appVer = String(bible.app_version);
+      if (bible.schema_version) canonVer = String(bible.schema_version);
+    } catch {}
+  }
+  return { appVer, canonVer };
+}
+
+const { appVer: APP_VERSION, canonVer: CANON_VERSION } = loadVersionSsot();
 
 const VOLUME_DEFS = [
   {
@@ -190,20 +203,22 @@ function pyJsonCompact(obj) {
   return JSON.stringify(obj);
 }
 
-function discoverAssets(existingManifest) {
+function discoverAssets(existingManifest, diskOnly = false) {
+  const raw = existingManifest.assets || {};
+  const merged = diskOnly ? {} : { ...raw };
   const assetsDir = path.join(ROOT, 'assets');
+  let diskCount = 0;
   if (fs.existsSync(assetsDir)) {
     const webps = fs.readdirSync(assetsDir).filter(f => f.endsWith('.webp')).sort();
-    if (webps.length > 0) {
-      const map = {};
-      for (const f of webps) map[f.replace(/\.webp$/, '')] = `assets/${f}`;
-      return { assetsMap: map, source: 'disk' };
-    }
+    diskCount = webps.length;
+    for (const f of webps) merged[f.replace(/\.webp$/, '')] = `assets/${f}`;
   }
-  const raw = existingManifest.assets || {};
   const sorted = {};
-  for (const k of Object.keys(raw).sort()) sorted[k] = raw[k];
-  return { assetsMap: sorted, source: 'manifest_fallback' };
+  for (const k of Object.keys(merged).sort()) sorted[k] = merged[k];
+  const source = diskOnly
+    ? 'disk_only'
+    : (diskCount > 0 && Object.keys(raw).length > 0 ? 'merged' : (diskCount > 0 ? 'disk' : 'manifest_fallback'));
+  return { assetsMap: sorted, source };
 }
 
 function resolveChapterFile(volNum, cid) {
@@ -564,6 +579,27 @@ function runLint() {
   const chDir = path.join(ROOT, 'data', 'chapters');
   const files = listAllChapterFiles(chDir);
   const findings = [];
+
+  // Workspace hygiene check: detect Drive (1) duplicates, .gdoc shortcuts, or stray .zip archives
+  (function scanHygiene(dir, relPrefix) {
+    if (!fs.existsSync(dir)) return;
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (ent.name === '_temp' || ent.name === '.git' || ent.name === 'node_modules') continue;
+      const abs = path.join(dir, ent.name);
+      const rel = relPrefix ? `${relPrefix}/${ent.name}` : ent.name;
+      if (ent.isDirectory()) {
+        scanHygiene(abs, rel);
+      } else if (ent.isFile()) {
+        if (/ \(\d+\)\.[^.]+$/.test(ent.name)) {
+          findings.push({ file: rel, pid: 'hygiene', severity: 'error', match: ent.name, rule: '偵測到 Google Drive 重複副本檔 (* (1).*)，請移除並以單一基準同步', snippet: rel });
+        } else if (ent.name.endsWith('.gdoc')) {
+          findings.push({ file: rel, pid: 'hygiene', severity: 'error', match: ent.name, rule: '偵測到殘留 Google Docs 捷徑檔 (*.gdoc)，請移除', snippet: rel });
+        } else if (ent.name.endsWith('.zip')) {
+          findings.push({ file: rel, pid: 'hygiene', severity: 'error', match: ent.name, rule: '偵測到工作區內散落 ZIP 壓縮檔（應歸檔至 ../Recovery_Points/ 或 _temp/）', snippet: rel });
+        }
+      }
+    }
+  })(ROOT, '');
 
   for (const fobj of files) {
     const fname = fobj.rel;
