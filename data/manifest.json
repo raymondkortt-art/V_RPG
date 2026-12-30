@@ -34,7 +34,7 @@
       "vol": 1,
       "file": "data/chapters/vol01/v1_ch04.json",
       "title": "第 4 章｜港霧與銀葉精靈",
-      "cjk": 10436,
+      "cjk": 10670,
       "cg_count": 5,
       "bg_count": 0
     },
@@ -97,7 +97,7 @@
       "vol": 2,
       "file": "data/chapters/vol02/v2_ch05.json",
       "title": "Vol.2 第 5 章｜引水古道潛行與紅披風的舊友",
-      "cjk": 9937,
+      "cjk": 9986,
       "cg_count": 5,
       "bg_count": 0
     },
@@ -124,7 +124,7 @@
       "vol": 3,
       "file": "data/chapters/vol03/v3_ch02.json",
       "title": "Vol.3 第 2 章｜鐵盾鎮的軍需帳冊與暗換封蠟",
-      "cjk": 11887,
+      "cjk": 11888,
       "cg_count": 4,
       "bg_count": 0
     },
@@ -151,7 +151,7 @@
       "vol": 3,
       "file": "data/chapters/vol03/v3_ch05.json",
       "title": "Vol.3 第 5 章｜雙層封蠟與風雪法庭",
-      "cjk": 11818,
+      "cjk": 11933,
       "cg_count": 5,
       "bg_count": 0
     },
@@ -169,7 +169,7 @@
       "vol": 4,
       "file": "data/chapters/vol04/v4_ch01.json",
       "title": "Vol.4 第 1 章｜翠霧林界的銀葉迎賓與古禮發難",
-      "cjk": 12396,
+      "cjk": 12379,
       "cg_count": 1,
       "bg_count": 2
     },
@@ -178,7 +178,7 @@
       "vol": 4,
       "file": "data/chapters/vol04/v4_ch02.json",
       "title": "Vol.4 第 2 章｜聖樹下層的翠光殘卷與暗脈異音",
-      "cjk": 11980,
+      "cjk": 11011,
       "cg_count": 2,
       "bg_count": 2
     },
@@ -187,7 +187,7 @@
       "vol": 4,
       "file": "data/chapters/vol04/v4_ch03.json",
       "title": "Vol.4 第 3 章｜禁魔古禮三試煉與銀葉決鬥",
-      "cjk": 12446,
+      "cjk": 12463,
       "cg_count": 2,
       "bg_count": 1
     },
@@ -205,7 +205,7 @@
       "vol": 4,
       "file": "data/chapters/vol04/v4_ch05.json",
       "title": "Vol.4 第 5 章｜紫蝕根窟、封魔寒傷與〈翠脈共鳴〉",
-      "cjk": 12722,
+      "cjk": 15880,
       "cg_count": 2,
       "bg_count": 1
     },
@@ -214,7 +214,7 @@
       "vol": 4,
       "file": "data/chapters/vol04/v4_ch06.json",
       "title": "Vol.4 第 6 章｜翠葉新生、傲嬌認可與法塔密函",
-      "cjk": 11909,
+      "cjk": 12279,
       "cg_count": 2,
       "bg_count": 1
     }
@@ -582,7 +582,7 @@
     }
   ],
   "canon_version": "3.0.0",
-  "total_cjk": 269785,
+  "total_cjk": 272743,
   "total_cg": 109,
   "total_bg": 8,
   "gallery_count": 127
