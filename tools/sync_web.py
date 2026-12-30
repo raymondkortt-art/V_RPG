@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-SSOT Web Synchronizer for 《灰燼助教》 (Ashen Instructor)
+SSOT Web Synchronizer v2.0 for 《灰燼助教》 (Ashen Instructor)
 Synchronizes index.html, sw.js, and data/manifest.json from:
   - Single APP_VERSION + CANON_VERSION
   - Actual chapter JSON files under data/chapters/
-  - Actual assets under assets/*.webp
+  - Actual assets under assets/*.webp (falls back to manifest.json assets when assets/ is absent)
 
 Usage:
   python3 tools/sync_web.py           # Sync all files in-place
@@ -20,8 +20,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APP_VERSION = "13.1.0"
-CANON_VERSION = "2.10.1"
+APP_VERSION = "14.0.0"
+CANON_VERSION = "3.0.0"
 
 VOLUME_DEFS = [
     {
@@ -31,12 +31,12 @@ VOLUME_DEFS = [
         "gal_cat": "vol1",
         "gal_label": "Vol.1・蒼銀助教與灰色商港",
         "chapters": [
-            ("ch01", "第 1 章｜秋雨講堂與藍銀胸針", "v2.1重寫"),
-            ("v1_ch02", "第 2 章｜檔案室與夜雨運河橋", "v2.1重寫"),
-            ("v1_ch03", "第 3 章｜魔劍課堂與海岸啟程", "v2.1重寫"),
-            ("v1_ch04", "第 4 章｜港霧與銀葉精靈", "v2.1重寫"),
-            ("v1_ch05", "第 5 章｜天平茶室與月下狐影", "v2.1重寫"),
-            ("ch02", "第 6 章｜暴風碼頭與破曉霜龍", "v2.1重寫"),
+            ("ch01", "第 1 章｜秋雨講堂與藍銀胸針", "v3精修"),
+            ("v1_ch02", "第 2 章｜檔案室與夜雨運河橋", "v3精修"),
+            ("v1_ch03", "第 3 章｜魔劍課堂與海岸啟程", "v3精修"),
+            ("v1_ch04", "第 4 章｜港霧與銀葉精靈", "v3精修"),
+            ("v1_ch05", "第 5 章｜天平茶室與月下狐影", "v3精修"),
+            ("ch02", "第 6 章｜暴風碼頭與破曉霜龍", "v3精修"),
         ],
     },
     {
@@ -46,12 +46,12 @@ VOLUME_DEFS = [
         "gal_cat": "vol2",
         "gal_label": "Vol.2・白銀峽谷與無署名舊信",
         "chapters": [
-            ("interlude_01", "第 1 章｜霜龍新房客與溫室微光", "v2.1重寫"),
-            ("v2_ch02", "第 2 章｜北麓實訓與三線快陣", "v2.1重寫"),
-            ("v2_ch03", "第 3 章｜盤山石道與灰杉鎮夜襲", "v2.1重寫"),
-            ("v2_ch04", "第 4 章｜迎賓夜宴與二樓紅披風", "v2.1重寫"),
-            ("v2_ch05", "第 5 章｜引水古道與逆向停機閥", "v2.1重寫"),
-            ("ch03", "第 6 章｜議事廳攤牌與無聲拼圖", "v2.1重寫"),
+            ("interlude_01", "第 1 章｜霜龍新房客與溫室微光", "v3精修"),
+            ("v2_ch02", "第 2 章｜北麓實訓與三線快陣", "v3精修"),
+            ("v2_ch03", "第 3 章｜盤山石道與灰杉鎮夜襲", "v3精修"),
+            ("v2_ch04", "第 4 章｜迎賓夜宴與二樓紅披風", "v3精修"),
+            ("v2_ch05", "第 5 章｜引水古道與逆向停機閥", "v3精修"),
+            ("ch03", "第 6 章｜議事廳攤牌與無聲拼圖", "v3精修"),
         ],
     },
     {
@@ -61,12 +61,12 @@ VOLUME_DEFS = [
         "gal_cat": "vol3",
         "gal_label": "Vol.3・諾爾蘭自由騎士公國篇",
         "chapters": [
-            ("v3_ch01", "第 1 章｜蒼銀評核與北境封蠟", "已完稿"),
-            ("v3_ch02", "第 2 章｜鐵盾軍需與暗室調包", "已完稿"),
-            ("v3_ch03", "第 3 章｜灰石界碑與雙線誘餌", "已完稿"),
-            ("v3_ch04", "第 4 章｜血雪峽口與陣爐截擊", "已完稿"),
-            ("v3_ch05", "第 5 章｜雙層封蠟與風雪法庭", "已完稿"),
-            ("v3_ch06", "第 6 章｜雪後授獎與翠霧急信", "已完稿"),
+            ("v3_ch01", "第 1 章｜蒼銀評核與北境封蠟", "v3精修"),
+            ("v3_ch02", "第 2 章｜鐵盾軍需與暗室調包", "v3精修"),
+            ("v3_ch03", "第 3 章｜灰石界碑與雙線誘餌", "v3精修"),
+            ("v3_ch04", "第 4 章｜血雪峽口與陣爐截擊", "v3精修"),
+            ("v3_ch05", "第 5 章｜雙層封蠟與風雪法庭", "v3精修"),
+            ("v3_ch06", "第 6 章｜雪後授獎與翠霧急信", "v3精修"),
         ],
     },
     {
@@ -76,13 +76,70 @@ VOLUME_DEFS = [
         "gal_cat": "vol4",
         "gal_label": "Vol.4・翠霧聖樹篇",
         "chapters": [
-            ("v4_ch01", "第 1 章｜翠霧林界的銀葉迎賓與古禮發難", "已完稿"),
-            ("v4_ch02", "第 2 章｜聖樹下層的翠光殘卷與暗脈異音", "已完稿"),
-            ("v4_ch03", "第 3 章｜禁魔古禮三試煉與銀葉決鬥", "已完稿"),
-            ("v4_ch04", "第 4 章｜月下露台的百年之約與暗流突襲", "已完稿"),
-            ("v4_ch05", "第 5 章｜紫蝕根窟、封魔寒傷與〈翠脈共鳴〉", "已完稿"),
-            ("v4_ch06", "第 6 章｜翠葉新生、傲嬌認可與法塔密函", "已完稿"),
+            ("v4_ch01", "第 1 章｜翠霧林界的銀葉迎賓與古禮發難", "v3精修"),
+            ("v4_ch02", "第 2 章｜聖樹下層的翠光殘卷與暗脈異音", "v3精修"),
+            ("v4_ch03", "第 3 章｜禁魔古禮三試煉與銀葉決鬥", "v3精修"),
+            ("v4_ch04", "第 4 章｜月下露台的百年之約與暗流突襲", "v3精修"),
+            ("v4_ch05", "第 5 章｜紫蝕根窟、封魔寒傷與〈翠脈共鳴〉", "v3精修"),
+            ("v4_ch06", "第 6 章｜翠葉新生、傲嬌認可與法塔密函", "v3精修"),
         ],
+    },
+]
+
+ROADMAP_ARCS = [
+    {
+        "arc": "Season 1 · Vol.1",
+        "title": "艾斯特蘭商港篇（第 1–6 章｜已完結）",
+        "status": "live",
+        "spotlight": "Alex (Athrun) · Elena · Livia · Celestine · Sylphia · Shiro",
+    },
+    {
+        "arc": "Season 1 · Vol.2",
+        "title": "白銀峽谷會盟篇（第 1–6 章｜已完結）",
+        "status": "live",
+        "spotlight": "Alex (Athrun) · Celestine · Livia · Elena · Leonhart · Edwin · Olivia",
+    },
+    {
+        "arc": "Season 1 · Vol.3",
+        "title": "諾爾蘭邊防評核篇（第 1–6 章｜已完結）",
+        "status": "live",
+        "spotlight": "Alex (Athrun) · Clarissa · Celestine · Shin · Julian · Luna · Elena · Livia",
+    },
+    {
+        "arc": "Season 1 · Vol.4",
+        "title": "翠霧聖樹篇（第 1–6 章｜已完結）",
+        "status": "live",
+        "spotlight": "Sylphia 主場 · Clarissa · Elena〈翠脈共鳴〉· Livia · Celestine · Aerion",
+    },
+    {
+        "arc": "Season 1 · Vol.5",
+        "title": "阿爾卡迪亞聽證與索爾維亞前線篇（籌備中）",
+        "status": "next",
+        "spotlight": "Clarissa 主場 · Valen Ashbourne · 公開聽證反殺 · 索爾維亞情報戰",
+    },
+    {
+        "arc": "Season 1 · Vol.6–10",
+        "title": "王都政變暗戰、卡爾德矮人山脈與周邊商邦篇（規劃中）",
+        "status": "planned",
+        "spotlight": "馬甲潛伏翻盤 · Olivia · Alistair 敗局 · Mira 強化外袍 · 聖冠商貿聯邦",
+    },
+    {
+        "arc": "Season 2 · Vol.11–20",
+        "title": "帝國銀槍、中段揭面與《Justice》歸位篇（規劃中）",
+        "status": "planned",
+        "spotlight": "Sebastian · Leonhart 拋劍和解 · Celestine／Elena 揭面 · Livia 亞人聯邦 · Clarissa 進階",
+    },
+    {
+        "arc": "Season 3 · Vol.21–30",
+        "title": "東南魔族守門線、大型魔獸潮與議庭總攻篇（規劃中）",
+        "status": "planned",
+        "spotlight": "東南五門魔族防線 · 索爾維亞協防 · Damian 終極對決 · Alistair 救贖線",
+    },
+    {
+        "arc": "Season 4 · Vol.31–40",
+        "title": "古龍心核真相、六族聯合決戰與新秩序終章（規劃中）",
+        "status": "planned",
+        "spotlight": "Shiro 古龍源流 · Clarissa 大法師突破 · 決戰《灰燼議庭》議主 · 全線終極回收",
     },
 ]
 
@@ -113,8 +170,30 @@ WORLD_ITEMS = [
     ("bg_harbor_estelan", "舞台空鏡 01 · 艾斯特蘭邊境商港（雨夜石橋與蒸汽船塢）", "Vol.1"),
     ("loc_academy", "地點設定 01 · 蒼銀中立學院都市 × 東翼檔案室 × 運河石橋", "World"),
     ("loc_gorge_seal", "地點設定 02 · 艾斯特蘭商港 × 白銀峽谷要塞 × 王都地下古龍封印", "World"),
-    ("s_pet_shiro", "夥伴設定 · Shiro（小白 · 蒼銀霜幼龍三階段成長演化）", "Pet"),
+    ("s_pet_shiro", "夥伴設定 · Shiro（蒼銀霜幼龍三階段成長演化）", "Pet"),
 ]
+
+
+def discover_assets(existing_manifest: dict):
+    disk_files = sorted(glob.glob(os.path.join(ROOT, "assets", "*.webp")))
+    if disk_files:
+        return (
+            {os.path.splitext(os.path.basename(p))[0]: f"assets/{os.path.basename(p)}" for p in disk_files},
+            "disk",
+        )
+    preserved = dict(sorted((existing_manifest.get("assets") or {}).items()))
+    return preserved, "manifest_fallback"
+
+
+def resolve_chapter_file(vol_num: int, cid: str):
+    vol_folder = f"vol{vol_num:02d}"
+    nested_abs = os.path.join(ROOT, "data", "chapters", vol_folder, f"{cid}.json")
+    if os.path.exists(nested_abs):
+        return nested_abs, f"data/chapters/{vol_folder}/{cid}.json"
+    flat_abs = os.path.join(ROOT, "data", "chapters", f"{cid}.json")
+    if os.path.exists(flat_abs):
+        return flat_abs, f"data/chapters/{cid}.json"
+    return None, None
 
 
 def load_active_volumes():
@@ -125,37 +204,37 @@ def load_active_volumes():
         chs = []
         vol_cjk = 0
         for idx, (cid, short_label, badge) in enumerate(vdef["chapters"], 1):
-            fpath = os.path.join(ROOT, "data", "chapters", f"{cid}.json")
-            if not os.path.exists(fpath):
+            fpath, rel_file = resolve_chapter_file(vdef["vol"], cid)
+            if not fpath:
                 continue
             with open(fpath, encoding="utf-8") as f:
                 data = json.load(f)
             ch_html = data.get("html", "")
-            # Count CJK in <p>
             paras = re.findall(r"<p[^>]*>(.*?)</p>", ch_html, flags=re.S)
             cjk = sum(len(re.findall(r"[\u4e00-\u9fff]", p)) for p in paras)
             vol_cjk += cjk
             total_cjk += cjk
 
-            # Extract embedded figures (excluding bg_ / s_pet_ unless explicitly cg_)
             cgs = []
+            bgs = []
             for m in re.finditer(r'<figure[^>]*class="cg-figure"[^>]*>([\s\S]*?)</figure>', ch_html):
                 fig = m.group(1)
                 am = re.search(r'data-asset="([^"]+)"', fig)
                 if not am:
                     continue
                 asset_id = am.group(1)
-                if not asset_id.startswith("cg_"):
-                    continue
                 alt_m = re.search(r'alt="([^"]*)"', fig)
                 cap_m = re.search(r'<figcaption[^>]*>\s*<span>(.*?)</span>', fig)
                 caption = (cap_m.group(1) if cap_m else (alt_m.group(1) if alt_m else asset_id)).strip()
                 caption = re.sub(r"^彩頁CG\s*[·・]\s*", "", caption)
-                cgs.append({
-                    "asset": asset_id,
-                    "caption": caption,
-                    "badge": f"Vol.{vdef['vol']} Ch.{idx}",
-                })
+                if asset_id.startswith("cg_"):
+                    cgs.append({
+                        "asset": asset_id,
+                        "caption": caption,
+                        "badge": f"Vol.{vdef['vol']} Ch.{idx}",
+                    })
+                elif asset_id.startswith("bg_") or asset_id.startswith("loc_"):
+                    bgs.append(asset_id)
 
             ep_ids = re.findall(r'<div class="ep-header" id="([^"]+)"', ch_html)
             ch_info = {
@@ -165,10 +244,12 @@ def load_active_volumes():
                 "short_label": short_label,
                 "badge": badge,
                 "title": data.get("title", short_label),
-                "file": f"data/chapters/{cid}.json",
+                "file": rel_file,
                 "episodes": ep_ids or data.get("episodes", []),
                 "cjk": cjk,
                 "cgs": cgs,
+                "cg_count": len(cgs),
+                "bg_count": len(bgs),
             }
             chs.append(ch_info)
             all_chapters.append(ch_info)
@@ -181,14 +262,12 @@ def load_active_volumes():
     return active_vols, all_chapters, total_cjk
 
 
-def build_gallery_html(active_vols):
-    # Deduplicate CGs within each volume preserving reading order
+def build_gallery_html(active_vols, assets_map: dict):
     groups = []
 
-    # Covers group (series + Vol.1–Vol.4 vertical bunko covers)
     cover_cards = []
     for asset_id, cap, badge in COVER_ITEMS:
-        if not os.path.exists(os.path.join(ROOT, "assets", f"{asset_id}.webp")):
+        if asset_id not in assets_map:
             continue
         ecap = html_lib.escape(cap, quote=True)
         cover_cards.append(
@@ -199,10 +278,9 @@ def build_gallery_html(active_vols):
     if cover_cards:
         groups.append(("covers", "單卷封面", "單卷文庫封面與主視覺", cover_cards))
 
-    # Bonus group
     bonus_cards = []
     for asset_id, cap, badge, is_banner in BONUS_ITEMS:
-        if not os.path.exists(os.path.join(ROOT, "assets", f"{asset_id}.webp")):
+        if asset_id not in assets_map:
             continue
         ecap = html_lib.escape(cap, quote=True)
         if is_banner:
@@ -221,7 +299,6 @@ def build_gallery_html(active_vols):
             )
     groups.append(("bonus", "特典與主視覺", "典藏夏日特典與主視覺", bonus_cards))
 
-    # Volume groups (100% synced from chapter JSONs)
     for v in active_vols:
         seen = set()
         cards = []
@@ -239,10 +316,9 @@ def build_gallery_html(active_vols):
                 )
         groups.append((v["gal_cat"], v["gal_label"], f"Vol.{v['vol']}《{v['title']}》全彩插畫", cards))
 
-    # Armory & Heraldry group
     armory_cards = []
     for asset_id, cap, badge in ARMORY_ITEMS:
-        if not os.path.exists(os.path.join(ROOT, "assets", f"{asset_id}.webp")):
+        if asset_id not in assets_map:
             continue
         ecap = html_lib.escape(cap, quote=True)
         armory_cards.append(
@@ -253,10 +329,9 @@ def build_gallery_html(active_vols):
     if armory_cards:
         groups.append(("armory", "紋章與裝備", "王室陣營紋章與全陣營武器裝備設定資料集", armory_cards))
 
-    # World group
     world_cards = []
     for asset_id, cap, badge in WORLD_ITEMS:
-        if not os.path.exists(os.path.join(ROOT, "assets", f"{asset_id}.webp")):
+        if asset_id not in assets_map:
             continue
         ecap = html_lib.escape(cap, quote=True)
         world_cards.append(
@@ -267,8 +342,6 @@ def build_gallery_html(active_vols):
     groups.append(("world", "場景與夥伴設定", "主舞台空鏡、世界觀場景與夥伴設定", world_cards))
 
     total_items = sum(len(g[3]) for g in groups)
-
-    # Filter pills
     pills = [
         f'      <button class="gal-pill active" data-gal-filter="all" onclick="filterGallery(\'all\')">全部典藏 <span class="gp-cnt" id="cnt-all">{total_items}</span></button>'
     ]
@@ -285,7 +358,7 @@ def build_gallery_html(active_vols):
     for cat, _, _, cards in groups:
         pname = pill_names.get(cat, cat)
         pills.append(
-            f'      <button class="gal-pill" data-gal-filter="{cat}" onclick="filterGallery(\'{cat}\')">{pname} <span class="gp-cnt" id="cnt-{cat}">{len(cards)}</span></button>'
+            f'      <button class="gal-pill" data-gal-filter="{cat}" onclick="filterGallery(\'{cat}\')" >{pname} <span class="gp-cnt" id="cnt-{cat}">{len(cards)}</span></button>'.replace('" >', '">')
         )
 
     out = [
@@ -317,26 +390,24 @@ def build_gallery_html(active_vols):
 
 
 def sync_all(check_only=False):
+    mf_path = os.path.join(ROOT, "data", "manifest.json")
+    with open(mf_path, encoding="utf-8") as f:
+        orig_mf_text = f.read()
+        mf_obj = json.loads(orig_mf_text)
+
     active_vols, all_chapters, total_cjk = load_active_volumes()
     wan_str = f"{total_cjk / 10000:.1f}萬字"
     num_vols = len(active_vols)
     num_chs = len(all_chapters)
 
-    # 1. Scan all assets/*.webp
-    assets_map = {}
-    for p in sorted(glob.glob(os.path.join(ROOT, "assets", "*.webp"))):
-        key = os.path.splitext(os.path.basename(p))[0]
-        assets_map[key] = f"assets/{os.path.basename(p)}"
+    assets_map, asset_source = discover_assets(mf_obj)
+    gallery_html, total_gal = build_gallery_html(active_vols, assets_map)
 
-    gallery_html, total_gal = build_gallery_html(active_vols)
-
-    # 2. Build updated index.html
     idx_path = os.path.join(ROOT, "index.html")
     with open(idx_path, encoding="utf-8") as f:
         orig_index = f.read()
     new_index = orig_index
 
-    # Title & header & cover badges/specs
     new_index = re.sub(
         r"<title>.*?</title>",
         f"<title>灰燼助教 — 單主線正史輕小說典藏版 (v{APP_VERSION})</title>",
@@ -367,7 +438,7 @@ def sync_all(check_only=False):
             f'<div class="collector-specs">\n'
             f'        <div><div class="spec-num">{num_vols} 卷 {num_chs} 章</div><div class="spec-lbl">約{wan_str}正史連載</div></div>\n'
             f'        <div><div class="spec-num">單主線</div><div class="spec-lbl">純粹正史輕小說</div></div>\n'
-            f'        <div><div class="spec-num">Vol.4 完結</div><div class="spec-lbl">翠霧聖樹篇</div></div>\n'
+            f'        <div><div class="spec-num">Vol.{num_vols} 完結</div><div class="spec-lbl">翠霧聖樹篇</div></div>\n'
             f'        <div><div class="spec-num">{total_gal} 幅</div><div class="spec-lbl">彩頁・空鏡與設定</div></div>\n'
             f'      </div>\n'
             f'      <div class="cover-cta">'
@@ -375,15 +446,12 @@ def sync_all(check_only=False):
         new_index,
         count=1,
     )
-    # Update CTA button pointing to stale ep18 -> v3_ep01
     new_index = re.sub(
         r'<button class="btn-primary" onclick="jumpEpisode\(\'[^\']+\'\)" style="background:var\(--gold\);border-color:var\(--gold\);">.*?</button>',
         '<button class="btn-primary" onclick="jumpEpisode(\'v4_ep01\')" style="background:var(--gold);border-color:var(--gold);">直達 Vol.4《翠霧聖樹篇》</button>',
         new_index,
         count=1,
     )
-    # Update TOC notice
-    v3_count = len([c for c in all_chapters if c["vol"] == 3])
     new_index = re.sub(
         r'<div class="toc-coming-soon"[^>]*>.*?</div>',
         f'<div class="toc-coming-soon" style="padding:10px 14px;font-size:12px;color:#9aa3b2;border-top:1px dashed rgba(255,255,255,0.12);margin-top:6px;">Vol.1–{num_vols}（共 {num_chs} 章）已全數完稿收錄（Canon v{CANON_VERSION} · Vol.5 籌備中）</div>',
@@ -391,7 +459,6 @@ def sync_all(check_only=False):
         count=1,
     )
 
-    # Update volTabsRow
     vol_tabs_html = "\n".join(
         f'      <button class="vol-tab-btn{" active" if v["vol"] == 1 else ""}" data-vol="{v["vol"]}" onclick="selectVolTab({v["vol"]}, true)">{v["tab_label"]}</button>'
         for v in active_vols
@@ -403,15 +470,13 @@ def sync_all(check_only=False):
         count=1,
     )
 
-    # Replace entire #view-gallery
     new_index = re.sub(
         r'<main class="view" id="view-gallery">[\s\S]*?</main>',
-        gallery_html,
+        lambda _: gallery_html,
         new_index,
         count=1,
     )
 
-    # Replace ASSETS map
     assets_js = "const ASSETS = " + json.dumps(assets_map, ensure_ascii=False) + ";"
     new_index = re.sub(
         r"const ASSETS = \{[\s\S]*?\};",
@@ -420,13 +485,13 @@ def sync_all(check_only=False):
         count=1,
     )
 
-    # Rebuild EP_TO_CH, CH_ORDER, CH_TITLES, APP_VERSION
     ep_to_ch = {}
     for ch in all_chapters:
         for ep in ch["episodes"]:
             ep_to_ch[ep] = ch["id"]
     ch_order = [ch["id"] for ch in all_chapters]
     ch_titles = {ch["id"]: ch["title"] for ch in all_chapters}
+    ch_files = {ch["id"]: ch["file"] for ch in all_chapters}
 
     new_index = re.sub(
         r"const EP_TO_CH = \{.*?\};",
@@ -446,6 +511,11 @@ def sync_all(check_only=False):
         new_index,
         count=1,
     )
+    ch_files_js = "const CH_FILES = " + json.dumps(ch_files, ensure_ascii=False) + ";"
+    if re.search(r"const CH_FILES = \{.*?\};", new_index):
+        new_index = re.sub(r"const CH_FILES = \{.*?\};", lambda _: ch_files_js, new_index, count=1)
+    else:
+        new_index = re.sub(r"(const CH_TITLES = \{.*?\};)", lambda m: m.group(1) + "\n" + ch_files_js, new_index, count=1)
     new_index = re.sub(
         r"const APP_VERSION = '[^']+';",
         f"const APP_VERSION = '{APP_VERSION}';",
@@ -453,7 +523,6 @@ def sync_all(check_only=False):
         count=1,
     )
 
-    # Rebuild VOL_META and CH_TO_VOL
     vol_meta_lines = ["const VOL_META = {"]
     for v in active_vols:
         v_wan = f"{v['vol_cjk'] / 10000:.1f}"
@@ -477,7 +546,6 @@ def sync_all(check_only=False):
         count=1,
     )
 
-    # Rebuild VOL_CHAPTER_GROUPS so quick-nav drawer never drifts to legacy chapter IDs
     vcg_lines = ["const VOL_CHAPTER_GROUPS = ["]
     for v_idx, v in enumerate(active_vols):
         ch_items = ", ".join(
@@ -487,15 +555,13 @@ def sync_all(check_only=False):
         v_comma = "," if v_idx < len(active_vols) - 1 else ""
         vcg_lines.append(f"  {{ vol: 'Vol.{v['vol']}', label: 'Vol.{v['vol']}', chs: [{ch_items}] }}{v_comma}")
     vcg_lines.append("];")
-    vcg_js = "\n".join(vcg_lines)
     new_index = re.sub(
         r"const VOL_CHAPTER_GROUPS = \[[\s\S]*?\];",
-        lambda _: vcg_js,
+        lambda _: "\n".join(vcg_lines),
         new_index,
         count=1,
     )
 
-    # Sync OFFLINE_CACHE_NAME and offline metadata version
     new_index = re.sub(
         r"const OFFLINE_CACHE_NAME = '[^']+';",
         f"const OFFLINE_CACHE_NAME = 'ashen-instructor-v{APP_VERSION}';",
@@ -504,31 +570,38 @@ def sync_all(check_only=False):
     )
     new_index = re.sub(
         r"version: '[^']+', mode, total, failed, ts: Date\.now\(\)",
-        f"version: APP_VERSION, mode, total, failed, ts: Date.now()",
+        "version: APP_VERSION, mode, total, failed, ts: Date.now()",
         new_index,
         count=1,
     )
 
-    # 3. Build updated sw.js
     sw_path = os.path.join(ROOT, "sw.js")
     with open(sw_path, encoding="utf-8") as f:
         orig_sw = f.read()
     new_sw = re.sub(r"const APP_VERSION = '[^']+';", f"const APP_VERSION = '{APP_VERSION}';", orig_sw, count=1)
     new_sw = re.sub(r"const CACHE_NAME = '[^']+';", f"const CACHE_NAME = 'ashen-instructor-v{APP_VERSION}';", new_sw, count=1)
 
-    # 4. Build updated data/manifest.json
-    mf_path = os.path.join(ROOT, "data", "manifest.json")
-    with open(mf_path, encoding="utf-8") as f:
-        orig_mf_text = f.read()
-        mf_obj = json.loads(orig_mf_text)
     mf_obj["version"] = APP_VERSION
     mf_obj["canon_version"] = CANON_VERSION
     mf_obj["edition"] = f"HKD 188 單主線典藏版 · Vol.1–{num_vols} ({num_chs} Chapters / {total_gal} Gallery CGs)"
+    mf_obj["total_cjk"] = total_cjk
+    mf_obj["total_cg"] = sum(ch["cg_count"] for ch in all_chapters)
+    mf_obj["total_bg"] = sum(ch["bg_count"] for ch in all_chapters)
+    mf_obj["gallery_count"] = total_gal
     mf_obj["chapters"] = [
-        {"id": ch["id"], "vol": ch["vol"], "file": ch["file"], "title": ch["title"], "cjk": ch["cjk"]}
+        {
+            "id": ch["id"],
+            "vol": ch["vol"],
+            "file": ch["file"],
+            "title": ch["title"],
+            "cjk": ch["cjk"],
+            "cg_count": ch["cg_count"],
+            "bg_count": ch["bg_count"],
+        }
         for ch in all_chapters
     ]
     mf_obj["assets"] = assets_map
+    mf_obj["roadmap_arcs"] = ROADMAP_ARCS
     new_mf_text = json.dumps(mf_obj, ensure_ascii=False, indent=2) + "\n"
 
     diffs = []
@@ -542,9 +615,9 @@ def sync_all(check_only=False):
     if check_only:
         if diffs:
             print(f"[DRIFT DETECTED] Out of sync: {', '.join(diffs)}")
-            print("Run `python3 tools/sync_web.py` to synchronize.")
+            print("Run `python3 tools/sync_web.py` (or `node tools/v14_qa_sync.mjs --sync`) to synchronize.")
             return 1
-        print(f"[OK] Zero drift! v{APP_VERSION} | {num_vols} vols, {num_chs} chapters, {total_cjk} CJK chars, {total_gal} gallery items.")
+        print(f"[OK] Zero drift! v{APP_VERSION} (Canon v{CANON_VERSION}) | {num_vols} vols, {num_chs} chapters, {total_cjk} CJK chars, {total_gal} gallery items ({asset_source}).")
         return 0
 
     with open(idx_path, "w", encoding="utf-8") as f:
@@ -554,16 +627,16 @@ def sync_all(check_only=False):
     with open(mf_path, "w", encoding="utf-8") as f:
         f.write(new_mf_text)
 
-    print(f"[SYNCED] v{APP_VERSION} (Canon v{CANON_VERSION})")
+    print(f"[SYNCED] v{APP_VERSION} (Canon v{CANON_VERSION}) | asset_source={asset_source}")
     print(f"  Volumes: {num_vols} | Chapters: {num_chs} | Total CJK: {total_cjk} ({wan_str})")
-    print(f"  Gallery items: {total_gal} (100% matched to active chapters + bonus/world)")
+    print(f"  Chapter CGs: {mf_obj['total_cg']} | Stage BGs: {mf_obj['total_bg']} | Gallery items: {total_gal}")
     print(f"  ASSETS keys registered: {len(assets_map)}")
     print(f"  Updated files: {', '.join(diffs) if diffs else '(already up to date)'}")
     return 0
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description="SSOT Web Synchronizer v2.0 for 《灰燼助教》")
     ap.add_argument("--check", action="store_true", help="Verify files are in sync without modifying")
     args = ap.parse_args()
     sys.exit(sync_all(check_only=args.check))

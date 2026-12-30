@@ -1,174 +1,222 @@
 {
-  "version": "13.1.0",
+  "version": "14.0.0",
   "edition": "HKD 188 單主線典藏版 · Vol.1–4 (24 Chapters / 116 Gallery CGs)",
   "chapters": [
     {
       "id": "ch01",
       "vol": 1,
-      "file": "data/chapters/ch01.json",
+      "file": "data/chapters/vol01/ch01.json",
       "title": "第 1 章｜秋雨講堂與藍銀胸針",
-      "cjk": 9413
+      "cjk": 9413,
+      "cg_count": 6,
+      "bg_count": 0
     },
     {
       "id": "v1_ch02",
       "vol": 1,
-      "file": "data/chapters/v1_ch02.json",
+      "file": "data/chapters/vol01/v1_ch02.json",
       "title": "第 2 章｜檔案室與夜雨運河橋",
-      "cjk": 11636
+      "cjk": 11640,
+      "cg_count": 7,
+      "bg_count": 0
     },
     {
       "id": "v1_ch03",
       "vol": 1,
-      "file": "data/chapters/v1_ch03.json",
+      "file": "data/chapters/vol01/v1_ch03.json",
       "title": "第 3 章｜魔劍課堂與海岸啟程",
-      "cjk": 9429
+      "cjk": 9415,
+      "cg_count": 6,
+      "bg_count": 0
     },
     {
       "id": "v1_ch04",
       "vol": 1,
-      "file": "data/chapters/v1_ch04.json",
+      "file": "data/chapters/vol01/v1_ch04.json",
       "title": "第 4 章｜港霧與銀葉精靈",
-      "cjk": 10436
+      "cjk": 10436,
+      "cg_count": 5,
+      "bg_count": 0
     },
     {
       "id": "v1_ch05",
       "vol": 1,
-      "file": "data/chapters/v1_ch05.json",
+      "file": "data/chapters/vol01/v1_ch05.json",
       "title": "第 5 章｜天平茶室與月下狐影",
-      "cjk": 10712
+      "cjk": 10706,
+      "cg_count": 6,
+      "bg_count": 0
     },
     {
       "id": "ch02",
       "vol": 1,
-      "file": "data/chapters/ch02.json",
+      "file": "data/chapters/vol01/ch02.json",
       "title": "第 6 章｜暴風碼頭與破曉霜龍",
-      "cjk": 11918
+      "cjk": 12050,
+      "cg_count": 8,
+      "bg_count": 0
     },
     {
       "id": "interlude_01",
       "vol": 2,
-      "file": "data/chapters/interlude_01.json",
+      "file": "data/chapters/vol02/interlude_01.json",
       "title": "Vol.2 第 1 章｜口袋裡的偷吃賊與藥草溫室的提問",
-      "cjk": 9234
+      "cjk": 9225,
+      "cg_count": 5,
+      "bg_count": 0
     },
     {
       "id": "v2_ch02",
       "vol": 2,
-      "file": "data/chapters/v2_ch02.json",
+      "file": "data/chapters/vol02/v2_ch02.json",
       "title": "Vol.2 第 2 章｜北麓魔獸實訓、三分鐘快棋與三點半修羅場",
-      "cjk": 10694
+      "cjk": 10688,
+      "cg_count": 6,
+      "bg_count": 0
     },
     {
       "id": "v2_ch03",
       "vol": 2,
-      "file": "data/chapters/v2_ch03.json",
+      "file": "data/chapters/vol02/v2_ch03.json",
       "title": "Vol.2 第 3 章｜盤山石道、灰杉鎮夜襲與白銀峽谷要塞",
-      "cjk": 11936
+      "cjk": 11952,
+      "cg_count": 5,
+      "bg_count": 0
     },
     {
       "id": "v2_ch04",
       "vol": 2,
-      "file": "data/chapters/v2_ch04.json",
+      "file": "data/chapters/vol02/v2_ch04.json",
       "title": "Vol.2 第 4 章｜迎賓夜宴的試婚風暴與露台密圖",
-      "cjk": 9898
+      "cjk": 9898,
+      "cg_count": 5,
+      "bg_count": 0
     },
     {
       "id": "v2_ch05",
       "vol": 2,
-      "file": "data/chapters/v2_ch05.json",
+      "file": "data/chapters/vol02/v2_ch05.json",
       "title": "Vol.2 第 5 章｜引水古道潛行與紅披風的舊友",
-      "cjk": 9927
+      "cjk": 9937,
+      "cg_count": 5,
+      "bg_count": 0
     },
     {
       "id": "ch03",
       "vol": 2,
-      "file": "data/chapters/ch03.json",
+      "file": "data/chapters/vol02/ch03.json",
       "title": "Vol.2 第 6 章｜破曉醫務室與情報員的無聲拼圖",
-      "cjk": 10295
+      "cjk": 10285,
+      "cg_count": 6,
+      "bg_count": 0
     },
     {
       "id": "v3_ch01",
       "vol": 3,
-      "file": "data/chapters/v3_ch01.json",
+      "file": "data/chapters/vol03/v3_ch01.json",
       "title": "Vol.3 第 1 章｜霜原公國的評核令與三招教鞭",
-      "cjk": 12554
+      "cjk": 12540,
+      "cg_count": 4,
+      "bg_count": 0
     },
     {
       "id": "v3_ch02",
       "vol": 3,
-      "file": "data/chapters/v3_ch02.json",
+      "file": "data/chapters/vol03/v3_ch02.json",
       "title": "Vol.3 第 2 章｜鐵盾鎮的軍需帳冊與暗換封蠟",
-      "cjk": 11887
+      "cjk": 11887,
+      "cg_count": 4,
+      "bg_count": 0
     },
     {
       "id": "v3_ch03",
       "vol": 3,
-      "file": "data/chapters/v3_ch03.json",
+      "file": "data/chapters/vol03/v3_ch03.json",
       "title": "Vol.3 第 3 章｜灰石界碑的假警報與雙線誘餌",
-      "cjk": 11421
+      "cjk": 11403,
+      "cg_count": 5,
+      "bg_count": 0
     },
     {
       "id": "v3_ch04",
       "vol": 3,
-      "file": "data/chapters/v3_ch04.json",
+      "file": "data/chapters/vol03/v3_ch04.json",
       "title": "Vol.3 第 4 章｜血雪峽口與陣爐截擊",
-      "cjk": 11645
+      "cjk": 11645,
+      "cg_count": 6,
+      "bg_count": 0
     },
     {
       "id": "v3_ch05",
       "vol": 3,
-      "file": "data/chapters/v3_ch05.json",
+      "file": "data/chapters/vol03/v3_ch05.json",
       "title": "Vol.3 第 5 章｜雙層封蠟與風雪法庭",
-      "cjk": 11504
+      "cjk": 11818,
+      "cg_count": 5,
+      "bg_count": 0
     },
     {
       "id": "v3_ch06",
       "vol": 3,
-      "file": "data/chapters/v3_ch06.json",
+      "file": "data/chapters/vol03/v3_ch06.json",
       "title": "Vol.3 第 6 章｜雪後授獎與翠霧急信",
-      "cjk": 11448
+      "cjk": 11440,
+      "cg_count": 4,
+      "bg_count": 0
     },
     {
       "id": "v4_ch01",
       "vol": 4,
-      "file": "data/chapters/v4_ch01.json",
+      "file": "data/chapters/vol04/v4_ch01.json",
       "title": "Vol.4 第 1 章｜翠霧林界的銀葉迎賓與古禮發難",
-      "cjk": 12385
+      "cjk": 12396,
+      "cg_count": 0,
+      "bg_count": 2
     },
     {
       "id": "v4_ch02",
       "vol": 4,
-      "file": "data/chapters/v4_ch02.json",
+      "file": "data/chapters/vol04/v4_ch02.json",
       "title": "Vol.4 第 2 章｜聖樹下層的翠光殘卷與暗脈異音",
-      "cjk": 11859
+      "cjk": 11980,
+      "cg_count": 0,
+      "bg_count": 2
     },
     {
       "id": "v4_ch03",
       "vol": 4,
-      "file": "data/chapters/v4_ch03.json",
+      "file": "data/chapters/vol04/v4_ch03.json",
       "title": "Vol.4 第 3 章｜禁魔古禮三試煉與銀葉決鬥",
-      "cjk": 12017
+      "cjk": 12446,
+      "cg_count": 0,
+      "bg_count": 1
     },
     {
       "id": "v4_ch04",
       "vol": 4,
-      "file": "data/chapters/v4_ch04.json",
+      "file": "data/chapters/vol04/v4_ch04.json",
       "title": "Vol.4 第 4 章｜月下露台的百年之約與暗流突襲",
-      "cjk": 11779
+      "cjk": 11954,
+      "cg_count": 0,
+      "bg_count": 1
     },
     {
       "id": "v4_ch05",
       "vol": 4,
-      "file": "data/chapters/v4_ch05.json",
+      "file": "data/chapters/vol04/v4_ch05.json",
       "title": "Vol.4 第 5 章｜紫蝕根窟、封魔寒傷與〈翠脈共鳴〉",
-      "cjk": 12694
+      "cjk": 12722,
+      "cg_count": 0,
+      "bg_count": 1
     },
     {
       "id": "v4_ch06",
       "vol": 4,
-      "file": "data/chapters/v4_ch06.json",
+      "file": "data/chapters/vol04/v4_ch06.json",
       "title": "Vol.4 第 6 章｜翠葉新生、傲嬌認可與法塔密函",
-      "cjk": 10680
+      "cjk": 11909,
+      "cg_count": 0,
+      "bg_count": 1
     }
   ],
   "assets": {
@@ -460,12 +508,18 @@
     },
     {
       "arc": "Season 1 · Vol.4",
-      "title": "翠霧聖樹與精靈王庭篇（籌備中）",
-      "status": "next",
-      "spotlight": "Sylphia 主場 · Clarissa（實戰成長）· Luna 感應高光 · Victor Ashford"
+      "title": "翠霧聖樹篇（第 1–6 章｜已完結）",
+      "status": "live",
+      "spotlight": "Sylphia 主場 · Clarissa · Elena〈翠脈共鳴〉· Livia · Celestine · Aerion"
     },
     {
-      "arc": "Season 1 · Vol.5–10",
+      "arc": "Season 1 · Vol.5",
+      "title": "阿爾卡迪亞聽證與索爾維亞前線篇（籌備中）",
+      "status": "next",
+      "spotlight": "Clarissa 主場 · Valen Ashbourne · 公開聽證反殺 · 索爾維亞情報戰"
+    },
+    {
+      "arc": "Season 1 · Vol.6–10",
       "title": "王都政變暗戰、卡爾德矮人山脈與周邊商邦篇（規劃中）",
       "status": "planned",
       "spotlight": "馬甲潛伏翻盤 · Olivia · Alistair 敗局 · Mira 強化外袍 · 聖冠商貿聯邦"
@@ -474,20 +528,24 @@
       "arc": "Season 2 · Vol.11–20",
       "title": "帝國銀槍、中段揭面與《Justice》歸位篇（規劃中）",
       "status": "planned",
-      "spotlight": "Sebastian · Leonhart 拋劍和解 · Celestine／Elena 揭面 · Livia 亞人聯邦 · Clarissa 進階 T1"
+      "spotlight": "Sebastian · Leonhart 拋劍和解 · Celestine／Elena 揭面 · Livia 亞人聯邦 · Clarissa 進階"
     },
     {
       "arc": "Season 3 · Vol.21–30",
-      "title": "北方魔族守門線、大型魔獸潮與議庭總攻篇（規劃中）",
+      "title": "東南魔族守門線、大型魔獸潮與議庭總攻篇（規劃中）",
       "status": "planned",
-      "spotlight": "魔族領守門陣線 · 索爾維亞防線 · Damian 突破 T0 · Alistair 救贖線"
+      "spotlight": "東南五門魔族防線 · 索爾維亞協防 · Damian 終極對決 · Alistair 救贖線"
     },
     {
       "arc": "Season 4 · Vol.31–40",
       "title": "古龍心核真相、六族聯合決戰與新秩序終章（規劃中）",
       "status": "planned",
-      "spotlight": "Shiro 古龍源流 · Clarissa 突破 T0 大法師 · 決戰《灰燼議庭》議主 · 全線終極回收"
+      "spotlight": "Shiro 古龍源流 · Clarissa 大法師突破 · 決戰《灰燼議庭》議主 · 全線終極回收"
     }
   ],
-  "canon_version": "2.10.1"
+  "canon_version": "3.0.0",
+  "total_cjk": 269785,
+  "total_cg": 98,
+  "total_bg": 8,
+  "gallery_count": 116
 }

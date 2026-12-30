@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>灰燼助教 — 單主線正史輕小說典藏版 (v13.1.0)</title>
+<title>灰燼助教 — 單主線正史輕小說典藏版 (v14.0.0)</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#22354D">
 <style>
@@ -767,6 +767,142 @@
 .offline-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .icon-btn.offline-ready { border-color: #2F855A; color: #2F855A; }
 
+/* === v14.0.0 P2 Reader UX: Inline Char Quick Card & Stage Location Pill === */
+.stage-loc-bar {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stage-loc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2, rgba(128,128,128,0.08));
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .15s, color .15s, transform .12s;
+}
+.stage-loc-pill:hover {
+  border-color: var(--gold);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+.char-ref {
+  border-bottom: 1px dotted rgba(182, 138, 60, 0.72);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+.char-ref:hover {
+  background: rgba(182, 138, 60, 0.14);
+}
+body.no-char-ref .char-ref {
+  border-bottom: none;
+  cursor: inherit;
+  padding: 0;
+}
+body.no-char-ref .char-ref:hover {
+  background: transparent;
+}
+.char-quick-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  background: rgba(12, 14, 20, 0.56);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.char-quick-backdrop.open { display: flex; }
+.char-quick-card {
+  width: 100%;
+  max-width: 430px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.32);
+  overflow: hidden;
+  animation: cqPop .16s ease-out;
+}
+@keyframes cqPop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.cq-head {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+.cq-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  cursor: pointer;
+  background: rgba(128,128,128,0.12);
+}
+.cq-meta { flex: 1; min-width: 0; }
+.cq-name { font-size: 16px; font-weight: 800; line-height: 1.25; }
+.cq-role { font-size: 12.5px; color: var(--gold); font-weight: 600; margin-top: 3px; }
+.cq-faction {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: rgba(182, 138, 60, 0.14);
+  color: var(--ink-muted);
+}
+.cq-body {
+  padding: 14px 16px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.cq-spoiler-note {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+.cq-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 14px;
+}
+.cq-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cq-btn.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
 </style>
 </head>
 <body data-theme="paper">
@@ -774,7 +910,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand" onclick="switchView('cover')">
-      灰燼助教 <span class="edition-pill">HKD 188 單主線典藏版 · v13.1.0</span>
+      灰燼助教 <span class="edition-pill">HKD 188 單主線典藏版 · v14.0.0</span>
     </div>
     <nav class="nav-tabs">
       <button class="nav-btn active" data-tab="cover" onclick="switchView('cover')">封面</button>
@@ -818,6 +954,13 @@
     </div>
   </div>
   <div class="setting-row">
+    <div class="setting-label">人名速查卡片（防劇透）</div>
+    <div class="seg-group two">
+      <button class="seg-btn active" data-charref-btn="on" onclick="setCharTooltips(true)">開啟提示</button>
+      <button class="seg-btn" data-charref-btn="off" onclick="setCharTooltips(false)">純淨閱讀</button>
+    </div>
+  </div>
+  <div class="setting-row">
     <button class="seg-btn" style="width:100%;margin-bottom:8px;padding:9px 12px;font-weight:700;" onclick="toggleSettings();openSaveSlotsModal()">管理 5 個手動存檔槽（存檔 / 讀檔）</button>
     <button class="seg-btn" style="width:100%;margin-bottom:8px;padding:9px 12px;" onclick="forceAppUpdate()">立即檢查並強制更新至最新版</button>
     <button class="danger-btn" onclick="resetProgress()">重設所有選項與書籤（重新體驗）</button>
@@ -846,17 +989,17 @@
   <section class="cover-card">
     <div class="cover-img-wrap" data-lightbox-asset="cover">
       <img data-asset="cover" alt="灰燼助教 典藏版封面">
-      <div class="cover-spine-tag">V13.1.0 · 單主線輕小說典藏版</div>
+      <div class="cover-spine-tag">V14.0.0 · 單主線輕小說典藏版</div>
     </div>
     <div class="cover-meta">
-      <div class="eyebrow">Vol.1–4 · 24 Chapters · 116 Gallery CGs · 單主線正史版 · v13.1.0</div>
+      <div class="eyebrow">Vol.1–4 · 24 Chapters · 116 Gallery CGs · 單主線正史版 · v14.0.0</div>
       <h1 class="book-title">灰燼助教</h1>
       <div class="book-sub">退役王子的低調學園生活，與無處可逃的邊境暗流</div>
       <p class="book-desc">
-        曾為奧瑞利亞聖冠王國拚盡一切的頂尖指揮官Athrun，看透主戰派極端化與禁忌黑幕後倒弋隱退。如今他只是蒼銀中立學院裡把作業都打「乙上」、只想準時下班的學術派助教——直到雨夜運河橋的藍紫魔石、精靈古禮的驚天誤會、月下掉落的暗紅髮夾與暴風碼頭的戰火，將所有命運交織在一起。
+        曾為奧瑞利亞王國拚盡一切的頂尖指揮官 Athrun，在北境看透禁忌黑幕後隱退，以「Alex 助教」之名潛入享有三國治外法權的蒼銀中立學院。表面上是冷靜克制、只想守住日常的戰術科助教——直到雨夜運河橋的藍紫魔石、精靈古禮的驚天誤會、月下掉落的暗紅髮夾與暴風碼頭的戰火，將所有命運交織在一起。
       </p>
       <div class="collector-specs">
-        <div><div class="spec-num">4 卷 24 章</div><div class="spec-lbl">約26.7萬字正史連載</div></div>
+        <div><div class="spec-num">4 卷 24 章</div><div class="spec-lbl">約27.0萬字正史連載</div></div>
         <div><div class="spec-num">單主線</div><div class="spec-lbl">純粹正史輕小說</div></div>
         <div><div class="spec-num">Vol.4 完結</div><div class="spec-lbl">翠霧聖樹篇</div></div>
         <div><div class="spec-num">116 幅</div><div class="spec-lbl">彩頁・空鏡與設定</div></div>
@@ -890,7 +1033,7 @@
         <button class="toc-btn" onclick="jumpEpisode('ep11')"><strong>Vol.2 · 第 4 章</strong>迎賓夜宴的試婚風暴與二樓紅披風</button>
         <button class="toc-btn" onclick="jumpEpisode('v2_ch5_s1')"><strong>Vol.2 · 第 5 章</strong>引水古道、紅披風舊友與逆向停機閥</button>
         <button class="toc-btn" onclick="jumpEpisode('ep13')"><strong>Vol.2 · 第 6 章</strong>議事廳攤牌、破曉醫務室與無聲拼圖</button>
-        <div class="toc-coming-soon" style="padding:10px 14px;font-size:12px;color:#9aa3b2;border-top:1px dashed rgba(255,255,255,0.12);margin-top:6px;">Vol.1–4（共 24 章）已全數完稿收錄（Canon v2.10.1 · Vol.5 籌備中）</div>
+        <div class="toc-coming-soon" style="padding:10px 14px;font-size:12px;color:#9aa3b2;border-top:1px dashed rgba(255,255,255,0.12);margin-top:6px;">Vol.1–4（共 24 章）已全數完稿收錄（Canon v3.0.0 · Vol.5 籌備中）</div>
       </div>
       <div class="bookmark-banner" id="bookmarkBanner"></div>
     </div>
@@ -915,9 +1058,10 @@
 
   <article class="reader-sheet">
     <header class="chapter-head" id="dynamicBookHead">
-      <div class="ch-label" id="dynVolLabel">VOLUME 01 · 六卷商業文庫版</div>
+      <div class="ch-label" id="dynVolLabel">VOLUME 01 · 商業文庫正史版</div>
       <h2 class="ch-title" id="dynVolTitle">蒼銀助教與灰色商港</h2>
-      <div class="ch-info" id="dynChInfo">目前閱讀：Vol.1 第 1 章｜秋雨前的三號講堂與藍銀胸針 · 閱讀進度自動保存</div>
+      <div class="ch-info" id="dynChInfo">目前閱讀：Vol.1 第 1 章｜秋雨講堂與藍銀胸針 · 閱讀進度自動保存</div>
+      <div class="stage-loc-bar" id="stageLocBar"></div>
     </header>
 
     <div class="novel-body" id="novelBody">
@@ -942,33 +1086,7 @@
       <div class="ch-loading">正在載入章節內容…</div>
     </div>
     <div class="ch-pager" id="chPager"></div>
-<section class="ending-panel" id="endingPanel">
-      <div class="ending-header">
-        <div class="ending-code" id="endCode">ENDING ROUTE</div>
-        <h3 class="ending-title" id="endTitle">請先完成最終抉擇（Branch 09）解鎖結局</h3>
-      </div>
-      <div id="endCgWrap"></div>
-      <div class="ending-body" id="endBody">
-        <p style="text-align:center;color:var(--ink-muted)">在上方 <strong>Vol.1 第 6 章《暴風碼頭的最小傷亡戰》</strong> 完成最終抉擇後，這裡會立即展開對應你的專屬結局與彩頁；你也可以直接點擊下方按鈕隨時預覽或切換全四條結局路線。</p>
-      </div>
-      <div class="route-switcher">
-        <h4>第一卷 全 4 結局路線圖（已解鎖 <span id="unlockedCount">0</span> / 4 · 可自由切換重溫）</h4>
-        <div class="route-pills">
-          <div style="grid-column:1/-1;font-size:11.5px;font-weight:700;letter-spacing:0.08em;color:var(--ink-muted);margin:2px 0 -4px;">第一卷・個人分歧線（專屬彩頁）</div>
-          <button class="route-pill" id="rp-A" onclick="showEnding('A', true)"><strong>ENDING A · Elena線</strong>晨光藥園的約定（專屬彩頁 CG 09）</button>
-          <button class="route-pill" id="rp-B" onclick="showEnding('B', true)"><strong>ENDING B · Livia線</strong>只有兩人知道的毛茸茸秘密（專屬彩頁 CG 30）</button>
-          <button class="route-pill" id="rp-C" onclick="showEnding('C', true)"><strong>ENDING C · Celestine線</strong>卸下鎧甲的舊約重續（專屬彩頁 CG 31）</button>
-          <div style="grid-column:1/-1;font-size:11.5px;font-weight:700;letter-spacing:0.08em;color:var(--gold);margin:8px 0 -4px;">Arc 1《王國灰印篇》・主線章節終幕</div>
-          <button class="route-pill" id="rp-D" onclick="showEnding('D', true)"><strong>TRUE ENDING D · 第一卷真路線</strong>灰燼指揮官的暗影同盟（接續回憶序章・CG 32）</button>
-          <button class="route-pill" id="rp-E" onclick="showEnding('E', true)" style="border-color:var(--gold);"><strong>CH.03 FINALE · 第三章終幕</strong>破曉前的灰燼密約（接續第四章王都篇）</button>
-          <button class="route-pill" id="rp-F" onclick="showEnding('F', true)" style="border-color:var(--gold);background:var(--gold-soft);"><strong>ARC 1 FINALE · 王都篇終幕</strong>王都破曉・灰燼與新世紀的誓言（接續 Arc 2 精靈聖樹篇）</button>
-          <button class="route-pill" id="rp-G" onclick="showEnding('G', true)" style="border-color:var(--gold);background:var(--gold-soft);"><strong>ARC 2 CH.05 FINALE · 精靈聖樹篇</strong>翠霧破曉・試婚的真相與矮人山脈的陰影（第五章完・接續第六章）</button>
-      <button class="route-pill" id="rp-H" onclick="showEnding('H', true)"><strong>ARC 2 CH.06 FINALE</strong>熔爐破曉・孤狼敗退與帝國銀槍（第六章完）</button>
-          <button class="route-pill" id="rp-I" onclick="showEnding('I', true)"><strong>ARC 2 FINALE</strong>雪關銀槍的停火審判（第七章完）</button>
-        </div>
-        <button class="btn-secondary" onclick="switchView('gallery')">前往典藏畫廊（含夏日泳裝特典 CG 10）</button>
-      </div>
-    </section>
+    </div>
   </article>
 </main>
 
@@ -979,7 +1097,7 @@
       <span class="char-filter-label">陣營</span>
       <button type="button" class="char-pill active" data-faction="all" onclick="setCharFilter('faction','all')">全部陣營</button>
       <button type="button" class="char-pill" data-faction="academy" onclick="setCharFilter('faction','academy')">蒼銀學院</button>
-      <button type="button" class="char-pill" data-faction="crown" onclick="setCharFilter('faction','crown')">聖冠王國</button>
+      <button type="button" class="char-pill" data-faction="crown" onclick="setCharFilter('faction','crown')">奧瑞利亞王室</button>
       <button type="button" class="char-pill" data-faction="aurelia" onclick="setCharFilter('faction','aurelia')">奧瑞利亞／精靈</button>
       <button type="button" class="char-pill" data-faction="guild" onclick="setCharFilter('faction','guild')">情報・自由公會</button>
       <button type="button" class="char-pill" data-faction="faction_antag" onclick="setCharFilter('faction','faction_antag')">白塔・議庭・帝國</button>
@@ -1003,15 +1121,15 @@
     <div class="char-card" data-faction="academy crown" data-vols="vol1 vol2 vol3 vol4">
       <img class="char-thumb" data-asset="cover" data-lightbox-asset="cover" alt="Athrun">
       <div class="char-body">
-        <div class="char-name">Athrun（阿斯蘭／化名 Alex）· 23歲 · 180cm</div>
-        <div class="char-role">主角 · 蒼銀學院助教／前聖冠王國二皇子</div>
-        <p class="char-desc">表面作業打乙上、準時下班的懶散助教；實為昔日名震大陸的《緋紅彗星》劍魔指揮官。習慣用最小代價化解危機，卻暗自背負兩年前的舊帳。</p>
+        <div class="char-name">Athrun（化名 Alex）· 23歲 · 179cm</div>
+        <div class="char-role">主角 · 蒼銀學院戰術科助教／奧瑞利亞前二皇子</div>
+        <p class="char-desc">表面是冷靜克制、只想守住日常的戰術科助教；實為昔日名震大陸的《緋紅彗星》魔武指揮官。習慣用最小代價化解危機，暗中追查兩年前北境黑幕。</p>
       </div>
     </div>
     <div class="char-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4">
       <img class="char-thumb" data-asset="cg_elena" data-lightbox-asset="cg_elena" alt="Elena">
       <div class="char-body">
-        <div class="char-name">Elena（艾蕾娜）· 19歲 · 161cm</div>
+        <div class="char-name">Elena · 18歲 · 161cm</div>
         <div class="char-role">核心女主 ① · 治癒魔導科・溫柔堅定型</div>
         <p class="char-desc">總能安靜察覺 Alex 藏起來的疲憊與舊傷，溫柔柔軟的外表下，在關鍵時刻擁有絕不退縮的守護勇氣。</p>
         <div class="stat-row"><span>好感度</span><div class="stat-bar"><div class="stat-fill" id="bar-elena"></div></div><span id="val-elena">1</span></div>
@@ -1020,8 +1138,8 @@
     <div class="char-card" data-faction="guild academy" data-vols="vol1 vol2 vol3 vol4">
       <img class="char-thumb" data-asset="cg_livia" data-lightbox-asset="cg_livia" alt="Livia">
       <div class="char-body">
-        <div class="char-name">Livia（莉薇婭）· 19歲 · 158cm</div>
-        <div class="char-role">核心女主 ② · 情報選修生（真身四尾靈狐）</div>
+        <div class="char-name">Livia · 19歲 · 158cm</div>
+        <div class="char-role">核心女主 ② · 情報選修生（真身四尾金焰靈狐）</div>
         <p class="char-desc">平日以暗紅髮夾偽裝成人族少女，精於情報與暗巷潛行、專愛拆穿男主裝低調；卸下偽裝後反差極大。</p>
         <div class="stat-row"><span>好感度</span><div class="stat-bar"><div class="stat-fill" id="bar-livia"></div></div><span id="val-livia">1</span></div>
       </div>
@@ -1029,24 +1147,24 @@
     <div class="char-card" data-faction="aurelia" data-vols="vol1 vol2 vol3 vol4">
       <img class="char-thumb" data-asset="cg_celestine" data-lightbox-asset="cg_celestine" alt="Celestine">
       <div class="char-body">
-        <div class="char-name">Celestine（賽蕾絲汀）· 18歲 · 167cm</div>
+        <div class="char-name">Celestine Claude · 18歲 · 167cm</div>
         <div class="char-role">核心女主 ③ · 克勞德公爵千金・王國特使</div>
-        <p class="char-desc">在外是得體幹練、劍術精湛的奧瑞利亞特使與前未婚妻；只要與 Athrun 獨處便會露出純情直率的後輩本性。</p>
+        <p class="char-desc">在外是得體幹練、劍術精湛的奧瑞利亞特使與王室婚約未婚妻；只要與信任之人獨處便會露出純情直率的後輩本性。</p>
         <div class="stat-row"><span>好感度</span><div class="stat-bar"><div class="stat-fill" id="bar-celestine"></div></div><span id="val-celestine">0</span></div>
       </div>
     </div>
     <div class="char-card" data-faction="aurelia" data-vols="vol1 vol2 vol3 vol4">
       <img class="char-thumb" data-asset="cg_silvia" data-lightbox-asset="cg_silvia" alt="Sylphia">
       <div class="char-body">
-        <div class="char-name">Sylphia（席爾菲亞）· 外表21歲（實齡118歲）· 172cm</div>
-        <div class="char-role">核心女主 ④ · 精靈護衛長・《月影彎刀》使者</div>
+        <div class="char-name">Sylphia · 外表21歲（實齡118歲）· 172cm</div>
+        <div class="char-role">核心女主 ④ · 艾爾芙蘭銀葉護衛隊長・《月影彎刀》使者</div>
         <p class="char-desc">高挑冷冽的銀髮精靈劍客，因一場精靈古禮跨服誤會與 Alex 結下不解之緣，重諾寡言卻極度護短。</p>
       </div>
     </div>
     <div class="char-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4">
       <img class="char-thumb" data-asset="s_clarissa" data-lightbox-asset="s_clarissa" alt="Clarissa" loading="lazy">
       <div class="char-body">
-        <div class="char-name">Clarissa Valens（克拉麗莎）· 22歲 · 166cm</div>
+        <div class="char-name">Clarissa Valens · 22歲 · 166cm</div>
         <div class="char-role">核心女主 ⑤ · 高階魔法公式研究室首席正教授</div>
         <p class="char-desc">蒼銀建校以來最年輕的正教授，審閱圖紙時配戴細銀眼鏡；理性清冷的外表下對術式突破與 Alex 有著極高勝負欲。</p>
       </div>
@@ -1054,15 +1172,15 @@
     <div class="char-card" data-faction="crown" data-vols="vol2 vol3 vol4">
       <img class="char-thumb" data-asset="s_olivia" data-lightbox-asset="s_olivia" alt="Olivia" loading="lazy">
       <div class="char-body">
-        <div class="char-name">Olivia Zala（奧莉維亞）· 26歲 · 170cm</div>
-        <div class="char-role">核心女主 ⑥ · 聖冠王國第一王女（政略派長姊）</div>
+        <div class="char-name">Olivia Zala · 26歲 · 170cm</div>
+        <div class="char-role">核心女主 ⑥ · 奧瑞利亞第一公主（政略派長姊）</div>
         <p class="char-desc">氣場從容的王室掌局者，在王都波詭雲譎的權力漩渦中暗中替流亡的弟弟留出退路與情報暗線。</p>
       </div>
     </div>
     <div class="char-card" data-faction="academy" data-vols="vol1 vol3 vol4">
       <img class="char-thumb" data-asset="s_luna" data-lightbox-asset="s_luna" alt="Luna" loading="lazy">
       <div class="char-body">
-        <div class="char-name">Luna（露娜）· 18歲 · 155cm</div>
+        <div class="char-name">Luna · 18歲 · 155cm</div>
         <div class="char-role">核心女主 ⑦ · 特殊感應與共鳴術師（古龍封印共鳴體質）</div>
         <p class="char-desc">沉靜敏感、披著白毛邊斗篷的酒紅髮少女，擅長固有魔法《靜月緩流》，與 Shin 形成「前線突擊 × 後方感應」最佳拍檔。</p>
       </div>
@@ -1070,7 +1188,7 @@
     <div class="char-card" data-faction="academy crown" data-vols="vol1 vol3 vol4">
       <img class="char-thumb" data-asset="s_shin" data-lightbox-asset="s_shin" alt="Shin Freed" loading="lazy">
       <div class="char-body">
-        <div class="char-name">Shin Freed（辛・弗里德）· 19歲 · 177cm</div>
+        <div class="char-name">Shin Freed · 19歲 · 177cm</div>
         <div class="char-role">核心夥伴 · 二年級實戰科首席（雷系魔劍士）</div>
         <p class="char-desc">軍戶出身的深褐短髮熱血青年，口嫌體正直地照著 Alex 點破的細節苦練，渾然不知對方正是自己童年仰慕又痛恨的《緋紅彗星》。</p>
       </div>
@@ -1081,57 +1199,57 @@
     <div><div class="flag-val" id="val-silvia">0</div><div class="flag-name">Sylphia好感</div></div>
     <div><div class="flag-val" id="flag-lowkey">3</div><div class="flag-name">低調隱蔽度</div></div>
     <div><div class="flag-val" id="flag-risk">0</div><div class="flag-name">秘密暴露風險</div></div>
-    <div><div class="flag-val" id="flag-endings">0 / 4</div><div class="flag-name">已解鎖結局</div></div>
+    <div><div class="flag-val" id="flag-chapters">1 / 24</div><div class="flag-name">正史閱讀進度</div></div>
   </div>
 
   <h3 class="section-subhead">主角群與核心夥伴官方三視圖（Settei）<span>共 13 幅 · 點擊全螢幕放大</span></h3>
   <div class="sheet-grid">
-    <div class="sheet-card" data-faction="academy crown" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_athrun"><img data-asset="s_athrun" alt="Athrun 基準設定"><div class="sheet-cap"><span>Athrun（阿斯蘭 · 23歲 · 180cm）</span><span>正背視／表情／蒼穹灰燼外袍（助教基準態）</span></div></div>
+    <div class="sheet-card" data-faction="academy crown" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_athrun"><img data-asset="s_athrun" alt="Athrun 基準設定"><div class="sheet-cap"><span>Athrun · 23歲 · 179cm</span><span>正背視／表情／蒼穹灰燼外袍（助教基準態）</span></div></div>
     <div class="sheet-card" data-faction="academy crown" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_athrun_crimson"><img data-asset="s_athrun_crimson" alt="Athrun 全力深紅大衣模式" loading="lazy"><div class="sheet-cap"><span>Athrun（全力解放・緋紅彗星模式）</span><span>深紅魔導大衣／精煉魔力顯色與戰場吸火焦點</span></div></div>
     <div class="sheet-card" data-faction="academy crown" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_ashen_gear_magic"><img data-asset="s_ashen_gear_magic" alt="蒼穹灰燼外袍與三大獨特魔法設定表" loading="lazy"><div class="sheet-cap"><span>Athrun・裝備與三大獨特魔法設定表</span><span>蒼穹灰燼外袍／浮游銀刃／蒼穹折射／凝冰魔劍</span></div></div>
-    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_elena"><img data-asset="s_elena" alt="Elena 基準設定" loading="lazy"><div class="sheet-cap"><span>Elena（艾蕾娜 · 19歲 · 161cm）</span><span>治癒科米白青綠長裙・短披肩與草藥斜背包</span></div></div>
-    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol3 vol4" data-lightbox-asset="s_luna"><img data-asset="s_luna" alt="Luna 基準設定" loading="lazy"><div class="sheet-cap"><span>Luna（露娜 · 18歲 · 155cm）</span><span>白毛邊深藍斗篷・水紋短魔杖與魔法典籍</span></div></div>
-    <div class="sheet-card" data-faction="crown" data-vols="vol2 vol3 vol4" data-lightbox-asset="s_olivia"><img data-asset="s_olivia" alt="Olivia 基準設定" loading="lazy"><div class="sheet-cap"><span>Olivia Zala（奧莉維亞 · 26歲 · 170cm）</span><span>聖冠王國第一王女・王室緋紅金線禮裝與佩劍</span></div></div>
-    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_clarissa"><img data-asset="s_clarissa" alt="Clarissa 基準設定" loading="lazy"><div class="sheet-cap"><span>Clarissa Valens（克拉麗莎 · 22歲 · 166cm）</span><span>象牙白金線正教授長袍・深藍馬甲與研究典籍</span></div></div>
-    <div class="sheet-card" data-faction="aurelia" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_celestine"><img data-asset="s_celestine" alt="Celestine 基準設定" loading="lazy"><div class="sheet-cap"><span>Celestine Claude（賽蕾絲汀 · 18歲 · 167cm）</span><span>白金深藍騎士輕甲・王室長披風與細劍</span></div></div>
-    <div class="sheet-card" data-faction="aurelia" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_silvia"><img data-asset="s_silvia" alt="Sylphia 基準設定" loading="lazy"><div class="sheet-cap"><span>Sylphia（席爾菲亞 · 外表21歲 · 172cm）</span><span>精靈護衛長翠綠銀甲輕裝・長披風與彎刀</span></div></div>
-    <div class="sheet-card" data-faction="guild academy" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_livia"><img data-asset="s_livia" alt="Livia 偽裝態設定" loading="lazy"><div class="sheet-cap"><span>Livia（莉薇婭 · 19歲 · 158cm · 偽裝態）</span><span>深藍銀釦馬甲・白襯衫與暗紅百褶裙</span></div></div>
+    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_elena"><img data-asset="s_elena" alt="Elena 基準設定" loading="lazy"><div class="sheet-cap"><span>Elena · 18歲 · 161cm</span><span>治癒科米白青綠長裙・短披肩與草藥斜背包</span></div></div>
+    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol3 vol4" data-lightbox-asset="s_luna"><img data-asset="s_luna" alt="Luna 基準設定" loading="lazy"><div class="sheet-cap"><span>Luna · 18歲 · 155cm</span><span>白毛邊深藍斗篷・水紋短魔杖與魔法典籍</span></div></div>
+    <div class="sheet-card" data-faction="crown" data-vols="vol2 vol3 vol4" data-lightbox-asset="s_olivia"><img data-asset="s_olivia" alt="Olivia 基準設定" loading="lazy"><div class="sheet-cap"><span>Olivia Zala · 26歲 · 170cm</span><span>奧瑞利亞第一公主・王室緋紅金線禮裝與佩劍</span></div></div>
+    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_clarissa"><img data-asset="s_clarissa" alt="Clarissa 基準設定" loading="lazy"><div class="sheet-cap"><span>Clarissa Valens · 22歲 · 166cm</span><span>象牙白金線正教授長袍・深藍馬甲與研究典籍</span></div></div>
+    <div class="sheet-card" data-faction="aurelia" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_celestine"><img data-asset="s_celestine" alt="Celestine 基準設定" loading="lazy"><div class="sheet-cap"><span>Celestine Claude · 18歲 · 167cm</span><span>白金深藍騎士輕甲・王室長披風與《霜羽長劍》</span></div></div>
+    <div class="sheet-card" data-faction="aurelia" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_silvia"><img data-asset="s_silvia" alt="Sylphia 基準設定" loading="lazy"><div class="sheet-cap"><span>Sylphia · 外表21歲（實齡118歲）· 172cm</span><span>精靈護衛長翠綠銀甲輕裝・長披風與彎刀</span></div></div>
+    <div class="sheet-card" data-faction="guild academy" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_livia"><img data-asset="s_livia" alt="Livia 偽裝態設定" loading="lazy"><div class="sheet-cap"><span>Livia · 19歲 · 158cm · 偽裝態</span><span>深藍銀釦馬甲・白襯衫與暗紅百褶裙</span></div></div>
     <div class="sheet-card" data-faction="guild" data-vols="vol1 vol3 vol4" data-lightbox-asset="s_livia_fox"><img data-asset="s_livia_fox" alt="Livia 四尾靈狐真身" loading="lazy"><div class="sheet-cap"><span>Livia・四尾靈狐真身</span><span>純狐耳與四尾解放・手持暗紅偽裝髮夾</span></div></div>
-    <div class="sheet-card" data-faction="academy crown" data-vols="vol1 vol3 vol4" data-lightbox-asset="s_shin"><img data-asset="s_shin" alt="Shin Freed 基準設定" loading="lazy"><div class="sheet-cap"><span>Shin Freed（辛・弗里德 · 19歲 · 177cm）</span><span>深褐短髮・純白雙排金釦紅肩章實戰科首席制服與制式長劍</span></div></div>
-    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_pet_shiro"><img data-asset="s_pet_shiro" alt="蒼銀霜幼龍 Shiro 三階段設定" loading="lazy"><div class="sheet-cap"><span>Shiro（小白 · 蒼銀霜幼龍）</span><span>幼崽期 → 成長期 → 覺醒戰力三階段設定</span></div></div>
+    <div class="sheet-card" data-faction="academy crown" data-vols="vol1 vol3 vol4" data-lightbox-asset="s_shin"><img data-asset="s_shin" alt="Shin Freed 基準設定" loading="lazy"><div class="sheet-cap"><span>Shin Freed · 19歲 · 177cm</span><span>深褐短髮・純白雙排金釦紅肩章實戰科首席制服與制式長劍</span></div></div>
+    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_pet_shiro"><img data-asset="s_pet_shiro" alt="蒼銀霜幼龍 Shiro 三階段設定" loading="lazy"><div class="sheet-cap"><span>Shiro（蒼銀霜幼龍）</span><span>幼崽期 → 成長期 → 覺醒戰力三階段設定</span></div></div>
   </div>
 
   <h3 class="section-subhead">各陣營重要角色設定圖<span>共 23 幅 · 依陣營排序</span></h3>
   <div class="sheet-grid">
     <!-- 蒼銀學院師長與同窗 -->
-    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_hermann"><img data-asset="s_hermann" alt="最高議長 Hermann" loading="lazy"><div class="sheet-cap"><span>最高議長 · Hermann（赫曼 · 58歲）</span><span>蒼銀學院知情上司・金線深藍長禮服</span></div></div>
+    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_hermann"><img data-asset="s_hermann" alt="蒼銀最高議長 Hermann" loading="lazy"><div class="sheet-cap"><span>蒼銀最高議長 · Hermann von Kramer · 58歲</span><span>蒼銀學院知情上司・金線深藍長禮服</span></div></div>
     <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3" data-lightbox-asset="s_edwin_bella"><img data-asset="s_edwin_bella" alt="Edwin 與 Bella 設定表" loading="lazy"><div class="sheet-cap"><span>Edwin Rockwell（31歲）× Bella Hopkins（25歲）</span><span>中立天才首席教授 × 戰術科同僚女講師</span></div></div>
-    <div class="sheet-card" data-faction="academy" data-vols="vol3 vol4" data-lightbox-asset="s_julian"><img data-asset="s_julian" alt="Julian Vane" loading="lazy"><div class="sheet-cap"><span>Julian Vane（朱利安 · 21歲）</span><span>蒼銀騎士科首席／豪爽友善的競爭對手</span></div></div>
-    <div class="sheet-card" data-faction="academy" data-vols="vol2 vol3 vol4" data-lightbox-asset="s_theo"><img data-asset="s_theo" alt="Theo" loading="lazy"><div class="sheet-cap"><span>Theo（西奧 · 19歲）</span><span>學院檔案與後勤助理・眼鏡青年</span></div></div>
-    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3" data-lightbox-asset="s_karen_noah"><img data-asset="s_karen_noah" alt="Karen 與 Noah" loading="lazy"><div class="sheet-cap"><span>Karen（卡蓮 · 24歲）× Noah（諾亞 · 23歲）</span><span>學院單片眼鏡情報官 × 狼族突擊隊長</span></div></div>
-    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3" data-lightbox-asset="s_academy_trio"><img data-asset="s_academy_trio" alt="學園群像 Marcus Toby Freya" loading="lazy"><div class="sheet-cap"><span>Marcus（18歲）× Toby（18歲）× Freya（20歲）</span><span>求乙上活寶同學 × 學生會長學姊</span></div></div>
+    <div class="sheet-card" data-faction="academy" data-vols="vol2 vol3 vol4" data-lightbox-asset="s_julian"><img data-asset="s_julian" alt="Julian Vane" loading="lazy"><div class="sheet-cap"><span>Julian Vane · 21歲</span><span>蒼銀騎士科首席／豪爽友善的競爭對手</span></div></div>
+    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3" data-lightbox-asset="s_karen_noah"><img data-asset="s_karen_noah" alt="Karen 與 Noah" loading="lazy"><div class="sheet-cap"><span>Karen（24歲）× Noah（23歲）</span><span>學院單片眼鏡情報官 × 狼族突擊隊長</span></div></div>
+    <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3" data-lightbox-asset="s_academy_trio"><img data-asset="s_academy_trio" alt="學園群像 Marcus Toby Freya" loading="lazy"><div class="sheet-cap"><span>Marcus（18歲）× Toby（18歲）× Freya（20歲）</span><span>活寶同窗兩人組 × 學生會長學姊</span></div></div>
 
-    <!-- 聖冠王國與奧瑞利亞 -->
-    <div class="sheet-card" data-faction="crown" data-vols="vol3 vol4" data-lightbox-asset="s_alistair"><img data-asset="s_alistair" alt="Alistair 王太子" loading="lazy"><div class="sheet-cap"><span>Alistair（阿利斯泰爾 · 28歲）</span><span>聖冠王國王太子・紅金宮廷軍禮裝</span></div></div>
-    <div class="sheet-card" data-faction="crown" data-vols="vol2 vol3 vol4" data-lightbox-asset="s_leonhart"><img data-asset="s_leonhart" alt="Leonhart" loading="lazy"><div class="sheet-cap"><span>Leonhart（雷歐奈特 · 24歲）</span><span>昔日摯友・王國近衛團長與赤金披風</span></div></div>
-    <div class="sheet-card" data-faction="crown" data-vols="vol3 vol4" data-lightbox-asset="s_roland"><img data-asset="s_roland" alt="Roland 將軍" loading="lazy"><div class="sheet-cap"><span>Roland（羅蘭 · 48歲）</span><span>聖冠王國邊境重甲騎士將軍</span></div></div>
+    <!-- 奧瑞利亞王室與艾爾芙蘭精靈王庭 -->
+    <div class="sheet-card" data-faction="crown" data-vols="vol3 vol4" data-lightbox-asset="s_alistair"><img data-asset="s_alistair" alt="Alistair 第一皇子" loading="lazy"><div class="sheet-cap"><span>Alistair Zala · 28歲</span><span>奧瑞利亞第一皇子・紅金宮廷軍禮裝</span></div></div>
+    <div class="sheet-card" data-faction="crown" data-vols="vol2 vol3 vol4" data-lightbox-asset="s_leonhart"><img data-asset="s_leonhart" alt="Leonhart" loading="lazy"><div class="sheet-cap"><span>Leonhart · 24歲</span><span>昔日摯友・第一王衛騎士團長與赤紅披風</span></div></div>
+    <div class="sheet-card" data-faction="crown" data-vols="vol4" data-lightbox-asset="s_seraphina"><img data-asset="s_seraphina" alt="Seraphina Zala" loading="lazy"><div class="sheet-cap"><span>Seraphina Zala · 21歲</span><span>奧瑞利亞第二公主・跨國外交與邊境盟邦特使</span></div></div>
+    <div class="sheet-card" data-faction="crown" data-vols="vol4" data-lightbox-asset="s_theo"><img data-asset="s_theo" alt="Theo Zala" loading="lazy"><div class="sheet-cap"><span>Theo Zala · 18歲</span><span>奧瑞利亞第三皇子・宮廷商政與暗線耳目</span></div></div>
+    <div class="sheet-card" data-faction="crown" data-vols="vol3 vol4" data-lightbox-asset="s_roland"><img data-asset="s_roland" alt="Roland 將軍" loading="lazy"><div class="sheet-cap"><span>Roland · 48歲</span><span>奧瑞利亞邊境重甲騎士將軍</span></div></div>
     <div class="sheet-card" data-faction="crown guild" data-vols="vol3 vol4" data-lightbox-asset="s_claudio_isabella"><img data-asset="s_claudio_isabella" alt="Claudio 與 Isabella" loading="lazy"><div class="sheet-cap"><span>Claudio（24歲）× Isabella（25歲）</span><span>軍務省後勤次長 × 跨海自由商盟首席特使</span></div></div>
-    <div class="sheet-card" data-faction="aurelia" data-vols="vol3 vol4" data-lightbox-asset="s_cedric"><img data-asset="s_cedric" alt="Cedric Laurent" loading="lazy"><div class="sheet-cap"><span>Cedric Laurent（塞德里克 · 22歲）</span><span>奧瑞利亞使節團護衛武官</span></div></div>
-    <div class="sheet-card" data-faction="aurelia" data-vols="vol4" data-lightbox-asset="s_lunaria"><img data-asset="s_lunaria" alt="Lunaria" loading="lazy"><div class="sheet-cap"><span>Lunaria（露娜莉亞 · 外表17歲／實齡86歲）</span><span>精靈聖樹巫女候補・銀綠長髮與聖樹祭裝</span></div></div>
-    <div class="sheet-card" data-faction="aurelia" data-vols="vol4" data-lightbox-asset="s_aerion"><img data-asset="s_aerion" alt="Aerion" loading="lazy"><div class="sheet-cap"><span>Aerion（艾瑞安）</span><span>精靈王廷高階長老劍士</span></div></div>
-    <div class="sheet-card" data-faction="aurelia crown" data-vols="vol4" data-lightbox-asset="s_seraphina"><img data-asset="s_seraphina" alt="Seraphina" loading="lazy"><div class="sheet-cap"><span>Seraphina（塞拉菲娜）</span><span>銀藍禮裝外交官・後續核心要角</span></div></div>
-    <div class="sheet-card" data-faction="crown" data-vols="vol4" data-lightbox-asset="s_lucian"><img data-asset="s_lucian" alt="Lucian" loading="lazy"><div class="sheet-cap"><span>Lucian（盧西安）</span><span>聖冠王國貴族青年軍官</span></div></div>
+    <div class="sheet-card" data-faction="crown" data-vols="vol4" data-lightbox-asset="s_lucian"><img data-asset="s_lucian" alt="Viscount Lucian Sterling" loading="lazy"><div class="sheet-cap"><span>Viscount Lucian Sterling · 25歲</span><span>奧瑞利亞王都貴族聯姻派新銳騎士（現實政治派）</span></div></div>
+    <div class="sheet-card" data-faction="aurelia" data-vols="vol4" data-lightbox-asset="s_lunaria"><img data-asset="s_lunaria" alt="Lunaria" loading="lazy"><div class="sheet-cap"><span>Lunaria · 外表17歲／實齡86歲</span><span>精靈聖樹巫女候補・銀綠長髮與聖樹祭裝</span></div></div>
+    <div class="sheet-card" data-faction="aurelia" data-vols="vol4" data-lightbox-asset="s_aerion"><img data-asset="s_aerion" alt="Aerion Silverleaf" loading="lazy"><div class="sheet-cap"><span>Aerion Silverleaf · 外表22歲／實齡112歲</span><span>艾爾芙蘭銀葉家族青年近衛貴公子（《翠嵐流影》）</span></div></div>
+    <div class="sheet-card" data-faction="academy aurelia" data-vols="vol4" data-lightbox-asset="s_valen"><img data-asset="s_valen" alt="Valen Ashbourne" loading="lazy"><div class="sheet-cap"><span>Valen Ashbourne · 24歲</span><span>阿爾卡迪亞魔導塔年輕首席學者（理想主義理論派）</span></div></div>
 
-    <!-- 情報・工匠與公會 -->
-    <div class="sheet-card" data-faction="guild" data-vols="vol3 vol4" data-lightbox-asset="s_kaelen"><img data-asset="s_kaelen" alt="Kaelen" loading="lazy"><div class="sheet-cap"><span>Kaelen（凱倫 · 23歲）</span><span>下城區自由情報掮客・銀幣與皮大衣</span></div></div>
-    <div class="sheet-card" data-faction="guild" data-vols="vol3 vol4" data-lightbox-asset="s_mira"><img data-asset="s_mira" alt="Mira Ironanvil" loading="lazy"><div class="sheet-cap"><span>Mira Ironanvil（米拉 · 外表20歲／實齡34歲）</span><span>矮人首席工匠・外袍維護與符文鍛造</span></div></div>
+    <!-- 情報・港務・工匠與公會 -->
+    <div class="sheet-card" data-faction="guild" data-vols="vol1 vol2" data-lightbox-asset="s_cedric"><img data-asset="s_cedric" alt="Cedric Vance" loading="lazy"><div class="sheet-cap"><span>Cedric Vance · 40+歲</span><span>艾斯特蘭港務副長（任職17年・黑眼圈資深文官）</span></div></div>
+    <div class="sheet-card" data-faction="guild" data-vols="vol3 vol4" data-lightbox-asset="s_kaelen"><img data-asset="s_kaelen" alt="Kaelen" loading="lazy"><div class="sheet-cap"><span>Kaelen · 23歲</span><span>下城區自由情報掮客・銀幣與皮大衣</span></div></div>
+    <div class="sheet-card" data-faction="guild" data-vols="vol3 vol4" data-lightbox-asset="s_mira"><img data-asset="s_mira" alt="Mira Ironanvil" loading="lazy"><div class="sheet-cap"><span>Mira Ironanvil · 17歲</span><span>卡爾德／艾斯特蘭鍛造大師學徒（Balin 弟子）</span></div></div>
 
     <!-- 白塔・議庭・帝國與魔族 -->
-    <div class="sheet-card" data-faction="faction_antag" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_victor"><img data-asset="s_victor" alt="Victor Ashford" loading="lazy"><div class="sheet-cap"><span>Victor Ashford（維克多）</span><span>《灰燼議庭》第五執行官・燕尾服與魔導天平</span></div></div>
-    <div class="sheet-card" data-faction="faction_antag" data-vols="vol4" data-lightbox-asset="s_damian"><img data-asset="s_damian" alt="Damian Kraus" loading="lazy"><div class="sheet-cap"><span>Damian Kraus（達米安 · 28歲）《黑曜孤狼》</span><span>《灰燼議庭》突發 1v1 宿敵執行官・黑曜魔導裝具</span></div></div>
-    <div class="sheet-card" data-faction="faction_antag" data-vols="vol4" data-lightbox-asset="s_sebastian"><img data-asset="s_sebastian" alt="Sebastian" loading="lazy"><div class="sheet-cap"><span>Sebastian（塞巴斯蒂安 · 35歲）</span><span>瓦爾海姆帝國銀槍元帥・北方宿敵</span></div></div>
-    <div class="sheet-card" data-faction="guild faction_antag" data-vols="vol3 vol4" data-lightbox-asset="s_evelyn"><img data-asset="s_evelyn" alt="Evelyn" loading="lazy"><div class="sheet-cap"><span>Evelyn（伊芙琳 · 外表22歲／實齡140歲）</span><span>魔族偵察密使・黑角銀紫髮與腦補擔當</span></div></div>
-    <div class="sheet-card" data-faction="faction_antag" data-vols="vol4" data-lightbox-asset="s_valen"><img data-asset="s_valen" alt="Valen" loading="lazy"><div class="sheet-cap"><span>Valen（瓦倫）</span><span>暗紅長袍高階術師・議庭關鍵棋手</span></div></div>
+    <div class="sheet-card" data-faction="faction_antag" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_victor"><img data-asset="s_victor" alt="Victor Ashford" loading="lazy"><div class="sheet-cap"><span>Victor Ashford</span><span>《灰燼議庭》第五執行官・燕尾服與魔導天平</span></div></div>
+    <div class="sheet-card" data-faction="faction_antag" data-vols="vol4" data-lightbox-asset="s_damian"><img data-asset="s_damian" alt="Damian Kraus" loading="lazy"><div class="sheet-cap"><span>Damian Kraus · 32歲《黑曜孤狼》</span><span>《灰燼議庭》第三執行官・黑曜反魔裝具</span></div></div>
+    <div class="sheet-card" data-faction="faction_antag" data-vols="vol4" data-lightbox-asset="s_sebastian"><img data-asset="s_sebastian" alt="Sebastian von Valheim" loading="lazy"><div class="sheet-cap"><span>Sebastian von Valheim · 35歲</span><span>瓦爾海姆帝國銀槍元帥・北方宿敵</span></div></div>
+    <div class="sheet-card" data-faction="guild faction_antag" data-vols="vol3 vol4" data-lightbox-asset="s_evelyn"><img data-asset="s_evelyn" alt="Evelyn" loading="lazy"><div class="sheet-cap"><span>Evelyn · 外表22歲／實齡140歲</span><span>魔族偵察密使・黑角銀紫髮與腦補擔當</span></div></div>
     <div class="sheet-card" data-faction="faction_antag guild" data-vols="vol4" data-lightbox-asset="s_cassius_balin"><img data-asset="s_cassius_balin" alt="Cassius 與 Balin" loading="lazy"><div class="sheet-cap"><span>黑焰公爵 Cassius（260歲）× 矮人長老 Balin（142歲）</span><span>魔族高層 × 矮人鍛造長老</span></div></div>
   </div>
 
@@ -1157,7 +1275,7 @@
       <div class="sheet-card" data-faction="aurelia" data-vols="vol3 vol4" data-lightbox-asset="s_silvia_winter"><img data-asset="s_silvia_winter" alt="Sylphia 北境冬裝" loading="lazy"><div class="sheet-cap"><span>Sylphia・北境冬裝</span><span>墨綠毛領長大衣</span></div></div>
       <div class="sheet-card" data-faction="aurelia" data-vols="vol3 vol4" data-lightbox-asset="s_silvia_banquet"><img data-asset="s_silvia_banquet" alt="Sylphia 宴會禮服" loading="lazy"><div class="sheet-cap"><span>Sylphia・精靈晚宴禮服</span><span>翡翠金紋高腰長禮服</span></div></div>
       <div class="sheet-card" data-faction="aurelia" data-vols="vol4" data-lightbox-asset="s_silvia_ceremony"><img data-asset="s_silvia_ceremony" alt="Sylphia 古禮祭裝" loading="lazy"><div class="sheet-cap"><span>Sylphia・精靈古禮祭裝</span><span>白金輕紗儀式長袍</span></div></div>
-      <div class="sheet-card" data-faction="crown" data-vols="vol3 vol4" data-lightbox-asset="s_alistair_banquet"><img data-asset="s_alistair_banquet" alt="Alistair 宴會禮服" loading="lazy"><div class="sheet-cap"><span>Alistair・白金宮廷宴會裝</span><span>聖冠王太子正式禮服</span></div></div>
+      <div class="sheet-card" data-faction="crown" data-vols="vol3 vol4" data-lightbox-asset="s_alistair_banquet"><img data-asset="s_alistair_banquet" alt="Alistair 宴會禮服" loading="lazy"><div class="sheet-cap"><span>Alistair・白金宮廷宴會裝</span><span>奧瑞利亞第一皇子正式禮服</span></div></div>
       <div class="sheet-card" data-faction="academy" data-vols="vol3 vol4" data-lightbox-asset="s_elena_winter"><img data-asset="s_elena_winter" alt="Elena 北境冬裝" loading="lazy"><div class="sheet-cap"><span>Elena・北境冬裝</span><span>淺粉藍毛領治癒系冬裙</span></div></div>
       <div class="sheet-card" data-faction="academy" data-vols="vol2 vol3 vol4" data-lightbox-asset="s_elena_banquet"><img data-asset="s_elena_banquet" alt="Elena 宴會禮服" loading="lazy"><div class="sheet-cap"><span>Elena・正式宴會禮服</span><span>淡粉藍露肩金線晚禮服</span></div></div>
       <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_elena_swimsuit"><img data-asset="s_elena_swimsuit" alt="Elena 夏日純比基尼" loading="lazy"><div class="sheet-cap"><span>Elena・夏日純比基尼</span><span>乳白×天藍雙層蕾絲繞頸比基尼與藍銀墜飾</span></div></div>
@@ -1171,7 +1289,7 @@
       <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_luna_swimsuit_cover"><img data-asset="s_luna_swimsuit_cover" alt="Luna 夏日連帽防曬衫泳裝" loading="lazy"><div class="sheet-cap"><span>Luna・夏日泳裝（防曬連帽衫版）</span><span>同款比基尼搭敞開微透白短版連帽防曬衫</span></div></div>
       <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_clarissa_swimsuit"><img data-asset="s_clarissa_swimsuit" alt="Clarissa 夏日純比基尼" loading="lazy"><div class="sheet-cap"><span>Clarissa・夏日純比基尼</span><span>星夜深藍極簡交叉繞頸比基尼（零眼鏡）</span></div></div>
       <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_clarissa_swimsuit_cover"><img data-asset="s_clarissa_swimsuit_cover" alt="Clarissa 夏日白襯衫泳裝" loading="lazy"><div class="sheet-cap"><span>Clarissa・夏日泳裝（男友白襯衫版）</span><span>同款比基尼搭敞開捲袖半透男友風白襯衫</span></div></div>
-      <div class="sheet-card" data-faction="elf" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_silvia_swimsuit"><img data-asset="s_silvia_swimsuit" alt="Sylphia 夏日純比基尼" loading="lazy"><div class="sheet-cap"><span>Sylphia・夏日精靈純比基尼</span><span>雪白×森綠銀葉細帶比基尼與藍寶石魔石</span></div></div>
+      <div class="sheet-card" data-faction="aurelia elf" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_silvia_swimsuit"><img data-asset="s_silvia_swimsuit" alt="Sylphia 夏日純比基尼" loading="lazy"><div class="sheet-cap"><span>Sylphia・夏日精靈純比基尼</span><span>雪白×森綠銀葉細帶比基尼與藍寶石魔石</span></div></div>
       <div class="sheet-card" data-faction="aurelia" data-vols="vol2 vol3 vol4" data-lightbox-asset="s_olivia_swimsuit"><img data-asset="s_olivia_swimsuit" alt="Olivia 夏日純比基尼" loading="lazy"><div class="sheet-cap"><span>Olivia・夏日王室純比基尼</span><span>酒紅黑金雙帶交叉比基尼與金腰鏈（無王冠）</span></div></div>
       <div class="sheet-card" data-faction="aurelia" data-vols="vol2 vol3 vol4" data-lightbox-asset="s_olivia_swimsuit_cover"><img data-asset="s_olivia_swimsuit_cover" alt="Olivia 夏日披肩遮陽帽泳裝" loading="lazy"><div class="sheet-cap"><span>Olivia・夏日泳裝（真絲披肩遮陽帽版）</span><span>同款比基尼搭黑金真絲披肩與玫瑰寬簷帽（無王冠）</span></div></div>
       <div class="sheet-card" data-faction="academy" data-vols="vol1 vol2 vol3 vol4" data-lightbox-asset="s_elena_casual"><img data-asset="s_elena_casual" alt="Elena 日常城鎮便服" loading="lazy"><div class="sheet-cap"><span>Elena・日常城鎮便服</span><span>米白蕾絲上衣與淡翠綠長裙</span></div></div>
@@ -1371,7 +1489,7 @@
       <div class="gal-item" data-lightbox-asset="bg_harbor_estelan" data-lb-cat="場景與夥伴設定"><img data-asset="bg_harbor_estelan" alt="舞台空鏡 01 · 艾斯特蘭邊境商港（雨夜石橋與蒸汽船塢）" loading="lazy"><div class="gal-cap"><span>舞台空鏡 01 · 艾斯特蘭邊境商港（雨夜石橋與蒸汽船塢）</span><span class="gal-badge">Vol.1</span></div></div>
       <div class="gal-item" data-lightbox-asset="loc_academy" data-lb-cat="場景與夥伴設定"><img data-asset="loc_academy" alt="地點設定 01 · 蒼銀中立學院都市 × 東翼檔案室 × 運河石橋" loading="lazy"><div class="gal-cap"><span>地點設定 01 · 蒼銀中立學院都市 × 東翼檔案室 × 運河石橋</span><span class="gal-badge">World</span></div></div>
       <div class="gal-item" data-lightbox-asset="loc_gorge_seal" data-lb-cat="場景與夥伴設定"><img data-asset="loc_gorge_seal" alt="地點設定 02 · 艾斯特蘭商港 × 白銀峽谷要塞 × 王都地下古龍封印" loading="lazy"><div class="gal-cap"><span>地點設定 02 · 艾斯特蘭商港 × 白銀峽谷要塞 × 王都地下古龍封印</span><span class="gal-badge">World</span></div></div>
-      <div class="gal-item" data-lightbox-asset="s_pet_shiro" data-lb-cat="場景與夥伴設定"><img data-asset="s_pet_shiro" alt="夥伴設定 · Shiro（小白 · 蒼銀霜幼龍三階段成長演化）" loading="lazy"><div class="gal-cap"><span>夥伴設定 · Shiro（小白 · 蒼銀霜幼龍三階段成長演化）</span><span class="gal-badge">Pet</span></div></div>
+      <div class="gal-item" data-lightbox-asset="s_pet_shiro" data-lb-cat="場景與夥伴設定"><img data-asset="s_pet_shiro" alt="夥伴設定 · Shiro（蒼銀霜幼龍三階段成長演化）" loading="lazy"><div class="gal-cap"><span>夥伴設定 · Shiro（蒼銀霜幼龍三階段成長演化）</span><span class="gal-badge">Pet</span></div></div>
     </div>
   </div>
 
@@ -1409,17 +1527,16 @@ const CHAPTER_CACHE = {};
 const EP_TO_CH = {"ep1": "ch01", "ep1_s2": "ch01", "ep1_s3": "ch01", "ep1_s4": "ch01", "ep1b": "v1_ch02", "ep2": "v1_ch02", "ep3": "v1_ch02", "v1_ch2_s4": "v1_ch02", "ep4": "v1_ch03", "v1_ep2_magic": "v1_ch03", "v1_ch3_s3": "v1_ch03", "v1_ch3_s4": "v1_ch03", "ep6": "v1_ch04", "v1_ch4_s2": "v1_ch04", "v1_ch4_s3": "v1_ch04", "v1_ch4_s4": "v1_ch04", "ep7": "v1_ch05", "v1_ch5_s2": "v1_ch05", "v1_ch5_s3": "v1_ch05", "ep8": "v1_ch05", "ep9": "ch02", "v1_ch6_s2": "ch02", "v1_ch6_s3": "ch02", "v1_ch6_s4": "ch02", "int1_1": "interlude_01", "v2_ch1_s2": "interlude_01", "int1_2": "interlude_01", "v2_ch1_s4": "interlude_01", "int1_3": "v2_ch02", "v2_ch2_s2": "v2_ch02", "ep10": "v2_ch02", "v2_ch2_s4": "v2_ch02", "v2_ep3a": "v2_ch03", "v2_ep3b": "v2_ch03", "v2_ch3_s3": "v2_ch03", "v2_ch3_s4": "v2_ch03", "ep11": "v2_ch04", "v2_ch4_s2": "v2_ch04", "v2_ch4_s3": "v2_ch04", "v2_ch4_s4": "v2_ch04", "v2_ch5_s1": "v2_ch05", "v2_ch5_s2": "v2_ch05", "v2_ch5_s3": "v2_ch05", "v2_ch5_s4": "v2_ch05", "ep13": "ch03", "v2_ch6_s2": "ch03", "v2_ch6_s3": "ch03", "v2_ch6_s4": "ch03", "v3_ep01": "v3_ch01", "v3_ep02": "v3_ch01", "v3_ep03": "v3_ch01", "v3_ep04": "v3_ch01", "v3_ep05": "v3_ch02", "v3_ep06": "v3_ch02", "v3_ep07": "v3_ch02", "v3_ep08": "v3_ch02", "v3_ep09": "v3_ch03", "v3_ep10": "v3_ch03", "v3_ep11": "v3_ch03", "v3_ep12": "v3_ch03", "v3_ep13": "v3_ch04", "v3_ep14": "v3_ch04", "v3_ep15": "v3_ch04", "v3_ep16": "v3_ch04", "v3_ep17": "v3_ch05", "v3_ep18": "v3_ch05", "v3_ep19": "v3_ch05", "v3_ep20": "v3_ch05", "v3_ep21": "v3_ch06", "v3_ep22": "v3_ch06", "v3_ep23": "v3_ch06", "v3_ep24": "v3_ch06", "v4_ep01": "v4_ch01", "v4_ep02": "v4_ch01", "v4_ep03": "v4_ch01", "v4_ep04": "v4_ch01", "v4_ep05": "v4_ch02", "v4_ep06": "v4_ch02", "v4_ep07": "v4_ch02", "v4_ep08": "v4_ch02", "v4_ep09": "v4_ch03", "v4_ep10": "v4_ch03", "v4_ep11": "v4_ch03", "v4_ep12": "v4_ch03", "v4_ep13": "v4_ch04", "v4_ep14": "v4_ch04", "v4_ep15": "v4_ch04", "v4_ep16": "v4_ch04", "v4_ep17": "v4_ch05", "v4_ep18": "v4_ch05", "v4_ep19": "v4_ch05", "v4_ep20": "v4_ch05", "v4_ep21": "v4_ch06", "v4_ep22": "v4_ch06", "v4_ep23": "v4_ch06", "v4_ep24": "v4_ch06"};
 const CH_ORDER = ["ch01", "v1_ch02", "v1_ch03", "v1_ch04", "v1_ch05", "ch02", "interlude_01", "v2_ch02", "v2_ch03", "v2_ch04", "v2_ch05", "ch03", "v3_ch01", "v3_ch02", "v3_ch03", "v3_ch04", "v3_ch05", "v3_ch06", "v4_ch01", "v4_ch02", "v4_ch03", "v4_ch04", "v4_ch05", "v4_ch06"];
 const CH_TITLES = {"ch01": "第 1 章｜秋雨講堂與藍銀胸針", "v1_ch02": "第 2 章｜檔案室與夜雨運河橋", "v1_ch03": "第 3 章｜魔劍課堂與海岸啟程", "v1_ch04": "第 4 章｜港霧與銀葉精靈", "v1_ch05": "第 5 章｜天平茶室與月下狐影", "ch02": "第 6 章｜暴風碼頭與破曉霜龍", "interlude_01": "Vol.2 第 1 章｜口袋裡的偷吃賊與藥草溫室的提問", "v2_ch02": "Vol.2 第 2 章｜北麓魔獸實訓、三分鐘快棋與三點半修羅場", "v2_ch03": "Vol.2 第 3 章｜盤山石道、灰杉鎮夜襲與白銀峽谷要塞", "v2_ch04": "Vol.2 第 4 章｜迎賓夜宴的試婚風暴與露台密圖", "v2_ch05": "Vol.2 第 5 章｜引水古道潛行與紅披風的舊友", "ch03": "Vol.2 第 6 章｜破曉醫務室與情報員的無聲拼圖", "v3_ch01": "Vol.3 第 1 章｜霜原公國的評核令與三招教鞭", "v3_ch02": "Vol.3 第 2 章｜鐵盾鎮的軍需帳冊與暗換封蠟", "v3_ch03": "Vol.3 第 3 章｜灰石界碑的假警報與雙線誘餌", "v3_ch04": "Vol.3 第 4 章｜血雪峽口與陣爐截擊", "v3_ch05": "Vol.3 第 5 章｜雙層封蠟與風雪法庭", "v3_ch06": "Vol.3 第 6 章｜雪後授獎與翠霧急信", "v4_ch01": "Vol.4 第 1 章｜翠霧林界的銀葉迎賓與古禮發難", "v4_ch02": "Vol.4 第 2 章｜聖樹下層的翠光殘卷與暗脈異音", "v4_ch03": "Vol.4 第 3 章｜禁魔古禮三試煉與銀葉決鬥", "v4_ch04": "Vol.4 第 4 章｜月下露台的百年之約與暗流突襲", "v4_ch05": "Vol.4 第 5 章｜紫蝕根窟、封魔寒傷與〈翠脈共鳴〉", "v4_ch06": "Vol.4 第 6 章｜翠葉新生、傲嬌認可與法塔密函"};
-let ENDINGS = {};
-const APP_VERSION = '13.1.0';
+const CH_FILES = {"ch01": "data/chapters/vol01/ch01.json", "v1_ch02": "data/chapters/vol01/v1_ch02.json", "v1_ch03": "data/chapters/vol01/v1_ch03.json", "v1_ch04": "data/chapters/vol01/v1_ch04.json", "v1_ch05": "data/chapters/vol01/v1_ch05.json", "ch02": "data/chapters/vol01/ch02.json", "interlude_01": "data/chapters/vol02/interlude_01.json", "v2_ch02": "data/chapters/vol02/v2_ch02.json", "v2_ch03": "data/chapters/vol02/v2_ch03.json", "v2_ch04": "data/chapters/vol02/v2_ch04.json", "v2_ch05": "data/chapters/vol02/v2_ch05.json", "ch03": "data/chapters/vol02/ch03.json", "v3_ch01": "data/chapters/vol03/v3_ch01.json", "v3_ch02": "data/chapters/vol03/v3_ch02.json", "v3_ch03": "data/chapters/vol03/v3_ch03.json", "v3_ch04": "data/chapters/vol03/v3_ch04.json", "v3_ch05": "data/chapters/vol03/v3_ch05.json", "v3_ch06": "data/chapters/vol03/v3_ch06.json", "v4_ch01": "data/chapters/vol04/v4_ch01.json", "v4_ch02": "data/chapters/vol04/v4_ch02.json", "v4_ch03": "data/chapters/vol04/v4_ch03.json", "v4_ch04": "data/chapters/vol04/v4_ch04.json", "v4_ch05": "data/chapters/vol04/v4_ch05.json", "v4_ch06": "data/chapters/vol04/v4_ch06.json"};
+const APP_VERSION = '14.0.0';
 const SAVE_KEY = 'ash_instructor_vol1_hkd188_v2';
 
 const DEFAULT_STATE = {
   theme: 'paper', font: 'serif', fontSize: 18, currentView: 'cover',
+  charTooltips: true,
   lastPid: 'p1', bookmarkPid: null,
   choices: { c1:null, c2:null, c3:null, c4:null, c5:null, c6:null, c7:null, c8:null, c9:null },
-  worldFlags: {},
-  unlockedEndings: [],
-  activeEnding: null
+  worldFlags: {}
 };
 
 // Layer 2 Branch-and-Bottleneck State-Flag Engine (v8.3.0)
@@ -1556,19 +1673,16 @@ function getCodexItems() {
 async function ensureMetaLoaded() {
   if (Object.keys(CODEX_META).length === 0) {
     try {
-      const [cmRes, edRes] = await Promise.all([
-        fetch('data/codex_meta.json?v=' + APP_VERSION, { cache: 'no-cache' }),
-        fetch('data/endings.json?v=' + APP_VERSION, { cache: 'no-cache' })
-      ]);
-      CODEX_META = await cmRes.json();
-      ENDINGS = await edRes.json();
+      const cmRes = await fetch('data/codex_meta.json?v=' + APP_VERSION, { cache: 'no-cache' });
+      if (cmRes.ok) CODEX_META = await cmRes.json();
     } catch (e) { console.error('Meta load failed:', e); }
   }
 }
 
 async function fetchChapterData(chId) {
   if (CHAPTER_CACHE[chId]) return CHAPTER_CACHE[chId];
-  const res = await fetch('data/chapters/' + chId + '.json?v=' + APP_VERSION, { cache: 'no-cache' });
+  const chPath = (typeof CH_FILES !== 'undefined' && CH_FILES[chId]) ? CH_FILES[chId] : ('data/chapters/' + chId + '.json');
+  const res = await fetch(chPath + '?v=' + APP_VERSION, { cache: 'no-cache' });
   if (!res.ok) throw new Error('Failed to load ' + chId);
   const data = await res.json();
   CHAPTER_CACHE[chId] = data;
@@ -1578,36 +1692,36 @@ async function fetchChapterData(chId) {
 
 const VOL_META = {
   1: { label: 'VOLUME 01 · 商業文庫正史版（約 6.4 萬字）', title: '蒼銀助教與灰色商港', chapters: [
-    { id: 'ch01', label: '第 1 章｜秋雨講堂與藍銀胸針', badge: 'v2.1重寫' },
-    { id: 'v1_ch02', label: '第 2 章｜檔案室與夜雨運河橋', badge: 'v2.1重寫' },
-    { id: 'v1_ch03', label: '第 3 章｜魔劍課堂與海岸啟程', badge: 'v2.1重寫' },
-    { id: 'v1_ch04', label: '第 4 章｜港霧與銀葉精靈', badge: 'v2.1重寫' },
-    { id: 'v1_ch05', label: '第 5 章｜天平茶室與月下狐影', badge: 'v2.1重寫' },
-    { id: 'ch02', label: '第 6 章｜暴風碼頭與破曉霜龍', badge: 'v2.1重寫' }
+    { id: 'ch01', label: '第 1 章｜秋雨講堂與藍銀胸針', badge: 'v3精修' },
+    { id: 'v1_ch02', label: '第 2 章｜檔案室與夜雨運河橋', badge: 'v3精修' },
+    { id: 'v1_ch03', label: '第 3 章｜魔劍課堂與海岸啟程', badge: 'v3精修' },
+    { id: 'v1_ch04', label: '第 4 章｜港霧與銀葉精靈', badge: 'v3精修' },
+    { id: 'v1_ch05', label: '第 5 章｜天平茶室與月下狐影', badge: 'v3精修' },
+    { id: 'ch02', label: '第 6 章｜暴風碼頭與破曉霜龍', badge: 'v3精修' }
   ]},
   2: { label: 'VOLUME 02 · 商業文庫正史版（約 6.2 萬字）', title: '白銀峽谷與無署名舊信', chapters: [
-    { id: 'interlude_01', label: '第 1 章｜霜龍新房客與溫室微光', badge: 'v2.1重寫' },
-    { id: 'v2_ch02', label: '第 2 章｜北麓實訓與三線快陣', badge: 'v2.1重寫' },
-    { id: 'v2_ch03', label: '第 3 章｜盤山石道與灰杉鎮夜襲', badge: 'v2.1重寫' },
-    { id: 'v2_ch04', label: '第 4 章｜迎賓夜宴與二樓紅披風', badge: 'v2.1重寫' },
-    { id: 'v2_ch05', label: '第 5 章｜引水古道與逆向停機閥', badge: 'v2.1重寫' },
-    { id: 'ch03', label: '第 6 章｜議事廳攤牌與無聲拼圖', badge: 'v2.1重寫' }
+    { id: 'interlude_01', label: '第 1 章｜霜龍新房客與溫室微光', badge: 'v3精修' },
+    { id: 'v2_ch02', label: '第 2 章｜北麓實訓與三線快陣', badge: 'v3精修' },
+    { id: 'v2_ch03', label: '第 3 章｜盤山石道與灰杉鎮夜襲', badge: 'v3精修' },
+    { id: 'v2_ch04', label: '第 4 章｜迎賓夜宴與二樓紅披風', badge: 'v3精修' },
+    { id: 'v2_ch05', label: '第 5 章｜引水古道與逆向停機閥', badge: 'v3精修' },
+    { id: 'ch03', label: '第 6 章｜議事廳攤牌與無聲拼圖', badge: 'v3精修' }
   ]},
-  3: { label: 'VOLUME 03 · 商業文庫正史版（約 7.0 萬字）', title: '諾爾蘭自由騎士公國篇', chapters: [
-    { id: 'v3_ch01', label: '第 1 章｜蒼銀評核與北境封蠟', badge: '已完稿' },
-    { id: 'v3_ch02', label: '第 2 章｜鐵盾軍需與暗室調包', badge: '已完稿' },
-    { id: 'v3_ch03', label: '第 3 章｜灰石界碑與雙線誘餌', badge: '已完稿' },
-    { id: 'v3_ch04', label: '第 4 章｜血雪峽口與陣爐截擊', badge: '已完稿' },
-    { id: 'v3_ch05', label: '第 5 章｜雙層封蠟與風雪法庭', badge: '已完稿' },
-    { id: 'v3_ch06', label: '第 6 章｜雪後授獎與翠霧急信', badge: '已完稿' }
+  3: { label: 'VOLUME 03 · 商業文庫正史版（約 7.1 萬字）', title: '諾爾蘭自由騎士公國篇', chapters: [
+    { id: 'v3_ch01', label: '第 1 章｜蒼銀評核與北境封蠟', badge: 'v3精修' },
+    { id: 'v3_ch02', label: '第 2 章｜鐵盾軍需與暗室調包', badge: 'v3精修' },
+    { id: 'v3_ch03', label: '第 3 章｜灰石界碑與雙線誘餌', badge: 'v3精修' },
+    { id: 'v3_ch04', label: '第 4 章｜血雪峽口與陣爐截擊', badge: 'v3精修' },
+    { id: 'v3_ch05', label: '第 5 章｜雙層封蠟與風雪法庭', badge: 'v3精修' },
+    { id: 'v3_ch06', label: '第 6 章｜雪後授獎與翠霧急信', badge: 'v3精修' }
   ]},
-  4: { label: 'VOLUME 04 · 商業文庫正史版（約 7.1 萬字）', title: '翠霧聖樹篇', chapters: [
-    { id: 'v4_ch01', label: '第 1 章｜翠霧林界的銀葉迎賓與古禮發難', badge: '已完稿' },
-    { id: 'v4_ch02', label: '第 2 章｜聖樹下層的翠光殘卷與暗脈異音', badge: '已完稿' },
-    { id: 'v4_ch03', label: '第 3 章｜禁魔古禮三試煉與銀葉決鬥', badge: '已完稿' },
-    { id: 'v4_ch04', label: '第 4 章｜月下露台的百年之約與暗流突襲', badge: '已完稿' },
-    { id: 'v4_ch05', label: '第 5 章｜紫蝕根窟、封魔寒傷與〈翠脈共鳴〉', badge: '已完稿' },
-    { id: 'v4_ch06', label: '第 6 章｜翠葉新生、傲嬌認可與法塔密函', badge: '已完稿' }
+  4: { label: 'VOLUME 04 · 商業文庫正史版（約 7.3 萬字）', title: '翠霧聖樹篇', chapters: [
+    { id: 'v4_ch01', label: '第 1 章｜翠霧林界的銀葉迎賓與古禮發難', badge: 'v3精修' },
+    { id: 'v4_ch02', label: '第 2 章｜聖樹下層的翠光殘卷與暗脈異音', badge: 'v3精修' },
+    { id: 'v4_ch03', label: '第 3 章｜禁魔古禮三試煉與銀葉決鬥', badge: 'v3精修' },
+    { id: 'v4_ch04', label: '第 4 章｜月下露台的百年之約與暗流突襲', badge: 'v3精修' },
+    { id: 'v4_ch05', label: '第 5 章｜紫蝕根窟、封魔寒傷與〈翠脈共鳴〉', badge: 'v3精修' },
+    { id: 'v4_ch06', label: '第 6 章｜翠葉新生、傲嬌認可與法塔密函', badge: 'v3精修' }
   ]},
 };
 const CH_TO_VOL = {"ch01": 1, "v1_ch02": 1, "v1_ch03": 1, "v1_ch04": 1, "v1_ch05": 1, "ch02": 1, "interlude_01": 2, "v2_ch02": 2, "v2_ch03": 2, "v2_ch04": 2, "v2_ch05": 2, "ch03": 2, "v3_ch01": 3, "v3_ch02": 3, "v3_ch03": 3, "v3_ch04": 3, "v3_ch05": 3, "v3_ch06": 3, "v4_ch01": 4, "v4_ch02": 4, "v4_ch03": 4, "v4_ch04": 4, "v4_ch05": 4, "v4_ch06": 4};
@@ -1642,6 +1756,7 @@ function syncDynamicBookHead(chId) {
     if (t) t.textContent = meta.title;
     if (i) i.textContent = '目前閱讀：' + (CH_TITLES[chId] || chId) + ' · 進度自動保存';
   }
+  if (typeof renderStageLocationPill === 'function') renderStageLocationPill(chId);
   selectVolTab(v, false);
 }
 
@@ -1664,6 +1779,7 @@ async function loadChapter(chId, targetEpId) {
     mount.querySelectorAll('[data-lightbox-asset]').forEach(el => {
       el.addEventListener('click', () => openLightboxFromElement(el));
     });
+    if (typeof decorateCharRefs === 'function') decorateCharRefs(mount);
     syncWorldFlags();
     applyWorldFlagConditions(mount);
     renderChoices();
@@ -1716,48 +1832,12 @@ function pickChoice(cid, opt) {
     return;
   }
   state.choices[cid] = opt; recalcStats(); applyWorldFlagConditions(); renderChoices();
-  if (cid === 'c9') {
-    showEnding(opt, false);
-  } else if (cid === 'c13') {
-    showEnding('E', false);
-    setTimeout(() => document.getElementById('endingPanel').scrollIntoView({ behavior:'smooth', block:'start' }), 180);
-  } else if (cid === 'c17') {
-    showEnding('F', false);
-    setTimeout(() => document.getElementById('endingPanel').scrollIntoView({ behavior:'smooth', block:'start' }), 180);
-  } else if (cid === 'c21') {
-    showEnding('G', false);
-    setTimeout(() => document.getElementById('endingPanel').scrollIntoView({ behavior:'smooth', block:'start' }), 180);
-  } else if (cid === 'c25') {
-    showEnding('H', false);
-    setTimeout(() => document.getElementById('endingPanel').scrollIntoView({ behavior:'smooth', block:'start' }), 180);
-  } else if (cid === 'c29') {
-    showEnding('I', false);
-    setTimeout(() => document.getElementById('endingPanel').scrollIntoView({ behavior:'smooth', block:'start' }), 180);
-  } else if (optObj.grants && optObj.grants.length > 0) {
+  if (optObj.grants && optObj.grants.length > 0) {
     showToast('見聞錄更新：獲得「' + optObj.grants.map(g => g.name).join('、') + '」');
   } else {
     showToast('已記錄抉擇並即時展開後續劇情');
   }
   persist();
-}
-function showEnding(ek, fromSwitcher) {
-  const ed = ENDINGS[ek]; if (!ed) return;
-  state.activeEnding = ek;
-  if (!state.unlockedEndings.includes(ek)) state.unlockedEndings.push(ek);
-  document.getElementById('endCode').textContent = ed.code;
-  document.getElementById('endTitle').textContent = `《${ed.title}》`;
-  document.getElementById('endCgWrap').innerHTML =
-    `<figure class="cg-figure" onclick="openLightbox(ASSETS['${ed.cg}'], [{src:ASSETS['${ed.cg}'], cap:'${(ed.cg_cap||ed.title||'').replace(/'/g,"\\'")}', cat:'專屬結局彩頁'}], 0)">` +
-    `<img src="${ASSETS[ed.cg]}" alt="${ed.cg_cap}">` +
-    `<figcaption class="cg-caption"><span>${ed.cg_cap}</span><span>點擊全螢幕放大</span></figcaption></figure>`;
-  document.getElementById('endBody').innerHTML = ed.paras.map(p => `<p>${p}</p>`).join('');
-  ['A','B','C','D','E','F','G','H','I'].forEach(k => { const el = document.getElementById('rp-'+k); if (el) el.classList.toggle('active', k === ek); });
-  const uc = document.getElementById('unlockedCount'); if (uc) uc.textContent = state.unlockedEndings.length;
-  persist();
-  if (fromSwitcher) {
-    document.getElementById('endingPanel').scrollIntoView({ behavior:'smooth', block:'start' });
-    showToast(`已切換至 ${ed.code}`);
-  }
 }
 function renderChoices() {
   Object.keys(CHOICES).forEach(cid => {
@@ -1791,7 +1871,11 @@ function renderStats() {
       ? '<span class="codex-empty">隨章節推進自動收錄關鍵道具、情報與戰技見聞錄。</span>'
       : items.map(it => `<span class="codex-chip"><span class="cc-cat">${it.cat}</span>${it.name}</span>`).join('');
   }
-  const uc = document.getElementById('unlockedCount'); if (uc) uc.textContent = state.unlockedEndings.length;
+  const fc = document.getElementById('flag-chapters');
+  if (fc) {
+    const idx = Math.max(0, CH_ORDER.indexOf(state.currentChapter || 'ch01'));
+    fc.textContent = `${idx + 1} / ${CH_ORDER.length}`;
+  }
 }
 function switchView(tab) {
   state.currentView = tab;
@@ -1821,7 +1905,11 @@ function applyVisualPrefs() {
   document.getElementById('fontSizeVal').textContent = state.fontSize + 'px';
   document.querySelectorAll('[data-theme-btn]').forEach(b => b.classList.toggle('active', b.dataset.themeBtn === state.theme));
   document.querySelectorAll('[data-font-btn]').forEach(b => b.classList.toggle('active', b.dataset.fontBtn === state.font));
+  const tipOn = state.charTooltips !== false;
+  document.body.classList.toggle('no-char-ref', !tipOn);
+  document.querySelectorAll('[data-charref-btn]').forEach(b => b.classList.toggle('active', (b.dataset.charrefBtn === 'on') === tipOn));
 }
+function setCharTooltips(on) { state.charTooltips = Boolean(on); applyVisualPrefs(); persist(); showToast(on ? '已開啟正文人名速查卡片' : '已切換為純淨無提示模式'); }
 function setTheme(t) { state.theme = t; applyVisualPrefs(); persist(); }
 function setFont(f) { state.font = f; applyVisualPrefs(); persist(); }
 function changeFontSize(d) { state.fontSize = Math.min(24, Math.max(14, state.fontSize + d)); applyVisualPrefs(); persist(); }
@@ -1829,8 +1917,6 @@ function toggleSettings() { document.getElementById('settingsPanel').classList.t
 function resetProgress() {
   state = structuredClone(DEFAULT_STATE);
   recalcStats(); applyVisualPrefs(); renderChoices(); highlightBookmark(); persist();
-  document.getElementById('endTitle').textContent = '請先完成最終抉擇（Branch 09）解鎖結局';
-  document.getElementById('endCgWrap').innerHTML = '';
   showToast('已重設所有進度與選項');
 }
 
@@ -2185,7 +2271,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   }
   recalcStats(); applyVisualPrefs(); renderChoices(); renderStats(); highlightBookmark(); updateBookmarkBanner();
-  if (state.activeEnding) showEnding(state.activeEnding, false);
 });
 
 // v4.3 Growing Pet Companion Engine (Qualitative growth — no LV/XP numbers shown)
@@ -2232,8 +2317,8 @@ function nurturePet(kind) {
       : 'Elena準備的蜂蜜果乾讓Shiro開心到瞇起眼睛，整隻團子縮進《蒼穹灰燼外袍》領口呼嚕呼嚕打起盹來。';
   } else if (kind === 'mana') {
     p.lastNote = st.tier === 3
-      ? '吸收淨化魔石後，Shiro額間的冰藍龍角亮起耀眼銀輝——牠已經具備在王都地下三層正面壓制灰印魔獸的戰鬥力！'
-      : 'Shiro小心翼翼舔淨淨化魔石碎屑，背部與翼膜浮現一層更清澈的蒼銀光紋，對灰印魔氣的感知更敏銳了。';
+      ? '吸收淨化魔石後，Shiro 額間的冰藍龍角亮起耀眼銀輝——牠已經具備在邊境前線正面壓制灰印魔獸的強悍戰力！'
+      : 'Shiro 小心翼翼舔淨淨化魔石碎屑，背部與翼膜浮現一層更清澈的蒼銀光紋，對灰印魔氣的感知更敏銳了。';
   } else {
     p.lastNote = st.tier === 3
       ? '庭院夜風中，覺醒期的蒼銀霜龍盤旋半空、吐出一道精準的霜息護盾——已是Athrun最可靠的空中戰力。'
@@ -2252,9 +2337,6 @@ window.addEventListener('DOMContentLoaded', renderPet);
 (async function bootV6() {
   await ensureMetaLoaded();
   await loadChapter(state.currentChapter || 'ch01');
-  if (state.activeEnding && ENDINGS[state.activeEnding]) {
-    showEnding(state.activeEnding, false);
-  }
   // ====== BULLETPROOF PWA AUTO-UPDATE ENGINE (v9.9.2) ======
   try {
     const prevVer = localStorage.getItem('ashen_app_ver');
@@ -2466,7 +2548,7 @@ async function forceAppUpdate() {
 
 
 // === v9.9.2 Offline Mode Engine ===
-const OFFLINE_CACHE_NAME = 'ashen-instructor-v13.1.0';
+const OFFLINE_CACHE_NAME = 'ashen-instructor-v14.0.0';
 let offlineDownloading = false;
 
 function openOfflinePanel() {
@@ -2547,9 +2629,12 @@ async function downloadForOffline(mode) {
   if (lbl) lbl.style.display = 'block';
 
   try {
-    const urls = ['./', './index.html', './manifest.json', './data/meta.json'];
+    const urls = ['./', './index.html', './manifest.json', './data/manifest.json', './data/codex_meta.json'];
     const chList = (typeof CH_ORDER !== 'undefined' && CH_ORDER.length) ? CH_ORDER : [];
-    chList.forEach(id => urls.push(`./data/chapters/${id}.json`));
+    chList.forEach(id => {
+      const p = (typeof CH_FILES !== 'undefined' && CH_FILES[id]) ? CH_FILES[id] : `data/chapters/${id}.json`;
+      urls.push(p.startsWith('./') ? p : './' + p);
+    });
     if (mode === 'full' && typeof ASSETS !== 'undefined') {
       Object.values(ASSETS).forEach(p => {
         const u = p.startsWith('./') ? p : './' + p;
@@ -2628,7 +2713,271 @@ window.addEventListener('load', () => {
   refreshOfflineStatus();
 });
 
+// === v14.0.0 P2 Reader UX: Spoiler-Safe Inline Character Quick Card & Stage Location Pill ===
+const CH_STAGE_LOC = {
+  ch01: { label: '蒼銀中立學院・三號講堂與東翼走廊', asset: 'loc_academy', cap: '地點設定 · 蒼銀中立學院都市 × 東翼檔案室 × 運河石橋' },
+  v1_ch02: { label: '東翼檔案室・運河石橋', asset: 'bg_archive', cap: '舞台背景 · 雨後蒼銀學院東翼檔案室' },
+  v1_ch03: { label: '蒼銀中立學院・南門啟程', asset: 'loc_academy', cap: '地點設定 · 蒼銀中立學院都市 × 東翼檔案室 × 運河石橋' },
+  v1_ch04: { label: '艾斯特蘭邊境商港', asset: 'bg_harbor_estelan', cap: '舞台空鏡 · 艾斯特蘭邊境商港（雨夜石橋與蒸汽船塢）' },
+  v1_ch05: { label: '艾斯特蘭商港・鐘樓與貨倉區', asset: 'bg_harbor_estelan', cap: '舞台空鏡 · 艾斯特蘭邊境商港（雨夜石橋與蒸汽船塢）' },
+  ch02: { label: '艾斯特蘭暴風碼頭', asset: 'loc_gorge_seal', cap: '地點設定 · 艾斯特蘭商港 × 白銀峽谷要塞 × 古龍封印' },
+  interlude_01: { label: '蒼銀中立學院・東翼檔案室與溫室', asset: 'bg_archive', cap: '舞台背景 · 雨後蒼銀學院東翼檔案室' },
+  v2_ch02: { label: '蒼銀學院・北麓實訓與東翼研究室', asset: 'loc_academy', cap: '地點設定 · 蒼銀中立學院都市 × 東翼檔案室 × 運河石橋' },
+  v2_ch03: { label: '盤山石道・灰杉鎮・白銀峽谷要塞', asset: 'loc_gorge_seal', cap: '地點設定 · 艾斯特蘭商港 × 白銀峽谷要塞 × 古龍封印' },
+  v2_ch04: { label: '白銀峽谷要塞・迎賓大廳與月夜露台', asset: 'loc_gorge_seal', cap: '地點設定 · 艾斯特蘭商港 × 白銀峽谷要塞 × 古龍封印' },
+  v2_ch05: { label: '白銀峽谷・引水古道與地底前哨', asset: 'bg_underground_aqueduct', cap: '舞台空鏡 · 引水古道與地底水路' },
+  ch03: { label: '白銀峽谷要塞・議事廳與醫務室', asset: 'loc_gorge_seal', cap: '地點設定 · 艾斯特蘭商港 × 白銀峽谷要塞 × 古龍封印' },
+  v3_ch01: { label: '蒼銀學院 → 諾爾蘭鐵盾鎮城門', asset: 'loc_academy', cap: '地點設定 · 蒼銀中立學院都市' },
+  v3_ch02: { label: '諾爾蘭・鐵盾鎮軍需庫與北翼雪嶺', asset: 'bg_capital_snowgate', cap: '舞台空鏡 · 北境雪道要塞景觀參考' },
+  v3_ch03: { label: '灰石界碑石橋・西嶺暴雪山道', asset: 'bg_capital_snowgate', cap: '舞台空鏡 · 北境邊防雪原關道' },
+  v3_ch04: { label: '血雪峽口・西嶺魔導陣爐', asset: 'bg_capital_snowgate', cap: '舞台空鏡 · 北境邊防雪原防線' },
+  v3_ch05: { label: '鐵盾鎮風雪法庭與堡壘醫務室', asset: 'bg_capital_snowgate', cap: '舞台空鏡 · 北境要塞雪原' },
+  v3_ch06: { label: '鐵盾鎮授獎校場 → 蒼銀東翼檔案室', asset: 'bg_archive', cap: '舞台背景 · 蒼銀學院東翼檔案室' },
+  v4_ch01: { label: '艾爾芙蘭精靈聖樹・白玉圓形議庭', asset: 'bg_white_jade_council', cap: '舞台空鏡 · 精靈聖樹中層・白玉圓形議庭' },
+  v4_ch02: { label: '聖樹下層・翠霧聖泉與古引水石槽', asset: 'bg_emerald_sanctuary', cap: '舞台空鏡 · 艾爾芙蘭精靈聖樹聖域' },
+  v4_ch03: { label: '臨瀑銀葉試煉場', asset: 'bg_silverleaf_arena', cap: '舞台空鏡 · 精靈聖樹・臨瀑銀葉試煉場' },
+  v4_ch04: { label: '聖樹上層・月影露台', asset: 'bg_moonshadow_terrace', cap: '舞台空鏡 · 精靈聖樹上層・月影露台' },
+  v4_ch05: { label: '聖樹底層・紫蝕主根洞窟', asset: 'bg_blighted_root_cavern', cap: '舞台空鏡 · 聖樹底層・紫蝕主根洞窟' },
+  v4_ch06: { label: '聖樹祈露廳 → 啟程前往阿爾卡迪亞', asset: 'bg_dew_prayer_hall', cap: '舞台空鏡 · 聖樹祈露廳' },
+};
+
+function renderStageLocationPill(chId) {
+  const bar = document.getElementById('stageLocBar');
+  if (!bar) return;
+  const info = CH_STAGE_LOC[chId];
+  if (!info || !ASSETS[info.asset]) { bar.innerHTML = ''; return; }
+  const safeCap = info.cap.replace(/'/g, "\\'");
+  bar.innerHTML = `<button type="button" class="stage-loc-pill" onclick="openStageLocation('${info.asset}', '${safeCap}')">📍 舞台座標：${info.label}（點擊看場景圖）</button>`;
+}
+
+function openStageLocation(assetKey, cap) {
+  const src = ASSETS[assetKey];
+  if (!src) return;
+  openLightbox(src, [{ src, cap: cap || '舞台場景參考', cat: '本章舞台座標' }], 0);
+}
+
+const CHAR_QUICK_PROFILES = {
+  Alex: {
+    name: 'Alex Ash（Alex 助教）', faction: '蒼銀中立學院・戰術科', asset: 's_athrun',
+    role: '蒼銀學院戰術科助教（23歲・179cm）',
+    bio: () => '身著深炭灰外袍、神色平靜務實的戰術科助教。習慣以最小代價化解課堂與實戰危機，總能在關鍵時刻替學生與同伴穩住局面；真實過往深不可測。',
+    spoilerNote: '已啟用防劇透視角（隨閱讀卷數自動保護未公開情報）',
+  },
+  Athrun: {
+    name: 'Athrun Zala', faction: '奧瑞利亞薩拉王室（前二皇子）', asset: 's_athrun_crimson',
+    role: '昔日名震大陸的《緋紅彗星》魔武指揮官（23歲・179cm）',
+    bio: () => '奧瑞利亞王室次子，精通冰系本命與戰場大局推演。兩年前北境遭遇重大變故後隱去行蹤，背後牽動著《灰燼議庭》與大陸深層黑幕。',
+    spoilerNote: '僅於正文已提及本名時啟用對應簡介',
+  },
+  Elena: {
+    name: 'Elena', faction: '蒼銀中立學院・治癒魔導科', asset: 's_elena',
+    role: '治癒魔導科研修生（18歲・161cm）',
+    bio: (vol) => vol >= 4
+      ? '溫柔體貼卻在絕境中絕不退縮的治癒師少女。於艾爾芙蘭紫蝕根窟覺醒血脈奧義《翠脈共鳴》，是小隊最不可或缺的生命防線。'
+      : '溫柔細心的治癒魔導科學生，總能敏銳察覺旁人藏起來的舊傷與疲憊；溫軟外表下藏著關鍵時刻絕不退讓的堅定勇氣。',
+  },
+  Livia: {
+    name: 'Livia', faction: '蒼銀中立學院・情報選修生', asset: 's_livia',
+    role: '暗線偵察與情報核心（19歲・158cm）',
+    bio: (vol, chId) => (vol >= 2 || chId === 'ch02')
+      ? '蜜棕短髮、機敏狡黠的情報販子，真實身分為四尾金焰靈狐族。平時以《隱狐緋結》掩蓋狐耳與尾息，與 Alex 助教形成極高默契的情報搭檔。'
+      : '蜜棕微捲短髮的情報選修生，熟悉下城區暗巷與各方線報，最愛吐槽並試探裝低調的 Alex 助教。',
+  },
+  Celestine: {
+    name: 'Celestine Claude', faction: '奧瑞利亞王國・克勞德公爵家', asset: 's_celestine',
+    role: '克勞德公爵千金・王國特使（18歲・167cm）',
+    bio: () => '鉑金長髮與湛藍眼眸的冰系魔劍士，手持《霜羽長劍》。對外得體幹練、作風果決，肩負克勞德家族重任與王室婚約。',
+  },
+  Sylphia: {
+    name: 'Sylphia', faction: '艾爾芙蘭精靈王庭', asset: 's_silvia',
+    role: '銀葉護衛隊長（外表21歲／實齡118歲・172cm）',
+    bio: () => '高挑冷冽的銀髮精靈劍客，佩刀《月影彎刀》。因精靈古禮跨服誤會與 Alex 結下深厚羈絆，重諾寡言卻極度護短。',
+  },
+  Clarissa: {
+    name: 'Clarissa Valens', faction: '蒼銀中立學院・東翼公式研究室', asset: 's_clarissa',
+    role: '高階魔法公式研究室首席正教授（22歲・166cm）',
+    bio: () => '蒼銀建校以來最年輕的正教授，執掌《星軌折疊儀・活頁法典》。僅於研究與審閱圖紙時配戴細銀框眼鏡，外冷內熱、極重實證。',
+  },
+  Olivia: {
+    name: 'Olivia Zala', faction: '奧瑞利亞薩拉王室', asset: 's_olivia',
+    role: '奧瑞利亞第一公主・政略派長姊（26歲・170cm）',
+    bio: () => '氣場從容的王室掌局者，在王都權力漩渦中周旋於主戰派與白塔勢力之間，心思縝密、步步為營。',
+  },
+  Luna: {
+    name: 'Luna', faction: '蒼銀中立學院・特殊感應科', asset: 's_luna',
+    role: '特殊感應與共鳴術師（18歲・155cm）',
+    bio: () => '酒紅長髮、沉靜敏感的感應系術師，擅長固有魔法《靜月緩流》，對異常魔脈與遠距波動有著過人直覺。',
+  },
+  Shin: {
+    name: 'Shin Freed', faction: '蒼銀中立學院・二年級實戰科', asset: 's_shin',
+    role: '二年級實戰科首席・雷系魔劍士（19歲・177cm）',
+    bio: () => '軍戶出身的熱血雷系魔劍士，性格直率重情義；嘴上不服氣卻會嚴格照著 Alex 助教的實戰提點苦練，與 Luna 配合極佳。',
+  },
+  Shiro: {
+    name: 'Shiro', faction: '蒼銀霜幼龍（常駐夥伴）', asset: 's_pet_shiro',
+    role: '蒼銀霜龍幼崽（平時偽裝成雪白幼貓）',
+    bio: () => '常窩在《蒼穹灰燼外袍》右側口袋的淡藍眼眸雪白幼龍，嗜吃蜂蜜果乾，對灰印魔氣與空間異動極為敏銳。',
+  },
+  Hermann: {
+    name: 'Hermann von Kramer', faction: '蒼銀中立學院', asset: 's_hermann',
+    role: '蒼銀最高議長（58歲）',
+    bio: () => '執掌蒼銀中立學院最高權柄的老牌智者，維繫學院三國治外法權，亦是少數知曉 Alex 助教底細並提供掩護的關鍵人物。',
+  },
+  Leonhart: {
+    name: 'Leonhart', faction: '奧瑞利亞王國・第一王衛騎士團', asset: 's_leonhart',
+    role: '第一王衛騎士團長（24歲）',
+    bio: () => '身披深紅披風、佩劍《誓盾・白鐵王劍》的頂尖騎士團長，重情重義，與《緋紅彗星》有著非同尋常的舊日羈絆。',
+  },
+  Victor: {
+    name: 'Victor Ashford', faction: '《灰燼議庭》', asset: 's_victor',
+    role: '《灰燼議庭》第五執行官',
+    bio: () => '言談斯文如貴族紳士、實則冷酷善算的議庭幹部，擅長專屬固有魔法《情緒天平・失衡》與代理陰謀佈局。',
+  },
+  Julian: {
+    name: 'Julian Vane', faction: '蒼銀中立學院・騎士科', asset: 's_julian',
+    role: '騎士科首席・雷風加速魔劍士（21歲）',
+    bio: () => '豪爽重諾的騎士科首席，拿手絕技《瞬步雷楔》，歷經北麓實訓與演武場三招切磋後對 Alex 助教心服口服。',
+  },
+  Aerion: {
+    name: 'Aerion Silverleaf', faction: '艾爾芙蘭精靈王庭・銀葉家族', asset: 's_aerion',
+    role: '銀葉家族青年近衛貴公子（外表22歲／實齡112歲）',
+    bio: () => '精靈王庭新生代頂尖風系魔劍士，佩劍《翠嵐流影》。傲氣執拗卻有精靈騎士底線，深切敬重並守護 Sylphia。',
+  },
+  Valen: {
+    name: 'Valen Ashbourne', faction: '阿爾卡迪亞魔導法塔・第三評議院', asset: 's_valen',
+    role: '第三評議院年輕首席學者（24歲）',
+    bio: () => 'Clarissa 當年於法塔求學時的同窗，極度執著純粹理論安全與學術秩序的理想主義者，將於 Vol.5 公開聽證廳與蒼銀小隊正面交鋒。',
+  },
+  Alistair: {
+    name: 'Alistair Zala', faction: '奧瑞利亞薩拉王室', asset: 's_alistair',
+    role: '奧瑞利亞第一皇子（28歲）',
+    bio: () => '薩拉王室長子，背負皇位壓力與朝局暗流，與妹妹 Olivia 在國策路線上形成微妙角力。',
+  },
+  Edwin: {
+    name: 'Edwin Rockwell', faction: '蒼銀中立學院', asset: 's_edwin_bella',
+    role: '中立天才首席教授（31歲）',
+    bio: () => '蒼銀學院知名戰略教授，好以快棋試探人心，極早察覺 Alex 助教絕非尋常文職教員。',
+  },
+  Bella: {
+    name: 'Bella Hopkins', faction: '蒼銀中立學院・戰術科', asset: 's_edwin_bella',
+    role: '戰術科同僚講師（25歲）',
+    bio: () => '爽朗務實的戰術科女講師，經常與 Alex 助教交換值班表與食堂情報，對學院八卦瞭若指掌。',
+  },
+  Cedric: {
+    name: 'Cedric Vance', faction: '艾斯特蘭邊境商港', asset: 's_cedric',
+    role: '艾斯特蘭港務副長（40+歲）',
+    bio: () => '在艾斯特蘭檢疫港務署任職十七年的資深文官，黑眼圈深重卻恪守底線，在 Vol.1 關鍵時刻交出稅關帳冊線索。',
+  },
+  Damian: {
+    name: 'Damian Kraus', faction: '《灰燼議庭》', asset: 's_damian',
+    role: '《灰燼議庭》第三執行官《黑曜孤狼》（32歲）',
+    bio: () => '冷峻好戰的近戰頂尖強敵，以黑曜反魔裝具聞名，與 Athrun 存在尚未了結的北境舊帳。',
+  },
+  Sebastian: {
+    name: 'Sebastian von Valheim', faction: '瓦爾海姆帝國', asset: 's_sebastian',
+    role: '瓦爾海姆帝國銀槍元帥（35歲）',
+    bio: () => '手執《蒼穹貫》的帝國無雙銀槍元帥，實力立於大陸頂點，亦是 Athrun 宿命級的北方勁敵。',
+  },
+};
+
+const CHAR_REF_REGEX = new RegExp('\\b(' + Object.keys(CHAR_QUICK_PROFILES).sort((a, b) => b.length - a.length).join('|') + ')\\b', 'g');
+
+function decorateCharRefs(root) {
+  if (!root) return;
+  const paras = root.querySelectorAll('p[data-pid], .branch-box p');
+  paras.forEach(p => {
+    const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent || parent.closest('.char-ref, button, figcaption, a')) return NodeFilter.FILTER_REJECT;
+        return CHAR_REF_REGEX.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      }
+    });
+    const nodes = [];
+    let cur;
+    while ((cur = walker.nextNode())) { CHAR_REF_REGEX.lastIndex = 0; nodes.push(cur); }
+    nodes.forEach(textNode => {
+      const str = textNode.nodeValue;
+      CHAR_REF_REGEX.lastIndex = 0;
+      let lastIdx = 0;
+      const frag = document.createDocumentFragment();
+      let m;
+      while ((m = CHAR_REF_REGEX.exec(str)) !== null) {
+        if (m.index > lastIdx) frag.appendChild(document.createTextNode(str.slice(lastIdx, m.index)));
+        const span = document.createElement('span');
+        span.className = 'char-ref';
+        span.dataset.charKey = m[1];
+        span.textContent = m[1];
+        span.title = '點擊查看角色速查卡';
+        frag.appendChild(span);
+        lastIdx = m.index + m[0].length;
+      }
+      if (lastIdx < str.length) frag.appendChild(document.createTextNode(str.slice(lastIdx)));
+      textNode.parentNode.replaceChild(frag, textNode);
+    });
+  });
+}
+
+function openCharQuickCard(key) {
+  if (state.charTooltips === false) return;
+  const prof = CHAR_QUICK_PROFILES[key];
+  if (!prof) return;
+  const chId = state.currentChapter || 'ch01';
+  const vol = CH_TO_VOL[chId] || 1;
+  const avatar = document.getElementById('cqAvatar');
+  const src = ASSETS[prof.asset] || ASSETS.cover || '';
+  if (avatar) {
+    avatar.src = src;
+    avatar.alt = prof.name;
+    avatar.onclick = () => { closeCharQuickCard(); openLightbox(src, [{ src, cap: prof.name + ' · ' + prof.role, cat: '角色設定速查' }], 0); };
+  }
+  document.getElementById('cqName').textContent = prof.name;
+  document.getElementById('cqRole').textContent = prof.role;
+  document.getElementById('cqFaction').textContent = prof.faction;
+  document.getElementById('cqBio').textContent = typeof prof.bio === 'function' ? prof.bio(vol, chId) : prof.bio;
+  document.getElementById('cqSpoilerNote').textContent = prof.spoilerNote || `已依目前進度（Vol.${vol}）自動套用防劇透簡介`;
+  document.getElementById('charQuickBackdrop').classList.add('open');
+}
+
+function closeCharQuickCard() {
+  const el = document.getElementById('charQuickBackdrop');
+  if (el) el.classList.remove('open');
+}
+
+document.addEventListener('click', e => {
+  const ref = e.target.closest('.char-ref');
+  if (ref && ref.dataset.charKey) {
+    e.stopPropagation();
+    openCharQuickCard(ref.dataset.charKey);
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeCharQuickCard();
+});
+
 </script>
+
+<!-- INLINE CHARACTER QUICK CARD (v14.0.0 P2) -->
+<div class="char-quick-backdrop" id="charQuickBackdrop" onclick="if(event.target===this)closeCharQuickCard()">
+  <div class="char-quick-card" role="dialog" aria-modal="true" aria-label="角色速查卡">
+    <div class="cq-head">
+      <img class="cq-avatar" id="cqAvatar" src="" alt="角色頭像" title="點擊放大設定圖">
+      <div class="cq-meta">
+        <div class="cq-name" id="cqName"></div>
+        <div class="cq-role" id="cqRole"></div>
+        <span class="cq-faction" id="cqFaction"></span>
+      </div>
+    </div>
+    <div class="cq-body">
+      <div id="cqBio"></div>
+      <div class="cq-spoiler-note" id="cqSpoilerNote"></div>
+    </div>
+    <div class="cq-foot">
+      <button type="button" class="cq-btn" onclick="closeCharQuickCard();switchView('chars')">前往完整人設頁</button>
+      <button type="button" class="cq-btn primary" onclick="closeCharQuickCard()">繼續閱讀</button>
+    </div>
+  </div>
+</div>
 
 <!-- 5-SLOT SAVE/LOAD MODAL (v9.9.2) -->
 <div class="slots-modal-backdrop" id="saveSlotsModal" onclick="if(event.target===this)closeSaveSlotsModal()">

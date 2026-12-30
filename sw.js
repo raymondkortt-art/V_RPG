@@ -1,6 +1,6 @@
-const APP_VERSION = '13.1.0';
-const CACHE_NAME = 'ashen-instructor-v13.1.0';
-const SHELL = ['./', './index.html', './manifest.json', './data/manifest.json'];
+const APP_VERSION = '14.0.0';
+const CACHE_NAME = 'ashen-instructor-v14.0.0';
+const SHELL = ['./', './index.html', './manifest.json', './data/manifest.json', './data/codex_meta.json'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
