@@ -20,7 +20,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APP_VERSION = "4.1.0"
+APP_VERSION = "4.1.1"
 CANON_VERSION = "3.0.0"
 
 VOLUME_DEFS = [

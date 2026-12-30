@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>灰燼助教 — 單主線正史輕小說典藏版 (v4.1.0)</title>
+<title>灰燼助教 — 單主線正史輕小說典藏版 (v4.1.1)</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#22354D">
 <style>
@@ -910,7 +910,7 @@ body.no-char-ref .char-ref:hover {
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand" onclick="switchView('cover')">
-      灰燼助教 <span class="edition-pill">HKD 188 單主線典藏版 · v4.1.0</span>
+      灰燼助教 <span class="edition-pill">HKD 188 單主線典藏版 · v4.1.1</span>
     </div>
     <nav class="nav-tabs">
       <button class="nav-btn active" data-tab="cover" onclick="switchView('cover')">封面</button>
@@ -989,10 +989,10 @@ body.no-char-ref .char-ref:hover {
   <section class="cover-card">
     <div class="cover-img-wrap" data-lightbox-asset="cover">
       <img data-asset="cover" alt="灰燼助教 典藏版封面">
-      <div class="cover-spine-tag">V4.1.0 · 單主線輕小說典藏版</div>
+      <div class="cover-spine-tag">V4.1.1 · 單主線輕小說典藏版</div>
     </div>
     <div class="cover-meta">
-      <div class="eyebrow">Vol.1–4 · 24 Chapters · 128 Gallery CGs · 單主線正史版 · v4.1.0</div>
+      <div class="eyebrow">Vol.1–4 · 24 Chapters · 128 Gallery CGs · 單主線正史版 · v4.1.1</div>
       <h1 class="book-title">灰燼助教</h1>
       <div class="book-sub">退役王子的低調學園生活，與無處可逃的邊境暗流</div>
       <p class="book-desc">
@@ -1540,7 +1540,7 @@ const EP_TO_CH = {"ep1": "ch01", "ep1_s2": "ch01", "ep1_s3": "ch01", "ep1_s4": "
 const CH_ORDER = ["ch01", "v1_ch02", "v1_ch03", "v1_ch04", "v1_ch05", "ch02", "interlude_01", "v2_ch02", "v2_ch03", "v2_ch04", "v2_ch05", "ch03", "v3_ch01", "v3_ch02", "v3_ch03", "v3_ch04", "v3_ch05", "v3_ch06", "v4_ch01", "v4_ch02", "v4_ch03", "v4_ch04", "v4_ch05", "v4_ch06"];
 const CH_TITLES = {"ch01": "第 1 章｜秋雨講堂與藍銀胸針", "v1_ch02": "第 2 章｜檔案室與夜雨運河橋", "v1_ch03": "第 3 章｜魔劍課堂與海岸啟程", "v1_ch04": "第 4 章｜港霧與銀葉精靈", "v1_ch05": "第 5 章｜天平茶室與月下狐影", "ch02": "第 6 章｜暴風碼頭與破曉霜龍", "interlude_01": "Vol.2 第 1 章｜口袋裡的偷吃賊與藥草溫室的提問", "v2_ch02": "Vol.2 第 2 章｜北麓魔獸實訓、三分鐘快棋與三點半修羅場", "v2_ch03": "Vol.2 第 3 章｜盤山石道、灰杉鎮夜襲與白銀峽谷要塞", "v2_ch04": "Vol.2 第 4 章｜迎賓夜宴的試婚風暴與露台密圖", "v2_ch05": "Vol.2 第 5 章｜引水古道潛行與紅披風的舊友", "ch03": "Vol.2 第 6 章｜破曉醫務室與情報員的無聲拼圖", "v3_ch01": "Vol.3 第 1 章｜霜原公國的評核令與三招教鞭", "v3_ch02": "Vol.3 第 2 章｜鐵盾鎮的軍需帳冊與暗換封蠟", "v3_ch03": "Vol.3 第 3 章｜灰石界碑的假警報與雙線誘餌", "v3_ch04": "Vol.3 第 4 章｜血雪峽口與陣爐截擊", "v3_ch05": "Vol.3 第 5 章｜雙層封蠟與風雪法庭", "v3_ch06": "Vol.3 第 6 章｜雪後授獎與翠霧急信", "v4_ch01": "Vol.4 第 1 章｜翠霧林界的銀葉迎賓與古禮發難", "v4_ch02": "Vol.4 第 2 章｜聖樹下層的翠光殘卷與暗脈異音", "v4_ch03": "Vol.4 第 3 章｜禁魔古禮三試煉與銀葉決鬥", "v4_ch04": "Vol.4 第 4 章｜月下露台的百年之約與暗流突襲", "v4_ch05": "Vol.4 第 5 章｜紫蝕根窟、封魔寒傷與〈翠脈共鳴〉", "v4_ch06": "Vol.4 第 6 章｜翠葉新生、傲嬌認可與法塔密函"};
 const CH_FILES = {"ch01": "data/chapters/vol01/ch01.json", "v1_ch02": "data/chapters/vol01/v1_ch02.json", "v1_ch03": "data/chapters/vol01/v1_ch03.json", "v1_ch04": "data/chapters/vol01/v1_ch04.json", "v1_ch05": "data/chapters/vol01/v1_ch05.json", "ch02": "data/chapters/vol01/ch02.json", "interlude_01": "data/chapters/vol02/interlude_01.json", "v2_ch02": "data/chapters/vol02/v2_ch02.json", "v2_ch03": "data/chapters/vol02/v2_ch03.json", "v2_ch04": "data/chapters/vol02/v2_ch04.json", "v2_ch05": "data/chapters/vol02/v2_ch05.json", "ch03": "data/chapters/vol02/ch03.json", "v3_ch01": "data/chapters/vol03/v3_ch01.json", "v3_ch02": "data/chapters/vol03/v3_ch02.json", "v3_ch03": "data/chapters/vol03/v3_ch03.json", "v3_ch04": "data/chapters/vol03/v3_ch04.json", "v3_ch05": "data/chapters/vol03/v3_ch05.json", "v3_ch06": "data/chapters/vol03/v3_ch06.json", "v4_ch01": "data/chapters/vol04/v4_ch01.json", "v4_ch02": "data/chapters/vol04/v4_ch02.json", "v4_ch03": "data/chapters/vol04/v4_ch03.json", "v4_ch04": "data/chapters/vol04/v4_ch04.json", "v4_ch05": "data/chapters/vol04/v4_ch05.json", "v4_ch06": "data/chapters/vol04/v4_ch06.json"};
-const APP_VERSION = '4.1.0';
+const APP_VERSION = '4.1.1';
 const SAVE_KEY = 'ash_instructor_vol1_hkd188_v2';
 
 const DEFAULT_STATE = {
@@ -2560,7 +2560,7 @@ async function forceAppUpdate() {
 
 
 // === v9.9.2 Offline Mode Engine ===
-const OFFLINE_CACHE_NAME = 'ashen-instructor-v4.1.0';
+const OFFLINE_CACHE_NAME = 'ashen-instructor-v4.1.1';
 let offlineDownloading = false;
 
 function openOfflinePanel() {
