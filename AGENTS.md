@@ -1,4 +1,4 @@
-# AGENTS.md — 《灰燼助教》 (`Interactive LN Reader` / v14.0.0) 唯一入口規範與防遺漏檢查表
+# AGENTS.md — 《灰燼助教》 (`Interactive LN Reader` / v4.1.0 · Canon v3.0.0) 唯一入口規範與防遺漏檢查表
 
 > **每次開啟新對話或進行任何美術／正文／網頁修改前，務必先讀本檔與 `settings/canon_bible.json`（v3.0.0），嚴禁憑記憶假設現有資產或重複造輪子。**
 
@@ -40,6 +40,10 @@ v14.0.0/                              # 每個大版本獨立目錄（v14.0.0、
     └── README.md
 ```
 > **還原點存放位置（與版本資料夾平級，嚴禁放進版本內）**：`../Recovery_Points/<version>/`（例如 `../Recovery_Points/v14.0.0/`），詳見 `settings/PROJECT_STRUCTURE_AND_RECOVERY_SOP.md`。
+
+## 0.5 雙軌版本號與通用狀態圖資產標準
+- **雙軌版本號**：採用 `v<Vol>.<Minor>.<Patch> (Canon v<Major>.<Minor>.<Patch>)`（現行 `v4.1.0 (Canon v3.0.0)`；唯有開寫 Vol.5 才升至 `v5.0.0`），詳見 `settings/PROJECT_STRUCTURE_AND_RECOVERY_SOP.md`。
+- **全角色通用狀態與風化參考圖（`assets/cond_<name>.webp`，共 27 張）**：1344×756 3×4 格純白底單一外層復古金邊框（無內框、無文字），涵蓋雨濕／戰損灰煙／雪風凌亂與 OK 繃狀態，作為所有跨卷戰損與氣候 CG 的臉部與髮色鎖定基準。
 
 ## 1. 必讀單一事實來源（SSOT）
 1. `settings/canon_bible.json`（**v3.0.0**）：全角色 Canon 設定、40 卷正史、**方案 B 全角色英文原名鐵律**、世界觀五大模組（旅途通訊／貨幣財政／攝政法／地下勢力／魔族特使攔截真相）、七中小國＆金焰秘境、魔法詠唱與軍政魔獸體系（`world_and_magic_system`）、四階懷疑階梯（`suspicion_ladder`）、五大情敵差異化原型（`rival_archetypes`）、身高體重三圍罩杯、日系動漫比例鐵律（`R_ART_01`）、服裝與眼鏡開關。

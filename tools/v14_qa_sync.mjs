@@ -18,7 +18,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.dirname(__dirname);
 
-const APP_VERSION = '14.0.0';
+const APP_VERSION = '4.1.0';
 const CANON_VERSION = '3.0.0';
 
 const VOLUME_DEFS = [

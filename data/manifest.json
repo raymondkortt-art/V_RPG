@@ -1,6 +1,6 @@
 {
-  "version": "14.0.0",
-  "edition": "HKD 188 單主線典藏版 · Vol.1–4 (24 Chapters / 116 Gallery CGs)",
+  "version": "4.1.0",
+  "edition": "HKD 188 單主線典藏版 · Vol.1–4 (24 Chapters / 127 Gallery CGs)",
   "chapters": [
     {
       "id": "ch01",
@@ -170,7 +170,7 @@
       "file": "data/chapters/vol04/v4_ch01.json",
       "title": "Vol.4 第 1 章｜翠霧林界的銀葉迎賓與古禮發難",
       "cjk": 12396,
-      "cg_count": 0,
+      "cg_count": 1,
       "bg_count": 2
     },
     {
@@ -179,7 +179,7 @@
       "file": "data/chapters/vol04/v4_ch02.json",
       "title": "Vol.4 第 2 章｜聖樹下層的翠光殘卷與暗脈異音",
       "cjk": 11980,
-      "cg_count": 0,
+      "cg_count": 2,
       "bg_count": 2
     },
     {
@@ -188,7 +188,7 @@
       "file": "data/chapters/vol04/v4_ch03.json",
       "title": "Vol.4 第 3 章｜禁魔古禮三試煉與銀葉決鬥",
       "cjk": 12446,
-      "cg_count": 0,
+      "cg_count": 2,
       "bg_count": 1
     },
     {
@@ -197,7 +197,7 @@
       "file": "data/chapters/vol04/v4_ch04.json",
       "title": "Vol.4 第 4 章｜月下露台的百年之約與暗流突襲",
       "cjk": 11954,
-      "cg_count": 0,
+      "cg_count": 2,
       "bg_count": 1
     },
     {
@@ -206,7 +206,7 @@
       "file": "data/chapters/vol04/v4_ch05.json",
       "title": "Vol.4 第 5 章｜紫蝕根窟、封魔寒傷與〈翠脈共鳴〉",
       "cjk": 12722,
-      "cg_count": 0,
+      "cg_count": 2,
       "bg_count": 1
     },
     {
@@ -215,7 +215,7 @@
       "file": "data/chapters/vol04/v4_ch06.json",
       "title": "Vol.4 第 6 章｜翠葉新生、傲嬌認可與法塔密函",
       "cjk": 11909,
-      "cg_count": 0,
+      "cg_count": 2,
       "bg_count": 1
     }
   ],
@@ -331,6 +331,44 @@
     "cg_v3_ch6_emerald_hawk": "assets/cg_v3_ch6_emerald_hawk.webp",
     "cg_v3_ch6_olivia_letter": "assets/cg_v3_ch6_olivia_letter.webp",
     "cg_v3_ch6_return_carriage": "assets/cg_v3_ch6_return_carriage.webp",
+    "cg_v4_ch1_council_standoff": "assets/cg_v4_ch1_council_standoff.webp",
+    "cg_v4_ch2_aqueduct_proof": "assets/cg_v4_ch2_aqueduct_proof.webp",
+    "cg_v4_ch2_dew_scroll": "assets/cg_v4_ch2_dew_scroll.webp",
+    "cg_v4_ch3_aerion_duel": "assets/cg_v4_ch3_aerion_duel.webp",
+    "cg_v4_ch3_trial_clarissa": "assets/cg_v4_ch3_trial_clarissa.webp",
+    "cg_v4_ch4_ceremony_entrance": "assets/cg_v4_ch4_ceremony_entrance.webp",
+    "cg_v4_ch4_moon_confession": "assets/cg_v4_ch4_moon_confession.webp",
+    "cg_v4_ch5_bridge_duo": "assets/cg_v4_ch5_bridge_duo.webp",
+    "cg_v4_ch5_emerald_awakening": "assets/cg_v4_ch5_emerald_awakening.webp",
+    "cg_v4_ch6_tower_summons": "assets/cg_v4_ch6_tower_summons.webp",
+    "cg_v4_ch6_wrist_frost": "assets/cg_v4_ch6_wrist_frost.webp",
+    "cond_aerion": "assets/cond_aerion.webp",
+    "cond_alistair": "assets/cond_alistair.webp",
+    "cond_athrun": "assets/cond_athrun.webp",
+    "cond_cedric": "assets/cond_cedric.webp",
+    "cond_celestine": "assets/cond_celestine.webp",
+    "cond_clarissa": "assets/cond_clarissa.webp",
+    "cond_damian": "assets/cond_damian.webp",
+    "cond_elena": "assets/cond_elena.webp",
+    "cond_evelyn": "assets/cond_evelyn.webp",
+    "cond_hermann": "assets/cond_hermann.webp",
+    "cond_julian": "assets/cond_julian.webp",
+    "cond_kaelen": "assets/cond_kaelen.webp",
+    "cond_leonhart": "assets/cond_leonhart.webp",
+    "cond_livia": "assets/cond_livia.webp",
+    "cond_lucian": "assets/cond_lucian.webp",
+    "cond_luna": "assets/cond_luna.webp",
+    "cond_lunaria": "assets/cond_lunaria.webp",
+    "cond_mira": "assets/cond_mira.webp",
+    "cond_olivia": "assets/cond_olivia.webp",
+    "cond_roland": "assets/cond_roland.webp",
+    "cond_sebastian": "assets/cond_sebastian.webp",
+    "cond_seraphina": "assets/cond_seraphina.webp",
+    "cond_shin": "assets/cond_shin.webp",
+    "cond_sylphia": "assets/cond_sylphia.webp",
+    "cond_theo": "assets/cond_theo.webp",
+    "cond_valen": "assets/cond_valen.webp",
+    "cond_victor": "assets/cond_victor.webp",
     "cover": "assets/cover.webp",
     "cover_vol1": "assets/cover_vol1.webp",
     "cover_vol2": "assets/cover_vol2.webp",
@@ -545,7 +583,7 @@
   ],
   "canon_version": "3.0.0",
   "total_cjk": 269785,
-  "total_cg": 98,
+  "total_cg": 109,
   "total_bg": 8,
-  "gallery_count": 116
+  "gallery_count": 127
 }
