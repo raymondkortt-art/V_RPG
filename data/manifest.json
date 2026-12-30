@@ -1,6 +1,6 @@
 {
   "version": "4.1.0",
-  "edition": "HKD 188 單主線典藏版 · Vol.1–4 (24 Chapters / 127 Gallery CGs)",
+  "edition": "HKD 188 單主線典藏版 · Vol.1–4 (24 Chapters / 128 Gallery CGs)",
   "chapters": [
     {
       "id": "ch01",
@@ -170,7 +170,7 @@
       "file": "data/chapters/vol04/v4_ch01.json",
       "title": "Vol.4 第 1 章｜翠霧林界的銀葉迎賓與古禮發難",
       "cjk": 12379,
-      "cg_count": 1,
+      "cg_count": 2,
       "bg_count": 2
     },
     {
@@ -332,6 +332,7 @@
     "cg_v3_ch6_olivia_letter": "assets/cg_v3_ch6_olivia_letter.webp",
     "cg_v3_ch6_return_carriage": "assets/cg_v3_ch6_return_carriage.webp",
     "cg_v4_ch1_council_standoff": "assets/cg_v4_ch1_council_standoff.webp",
+    "cg_v4_ch1_silverleaf_gate": "assets/cg_v4_ch1_silverleaf_gate.webp",
     "cg_v4_ch2_aqueduct_proof": "assets/cg_v4_ch2_aqueduct_proof.webp",
     "cg_v4_ch2_dew_scroll": "assets/cg_v4_ch2_dew_scroll.webp",
     "cg_v4_ch3_aerion_duel": "assets/cg_v4_ch3_aerion_duel.webp",
@@ -583,7 +584,7 @@
   ],
   "canon_version": "3.0.0",
   "total_cjk": 272743,
-  "total_cg": 109,
+  "total_cg": 110,
   "total_bg": 8,
-  "gallery_count": 127
+  "gallery_count": 128
 }
