@@ -81,3 +81,6 @@ v14.0.0/                              # 每個大版本獨立目錄（v14.0.0、
    - 校驗完整性：`node tools/recovery_point.mjs verify`
    - 安全還原：`node tools/recovery_point.mjs restore RP01`（還原前自動備份當前狀態，絕不直接覆蓋遺失資料）
 4. 絕不將 GitHub PAT 寫入 repo 或對話回應（PAT 僅存於 Google Drive 私有文件 `GITHUB_PAT_PRIVATE`）。
+5. **GitHub 推送前必先同步 Google Drive `current/` 對齊鐵律（STRICT MUST — 跨對話／Antigravity 唯一最新副本）**：
+   - 每次修改完成並通過六檢後、**推送到 GitHub `main` 之前**，必須先把所有異動檔案（最新 `assets/*.webp`、章節 JSON、`settings/`、`AGENTS.md` 等）同步更新至 Google Drive `Ashen_Assistant_Novel/current/` 對應目錄（確保 `current/` 永遠保存最新完整版，讓所有 Gemini 對話與 Antigravity 讀取一致）。
+   - 完成 `current/` 同步與六檢全綠後，**必須先回報清單並等待使用者明確核准**，才可執行 `git push origin main`（絕不未經核准或跳過 `current/` 同步就直接推送 GitHub）。
