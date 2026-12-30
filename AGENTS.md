@@ -1,6 +1,7 @@
 # AGENTS.md — 《灰燼助教》 (`Interactive LN Reader` / v4.1.0 · Canon v3.0.0) 唯一入口規範與防遺漏檢查表
 
 > **每次開啟新對話或進行任何美術／正文／網頁修改前，務必先讀本檔與 `settings/canon_bible.json`（v3.0.0），嚴禁憑記憶假設現有資產或重複造輪子。**
+> **Google Drive 讀取防衝突**：若 Antigravity 或新對話直接讀取 Drive `Ashen_Assistant_Novel/current/`，**一律優先以最新 `V_RPG_<Tag>_PENDING_PATCH.zip`（套用於 GitHub `main` 基準之上）或 `V_RPG_LATEST_FULL.zip` 為準**，嚴禁誤讀 `current/` 內可能落後的舊散檔或重複檔。
 
 ## 0. 標準單版本專案結構（v14.0.0+ 每個版本統一模板）
 ```text
@@ -81,6 +82,16 @@ v14.0.0/                              # 每個大版本獨立目錄（v14.0.0、
    - 校驗完整性：`node tools/recovery_point.mjs verify`
    - 安全還原：`node tools/recovery_point.mjs restore RP01`（還原前自動備份當前狀態，絕不直接覆蓋遺失資料）
 4. 絕不將 GitHub PAT 寫入 repo 或對話回應（PAT 僅存於 Google Drive 私有文件 `GITHUB_PAT_PRIVATE`）。
-5. **GitHub 推送前必先同步 Google Drive `current/` 對齊鐵律（STRICT MUST — 跨對話／Antigravity 唯一最新副本）**：
-   - 每次修改完成並通過六檢後、**推送到 GitHub `main` 之前**，必須先把所有異動檔案（最新 `assets/*.webp`、章節 JSON、`settings/`、`AGENTS.md` 等）同步更新至 Google Drive `Ashen_Assistant_Novel/current/` 對應目錄（確保 `current/` 永遠保存最新完整版，讓所有 Gemini 對話與 Antigravity 讀取一致）。
-   - 完成 `current/` 同步與六檢全綠後，**必須先回報清單並等待使用者明確核准**，才可執行 `git push origin main`（絕不未經核准或跳過 `current/` 同步就直接推送 GitHub）。
+5. **純雲端對齊與防衝突鐵律（GitHub `main` × Google Drive `current/` 單一快照包制）**：
+   - **唯一真相來源（SSOT）分工**：
+     - **GitHub `main`**：正式版唯一散檔基準（不含任何重複副本）。
+     - **Google Drive `Ashen_Assistant_Novel/current/`**：跨對話與 Antigravity 純雲端對齊區（Drive 不會自動解壓，且 API 上傳同名檔會產生重複副本而非覆蓋）。
+   - **讀取優先順序（Antigravity／所有新對話必守）**：
+     1. 若 `current/` 內有 **`V_RPG_LATEST_FULL.zip`** → 以該完整快照包為唯一最新基準。
+     2. 若同時存在尚未推送 GitHub 的 **`V_RPG_<Tag>_PENDING_PATCH.zip`** → 套用該補丁包於基準之上。
+     3. **禁止直接採信** `current/` 資料夾內與 ZIP 時間戳不一致的舊散檔（如 `current/assets/*.webp` 或同名重複檔）。
+   - **寫入與推送 SOP（零重複檔、單次 Allow 授權）**：
+     - 凡異動檔案達 2 個以上，嚴禁逐檔呼叫 `drive:create_file` 上傳至 `current/`（避免大量 Allow 彈窗與 Drive 同名重複檔衝突）。
+     - 每次修改通過六檢後、**推送 GitHub `main` 之前**，打包單一輕量補丁包 **`V_RPG_<Tag>_PENDING_PATCH.zip`**（保留相對路徑，僅含異動檔；避免 >50 MB 完整包觸發 Drive API 上傳逾時）一次上傳至 `current/`。
+     - 完成 `current/` 同步與六檢全綠後，**必須先回報異動清單並等待使用者明確核准**，才可執行 `git push origin main`。
+     - GitHub `main` 推送完成後，將 `current/` 內已併入的 `*_PENDING_PATCH.zip` 移至 `current/_temp/` 歸檔，維持 `current/` 乾淨且與 GitHub 一致。
