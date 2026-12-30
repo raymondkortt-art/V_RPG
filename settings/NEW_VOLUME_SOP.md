@@ -1,4 +1,4 @@
-# 《灰燼助教》 (`Interactive LN Reader` / v14.0.0) 新卷製作標準作業程序（NEW_VOLUME_SOP v2.0）
+# 《灰燼助教》 (`Interactive LN Reader` / v4.1.1) 新卷製作標準作業程序（NEW_VOLUME_SOP v2.0）
 
 > **適用範圍**：Vol.5–Vol.40 每一卷的新增、撰寫、審查、插畫製作與網頁整合。  
 > **核心鐵律**：所有新卷一律遵守 **Gate 0（對齊）→ Gate 1（Background）→ Gate 2（Contents）→ Gate 2.5（Narrative QA）→ Gate 3（CG）→ Gate 4（Sync & QA）→ Gate 5（Release）** 的 7 道閘門次序，嚴禁倒序施工，亦嚴禁略過敘事體檢直接畫圖或發版。
