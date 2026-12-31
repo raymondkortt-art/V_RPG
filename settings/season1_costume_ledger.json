@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.10.1",
+  "schema_version": "2.10.2",
   "scope": "Season 1 (Vol.1-Vol.9)",
   "tier_definition": {
     "T0": "核心主角團（幾乎每卷主力出場）",
@@ -1603,7 +1603,12 @@
     "s_claudio_isabella",
     "s_damian",
     "s_edwin_bella",
+    "s_equip_allies_academy",
+    "s_equip_athrun_weapons",
+    "s_equip_heroines_core",
+    "s_equip_rivals_imperial",
     "s_evelyn",
+    "s_factions_crests",
     "s_kaelen",
     "s_karen_noah",
     "s_livia_cloak",
@@ -1611,6 +1616,7 @@
     "s_luna_banquet",
     "s_luna_winter",
     "s_mira",
+    "s_royal_noble_seals",
     "s_sebastian",
     "s_seraphina",
     "s_shin_banquet",

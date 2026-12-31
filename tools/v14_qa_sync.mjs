@@ -20,7 +20,7 @@ const ROOT = path.dirname(__dirname);
 
 function loadVersionSsot() {
   const biblePath = path.join(ROOT, 'settings', 'canon_bible.json');
-  let appVer = '4.1.1';
+  let appVer = '5.0.0';
   let canonVer = '3.0.0';
   if (fs.existsSync(biblePath)) {
     try {
@@ -38,6 +38,7 @@ const VOLUME_DEFS = [
   {
     vol: 1,
     tab_label: 'Vol.1 灰色商港',
+    spec_title: '灰色商港篇',
     title: '蒼銀助教與灰色商港',
     gal_cat: 'vol1',
     gal_label: 'Vol.1・蒼銀助教與灰色商港',
@@ -53,6 +54,7 @@ const VOLUME_DEFS = [
   {
     vol: 2,
     tab_label: 'Vol.2 白銀峽谷',
+    spec_title: '白銀峽谷篇',
     title: '白銀峽谷與無署名舊信',
     gal_cat: 'vol2',
     gal_label: 'Vol.2・白銀峽谷與無署名舊信',
@@ -68,6 +70,7 @@ const VOLUME_DEFS = [
   {
     vol: 3,
     tab_label: 'Vol.3 諾爾蘭公國',
+    spec_title: '諾爾蘭公國篇',
     title: '諾爾蘭自由騎士公國篇',
     gal_cat: 'vol3',
     gal_label: 'Vol.3・諾爾蘭自由騎士公國篇',
@@ -83,6 +86,7 @@ const VOLUME_DEFS = [
   {
     vol: 4,
     tab_label: 'Vol.4 翠霧聖樹',
+    spec_title: '翠霧聖樹篇',
     title: '翠霧聖樹篇',
     gal_cat: 'vol4',
     gal_label: 'Vol.4・翠霧聖樹篇',
@@ -93,6 +97,22 @@ const VOLUME_DEFS = [
       ['v4_ch04', '第 4 章｜月下露台的百年之約與暗流突襲', 'v3精修'],
       ['v4_ch05', '第 5 章｜紫蝕根窟、封魔寒傷與〈翠脈共鳴〉', 'v3精修'],
       ['v4_ch06', '第 6 章｜翠葉新生、傲嬌認可與法塔密函', 'v3精修'],
+    ],
+  },
+  {
+    vol: 5,
+    tab_label: 'Vol.5 阿爾卡迪亞',
+    spec_title: '阿爾卡迪亞法塔篇',
+    title: '阿爾卡迪亞法塔與索爾維亞篇',
+    gal_cat: 'vol5',
+    gal_label: 'Vol.5・阿爾卡迪亞法塔與索爾維亞篇',
+    chapters: [
+      ['v5_ch01', '第 1 章｜水上星塔、舊日同窗與沉默的傳票', 'v5完稿'],
+      ['v5_ch02', '第 2 章｜三行粉筆、星軌反殺與南境急報', 'v5完稿'],
+      ['v5_ch03', '第 3 章｜赤岩關隘、明碼廣播與三色火漆', 'v5完稿'],
+      ['v5_ch04', '第 4 章｜截殺的血書、暗房收網與共犯的沉默', 'v5完稿'],
+      ['v5_ch05', '第 5 章｜五門長城、逆相寒痛與深淵之潮', 'v5完稿'],
+      ['v5_ch06', '第 6 章｜赤岩星夜、未說出口的心意與王宮紅蠟', 'v5完稿'],
     ],
   },
 ];
@@ -124,21 +144,21 @@ const ROADMAP_ARCS = [
   },
   {
     arc: 'Season 1 · Vol.5',
-    title: '阿爾卡迪亞聽證與索爾維亞前線篇（籌備中）',
-    status: 'next',
-    spotlight: 'Clarissa 主場 · Valen Ashbourne · 公開聽證反殺 · 索爾維亞情報戰',
+    title: '阿爾卡迪亞法塔與索爾維亞篇（第 1–6 章｜已完結）',
+    status: 'live',
+    spotlight: 'Clarissa 主場 · Valen Ashbourne · 公開聽證反殺 · 索爾維亞明碼釣內鬼 · 五門長城',
   },
   {
-    arc: 'Season 1 · Vol.6–10',
-    title: '王都政變暗戰、卡爾德矮人山脈與周邊商邦篇（規劃中）',
+    arc: 'Season 1 · Vol.6–9',
+    title: '王都危城政變篇（第一季終章大事件｜規劃中）',
     status: 'planned',
-    spotlight: '馬甲潛伏翻盤 · Olivia · Alistair 敗局 · Mira 強化外袍 · 聖冠商貿聯邦',
+    spotlight: '馬甲潛伏翻盤 · Olivia · Celestine · Clarissa 懷疑階梯 3 · Alistair 敗局 · 王都圍城',
   },
   {
-    arc: 'Season 2 · Vol.11–20',
-    title: '帝國銀槍、中段揭面與《Justice》歸位篇（規劃中）',
+    arc: 'Season 2 · Vol.10–20',
+    title: '卡爾德山脈、聖冠商邦、中段揭面與《Justice》歸位篇（規劃中）',
     status: 'planned',
-    spotlight: 'Sebastian · Leonhart 拋劍和解 · Celestine／Elena 揭面 · Livia 亞人聯邦 · Clarissa 進階',
+    spotlight: 'Mira 強化外袍 · 聖冠商貿聯邦 · Sebastian · Leonhart 歸還《Justice》 · Celestine／Livia／Elena 揭面',
   },
   {
     arc: 'Season 3 · Vol.21–30',
@@ -160,6 +180,7 @@ const COVER_ITEMS = [
   ['cover_vol2', 'Vol.2 單卷封面 · 《白銀峽谷篇》', 'Vol.2 Cover'],
   ['cover_vol3', 'Vol.3 單卷封面 · 《諾爾蘭公國篇》', 'Vol.3 Cover'],
   ['cover_vol4', 'Vol.4 單卷封面 · 《翠霧聖樹篇》', 'Vol.4 Cover'],
+  ['cover_vol5', 'Vol.5 單卷封面 · 《阿爾卡迪亞法塔與索爾維亞篇》', 'Vol.5 Cover'],
 ];
 
 const BONUS_ITEMS = [
@@ -359,7 +380,7 @@ function buildGalleryHtml(activeVols, assetsMap) {
         );
       }
     }
-    groups.push([v.gal_cat, v.gal_label, `Vol.${v.vol}《${v.title}》全彩插畫`, cards]);
+    if (cards.length) groups.push([v.gal_cat, v.gal_label, `Vol.${v.vol}《${v.title}》全彩插畫`, cards]);
   }
 
   const armoryCards = [];
@@ -385,7 +406,7 @@ function buildGalleryHtml(activeVols, assetsMap) {
   const totalItems = groups.reduce((s, g) => s + g[3].length, 0);
   const pillNames = {
     covers: '單卷封面', bonus: '特典與空鏡', armory: '紋章與裝備',
-    vol1: 'Vol.1', vol2: 'Vol.2', vol3: 'Vol.3', vol4: 'Vol.4', world: '場景與夥伴',
+    vol1: 'Vol.1', vol2: 'Vol.2', vol3: 'Vol.3', vol4: 'Vol.4', vol5: 'Vol.5', world: '場景與夥伴',
   };
   const pills = [
     `      <button class="gal-pill active" data-gal-filter="all" onclick="filterGallery('all')">全部典藏 <span class="gp-cnt" id="cnt-all">${totalItems}</span></button>`,
@@ -445,17 +466,26 @@ function runSync(checkOnly) {
   newIndex = newIndex.replace(/<span class="edition-pill">.*?<\/span>/, `<span class="edition-pill">HKD 188 單主線典藏版 · v${APP_VERSION}</span>`);
   newIndex = newIndex.replace(/<div class="cover-spine-tag">.*?<\/div>/, `<div class="cover-spine-tag">V${APP_VERSION} · 單主線輕小說典藏版</div>`);
   newIndex = newIndex.replace(/<div class="eyebrow">.*?<\/div>/, `<div class="eyebrow">Vol.1–${numVols} · ${numChs} Chapters · ${totalGal} Gallery CGs · 單主線正史版 · v${APP_VERSION}</div>`);
+  const latestVol = activeVols[activeVols.length - 1];
+  const latestDone = latestVol.chapters_loaded.length >= latestVol.chapters.length;
+  const latestStatus = latestDone ? `Vol.${latestVol.vol} 完結` : `Vol.${latestVol.vol} 連載中`;
+  const latestSpecTitle = latestVol.spec_title || latestVol.title;
+  const latestFirstEp = latestVol.chapters_loaded[0].episodes[0];
+  const tocNote = latestDone
+    ? `Vol.1–${numVols}（共 ${numChs} 章）已全數完稿收錄（Canon v${CANON_VERSION}）`
+    : `Vol.1–${numVols - 1} 完稿＋Vol.${latestVol.vol} 連載中（共 ${numChs} 章 · Canon v${CANON_VERSION}）`;
+
   newIndex = newIndex.replace(
     /<div class="collector-specs">[\s\S]*?<\/div>\s*<div class="cover-cta">/,
-    `<div class="collector-specs">\n        <div><div class="spec-num">${numVols} 卷 ${numChs} 章</div><div class="spec-lbl">約${wanStr}正史連載</div></div>\n        <div><div class="spec-num">單主線</div><div class="spec-lbl">純粹正史輕小說</div></div>\n        <div><div class="spec-num">Vol.${numVols} 完結</div><div class="spec-lbl">翠霧聖樹篇</div></div>\n        <div><div class="spec-num">${totalGal} 幅</div><div class="spec-lbl">彩頁・空鏡與設定</div></div>\n      </div>\n      <div class="cover-cta">`
+    `<div class="collector-specs">\n        <div><div class="spec-num">${numVols} 卷 ${numChs} 章</div><div class="spec-lbl">約${wanStr}正史連載</div></div>\n        <div><div class="spec-num">單主線</div><div class="spec-lbl">純粹正史輕小說</div></div>\n        <div><div class="spec-num">${latestStatus}</div><div class="spec-lbl">${latestSpecTitle}</div></div>\n        <div><div class="spec-num">${totalGal} 幅</div><div class="spec-lbl">彩頁・空鏡與設定</div></div>\n      </div>\n      <div class="cover-cta">`
   );
   newIndex = newIndex.replace(
     /<button class="btn-primary" onclick="jumpEpisode\('[^']+'\)" style="background:var\(--gold\);border-color:var\(--gold\);">.*?<\/button>/,
-    `<button class="btn-primary" onclick="jumpEpisode('v4_ep01')" style="background:var(--gold);border-color:var(--gold);">直達 Vol.4《翠霧聖樹篇》</button>`
+    `<button class="btn-primary" onclick="jumpEpisode('${latestFirstEp}')" style="background:var(--gold);border-color:var(--gold);">直達 Vol.${latestVol.vol}《${latestSpecTitle}》</button>`
   );
   newIndex = newIndex.replace(
     /<div class="toc-coming-soon"[^>]*>.*?<\/div>/,
-    `<div class="toc-coming-soon" style="padding:10px 14px;font-size:12px;color:#9aa3b2;border-top:1px dashed rgba(255,255,255,0.12);margin-top:6px;">Vol.1–${numVols}（共 ${numChs} 章）已全數完稿收錄（Canon v${CANON_VERSION} · Vol.5 籌備中）</div>`
+    `<div class="toc-coming-soon" style="padding:10px 14px;font-size:12px;color:#9aa3b2;border-top:1px dashed rgba(255,255,255,0.12);margin-top:6px;">${tocNote}</div>`
   );
 
   const volTabsHtml = activeVols

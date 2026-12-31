@@ -38,7 +38,11 @@
 4. `settings/NEW_VOLUME_SOP.md`（對照 Gate 2.5 敘事審查標準）
 
 ### Phase 2｜執行全章節量化掃描（必做，不可憑感覺）
-透過程式腳本（Node.js 或 Python）或系統化逐章掃描目標範圍內的 `data/chapters/volXX/*.json`（分卷資料夾），統計並整理：
+優先直接執行專案內建的雙版本文風與節奏自動化審核腳本取得精準基線（含 AI 口癖密度、段落牆、對話比、冷開場評分與跨卷角色曝光冷卻）：
+- Python：`python3 tools/prose_audit.py`（或 `--vol <N>` / `--chapter <id>` / `--json`）
+- Node.js：`node tools/prose_audit.mjs`（或 `--vol <N>` / `--chapter <id>` / `--json`）
+
+並搭配 `data/chapters/volXX/*.json` 補齊以下掃描項：
 1. **篇幅與節奏**：每章中文字數、段落數、均段字數、對話占比、`ep-header` 分節標題與各節結尾句。
 2. **角色曝光統計（Screen-Time Audit）**：逐卷／逐章統計核心主角群、女主與反派的出現次數，揪出「被邊緣化的核心女主」或「前段零存在感的空降反派」。
 3. **硬性規範與微細錯漏掃描**：

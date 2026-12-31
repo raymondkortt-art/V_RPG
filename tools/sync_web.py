@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def load_version_ssot():
     bible_path = os.path.join(ROOT, "settings", "canon_bible.json")
-    app_ver, canon_ver = "4.1.1", "3.0.0"
+    app_ver, canon_ver = "5.0.0", "3.0.0"
     if os.path.exists(bible_path):
         try:
             with open(bible_path, encoding="utf-8") as fp:
@@ -42,6 +42,7 @@ VOLUME_DEFS = [
     {
         "vol": 1,
         "tab_label": "Vol.1 灰色商港",
+        "spec_title": "灰色商港篇",
         "title": "蒼銀助教與灰色商港",
         "gal_cat": "vol1",
         "gal_label": "Vol.1・蒼銀助教與灰色商港",
@@ -57,6 +58,7 @@ VOLUME_DEFS = [
     {
         "vol": 2,
         "tab_label": "Vol.2 白銀峽谷",
+        "spec_title": "白銀峽谷篇",
         "title": "白銀峽谷與無署名舊信",
         "gal_cat": "vol2",
         "gal_label": "Vol.2・白銀峽谷與無署名舊信",
@@ -72,6 +74,7 @@ VOLUME_DEFS = [
     {
         "vol": 3,
         "tab_label": "Vol.3 諾爾蘭公國",
+        "spec_title": "諾爾蘭公國篇",
         "title": "諾爾蘭自由騎士公國篇",
         "gal_cat": "vol3",
         "gal_label": "Vol.3・諾爾蘭自由騎士公國篇",
@@ -87,6 +90,7 @@ VOLUME_DEFS = [
     {
         "vol": 4,
         "tab_label": "Vol.4 翠霧聖樹",
+        "spec_title": "翠霧聖樹篇",
         "title": "翠霧聖樹篇",
         "gal_cat": "vol4",
         "gal_label": "Vol.4・翠霧聖樹篇",
@@ -97,6 +101,22 @@ VOLUME_DEFS = [
             ("v4_ch04", "第 4 章｜月下露台的百年之約與暗流突襲", "v3精修"),
             ("v4_ch05", "第 5 章｜紫蝕根窟、封魔寒傷與〈翠脈共鳴〉", "v3精修"),
             ("v4_ch06", "第 6 章｜翠葉新生、傲嬌認可與法塔密函", "v3精修"),
+        ],
+    },
+    {
+        "vol": 5,
+        "tab_label": "Vol.5 阿爾卡迪亞",
+        "spec_title": "阿爾卡迪亞法塔篇",
+        "title": "阿爾卡迪亞法塔與索爾維亞篇",
+        "gal_cat": "vol5",
+        "gal_label": "Vol.5・阿爾卡迪亞法塔與索爾維亞篇",
+        "chapters": [
+            ("v5_ch01", "第 1 章｜水上星塔、舊日同窗與沉默的傳票", "v5完稿"),
+            ("v5_ch02", "第 2 章｜三行粉筆、星軌反殺與南境急報", "v5完稿"),
+            ("v5_ch03", "第 3 章｜赤岩關隘、明碼廣播與三色火漆", "v5完稿"),
+            ("v5_ch04", "第 4 章｜截殺的血書、暗房收網與共犯的沉默", "v5完稿"),
+            ("v5_ch05", "第 5 章｜五門長城、逆相寒痛與深淵之潮", "v5完稿"),
+            ("v5_ch06", "第 6 章｜赤岩星夜、未說出口的心意與王宮紅蠟", "v5完稿"),
         ],
     },
 ]
@@ -128,21 +148,21 @@ ROADMAP_ARCS = [
     },
     {
         "arc": "Season 1 · Vol.5",
-        "title": "阿爾卡迪亞聽證與索爾維亞前線篇（籌備中）",
-        "status": "next",
-        "spotlight": "Clarissa 主場 · Valen Ashbourne · 公開聽證反殺 · 索爾維亞情報戰",
+        "title": "阿爾卡迪亞法塔與索爾維亞篇（第 1–6 章｜已完結）",
+        "status": "live",
+        "spotlight": "Clarissa 主場 · Valen Ashbourne · 公開聽證反殺 · 索爾維亞明碼釣內鬼 · 五門長城",
     },
     {
-        "arc": "Season 1 · Vol.6–10",
-        "title": "王都政變暗戰、卡爾德矮人山脈與周邊商邦篇（規劃中）",
+        "arc": "Season 1 · Vol.6–9",
+        "title": "王都危城政變篇（第一季終章大事件｜規劃中）",
         "status": "planned",
-        "spotlight": "馬甲潛伏翻盤 · Olivia · Alistair 敗局 · Mira 強化外袍 · 聖冠商貿聯邦",
+        "spotlight": "馬甲潛伏翻盤 · Olivia · Celestine · Clarissa 懷疑階梯 3 · Alistair 敗局 · 王都圍城",
     },
     {
-        "arc": "Season 2 · Vol.11–20",
-        "title": "帝國銀槍、中段揭面與《Justice》歸位篇（規劃中）",
+        "arc": "Season 2 · Vol.10–20",
+        "title": "卡爾德山脈、聖冠商邦、中段揭面與《Justice》歸位篇（規劃中）",
         "status": "planned",
-        "spotlight": "Sebastian · Leonhart 拋劍和解 · Celestine／Elena 揭面 · Livia 亞人聯邦 · Clarissa 進階",
+        "spotlight": "Mira 強化外袍 · 聖冠商貿聯邦 · Sebastian · Leonhart 歸還《Justice》 · Celestine／Livia／Elena 揭面",
     },
     {
         "arc": "Season 3 · Vol.21–30",
@@ -164,6 +184,7 @@ COVER_ITEMS = [
     ("cover_vol2", "Vol.2 單卷封面 · 《白銀峽谷篇》", "Vol.2 Cover"),
     ("cover_vol3", "Vol.3 單卷封面 · 《諾爾蘭公國篇》", "Vol.3 Cover"),
     ("cover_vol4", "Vol.4 單卷封面 · 《翠霧聖樹篇》", "Vol.4 Cover"),
+    ("cover_vol5", "Vol.5 單卷封面 · 《阿爾卡迪亞法塔與索爾維亞篇》", "Vol.5 Cover"),
 ]
 
 BONUS_ITEMS = [
@@ -335,7 +356,8 @@ def build_gallery_html(active_vols, assets_map: dict):
                     f'<img data-asset="{cg["asset"]}" alt="{ecap}" loading="lazy">'
                     f'<div class="gal-cap"><span>{ecap}</span><span class="gal-badge">{cg["badge"]}</span></div></div>'
                 )
-        groups.append((v["gal_cat"], v["gal_label"], f"Vol.{v['vol']}《{v['title']}》全彩插畫", cards))
+        if cards:
+            groups.append((v["gal_cat"], v["gal_label"], f"Vol.{v['vol']}《{v['title']}》全彩插畫", cards))
 
     armory_cards = []
     for asset_id, cap, badge in ARMORY_ITEMS:
@@ -374,6 +396,7 @@ def build_gallery_html(active_vols, assets_map: dict):
         "vol2": "Vol.2",
         "vol3": "Vol.3",
         "vol4": "Vol.4",
+        "vol5": "Vol.5",
         "world": "場景與夥伴",
     }
     for cat, _, _, cards in groups:
@@ -453,13 +476,24 @@ def sync_all(check_only=False):
         new_index,
         count=1,
     )
+    latest_vol = active_vols[-1]
+    latest_done = len(latest_vol["chapters_loaded"]) >= len(latest_vol["chapters"])
+    latest_status = f"Vol.{latest_vol['vol']} 完結" if latest_done else f"Vol.{latest_vol['vol']} 連載中"
+    latest_spec_title = latest_vol.get("spec_title", latest_vol["title"])
+    latest_first_ep = latest_vol["chapters_loaded"][0]["episodes"][0]
+    toc_note = (
+        f"Vol.1–{num_vols}（共 {num_chs} 章）已全數完稿收錄（Canon v{CANON_VERSION}）"
+        if latest_done
+        else f"Vol.1–{num_vols - 1} 完稿＋Vol.{latest_vol['vol']} 連載中（共 {num_chs} 章 · Canon v{CANON_VERSION}）"
+    )
+
     new_index = re.sub(
         r'<div class="collector-specs">[\s\S]*?</div>\s*<div class="cover-cta">',
         (
             f'<div class="collector-specs">\n'
             f'        <div><div class="spec-num">{num_vols} 卷 {num_chs} 章</div><div class="spec-lbl">約{wan_str}正史連載</div></div>\n'
             f'        <div><div class="spec-num">單主線</div><div class="spec-lbl">純粹正史輕小說</div></div>\n'
-            f'        <div><div class="spec-num">Vol.{num_vols} 完結</div><div class="spec-lbl">翠霧聖樹篇</div></div>\n'
+            f'        <div><div class="spec-num">{latest_status}</div><div class="spec-lbl">{latest_spec_title}</div></div>\n'
             f'        <div><div class="spec-num">{total_gal} 幅</div><div class="spec-lbl">彩頁・空鏡與設定</div></div>\n'
             f'      </div>\n'
             f'      <div class="cover-cta">'
@@ -469,13 +503,13 @@ def sync_all(check_only=False):
     )
     new_index = re.sub(
         r'<button class="btn-primary" onclick="jumpEpisode\(\'[^\']+\'\)" style="background:var\(--gold\);border-color:var\(--gold\);">.*?</button>',
-        '<button class="btn-primary" onclick="jumpEpisode(\'v4_ep01\')" style="background:var(--gold);border-color:var(--gold);">直達 Vol.4《翠霧聖樹篇》</button>',
+        f'<button class="btn-primary" onclick="jumpEpisode(\'{latest_first_ep}\')" style="background:var(--gold);border-color:var(--gold);">直達 Vol.{latest_vol["vol"]}《{latest_spec_title}》</button>',
         new_index,
         count=1,
     )
     new_index = re.sub(
         r'<div class="toc-coming-soon"[^>]*>.*?</div>',
-        f'<div class="toc-coming-soon" style="padding:10px 14px;font-size:12px;color:#9aa3b2;border-top:1px dashed rgba(255,255,255,0.12);margin-top:6px;">Vol.1–{num_vols}（共 {num_chs} 章）已全數完稿收錄（Canon v{CANON_VERSION} · Vol.5 籌備中）</div>',
+        f'<div class="toc-coming-soon" style="padding:10px 14px;font-size:12px;color:#9aa3b2;border-top:1px dashed rgba(255,255,255,0.12);margin-top:6px;">{toc_note}</div>',
         new_index,
         count=1,
     )

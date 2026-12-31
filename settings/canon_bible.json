@@ -1653,6 +1653,123 @@
         }
       ],
       "apex_release": "【人・固有境域】《王都星圖・禁制迴廊》（零必中）：在王宮範圍內大幅強化魔力雷達、干擾空間折躍並引導禁衛團合圍；逼使 Season 1 Athrun在王都內必須極度克制魔力輸出並改走下城死角與地下排水道。"
+    },
+    {
+      "id": "C48",
+      "name": "Vesper",
+      "cast_tier": "supporting",
+      "race": "人類",
+      "age": "約 32 歲",
+      "role": "《灰燼議庭》外勤執行官（深淵催化與前線數據回收專案負責人）",
+      "appearance": "半面霧黑鐵具覆住上半張臉、灰黑長袍與暗紫催化導管護腕，聲音低沉無波。",
+      "personality": "冷酷精準的技術官僚式執行官，視邊境傷亡與劣化實驗為純粹參數採集；絕不戀戰，完成樣本與數據定型即果斷抽身。",
+      "tiers": {
+        "combat": "Tier 1（中段，專精深淵劣化催化與中遠距干擾引爆）",
+        "stealth_ops": "Tier 1"
+      },
+      "signature_gear": [
+        {
+          "name": "《暗紫共振楔組》",
+          "function": "預埋式深淵逆相魔素引爆器，可遠程干擾結界支點並同步採集衰減參數。"
+        }
+      ],
+      "magic_affinity": {
+        "primary": "暗紫反魔催化／深淵逆相干擾",
+        "combat_archetype": "外勤術式執行官",
+        "vfx_color": "暗紫黑曜蝕光",
+        "notes": "Vol.4 紫蝕根窟撤離遺留 ARC-III-094 晶格碎屑；Vol.5 幕後串聯法塔內鬼與索爾維亞斷供鏈，並於 Ch.5 遠程摧毀警報尖塔帶走五門結界衰減實測參數。"
+      }
+    },
+    {
+      "id": "C49",
+      "name": "Aldous Meren",
+      "aliases": [
+        "Councilor Aldous Meren",
+        "Meren 副席"
+      ],
+      "cast_tier": "supporting",
+      "race": "人類",
+      "age": "54 歲",
+      "role": "阿爾卡迪亞魔導法塔・第三評議院副席（灰燼議庭滲透高層）",
+      "appearance": "梳理一絲不苟的灰白鬢髮、深藍鑲金評議員重袍、瘦削陰鷙的鷹勾鼻與雙層放大鏡片。",
+      "personality": "老練圓滑的學院官僚與權術家，擅長利用正統程序與保守派焦慮借刀殺人；暗中將 ARC-III-094 穩定框架流向灰燼議庭。",
+      "tiers": {
+        "politics": "Tier 2",
+        "combat": "Tier 3"
+      },
+      "magic_affinity": {
+        "primary": "基礎法陣審核與防護術式",
+        "combat_archetype": "高階官僚法師（非一線戰力）",
+        "vfx_color": "冷銀評議術紋",
+        "notes": "Vol.5 Ch.1–2 遞交篡改版諾爾蘭數據誘導 Valen 發起聽證；遭 Clarissa 與 Alex 公開反殺失勢後，藉索爾維亞急報攪局拖延清查。"
+      }
+    },
+    {
+      "id": "C50",
+      "name": "Marshal Roric Korr",
+      "aliases": [
+        "Roric Korr",
+        "Korr 元帥"
+      ],
+      "cast_tier": "supporting",
+      "race": "人類",
+      "age": "47 歲",
+      "role": "索爾維亞山嶺公國・赤岩關聯軍前線統帥",
+      "appearance": "赤銅膚色、平頭短鬚與左眉淺疤，身披積滿赤褐砂塵的厚實暗紅鋼甲與粗呢披風。",
+      "personality": "務實剛硬的百戰守將，對王都政客與法塔官僚極度不耐，卻對真懂戰場與後勤的實幹派高度敬重；少數知曉《古密約》的邊防重臣。",
+      "tiers": {
+        "command": "Tier 1",
+        "combat": "Tier 1.5"
+      },
+      "magic_affinity": {
+        "primary": "火／土防禦附魔（邊防重盾戰斧）",
+        "combat_archetype": "要塞防衛統帥",
+        "vfx_color": "赤褐岩焰護光",
+        "notes": "近三至五年苦於魔族密使失聯與偽造敵情；Vol.5 肅清內鬼後與 Kaelith 重建密約渠道，成為 Season 2–3 陸路補給總門戶。"
+      }
+    },
+    {
+      "id": "C51",
+      "name": "Darian Falk",
+      "aliases": [
+        "Adjutant Darian Falk"
+      ],
+      "cast_tier": "supporting",
+      "race": "人類",
+      "age": "34 歲",
+      "role": "索爾維亞赤岩關前線情報副官（灰燼議庭潛伏內應）",
+      "appearance": "瘦削精明、穿著整潔的深褐軍務副官制服，總在袖口備著多色火漆與黃銅刻章。",
+      "personality": "表面勤懇嚴謹、深受前線文書系統信賴，實則為灰燼議庭安插的情報截殺節點。",
+      "tiers": {
+        "intel_sabotage": "Tier 2",
+        "combat": "Tier 3"
+      },
+      "magic_affinity": {
+        "primary": "微弱暗影隱匿與中繼調頻",
+        "combat_archetype": "情報內鬼軍官",
+        "vfx_color": "淡灰訊號波",
+        "notes": "Vol.5 Ch.3–4 負責截殺魔族求援密使並偽造進犯報告，落入明碼中繼塔三份假軍情陷阱遭活捉。"
+      }
+    },
+    {
+      "id": "C52",
+      "name": "Kaelith",
+      "cast_tier": "supporting",
+      "race": "魔族／魔人族",
+      "age": "約 38 歲（外貌約 25 歲）",
+      "role": "東南五門魔族防線・真相追查派倖存求援密使",
+      "appearance": "暗銀短髮、額側一對短而內彎的黑曜角、深灰焦痕戰旅斗篷與冷峻金紅眼眸，腰間懸著斷裂的百年《古密約》雙金屬徽記。",
+      "personality": "沉默剛毅、見慣深淵血戰的邊防斥候，對人類的失信原已瀕臨絕望，因蒼銀小隊冒死相救而重燃信任。",
+      "tiers": {
+        "stealth_recon": "Tier 1.5",
+        "combat": "Tier 2"
+      },
+      "magic_affinity": {
+        "primary": "黑曜防潮結界共鳴與暗焰步",
+        "combat_archetype": "魔族前線密使斥候",
+        "vfx_color": "橘紅微光與黑曜氣流",
+        "notes": "Vol.5 Ch.4 攜帶焦土血書與百年《古密約》斷裂徽記冒死穿過斷層闊谷獲救；Ch.5 帶領小隊登崖目睹五門長城真相，為 Vol.12 奧瑞利亞重啟補給線之關鍵活口。"
+      }
     }
   ],
   "version": "3.0.0",
@@ -2717,7 +2834,7 @@
     "assets/s_equip_allies_academy.webp",
     "assets/s_equip_rivals_imperial.webp"
   ],
-  "app_version": "4.1.1",
+  "app_version": "5.0.0",
   "legacy_id_map": {
     "chapters": {
       "ch02": "Vol.1 Ch.6（歷史檔名保留以維持舊書籤與離線快取相容）",

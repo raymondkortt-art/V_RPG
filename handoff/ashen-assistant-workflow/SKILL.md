@@ -26,7 +26,7 @@ metadata:
 ## 3. 語言、命名與美術紅線
 - **回覆語言**：一律使用繁體中文回覆使用者；對話中提到 `Athrun` 時稱呼「亞斯蘭」。
 - **方案 B 命名**：小說正文、對白、旁白與設定文件內，具名角色一律使用英文原名（`Athrun` / `Alex` / `Livia` / `Elena` / `Celestine` / `Sylphia` / `Clarissa` / `Shiro` / `Shin` / `Luna` / `Olivia` 等）；國名、組織、職稱、武器、術式與稱號維持繁體中文。
-- **美術標準（`R_ART_01`）**：採日本商業動漫／Galgame 視覺比例（細節以 `AGENTS.md` 與 `settings/canon_bible.json` 為準）。動工前先盤點 `assets/` 與 `data/manifest.json` 既有 6 類前綴（`s_*`、`expr_*`、`cond_*`、`cg_*`、`bg_*`/`loc_*`、`cover`），不要覆蓋既有 12 格金框 `expr_*.webp`。新圖／修圖先產預覽獲確認後再寫入 `assets/*.webp`。
+- **美術標準（`R_ART_01`｜純日本商業動漫／輕小說賽璐珞硬鎖）與 CG 服裝輪換**：所有設定圖、使魔表、封面與劇情 CG 一律鎖定**「純日本商業動漫／輕小說賽璐珞」畫風**（銳利乾淨線稿、清晰賽璐珞明暗分界、日系輕小說彩頁通透光影；**嚴禁奇幻寫實、半寫實厚塗、歐美油畫或 3D 質感**），並嚴守 `R_ART_01` 日系商業動漫／Galgame 視覺比例（細節以 `AGENTS.md` 與 `settings/canon_bible.json` 為準）。動工前先盤點 `assets/` 與 `data/manifest.json` 既有 6 類前綴（`s_*`、`expr_*`、`cond_*`、`cg_*`、`bg_*`/`loc_*`、`cover`），不要覆蓋既有 12 格金框 `expr_*.webp`。設計或繪製 CG 時**必讀 `handoff/art_briefs/CG_WARDROBE_AND_STYLING_GUIDE.md`**，依場合／季節／時段輪換實倉衣櫃（避免全員一律穿基礎版 `s_<name>.webp`），出預覽前先列 `[Wardrobe Cast]` 核對表，獲確認後再寫入 `assets/*.webp`。
 - **其他紅線**：戰力階級 `T0–T4` 嚴禁出現在小說正文；不反覆機械報備「沒戴眼鏡」或制式長句；保留既有章節 ID（如 `ch01`、`ch02`、`interlude_01`、`ch03`）。
 
 ## 4. 推送 `staging` 前的同步與檢查
@@ -35,9 +35,11 @@ metadata:
   - `python3 tools/sync_web.py`
   - `python3 tools/sync_web.py --check`
   - `python3 tools/canon_linter.py`
+  - `python3 tools/prose_audit.py --vol <N>`（審稿／修稿時執行文風與 AI 口癖量化體檢）
 - **Node.js**：
   - `node tools/v14_qa_sync.mjs --sync`
   - `node tools/v14_qa_sync.mjs --check --lint`
+  - `node tools/prose_audit.mjs --vol <N>`（審稿／修稿時執行文風與 AI 口癖量化體檢）
   - `node --check sw.js`
 
 確認輸出 **Zero drift**、`0 errors` 且無髒檔（`* (1).*`、`.gdoc`、散落 `.zip`）後再推送至 `staging`，並回報改動檔案、檢查結果與 `Staging QA` 狀態。

@@ -1,6 +1,6 @@
 {
-  "version": "4.1.1",
-  "edition": "HKD 188 單主線典藏版 · Vol.1–4 (24 Chapters / 128 Gallery CGs)",
+  "version": "5.0.0",
+  "edition": "HKD 188 單主線典藏版 · Vol.1–5 (30 Chapters / 147 Gallery CGs)",
   "chapters": [
     {
       "id": "ch01",
@@ -217,6 +217,60 @@
       "cjk": 12279,
       "cg_count": 2,
       "bg_count": 1
+    },
+    {
+      "id": "v5_ch01",
+      "vol": 5,
+      "file": "data/chapters/vol05/v5_ch01.json",
+      "title": "Vol.5 第 1 章｜水上星塔、舊日同窗與沉默的傳票",
+      "cjk": 11164,
+      "cg_count": 3,
+      "bg_count": 0
+    },
+    {
+      "id": "v5_ch02",
+      "vol": 5,
+      "file": "data/chapters/vol05/v5_ch02.json",
+      "title": "Vol.5 第 2 章｜三行粉筆、星軌反殺與南境急報",
+      "cjk": 10838,
+      "cg_count": 3,
+      "bg_count": 0
+    },
+    {
+      "id": "v5_ch03",
+      "vol": 5,
+      "file": "data/chapters/vol05/v5_ch03.json",
+      "title": "Vol.5 第 3 章｜赤岩關隘、明碼廣播與三色火漆",
+      "cjk": 10481,
+      "cg_count": 3,
+      "bg_count": 0
+    },
+    {
+      "id": "v5_ch04",
+      "vol": 5,
+      "file": "data/chapters/vol05/v5_ch04.json",
+      "title": "Vol.5 第 4 章｜截殺的血書、暗房收網與共犯的沉默",
+      "cjk": 10277,
+      "cg_count": 3,
+      "bg_count": 0
+    },
+    {
+      "id": "v5_ch05",
+      "vol": 5,
+      "file": "data/chapters/vol05/v5_ch05.json",
+      "title": "Vol.5 第 5 章｜五門長城、逆相寒痛與深淵之潮",
+      "cjk": 10246,
+      "cg_count": 3,
+      "bg_count": 0
+    },
+    {
+      "id": "v5_ch06",
+      "vol": 5,
+      "file": "data/chapters/vol05/v5_ch06.json",
+      "title": "Vol.5 第 6 章｜赤岩星夜、未說出口的心意與王宮紅蠟",
+      "cjk": 9619,
+      "cg_count": 3,
+      "bg_count": 0
     }
   ],
   "assets": {
@@ -343,6 +397,24 @@
     "cg_v4_ch5_emerald_awakening": "assets/cg_v4_ch5_emerald_awakening.webp",
     "cg_v4_ch6_tower_summons": "assets/cg_v4_ch6_tower_summons.webp",
     "cg_v4_ch6_wrist_frost": "assets/cg_v4_ch6_wrist_frost.webp",
+    "cg_v5_ch1_arcadia_canal": "assets/cg_v5_ch1_arcadia_canal.webp",
+    "cg_v5_ch1_midnight_chalk": "assets/cg_v5_ch1_midnight_chalk.webp",
+    "cg_v5_ch1_valen_bridge": "assets/cg_v5_ch1_valen_bridge.webp",
+    "cg_v5_ch2_hearing_clash": "assets/cg_v5_ch2_hearing_clash.webp",
+    "cg_v5_ch2_three_lines": "assets/cg_v5_ch2_three_lines.webp",
+    "cg_v5_ch2_valen_concede": "assets/cg_v5_ch2_valen_concede.webp",
+    "cg_v5_ch3_sandtable_brief": "assets/cg_v5_ch3_sandtable_brief.webp",
+    "cg_v5_ch3_solvia_gate": "assets/cg_v5_ch3_solvia_gate.webp",
+    "cg_v5_ch3_wax_seals": "assets/cg_v5_ch3_wax_seals.webp",
+    "cg_v5_ch4_ambush_rescue": "assets/cg_v5_ch4_ambush_rescue.webp",
+    "cg_v5_ch4_intel_trap": "assets/cg_v5_ch4_intel_trap.webp",
+    "cg_v5_ch4_livia_ash": "assets/cg_v5_ch4_livia_ash.webp",
+    "cg_v5_ch5_crimson_resonance": "assets/cg_v5_ch5_crimson_resonance.webp",
+    "cg_v5_ch5_five_gates_vista": "assets/cg_v5_ch5_five_gates_vista.webp",
+    "cg_v5_ch5_ridge_battle": "assets/cg_v5_ch5_ridge_battle.webp",
+    "cg_v5_ch6_kaleith_pact": "assets/cg_v5_ch6_kaleith_pact.webp",
+    "cg_v5_ch6_olivia_summons": "assets/cg_v5_ch6_olivia_summons.webp",
+    "cg_v5_ch6_starry_balcony": "assets/cg_v5_ch6_starry_balcony.webp",
     "cond_aerion": "assets/cond_aerion.webp",
     "cond_alistair": "assets/cond_alistair.webp",
     "cond_athrun": "assets/cond_athrun.webp",
@@ -375,6 +447,8 @@
     "cover_vol2": "assets/cover_vol2.webp",
     "cover_vol3": "assets/cover_vol3.webp",
     "cover_vol4": "assets/cover_vol4.webp",
+    "cover_vol5": "assets/cover_vol5.webp",
+    "cover_vol6": "assets/cover_vol6.webp",
     "expr_athrun": "assets/expr_athrun.webp",
     "expr_celestine": "assets/expr_celestine.webp",
     "expr_clarissa": "assets/expr_clarissa.webp",
@@ -553,21 +627,21 @@
     },
     {
       "arc": "Season 1 · Vol.5",
-      "title": "阿爾卡迪亞聽證與索爾維亞前線篇（籌備中）",
-      "status": "next",
-      "spotlight": "Clarissa 主場 · Valen Ashbourne · 公開聽證反殺 · 索爾維亞情報戰"
+      "title": "阿爾卡迪亞法塔與索爾維亞篇（第 1–6 章｜已完結）",
+      "status": "live",
+      "spotlight": "Clarissa 主場 · Valen Ashbourne · 公開聽證反殺 · 索爾維亞明碼釣內鬼 · 五門長城"
     },
     {
-      "arc": "Season 1 · Vol.6–10",
-      "title": "王都政變暗戰、卡爾德矮人山脈與周邊商邦篇（規劃中）",
+      "arc": "Season 1 · Vol.6–9",
+      "title": "王都危城政變篇（第一季終章大事件｜規劃中）",
       "status": "planned",
-      "spotlight": "馬甲潛伏翻盤 · Olivia · Alistair 敗局 · Mira 強化外袍 · 聖冠商貿聯邦"
+      "spotlight": "馬甲潛伏翻盤 · Olivia · Celestine · Clarissa 懷疑階梯 3 · Alistair 敗局 · 王都圍城"
     },
     {
-      "arc": "Season 2 · Vol.11–20",
-      "title": "帝國銀槍、中段揭面與《Justice》歸位篇（規劃中）",
+      "arc": "Season 2 · Vol.10–20",
+      "title": "卡爾德山脈、聖冠商邦、中段揭面與《Justice》歸位篇（規劃中）",
       "status": "planned",
-      "spotlight": "Sebastian · Leonhart 拋劍和解 · Celestine／Elena 揭面 · Livia 亞人聯邦 · Clarissa 進階"
+      "spotlight": "Mira 強化外袍 · 聖冠商貿聯邦 · Sebastian · Leonhart 歸還《Justice》 · Celestine／Livia／Elena 揭面"
     },
     {
       "arc": "Season 3 · Vol.21–30",
@@ -583,8 +657,8 @@
     }
   ],
   "canon_version": "3.0.0",
-  "total_cjk": 272743,
-  "total_cg": 110,
+  "total_cjk": 335368,
+  "total_cg": 128,
   "total_bg": 8,
-  "gallery_count": 128
+  "gallery_count": 147
 }

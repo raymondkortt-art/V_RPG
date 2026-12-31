@@ -60,3 +60,9 @@ jobs:
 
       - name: Verify Service Worker Syntax
         run: node --check sw.js
+
+      - name: Verify Prose Audit Scripts (Python & Node Parity, Non-Blocking)
+        run: |
+          python3 -m py_compile tools/prose_audit.py
+          node --check tools/prose_audit.mjs
+          python3 tools/prose_audit.py --vol 5
