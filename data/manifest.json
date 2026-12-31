@@ -1,6 +1,6 @@
 {
-  "version": "5.0.0",
-  "edition": "HKD 188 單主線典藏版 · Vol.1–5 (30 Chapters / 147 Gallery CGs)",
+  "version": "5.1.0",
+  "edition": "HKD 188 單主線典藏版 · Vol.1–6 (31 Chapters / 149 Gallery CGs)",
   "chapters": [
     {
       "id": "ch01",
@@ -271,6 +271,15 @@
       "cjk": 9602,
       "cg_count": 3,
       "bg_count": 0
+    },
+    {
+      "id": "v6_ch01",
+      "vol": 6,
+      "file": "data/chapters/vol06/v6_ch01.json",
+      "title": "Vol.6 第 1 章｜紅蠟傳票、南西爾維亞門與四派棋盤",
+      "cjk": 15408,
+      "cg_count": 0,
+      "bg_count": 0
     }
   ],
   "assets": {
@@ -443,6 +452,7 @@
     "cond_valen": "assets/cond_valen.webp",
     "cond_victor": "assets/cond_victor.webp",
     "cover": "assets/cover.webp",
+    "cover_season1": "assets/cover_season1.webp",
     "cover_vol1": "assets/cover_vol1.webp",
     "cover_vol2": "assets/cover_vol2.webp",
     "cover_vol3": "assets/cover_vol3.webp",
@@ -450,6 +460,8 @@
     "cover_vol5": "assets/cover_vol5.webp",
     "cover_vol6": "assets/cover_vol6.webp",
     "cover_vol7": "assets/cover_vol7.webp",
+    "cover_vol8": "assets/cover_vol8.webp",
+    "cover_vol9": "assets/cover_vol9.webp",
     "expr_athrun": "assets/expr_athrun.webp",
     "expr_celestine": "assets/expr_celestine.webp",
     "expr_clarissa": "assets/expr_clarissa.webp",
@@ -633,10 +645,16 @@
       "spotlight": "Clarissa 主場 · Valen Ashbourne · 公開聽證反殺 · 索爾維亞明碼釣內鬼 · 五門長城"
     },
     {
-      "arc": "Season 1 · Vol.6–9",
-      "title": "王都危城政變篇（第一季終章大事件｜規劃中）",
+      "arc": "Season 1 · Vol.6",
+      "title": "王都危城政變篇・起（第 1 章連載中）",
+      "status": "live",
+      "spotlight": "Celestine × Olivia · Lucian · Theo 兄弟重逢 · 南西爾維亞門百人紅線 · 十四日攝政倒數"
+    },
+    {
+      "arc": "Season 1 · Vol.7–9",
+      "title": "王都危城政變篇・承轉合（第一季終章大事件｜規劃中）",
       "status": "planned",
-      "spotlight": "馬甲潛伏翻盤 · Olivia · Celestine · Clarissa 懷疑階梯 3 · Alistair 敗局 · 王都圍城"
+      "spotlight": "假面夜宴 · Clarissa 懷疑階梯 3 · Alistair 敗局 · 王都圍城 · 北境奇兵"
     },
     {
       "arc": "Season 2 · Vol.10–20",
@@ -658,8 +676,8 @@
     }
   ],
   "canon_version": "3.0.0",
-  "total_cjk": 330981,
+  "total_cjk": 346389,
   "total_cg": 128,
   "total_bg": 8,
-  "gallery_count": 147
+  "gallery_count": 149
 }

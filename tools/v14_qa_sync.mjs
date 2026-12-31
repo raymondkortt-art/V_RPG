@@ -115,6 +115,22 @@ const VOLUME_DEFS = [
       ['v5_ch06', '第 6 章｜赤岩星夜、未說出口的心意與王宮紅蠟', 'v5完稿'],
     ],
   },
+  {
+    vol: 6,
+    tab_label: 'Vol.6 王都危城・起',
+    spec_title: '王都危城政變篇・起',
+    title: '王都危城政變篇・起（入局與暗棋）',
+    gal_cat: 'vol6',
+    gal_label: 'Vol.6・王都危城政變篇・起',
+    chapters: [
+      ['v6_ch01', '第 1 章｜紅蠟傳票、南西爾維亞門與四派棋盤', 'v6連載'],
+      ['v6_ch02', '第 2 章｜甜品街的午後、紅燭酒館與異常麥價', 'v6連載'],
+      ['v6_ch03', '第 3 章｜微服花廊、姊弟交鋒與十四日紅線', 'v6連載'],
+      ['v6_ch04', '第 4 章｜克勞德公爵家宴與冰冷的最優解', 'v6連載'],
+      ['v6_ch05', '第 5 章｜公爵千金的鋒芒與暗巷折影', 'v6連載'],
+      ['v6_ch06', '第 6 章｜黑市投餌、無聲的攝政詔書', 'v6連載'],
+    ],
+  },
 ];
 
 const ROADMAP_ARCS = [
@@ -149,10 +165,16 @@ const ROADMAP_ARCS = [
     spotlight: 'Clarissa 主場 · Valen Ashbourne · 公開聽證反殺 · 索爾維亞明碼釣內鬼 · 五門長城',
   },
   {
-    arc: 'Season 1 · Vol.6–9',
-    title: '王都危城政變篇（第一季終章大事件｜規劃中）',
+    arc: 'Season 1 · Vol.6',
+    title: '王都危城政變篇・起（第 1 章連載中）',
+    status: 'live',
+    spotlight: 'Celestine × Olivia · Lucian · Theo 兄弟重逢 · 南西爾維亞門百人紅線 · 十四日攝政倒數',
+  },
+  {
+    arc: 'Season 1 · Vol.7–9',
+    title: '王都危城政變篇・承轉合（第一季終章大事件｜規劃中）',
     status: 'planned',
-    spotlight: '馬甲潛伏翻盤 · Olivia · Celestine · Clarissa 懷疑階梯 3 · Alistair 敗局 · 王都圍城',
+    spotlight: '假面夜宴 · Clarissa 懷疑階梯 3 · Alistair 敗局 · 王都圍城 · 北境奇兵',
   },
   {
     arc: 'Season 2 · Vol.10–20',
@@ -176,11 +198,13 @@ const ROADMAP_ARCS = [
 
 const COVER_ITEMS = [
   ['cover', '全系列主視覺封面 · 《灰燼助教》典藏版', 'Key Art'],
+  ['cover_season1', '第一季主視覺海報 · 《蒼銀學園至王都風雲》（Vol.1–Vol.9）', 'Season 1'],
   ['cover_vol1', 'Vol.1 單卷封面 · 《灰色商港篇》', 'Vol.1 Cover'],
   ['cover_vol2', 'Vol.2 單卷封面 · 《白銀峽谷篇》', 'Vol.2 Cover'],
   ['cover_vol3', 'Vol.3 單卷封面 · 《諾爾蘭公國篇》', 'Vol.3 Cover'],
   ['cover_vol4', 'Vol.4 單卷封面 · 《翠霧聖樹篇》', 'Vol.4 Cover'],
   ['cover_vol5', 'Vol.5 單卷封面 · 《阿爾卡迪亞法塔與索爾維亞篇》', 'Vol.5 Cover'],
+  ['cover_vol6', 'Vol.6 單卷封面 · 《王都危城政變篇・起》', 'Vol.6 Cover'],
 ];
 
 const BONUS_ITEMS = [
@@ -406,7 +430,7 @@ function buildGalleryHtml(activeVols, assetsMap) {
   const totalItems = groups.reduce((s, g) => s + g[3].length, 0);
   const pillNames = {
     covers: '單卷封面', bonus: '特典與空鏡', armory: '紋章與裝備',
-    vol1: 'Vol.1', vol2: 'Vol.2', vol3: 'Vol.3', vol4: 'Vol.4', vol5: 'Vol.5', world: '場景與夥伴',
+    vol1: 'Vol.1', vol2: 'Vol.2', vol3: 'Vol.3', vol4: 'Vol.4', vol5: 'Vol.5', vol6: 'Vol.6', world: '場景與夥伴',
   };
   const pills = [
     `      <button class="gal-pill active" data-gal-filter="all" onclick="filterGallery('all')">全部典藏 <span class="gp-cnt" id="cnt-all">${totalItems}</span></button>`,
