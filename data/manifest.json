@@ -7,7 +7,7 @@
       "vol": 1,
       "file": "data/chapters/vol01/ch01.json",
       "title": "第 1 章｜秋雨講堂與藍銀胸針",
-      "cjk": 9413,
+      "cjk": 9039,
       "cg_count": 6,
       "bg_count": 0
     },
@@ -16,7 +16,7 @@
       "vol": 1,
       "file": "data/chapters/vol01/v1_ch02.json",
       "title": "第 2 章｜檔案室與夜雨運河橋",
-      "cjk": 11640,
+      "cjk": 11243,
       "cg_count": 7,
       "bg_count": 0
     },
@@ -25,7 +25,7 @@
       "vol": 1,
       "file": "data/chapters/vol01/v1_ch03.json",
       "title": "第 3 章｜魔劍課堂與海岸啟程",
-      "cjk": 9415,
+      "cjk": 9141,
       "cg_count": 6,
       "bg_count": 0
     },
@@ -34,7 +34,7 @@
       "vol": 1,
       "file": "data/chapters/vol01/v1_ch04.json",
       "title": "第 4 章｜港霧與銀葉精靈",
-      "cjk": 10670,
+      "cjk": 9931,
       "cg_count": 5,
       "bg_count": 0
     },
@@ -43,7 +43,7 @@
       "vol": 1,
       "file": "data/chapters/vol01/v1_ch05.json",
       "title": "第 5 章｜天平茶室與月下狐影",
-      "cjk": 10706,
+      "cjk": 10248,
       "cg_count": 6,
       "bg_count": 0
     },
@@ -52,7 +52,7 @@
       "vol": 1,
       "file": "data/chapters/vol01/ch02.json",
       "title": "第 6 章｜暴風碼頭與破曉霜龍",
-      "cjk": 12050,
+      "cjk": 11060,
       "cg_count": 8,
       "bg_count": 0
     },
@@ -61,7 +61,7 @@
       "vol": 2,
       "file": "data/chapters/vol02/interlude_01.json",
       "title": "Vol.2 第 1 章｜口袋裡的偷吃賊與藥草溫室的提問",
-      "cjk": 9225,
+      "cjk": 9637,
       "cg_count": 5,
       "bg_count": 0
     },
@@ -70,7 +70,7 @@
       "vol": 2,
       "file": "data/chapters/vol02/v2_ch02.json",
       "title": "Vol.2 第 2 章｜北麓魔獸實訓、三分鐘快棋與三點半修羅場",
-      "cjk": 10688,
+      "cjk": 11093,
       "cg_count": 6,
       "bg_count": 0
     },
@@ -79,7 +79,7 @@
       "vol": 2,
       "file": "data/chapters/vol02/v2_ch03.json",
       "title": "Vol.2 第 3 章｜盤山石道、灰杉鎮夜襲與白銀峽谷要塞",
-      "cjk": 11952,
+      "cjk": 11420,
       "cg_count": 5,
       "bg_count": 0
     },
@@ -88,7 +88,7 @@
       "vol": 2,
       "file": "data/chapters/vol02/v2_ch04.json",
       "title": "Vol.2 第 4 章｜迎賓夜宴的試婚風暴與露台密圖",
-      "cjk": 9898,
+      "cjk": 9647,
       "cg_count": 5,
       "bg_count": 0
     },
@@ -97,7 +97,7 @@
       "vol": 2,
       "file": "data/chapters/vol02/v2_ch05.json",
       "title": "Vol.2 第 5 章｜引水古道潛行與紅披風的舊友",
-      "cjk": 9986,
+      "cjk": 10730,
       "cg_count": 5,
       "bg_count": 0
     },
@@ -106,7 +106,7 @@
       "vol": 2,
       "file": "data/chapters/vol02/ch03.json",
       "title": "Vol.2 第 6 章｜破曉醫務室與情報員的無聲拼圖",
-      "cjk": 10285,
+      "cjk": 10131,
       "cg_count": 6,
       "bg_count": 0
     },
@@ -115,7 +115,7 @@
       "vol": 3,
       "file": "data/chapters/vol03/v3_ch01.json",
       "title": "Vol.3 第 1 章｜霜原公國的評核令與三招教鞭",
-      "cjk": 12540,
+      "cjk": 12561,
       "cg_count": 4,
       "bg_count": 0
     },
@@ -124,7 +124,7 @@
       "vol": 3,
       "file": "data/chapters/vol03/v3_ch02.json",
       "title": "Vol.3 第 2 章｜鐵盾鎮的軍需帳冊與暗換封蠟",
-      "cjk": 11888,
+      "cjk": 11839,
       "cg_count": 4,
       "bg_count": 0
     },
@@ -133,7 +133,7 @@
       "vol": 3,
       "file": "data/chapters/vol03/v3_ch03.json",
       "title": "Vol.3 第 3 章｜灰石界碑的假警報與雙線誘餌",
-      "cjk": 11403,
+      "cjk": 11360,
       "cg_count": 5,
       "bg_count": 0
     },
@@ -142,7 +142,7 @@
       "vol": 3,
       "file": "data/chapters/vol03/v3_ch04.json",
       "title": "Vol.3 第 4 章｜血雪峽口與陣爐截擊",
-      "cjk": 11645,
+      "cjk": 10731,
       "cg_count": 6,
       "bg_count": 0
     },
@@ -151,7 +151,7 @@
       "vol": 3,
       "file": "data/chapters/vol03/v3_ch05.json",
       "title": "Vol.3 第 5 章｜雙層封蠟與風雪法庭",
-      "cjk": 11933,
+      "cjk": 11811,
       "cg_count": 5,
       "bg_count": 0
     },
@@ -160,7 +160,7 @@
       "vol": 3,
       "file": "data/chapters/vol03/v3_ch06.json",
       "title": "Vol.3 第 6 章｜雪後授獎與翠霧急信",
-      "cjk": 11440,
+      "cjk": 11331,
       "cg_count": 4,
       "bg_count": 0
     },
@@ -169,7 +169,7 @@
       "vol": 4,
       "file": "data/chapters/vol04/v4_ch01.json",
       "title": "Vol.4 第 1 章｜翠霧林界的銀葉迎賓與古禮發難",
-      "cjk": 12379,
+      "cjk": 12319,
       "cg_count": 2,
       "bg_count": 2
     },
@@ -178,7 +178,7 @@
       "vol": 4,
       "file": "data/chapters/vol04/v4_ch02.json",
       "title": "Vol.4 第 2 章｜聖樹下層的翠光殘卷與暗脈異音",
-      "cjk": 11011,
+      "cjk": 10915,
       "cg_count": 2,
       "bg_count": 2
     },
@@ -187,7 +187,7 @@
       "vol": 4,
       "file": "data/chapters/vol04/v4_ch03.json",
       "title": "Vol.4 第 3 章｜禁魔古禮三試煉與銀葉決鬥",
-      "cjk": 12463,
+      "cjk": 12301,
       "cg_count": 2,
       "bg_count": 1
     },
@@ -196,7 +196,7 @@
       "vol": 4,
       "file": "data/chapters/vol04/v4_ch04.json",
       "title": "Vol.4 第 4 章｜月下露台的百年之約與暗流突襲",
-      "cjk": 11954,
+      "cjk": 11779,
       "cg_count": 2,
       "bg_count": 1
     },
@@ -205,7 +205,7 @@
       "vol": 4,
       "file": "data/chapters/vol04/v4_ch05.json",
       "title": "Vol.4 第 5 章｜紫蝕根窟、封魔寒傷與〈翠脈共鳴〉",
-      "cjk": 15880,
+      "cjk": 16144,
       "cg_count": 2,
       "bg_count": 1
     },
@@ -214,7 +214,7 @@
       "vol": 4,
       "file": "data/chapters/vol04/v4_ch06.json",
       "title": "Vol.4 第 6 章｜翠葉新生、傲嬌認可與法塔密函",
-      "cjk": 12279,
+      "cjk": 12226,
       "cg_count": 2,
       "bg_count": 1
     },
@@ -223,7 +223,7 @@
       "vol": 5,
       "file": "data/chapters/vol05/v5_ch01.json",
       "title": "Vol.5 第 1 章｜水上星塔、舊日同窗與沉默的傳票",
-      "cjk": 11164,
+      "cjk": 11124,
       "cg_count": 3,
       "bg_count": 0
     },
@@ -232,7 +232,7 @@
       "vol": 5,
       "file": "data/chapters/vol05/v5_ch02.json",
       "title": "Vol.5 第 2 章｜三行粉筆、星軌反殺與南境急報",
-      "cjk": 10838,
+      "cjk": 10712,
       "cg_count": 3,
       "bg_count": 0
     },
@@ -241,7 +241,7 @@
       "vol": 5,
       "file": "data/chapters/vol05/v5_ch03.json",
       "title": "Vol.5 第 3 章｜赤岩關隘、明碼廣播與三色火漆",
-      "cjk": 10481,
+      "cjk": 10490,
       "cg_count": 3,
       "bg_count": 0
     },
@@ -250,7 +250,7 @@
       "vol": 5,
       "file": "data/chapters/vol05/v5_ch04.json",
       "title": "Vol.5 第 4 章｜截殺的血書、暗房收網與共犯的沉默",
-      "cjk": 10277,
+      "cjk": 10220,
       "cg_count": 3,
       "bg_count": 0
     },
@@ -259,7 +259,7 @@
       "vol": 5,
       "file": "data/chapters/vol05/v5_ch05.json",
       "title": "Vol.5 第 5 章｜五門長城、逆相寒痛與深淵之潮",
-      "cjk": 10246,
+      "cjk": 10196,
       "cg_count": 3,
       "bg_count": 0
     },
@@ -268,7 +268,7 @@
       "vol": 5,
       "file": "data/chapters/vol05/v5_ch06.json",
       "title": "Vol.5 第 6 章｜赤岩星夜、未說出口的心意與王宮紅蠟",
-      "cjk": 9619,
+      "cjk": 9602,
       "cg_count": 3,
       "bg_count": 0
     }
@@ -449,6 +449,7 @@
     "cover_vol4": "assets/cover_vol4.webp",
     "cover_vol5": "assets/cover_vol5.webp",
     "cover_vol6": "assets/cover_vol6.webp",
+    "cover_vol7": "assets/cover_vol7.webp",
     "expr_athrun": "assets/expr_athrun.webp",
     "expr_celestine": "assets/expr_celestine.webp",
     "expr_clarissa": "assets/expr_clarissa.webp",
@@ -657,7 +658,7 @@
     }
   ],
   "canon_version": "3.0.0",
-  "total_cjk": 335368,
+  "total_cjk": 330981,
   "total_cg": 128,
   "total_bg": 8,
   "gallery_count": 147
