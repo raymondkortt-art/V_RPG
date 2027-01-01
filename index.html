@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>灰燼助教 — 單主線正史輕小說典藏版 (v5.1.0)</title>
+<title>灰燼助教 — 單主線正史輕小說典藏版 (v5.2.0)</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#22354D">
 <style>
@@ -943,198 +943,250 @@ body.no-char-ref .char-ref:hover {
 }
 [data-theme="night"] .bm-badge { color: #11141A; }
 
-/* Cover Resume Hero Card */
+/* === v5.2 Commercial Visual-First Home UI === */
+#view-cover { padding-top: 14px; }
+#view-cover.in-vol-detail #homeHeroWrap,
+#view-cover.in-vol-detail #coverResumeCard,
+#view-cover.in-vol-detail #homeShowcaseWrap,
+#view-cover.in-vol-detail #homeAboutDrawer { display: none !important; }
+
+/* 1. Full-Visual Swipeable Season Cover Carousel */
+.home-hero-wrap { margin-bottom: 12px; position: relative; }
+.season-carousel-viewport { position: relative; }
+.season-carousel-track {
+  display: flex; gap: 12px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+.season-carousel-track::-webkit-scrollbar { display: none; }
+.season-slide {
+  flex: 0 0 100%; min-width: 0; scroll-snap-align: center;
+}
+.season-hero-card {
+  border-radius: 16px; overflow: hidden;
+  background: #131823;
+  border: 1px solid color-mix(in srgb, var(--gold) 38%, rgba(255,255,255,0.12));
+  box-shadow: 0 14px 36px rgba(10, 14, 24, 0.2);
+  display: flex; flex-direction: column;
+}
+.shc-art {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  background: #0F141E; overflow: hidden; cursor: zoom-in;
+}
+.shc-art img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+  display: block; transition: transform .42s ease;
+}
+.shc-art:hover img { transform: scale(1.022); }
+.shc-art-top {
+  position: absolute; top: 10px; left: 10px; right: 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  pointer-events: none;
+}
+.shc-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(14, 18, 28, 0.72); color: #F5DFAC;
+  border: 1px solid rgba(232, 199, 132, 0.42);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.shc-badge .shc-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: #52D68A;
+  box-shadow: 0 0 8px rgba(82, 214, 138, 0.85);
+}
+.shc-badge.planned .shc-dot { background: #E8C784; box-shadow: none; }
+.shc-zoom-fab {
+  pointer-events: auto;
+  border: 1px solid rgba(255,255,255,0.28); background: rgba(14, 18, 28, 0.66); color: #fff;
+  height: 30px; padding: 0 10px; border-radius: 999px; cursor: pointer;
+  font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background .15s, border-color .15s;
+}
+.shc-zoom-fab:hover { background: rgba(232, 199, 132, 0.28); border-color: #E8C784; }
+.shc-bar {
+  padding: 11px 15px 12px;
+  background: linear-gradient(180deg, #161C29 0%, #111520 100%);
+  color: #F4F6FA;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.shc-bar-main { min-width: 0; flex: 1; }
+.shc-title-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.shc-title {
+  font-family: var(--font-serif); font-size: clamp(15.5px, 2.5vw, 19px);
+  font-weight: 700; line-height: 1.3; color: #FFFFFF;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.shc-span {
+  font-size: 11px; font-weight: 700; color: #E8C784; letter-spacing: 0.06em; flex-shrink: 0;
+}
+.shc-sub {
+  font-size: 12px; color: rgba(226, 232, 240, 0.74); margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.shc-bar-right { flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
+.shc-prog-chip {
+  font-size: 11px; font-weight: 700; color: #E8C784;
+  background: rgba(232, 199, 132, 0.14); border: 1px solid rgba(232, 199, 132, 0.3);
+  padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+}
+.shc-prog-line {
+  height: 3px; width: 100%; background: rgba(255,255,255,0.1);
+}
+.shc-prog-line > span {
+  display: block; height: 100%;
+  background: linear-gradient(90deg, #6EB2EC, #E8C784);
+}
+.season-nav-arrow {
+  position: absolute; top: 38%; transform: translateY(-50%); z-index: 4;
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.28); background: rgba(12, 16, 26, 0.64); color: #fff;
+  font-size: 20px; line-height: 1; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background .16s, border-color .16s, opacity .16s;
+}
+.season-nav-arrow:hover { background: rgba(232, 199, 132, 0.32); border-color: #E8C784; }
+.season-nav-arrow.prev { left: 10px; }
+.season-nav-arrow.next { right: 10px; }
+.season-nav-arrow:disabled { opacity: 0.22; cursor: default; pointer-events: none; }
+
+.season-dots-bar {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: 9px; flex-wrap: wrap;
+}
+.season-dot-pill {
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted);
+  font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; transition: all .18s ease;
+}
+.season-dot-pill:hover { border-color: var(--gold); color: var(--ink); }
+.season-dot-pill.active {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+[data-theme="night"] .season-dot-pill.active { color: #11141A; }
+.season-dot-pill .sdp-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.55;
+}
+.season-dot-pill.active .sdp-dot { opacity: 1; background: #E8C784; }
+[data-theme="night"] .season-dot-pill.active .sdp-dot { background: #11141A; }
+
+/* 2. Sleek Compact Continue / Start Reading Dock */
 .resume-hero-card {
-  display: none;
-  margin: 0 0 18px;
-  padding: 15px 16px;
-  border-radius: 13px;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 13%, var(--surface)), color-mix(in srgb, var(--accent) 8%, var(--surface)));
-  border: 1.5px solid color-mix(in srgb, var(--gold) 48%, var(--border));
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  display: block;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--gold) 36%, var(--border));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 }
-.resume-hero-card.show { display: block; }
-.rh-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-.rh-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase; }
-.rh-time { font-size: 11.5px; color: var(--ink-muted); }
-.rh-title { font-family: var(--font-serif); font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.4; }
-.rh-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
-.rh-quote {
-  margin: 8px 0 10px; padding: 7px 10px; border-radius: 8px;
-  background: color-mix(in srgb, var(--surface) 82%, transparent);
-  border-left: 2.5px solid var(--gold);
-  font-family: var(--font-serif); font-size: 13px; color: var(--ink-muted); line-height: 1.55;
+.rh-compact-row {
+  display: flex; align-items: center; gap: 11px;
 }
-.rh-prog-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-.rh-prog-track { flex: 1; height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--border) 140%, transparent); overflow: hidden; }
+.rh-mini-cover {
+  width: 38px; height: 50px; border-radius: 6px; overflow: hidden; flex-shrink: 0;
+  background: #141922; border: 1px solid color-mix(in srgb, var(--gold) 42%, var(--border));
+  cursor: pointer;
+}
+.rh-mini-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
+.rh-compact-meta { flex: 1; min-width: 0; }
+.rh-compact-kicker {
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--gold);
+  display: flex; align-items: center; gap: 6px;
+}
+.rh-compact-title {
+  font-family: var(--font-serif); font-size: 14px; font-weight: 700; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;
+}
+.rh-compact-prog {
+  display: flex; align-items: center; gap: 8px; margin-top: 4px;
+}
+.rh-prog-track { flex: 1; height: 4px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
 .rh-prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--gold)); }
-.rh-prog-pct { font-size: 12px; font-weight: 700; color: var(--accent); min-width: 38px; text-align: right; }
-.rh-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.rh-prog-pct { font-size: 11px; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
+.rh-compact-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .rh-btn-go {
-  flex: 1 1 auto; border: 0; background: var(--accent); color: #fff;
-  font-size: 13.5px; font-weight: 700; padding: 9px 14px; border-radius: 9px; cursor: pointer;
+  border: 0; background: var(--accent); color: #fff;
+  font-size: 12.5px; font-weight: 700; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
 }
 [data-theme="night"] .rh-btn-go { color: #11141A; }
+.rh-btn-gold {
+  border: 0; background: var(--gold); color: #fff;
+  font-size: 12.5px; font-weight: 700; padding: 8px 13px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+[data-theme="night"] .rh-btn-gold { color: #11141A; }
 .rh-btn-sec {
-  border: 1px solid var(--border); background: var(--surface); color: var(--ink);
-  font-size: 13px; font-weight: 600; padding: 9px 13px; border-radius: 9px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+  font-size: 12.5px; font-weight: 700; padding: 7px 11px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
 }
 .rh-btn-sec:hover { border-color: var(--gold); color: var(--gold); }
 
-/* Cover Interactive Season Bookshelf & Volume Detail Stage (v5.1 B+A+B) */
-.home-masthead {
-  background: var(--surface);
-  border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--border));
-  border-radius: 16px; box-shadow: var(--shadow); overflow: hidden;
-  padding: 20px 22px 18px; margin-bottom: 16px;
-}
-.masthead-top {
-  display: grid; grid-template-columns: 112px 1fr; gap: 18px; align-items: start;
-  margin-bottom: 14px;
-}
-.masthead-thumb {
-  position: relative; border-radius: 10px; overflow: hidden;
-  aspect-ratio: 3/4; background: #141922; cursor: zoom-in;
-  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--border));
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
-}
-.masthead-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; transition: transform .25s ease; }
-.masthead-thumb:hover img { transform: scale(1.04); }
-.masthead-thumb .cover-spine-tag {
-  bottom: 6px; left: 6px; right: 6px; font-size: 9px; padding: 2px 5px;
-  letter-spacing: 0.04em; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.masthead-info { min-width: 0; }
-.masthead-info .eyebrow { margin-bottom: 4px; font-size: 10.5px; }
-.masthead-info .book-title { font-size: clamp(26px, 4vw, 36px); margin-bottom: 4px; }
-.masthead-info .book-sub { font-size: 13.5px; margin-bottom: 8px; }
-.book-desc-toggle {
-  margin-top: 6px; border: 1px solid var(--border); border-radius: 9px;
-  background: var(--bg); padding: 7px 11px;
-}
-.book-desc-toggle summary {
-  cursor: pointer; font-size: 12px; font-weight: 700; color: var(--ink-muted);
-  list-style: none; display: flex; align-items: center; justify-content: space-between; user-select: none;
-}
-.book-desc-toggle summary::-webkit-details-marker { display: none; }
-.book-desc-toggle[open] summary { color: var(--gold); margin-bottom: 6px; }
-.book-desc-toggle .book-desc { margin-bottom: 0; font-size: 13.5px; line-height: 1.75; color: var(--ink-muted); }
-.home-masthead .collector-specs { margin-bottom: 14px; padding: 8px 10px; }
-.home-masthead .cover-cta { margin-bottom: 0; }
-
+/* 3. Commercial Bookshelf & Volume Detail Shell */
 .cover-toc-shell {
   margin-top: 0;
-  border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--border));
-  border-radius: 16px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  padding: 16px 18px 14px;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none; padding: 0;
 }
-.cover-toc-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-  margin-bottom: 12px;
+.home-section-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin: 0 0 10px;
 }
-.cover-toc-title { font-size: 14px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+.home-section-title {
+  font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; color: var(--ink);
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+}
 .cover-read-pill {
-  font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
-  background: var(--accent-soft); color: var(--accent);
+  font-family: var(--font-sans); font-size: 11px; font-weight: 700; padding: 2px 8px;
+  border-radius: 999px; background: var(--accent-soft); color: var(--accent);
 }
+.home-more-btn {
+  border: 0; background: transparent; color: var(--gold);
+  font-size: 12px; font-weight: 700; padding: 4px 2px; cursor: pointer; white-space: nowrap;
+}
+.home-more-btn:hover { text-decoration: underline; }
 
-/* Tier B: Season Horizontal Switcher */
-.season-strip {
-  display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 8px;
-  overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; margin-bottom: 14px;
-}
-.season-strip::-webkit-scrollbar { display: none; }
-.season-pill {
-  text-align: left; border: 1px solid var(--border); background: var(--bg); color: var(--ink);
-  border-radius: 12px; padding: 10px 12px; cursor: pointer; transition: all .18s ease;
-  display: flex; flex-direction: column; gap: 3px; position: relative;
-}
-.season-pill:hover { border-color: var(--gold); transform: translateY(-1px); }
-.season-pill.active {
-  border-color: var(--gold);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 13%, var(--surface)), color-mix(in srgb, var(--gold) 12%, var(--surface)));
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 14%, transparent);
-}
-.sp-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.sp-code { font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase; }
-.sp-status { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--surface-2); color: var(--ink-muted); }
-.sp-status.live { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
-.sp-title { font-family: var(--font-serif); font-size: 13.5px; font-weight: 700; line-height: 1.3; color: var(--ink); }
-.sp-sub { font-size: 11px; color: var(--ink-muted); }
-
-/* Season 16:9 Key Visual Banner */
-.season-banner {
-  position: relative; border-radius: 14px; overflow: hidden;
-  min-height: 176px; margin-bottom: 14px;
-  border: 1px solid color-mix(in srgb, var(--gold) 36%, var(--border));
-  background: #131823; color: #F5F7FA;
-  display: flex; align-items: flex-end;
-}
-.season-banner-bg {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: center 24%; opacity: 0.72;
-  transition: transform .4s ease;
-}
-.season-banner:hover .season-banner-bg { transform: scale(1.02); }
-.season-banner-scrim {
-  position: absolute; inset: 0;
-  background: linear-gradient(95deg, rgba(12,16,26,0.92) 0%, rgba(12,16,26,0.68) 54%, rgba(12,16,26,0.34) 100%),
-              linear-gradient(180deg, rgba(12,16,26,0.08) 0%, rgba(12,16,26,0.88) 100%);
-}
-.season-banner.planned-theme {
-  background: radial-gradient(circle at 82% 24%, rgba(182,138,60,0.28), transparent 46%),
-              linear-gradient(135deg, #151B28 0%, #1F283A 55%, #111520 100%);
-}
-.season-banner-content {
-  position: relative; z-index: 2; width: 100%;
-  padding: 18px 20px 16px; display: flex; flex-direction: column; gap: 6px;
-}
-.sb-kicker-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.sb-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: #E8C784; text-transform: uppercase; }
-.sb-zoom-btn {
-  border: 1px solid rgba(232,199,132,0.45); background: rgba(17,20,26,0.68); color: #F2DFB4;
-  font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; cursor: pointer;
-  backdrop-filter: blur(6px);
-}
-.sb-zoom-btn:hover { background: rgba(232,199,132,0.2); }
-.sb-title { font-family: var(--font-serif); font-size: clamp(20px, 3vw, 25px); font-weight: 700; line-height: 1.25; color: #fff; }
-.sb-desc { font-size: 12.8px; line-height: 1.6; color: rgba(240,244,250,0.86); max-width: 660px; }
-.sb-prog-wrap { display: flex; align-items: center; gap: 10px; max-width: 420px; margin-top: 2px; }
-.sb-prog-track { flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.18); overflow: hidden; }
-.sb-prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #74A9D8, #E8C784); }
-.sb-prog-text { font-size: 11.5px; font-weight: 700; color: #E8C784; white-space: nowrap; }
-
-/* Bookshelf Filter Bar */
+/* Bookshelf Filter Bar (Single Horizontal Row) */
 .shelf-toolbar {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
   margin-bottom: 12px;
 }
-.shelf-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.shelf-filters {
+  display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px;
+}
+.shelf-filters::-webkit-scrollbar { display: none; }
 .shelf-filter-btn {
-  border: 1px solid var(--border); background: var(--bg); color: var(--ink-muted);
-  font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+  flex: 0 0 auto;
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted);
+  font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
 }
 .shelf-filter-btn:hover { border-color: var(--gold); color: var(--ink); }
 .shelf-filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 [data-theme="night"] .shelf-filter-btn.active { color: #11141A; }
 
-/* Tier A: Volume Cover Bookshelf Grid */
+/* Clean Un-obscured Volume Cover Grid */
 .vol-shelf-grid {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
 }
 .vol-book-card {
   display: flex; flex-direction: column; text-align: left;
-  border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink);
   border-radius: 13px; overflow: hidden; cursor: pointer;
   transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
   padding: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
 }
 .vol-book-card:hover {
   transform: translateY(-3px);
   border-color: color-mix(in srgb, var(--gold) 65%, var(--border));
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.13);
 }
 .vol-book-card.is-current {
   border-color: var(--gold);
@@ -1148,50 +1200,184 @@ body.no-char-ref .char-ref:hover {
   display: block; transition: transform .32s ease;
 }
 .vol-book-card:hover .vol-book-cover img { transform: scale(1.035); }
-.vol-book-card.is-preview .vol-book-cover img { filter: brightness(0.76) saturate(0.86); }
-.vol-book-card.is-preview:hover .vol-book-cover img { filter: brightness(0.9) saturate(0.98); }
+.vol-book-card.is-preview .vol-book-cover img { filter: brightness(0.93); }
+.vol-book-card.is-preview:hover .vol-book-cover img { filter: brightness(1); }
 .vbc-scrim {
-  position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(10,14,22,0.5) 0%, transparent 32%, transparent 66%, rgba(10,14,22,0.78) 100%);
+  position: absolute; left: 0; right: 0; bottom: 0; height: 34px;
+  background: linear-gradient(180deg, transparent 0%, rgba(10,14,22,0.52) 100%);
   pointer-events: none;
 }
 .vbc-top-bar {
-  position: absolute; top: 8px; left: 8px; right: 8px;
+  position: absolute; top: 7px; left: 7px; right: 7px;
   display: flex; align-items: center; justify-content: space-between; gap: 4px;
+  pointer-events: none;
 }
 .vbc-vol-tag {
-  background: rgba(14, 18, 28, 0.82); color: #E8C784;
-  border: 1px solid rgba(232, 199, 132, 0.45);
-  font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em;
-  padding: 2px 7px; border-radius: 6px; backdrop-filter: blur(4px);
+  background: rgba(14, 18, 28, 0.72); color: #F2D79A;
+  border: 1px solid rgba(232, 199, 132, 0.36);
+  font-size: 10px; font-weight: 800; letter-spacing: 0.06em;
+  padding: 2px 6px; border-radius: 6px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
 .vbc-status-tag {
   font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
-  background: rgba(14, 18, 28, 0.82); color: #E6ECF5; backdrop-filter: blur(4px);
+  background: rgba(14, 18, 28, 0.76); color: #E6ECF5;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
-.vbc-status-tag.done { background: rgba(34, 118, 72, 0.92); color: #fff; }
-.vbc-status-tag.reading { background: rgba(45, 95, 145, 0.92); color: #fff; }
-.vbc-status-tag.serial { background: rgba(182, 138, 60, 0.92); color: #11141A; }
-.vbc-status-tag.preview { background: rgba(20, 24, 34, 0.84); color: #E8C784; border: 1px solid rgba(232,199,132,0.42); }
+.vbc-status-tag.done { background: rgba(34, 118, 72, 0.9); color: #fff; }
+.vbc-status-tag.reading { background: rgba(39, 98, 158, 0.92); color: #fff; }
+.vbc-status-tag.serial { background: rgba(212, 162, 68, 0.94); color: #11141A; }
+.vbc-status-tag.preview { background: rgba(18, 22, 32, 0.78); color: #E8C784; border: 1px solid rgba(232,199,132,0.42); }
 .vbc-bottom-meta {
-  position: absolute; left: 8px; right: 8px; bottom: 8px;
-  display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  font-size: 11px; font-weight: 700; color: #F5F7FA;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+  position: absolute; left: 7px; right: 7px; bottom: 7px;
+  display: flex; align-items: center; justify-content: flex-end; gap: 5px;
+  pointer-events: none;
 }
 .vbc-bm-pill {
-  background: rgba(182,138,60,0.92); color: #11141A;
+  background: rgba(212, 162, 68, 0.94); color: #11141A;
   padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 800;
 }
 .vbc-prog-bar {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
-  background: rgba(255,255,255,0.2);
+  position: absolute; left: 0; right: 0; bottom: 0; height: 3.5px;
+  background: rgba(255,255,255,0.22);
 }
 .vbc-prog-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #6EB2EC, #E8C784); }
-.vol-book-body { padding: 10px 11px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-.vol-book-title { font-family: var(--font-serif); font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--ink); }
-.vol-book-sub { font-size: 11.5px; color: var(--ink-muted); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.vol-book-foot { margin-top: auto; padding-top: 6px; font-size: 11px; font-weight: 600; color: var(--gold); display: flex; justify-content: space-between; align-items: center; }
+.vol-book-body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.vol-book-title {
+  font-family: var(--font-serif); font-size: 13.5px; font-weight: 700; line-height: 1.32; color: var(--ink);
+  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+}
+.vol-book-foot {
+  font-size: 11px; font-weight: 600; color: var(--ink-muted);
+  display: flex; justify-content: space-between; align-items: center; gap: 4px;
+}
+.vol-book-foot .vbf-accent { color: var(--gold); }
+
+/* 4. Home Featured CG Showcase & Cast Rails */
+.home-showcase-wrap { margin-top: 24px; display: flex; flex-direction: column; gap: 22px; }
+.cg-showcase-rail {
+  display: flex; gap: 11px; overflow-x: auto; scroll-snap-type: x proximity;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 2px 0 6px;
+}
+.cg-showcase-rail::-webkit-scrollbar { display: none; }
+.cg-showcase-card {
+  flex: 0 0 264px; scroll-snap-align: start;
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+  border-radius: 12px; overflow: hidden; cursor: pointer; text-align: left; padding: 0;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+.cg-showcase-card:hover {
+  transform: translateY(-2px); border-color: var(--gold);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+.cg-sc-thumb {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; background: #121620; overflow: hidden;
+}
+.cg-sc-thumb img {
+  width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease;
+}
+.cg-showcase-card:hover .cg-sc-thumb img { transform: scale(1.035); }
+.cg-sc-tag {
+  position: absolute; top: 7px; left: 7px;
+  background: rgba(14, 18, 28, 0.72); color: #F2D79A;
+  border: 1px solid rgba(232, 199, 132, 0.34);
+  font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.cg-sc-cap {
+  padding: 8px 10px 9px;
+  font-size: 12px; font-weight: 600; color: var(--ink); line-height: 1.38;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cg-showcase-more {
+  flex: 0 0 132px; scroll-snap-align: start;
+  border: 1px dashed color-mix(in srgb, var(--gold) 55%, var(--border));
+  background: var(--surface); color: var(--gold); border-radius: 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; font-size: 12.5px; font-weight: 700; padding: 14px;
+  transition: background .16s, border-color .16s;
+}
+.cg-showcase-more:hover { background: var(--gold-soft); border-color: var(--gold); }
+
+.cast-rail {
+  display: flex; gap: 10px; overflow-x: auto;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 2px 0 4px;
+}
+.cast-rail::-webkit-scrollbar { display: none; }
+.cast-mini-card {
+  flex: 0 0 84px; border: 0; background: transparent; color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  cursor: pointer; padding: 2px; text-align: center;
+}
+.cast-mini-ava {
+  width: 66px; height: 66px; border-radius: 50%; overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--gold) 45%, var(--border));
+  background: #141922; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform .18s ease, border-color .18s ease;
+}
+.cast-mini-card:hover .cast-mini-ava { transform: scale(1.06); border-color: var(--gold); }
+.cast-mini-ava img { width: 100%; height: 100%; object-fit: cover; object-position: center 14%; display: block; }
+.cast-mini-name { font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+.cast-mini-role { font-size: 10px; color: var(--ink-muted); line-height: 1.2; }
+
+/* 5. Collapsible Collector's Edition About Drawer (Bottom, Sync-Safe) */
+.home-about-drawer {
+  margin-top: 24px;
+  border: 1px solid var(--border); border-radius: 14px;
+  background: var(--surface); overflow: hidden;
+}
+.home-about-drawer > summary {
+  list-style: none; cursor: pointer; padding: 12px 15px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 13px; font-weight: 700; color: var(--ink-muted); user-select: none;
+}
+.home-about-drawer > summary::-webkit-details-marker { display: none; }
+.home-about-drawer[open] > summary { color: var(--gold); border-bottom: 1px dashed var(--border); }
+.home-about-body { padding: 15px; }
+.masthead-top {
+  display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: start; margin-bottom: 12px;
+}
+.masthead-thumb {
+  position: relative; border-radius: 10px; overflow: hidden;
+  aspect-ratio: 3/4; background: #141922; cursor: zoom-in;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--border));
+}
+.masthead-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
+.masthead-thumb .cover-spine-tag {
+  bottom: 5px; left: 5px; right: 5px; font-size: 8.5px; padding: 2px 4px;
+  letter-spacing: 0.04em; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.masthead-info { min-width: 0; }
+.masthead-info .eyebrow { margin-bottom: 4px; font-size: 10px; }
+.masthead-info .book-title { font-size: 22px; margin-bottom: 3px; }
+.masthead-info .book-sub { font-size: 12.5px; margin-bottom: 6px; }
+.home-about-body .book-desc { font-size: 13px; line-height: 1.72; color: var(--ink-muted); margin-bottom: 12px; }
+.home-about-body .collector-specs { margin-bottom: 12px; padding: 8px 10px; }
+.home-about-body .cover-cta { margin-bottom: 0; }
+
+/* Volume Detail Page: Per-Volume CG Preview Strip */
+.vd-cg-section { margin: 0 0 18px; }
+.vd-cg-rail {
+  display: flex; gap: 10px; overflow-x: auto;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 2px 0 4px;
+}
+.vd-cg-rail::-webkit-scrollbar { display: none; }
+.vd-cg-card {
+  flex: 0 0 216px; border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+  border-radius: 10px; overflow: hidden; cursor: pointer; text-align: left; padding: 0;
+  transition: transform .16s ease, border-color .16s ease;
+}
+.vd-cg-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+.vd-cg-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #131823; }
+.vd-cg-cap {
+  padding: 6px 8px; font-size: 11.5px; font-weight: 600; color: var(--ink-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.sb-prog-wrap { display: flex; align-items: center; gap: 10px; max-width: 420px; margin-top: 2px; }
+.sb-prog-track { flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.18); overflow: hidden; }
+.sb-prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #74A9D8, #E8C784); }
+.sb-prog-text { font-size: 11.5px; font-weight: 700; color: #E8C784; white-space: nowrap; }
 
 /* Tier 2: Volume Detail Page + Embedded Tier B Quick Switcher */
 .vol-detail-nav {
@@ -1479,15 +1665,24 @@ body.no-char-ref .char-ref:hover {
 .hub-legacy-slots[open] .slot-list { margin-top: 10px; }
 
 @media (max-width: 740px) {
-  .home-masthead { padding: 14px 14px 15px; }
-  .masthead-top { grid-template-columns: 82px 1fr; gap: 12px; }
-  .season-strip { display: flex; }
-  .season-pill { flex: 0 0 156px; }
+  #view-cover { padding: 10px 12px 96px; }
+  .season-slide { flex: 0 0 90%; scroll-snap-align: start; }
+  .season-nav-arrow { display: none; }
+  .shc-bar { padding: 9px 12px 10px; }
+  .shc-title { font-size: 14.5px; }
+  .shc-sub { font-size: 11px; }
+  .shc-prog-chip { display: none; }
+  .season-dots-bar { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; gap: 6px; margin-top: 8px; padding-bottom: 2px; }
+  .season-dots-bar::-webkit-scrollbar { display: none; }
+  .season-dot-pill { flex: 0 0 auto; padding: 4px 9px; font-size: 11px; white-space: nowrap; }
+  .rh-compact-row { gap: 9px; }
+  .rh-btn-go, .rh-btn-gold { padding: 7px 12px; font-size: 12px; }
   .vol-shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cg-showcase-card { flex: 0 0 236px; }
   .vd-hero-inner { grid-template-columns: 1fr; gap: 14px; padding: 16px; }
   .vd-cover-box { max-width: 190px; margin: 0 auto; }
-  .cover-toc-shell { padding: 13px 12px 12px; }
   .cover-toc-list { grid-template-columns: 1fr; }
+  .masthead-top { grid-template-columns: 78px 1fr; gap: 12px; }
   .hub-backdrop { align-items: flex-end; justify-content: center; }
   .hub-sheet {
     width: 100%; height: 86vh; border-left: 0; border-top: 1px solid var(--border);
@@ -1507,7 +1702,7 @@ body.no-char-ref .char-ref:hover {
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand" onclick="switchView('cover')">
-      灰燼助教 <span class="edition-pill">HKD 188 單主線典藏版 · v5.1.0</span>
+      灰燼助教 <span class="edition-pill">HKD 188 單主線典藏版 · v5.2.0</span>
     </div>
     <nav class="nav-tabs">
       <button class="nav-btn active" data-tab="cover" onclick="switchView('cover')">封面</button>
@@ -1599,49 +1794,57 @@ body.no-char-ref .char-ref:hover {
 
 <!-- COVER -->
 <main class="view active" id="view-cover">
-  <section class="home-masthead">
-    <div class="masthead-top">
-      <div class="masthead-thumb" data-lightbox-asset="cover" title="點擊放大典藏版主封面">
-        <img data-asset="cover" alt="灰燼助教 典藏版封面">
-        <div class="cover-spine-tag">V5.1.0 · 單主線輕小說典藏版</div>
-      </div>
-      <div class="masthead-info">
-        <div class="eyebrow">Vol.1–6 · 31 Chapters · 149 Gallery CGs · 單主線正史版 · v5.1.0</div>
-        <h1 class="book-title">灰燼助教</h1>
-        <div class="book-sub">退役王子的低調學園生活，與無處可逃的邊境暗流</div>
-        <details class="book-desc-toggle">
-          <summary><span>📖 作品簡介（點擊展開）</span><span style="font-size:11px;opacity:.75">40 卷長篇正史</span></summary>
-          <p class="book-desc">
-            曾為奧瑞利亞王國拚盡一切的頂尖指揮官 Athrun，在北境看透禁忌黑幕後隱退，以「Alex 助教」之名潛入享有三國治外法權的蒼銀中立學院。表面上是冷靜克制、只想守住日常的戰術科助教——直到雨夜運河橋的藍紫魔石、精靈古禮的驚天誤會、月下掉落的暗紅髮夾與暴風碼頭的戰火，將所有命運交織在一起。
-          </p>
-        </details>
-      </div>
-    </div>
-    <div class="collector-specs">
-        <div><div class="spec-num">6 卷 31 章</div><div class="spec-lbl">約34.6萬字正史連載</div></div>
-        <div><div class="spec-num">單主線</div><div class="spec-lbl">純粹正史輕小說</div></div>
-        <div><div class="spec-num">Vol.6 連載中</div><div class="spec-lbl">王都危城政變篇・起</div></div>
-        <div><div class="spec-num">149 幅</div><div class="spec-lbl">彩頁・空鏡與設定</div></div>
-      </div>
-      <div class="cover-cta">
-      <button class="btn-primary" id="resumeBtn" style="display:none" onclick="startReading(true)">▶ 繼續上次閱讀</button>
-      <button class="btn-primary" id="startFreshBtn" onclick="startReading(false)">從第一章開始閱讀</button>
-      <button class="btn-primary" onclick="jumpEpisode('v6_ep01')" style="background:var(--gold);border-color:var(--gold);">直達 Vol.6《王都危城政變篇・起》</button>
-      <button class="btn-secondary" onclick="openReaderHub('bookmarks')">📑 我的書籤與進度</button>
-    </div>
-  </section>
+  <!-- 1. Full-Visual Swipeable Season Cover Carousel -->
+  <section class="home-hero-wrap" id="homeHeroWrap" aria-label="四季主視覺滑動選季"></section>
 
+  <!-- 2. Sleek Compact Continue / Start Reading Dock -->
   <div class="resume-hero-card" id="coverResumeCard"></div>
   <div class="bookmark-banner" id="bookmarkBanner" style="display:none"></div>
 
+  <!-- 3. Active Season Volume Bookshelf / Single Volume Detail Page -->
   <section class="cover-toc-shell" id="coverTocShell" aria-label="分季書架與單卷專頁">
-    <div class="cover-toc-head">
-      <div class="cover-toc-title">📚 分季文庫書架 <span class="cover-read-pill" id="coverReadSummary">已讀 0 / 31 章</span></div>
-      <button type="button" class="vol-mini-btn" onclick="openReaderHub('toc')">展開完整進度表</button>
-    </div>
     <div id="coverLibraryRoot"></div>
-    <div class="toc-coming-soon" style="padding:10px 14px;font-size:12px;color:#9aa3b2;border-top:1px dashed rgba(255,255,255,0.12);margin-top:6px;">Vol.1–5 完稿＋Vol.6 連載中（共 31 章 · Canon v3.0.0）</div>
   </section>
+
+  <!-- 4. Featured CG Showcase & Main Cast Rails -->
+  <section class="home-showcase-wrap" id="homeShowcaseWrap" aria-label="精選彩頁與登場角色"></section>
+
+  <!-- 5. Collapsible Collector's Edition Info & Sync Anchors -->
+  <details class="home-about-drawer" id="homeAboutDrawer">
+    <summary>
+      <span>📖 作品簡介、連載規格與快捷入口</span>
+      <span style="font-size:11px;opacity:.75">40 卷正史典藏版 ▾</span>
+    </summary>
+    <div class="home-about-body">
+      <div class="masthead-top">
+        <div class="masthead-thumb" data-lightbox-asset="cover" title="點擊放大典藏版主封面">
+          <img data-asset="cover" alt="灰燼助教 典藏版封面">
+          <div class="cover-spine-tag">V5.2.0 · 單主線輕小說典藏版</div>
+        </div>
+        <div class="masthead-info">
+          <div class="eyebrow">Vol.1–6 · 36 Chapters · 154 Gallery CGs · 單主線正史版 · v5.2.0</div>
+          <h1 class="book-title">灰燼助教</h1>
+          <div class="book-sub">退役王子的低調學園生活，與無處可逃的邊境暗流</div>
+        </div>
+      </div>
+      <p class="book-desc">
+        曾為奧瑞利亞王國拚盡一切的頂尖指揮官 Athrun，在北境看透禁忌黑幕後隱退，以「Alex 助教」之名潛入享有三國治外法權的蒼銀中立學院。表面上是冷靜克制、只想守住日常的戰術科助教——直到雨夜運河橋的藍紫魔石、精靈古禮的驚天誤會、月下掉落的暗紅髮夾與暴風碼頭的戰火，將所有命運交織在一起。
+      </p>
+      <div class="collector-specs">
+        <div><div class="spec-num">6 卷 36 章</div><div class="spec-lbl">約41.9萬字正史連載</div></div>
+        <div><div class="spec-num">單主線</div><div class="spec-lbl">純粹正史輕小說</div></div>
+        <div><div class="spec-num">Vol.6 完結</div><div class="spec-lbl">王都危城政變篇・起</div></div>
+        <div><div class="spec-num">154 幅</div><div class="spec-lbl">彩頁・空鏡與設定</div></div>
+      </div>
+      <div class="cover-cta">
+        <button class="btn-primary" id="resumeBtn" style="display:none" onclick="startReading(true)">▶ 繼續上次閱讀</button>
+        <button class="btn-primary" id="startFreshBtn" onclick="startReading(false)">從第一章開始閱讀</button>
+        <button class="btn-primary" onclick="jumpEpisode('v6_ep01')" style="background:var(--gold);border-color:var(--gold);">直達 Vol.6《王都危城政變篇・起》</button>
+        <button class="btn-secondary" onclick="openReaderHub('bookmarks')">📑 我的書籤與進度</button>
+      </div>
+      <div class="toc-coming-soon" style="padding:10px 14px;font-size:12px;color:#9aa3b2;border-top:1px dashed rgba(255,255,255,0.12);margin-top:6px;">Vol.1–6（共 36 章）已全數完稿收錄（Canon v3.0.0）</div>
+    </div>
+  </details>
 </main>
 
 <!-- READER -->
@@ -1928,19 +2131,19 @@ body.no-char-ref .char-ref:hover {
 <main class="view" id="view-gallery">
   <div class="gal-toolbar">
     <div class="gal-filter-bar" id="galFilterBar">
-      <button class="gal-pill active" data-gal-filter="all" onclick="filterGallery('all')">全部典藏 <span class="gp-cnt" id="cnt-all">149</span></button>
+      <button class="gal-pill active" data-gal-filter="all" onclick="filterGallery('all')">全部典藏 <span class="gp-cnt" id="cnt-all">154</span></button>
       <button class="gal-pill" data-gal-filter="covers" onclick="filterGallery('covers')">單卷封面 <span class="gp-cnt" id="cnt-covers">8</span></button>
       <button class="gal-pill" data-gal-filter="bonus" onclick="filterGallery('bonus')">特典與空鏡 <span class="gp-cnt" id="cnt-bonus">2</span></button>
       <button class="gal-pill" data-gal-filter="vol1" onclick="filterGallery('vol1')">Vol.1 <span class="gp-cnt" id="cnt-vol1">38</span></button>
       <button class="gal-pill" data-gal-filter="vol2" onclick="filterGallery('vol2')">Vol.2 <span class="gp-cnt" id="cnt-vol2">32</span></button>
       <button class="gal-pill" data-gal-filter="vol3" onclick="filterGallery('vol3')">Vol.3 <span class="gp-cnt" id="cnt-vol3">28</span></button>
-      <button class="gal-pill" data-gal-filter="vol4" onclick="filterGallery('vol4')">Vol.4 <span class="gp-cnt" id="cnt-vol4">12</span></button>
+      <button class="gal-pill" data-gal-filter="vol4" onclick="filterGallery('vol4')">Vol.4 <span class="gp-cnt" id="cnt-vol4">17</span></button>
       <button class="gal-pill" data-gal-filter="vol5" onclick="filterGallery('vol5')">Vol.5 <span class="gp-cnt" id="cnt-vol5">18</span></button>
       <button class="gal-pill" data-gal-filter="armory" onclick="filterGallery('armory')">紋章與裝備 <span class="gp-cnt" id="cnt-armory">7</span></button>
       <button class="gal-pill" data-gal-filter="world" onclick="filterGallery('world')">場景與夥伴 <span class="gp-cnt" id="cnt-world">4</span></button>
     </div>
     <div class="gal-status-bar">
-      <span id="galCountLabel">目前顯示：全部典藏共 149 幅高畫質彩頁與設定圖（與正文章節 100% 同步）</span>
+      <span id="galCountLabel">目前顯示：全部典藏共 154 幅高畫質彩頁與設定圖（與正文章節 100% 同步）</span>
       <span>點擊任意彩頁放大・支援鍵盤 ←/→ 與手機左右滑動翻頁</span>
     </div>
   </div>
@@ -2087,17 +2290,22 @@ body.no-char-ref .char-ref:hover {
   </div>
 
   <div class="gal-group" data-gal-cat="vol4" data-gal-label="Vol.4・翠霧聖樹篇">
-    <h3 class="section-subhead">Vol.4《翠霧聖樹篇》全彩插畫<span>12 幅</span></h3>
+    <h3 class="section-subhead">Vol.4《翠霧聖樹篇》全彩插畫<span>17 幅</span></h3>
     <div class="gallery-grid">
       <div class="gal-item" data-lightbox-asset="cg_v4_ch1_silverleaf_gate" data-lb-cat="Vol.4 · 翠霧聖樹篇"><img data-asset="cg_v4_ch1_silverleaf_gate" alt="銀葉之門晨霧解圍——Sylphia 凌空降臨與界碑暗斑" loading="lazy"><div class="gal-cap"><span>銀葉之門晨霧解圍——Sylphia 凌空降臨與界碑暗斑</span><span class="gal-badge">Vol.4 Ch.1</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_v4_ch1_council_standoff" data-lb-cat="Vol.4 · 翠霧聖樹篇"><img data-asset="cg_v4_ch1_council_standoff" alt="白玉議庭對峙——封林控訴與《翠嵐流影》的冷鋒" loading="lazy"><div class="gal-cap"><span>白玉議庭對峙——封林控訴與《翠嵐流影》的冷鋒</span><span class="gal-badge">Vol.4 Ch.1</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v4_ch1_jade_pact" data-lb-cat="Vol.4 · 翠霧聖樹篇"><img data-asset="cg_v4_ch1_jade_pact" alt="白玉議庭翡翠律契成光——反將一軍的對等條款與銀葉戰書" loading="lazy"><div class="gal-cap"><span>白玉議庭翡翠律契成光——反將一軍的對等條款與銀葉戰書</span><span class="gal-badge">Vol.4 Ch.1</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_v4_ch2_dew_scroll" data-lb-cat="Vol.4 · 翠霧聖樹篇"><img data-asset="cg_v4_ch2_dew_scroll" alt="祈露廳月光竹簡——Elena 捧卷感應《古代血脈殘卷》" loading="lazy"><div class="gal-cap"><span>祈露廳月光竹簡——Elena 捧卷感應《古代血脈殘卷》</span><span class="gal-badge">Vol.4 Ch.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v4_ch2_guesthouse_briefing" data-lb-cat="Vol.4 · 翠霧聖樹篇"><img data-asset="cg_v4_ch2_guesthouse_briefing" alt="東翼客館星夜分工——暖燈原木桌與雙線微風示警銀幣" loading="lazy"><div class="gal-cap"><span>東翼客館星夜分工——暖燈原木桌與雙線微風示警銀幣</span><span class="gal-badge">Vol.4 Ch.2</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_v4_ch2_aqueduct_proof" data-lb-cat="Vol.4 · 翠霧聖樹篇"><img data-asset="cg_v4_ch2_aqueduct_proof" alt="暮色引水石槽對峙——Livia 與 Clarissa 憑青銅閘鑰斷齒與通行符反制外貿署副執事" loading="lazy"><div class="gal-cap"><span>暮色引水石槽對峙——Livia 與 Clarissa 憑青銅閘鑰斷齒與通行符反制外貿署副執事</span><span class="gal-badge">Vol.4 Ch.2</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v4_ch3_elena_pulse" data-lb-cat="Vol.4 · 翠霧聖樹篇"><img data-asset="cg_v4_ch3_elena_pulse" alt="第一試煉〈林心辨脈〉——九條氣根齊鳴灑落翡翠親和光塵" loading="lazy"><div class="gal-cap"><span>第一試煉〈林心辨脈〉——九條氣根齊鳴灑落翡翠親和光塵</span><span class="gal-badge">Vol.4 Ch.3</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_v4_ch3_trial_clarissa" data-lb-cat="Vol.4 · 翠霧聖樹篇"><img data-asset="cg_v4_ch3_trial_clarissa" alt="第二試煉〈素手導流〉——Clarissa 徒手解陣平息狂暴六脈" loading="lazy"><div class="gal-cap"><span>第二試煉〈素手導流〉——Clarissa 徒手解陣平息狂暴六脈</span><span class="gal-badge">Vol.4 Ch.3</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_v4_ch3_aerion_duel" data-lb-cat="Vol.4 · 翠霧聖樹篇"><img data-asset="cg_v4_ch3_aerion_duel" alt="第三試煉〈銀葉決鬥〉——禁魔紅線下銀樺木杖卸飛《翠嵐流影》" loading="lazy"><div class="gal-cap"><span>第三試煉〈銀葉決鬥〉——禁魔紅線下銀樺木杖卸飛《翠嵐流影》</span><span class="gal-badge">Vol.4 Ch.3</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_v4_ch4_ceremony_entrance" data-lb-cat="Vol.4 · 翠霧聖樹篇"><img data-asset="cg_v4_ch4_ceremony_entrance" alt="月影露台祈樹小宴——Sylphia 聖樹祭典服絕美登場" loading="lazy"><div class="gal-cap"><span>月影露台祈樹小宴——Sylphia 聖樹祭典服絕美登場</span><span class="gal-badge">Vol.4 Ch.4</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_v4_ch4_moon_confession" data-lb-cat="Vol.4 · 翠霧聖樹篇"><img data-asset="cg_v4_ch4_moon_confession" alt="月下露台的百年之約——藍寶石誤會昇華為直球告白" loading="lazy"><div class="gal-cap"><span>月下露台的百年之約——藍寶石誤會昇華為直球告白</span><span class="gal-badge">Vol.4 Ch.4</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v4_ch4_terrace_breach" data-lb-cat="Vol.4 · 翠霧聖樹篇"><img data-asset="cg_v4_ch4_terrace_breach" alt="月影露台紫蝕劇變——Sylphia 劃開祭典長裙與蒼銀小隊緊急迎戰" loading="lazy"><div class="gal-cap"><span>月影露台紫蝕劇變——Sylphia 劃開祭典長裙與蒼銀小隊緊急迎戰</span><span class="gal-badge">Vol.4 Ch.4</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_v4_ch5_bridge_duo" data-lb-cat="Vol.4 · 翠霧聖樹篇"><img data-asset="cg_v4_ch5_bridge_duo" alt="第一石橋血火合流——Alex 助教與 Aerion 並肩斷後" loading="lazy"><div class="gal-cap"><span>第一石橋血火合流——Alex 助教與 Aerion 並肩斷後</span><span class="gal-badge">Vol.4 Ch.5</span></div></div>
+      <div class="gal-item" data-lightbox-asset="cg_v4_ch5_altar_shield" data-lb-cat="Vol.4 · 翠霧聖樹篇"><img data-asset="cg_v4_ch5_altar_shield" alt="樹心祭壇血火相護——Livia 擋刃負傷與 Clarissa 震怒展開星銀折射陣" loading="lazy"><div class="gal-cap"><span>樹心祭壇血火相護——Livia 擋刃負傷與 Clarissa 震怒展開星銀折射陣</span><span class="gal-badge">Vol.4 Ch.5</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_v4_ch5_emerald_awakening" data-lb-cat="Vol.4 · 翠霧聖樹篇"><img data-asset="cg_v4_ch5_emerald_awakening" alt="樹心祭壇絕境共鳴——Elena 覺醒〈翠脈共鳴〉喚醒古林" loading="lazy"><div class="gal-cap"><span>樹心祭壇絕境共鳴——Elena 覺醒〈翠脈共鳴〉喚醒古林</span><span class="gal-badge">Vol.4 Ch.5</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_v4_ch6_wrist_frost" data-lb-cat="Vol.4 · 翠霧聖樹篇"><img data-asset="cg_v4_ch6_wrist_frost" alt="東翼客館晨光換藥——Elena 溫柔守護左腕封魔寒傷" loading="lazy"><div class="gal-cap"><span>東翼客館晨光換藥——Elena 溫柔守護左腕封魔寒傷</span><span class="gal-badge">Vol.4 Ch.6</span></div></div>
       <div class="gal-item" data-lightbox-asset="cg_v4_ch6_tower_summons" data-lb-cat="Vol.4 · 翠霧聖樹篇"><img data-asset="cg_v4_ch6_tower_summons" alt="法塔密函與公開聽證急信——阿爾卡迪亞評議院傳喚令" loading="lazy"><div class="gal-cap"><span>法塔密函與公開聽證急信——阿爾卡迪亞評議院傳喚令</span><span class="gal-badge">Vol.4 Ch.6</span></div></div>
@@ -2187,15 +2395,15 @@ body.no-char-ref .char-ref:hover {
 <div class="toast" id="toast"></div>
 
 <script>
-const ASSETS = {"bg_archive": "assets/bg_archive.webp", "bg_blighted_root_cavern": "assets/bg_blighted_root_cavern.webp", "bg_capital_snowgate": "assets/bg_capital_snowgate.webp", "bg_cathedral_dragon": "assets/bg_cathedral_dragon.webp", "bg_dew_prayer_hall": "assets/bg_dew_prayer_hall.webp", "bg_dwarven_forge": "assets/bg_dwarven_forge.webp", "bg_emerald_sanctuary": "assets/bg_emerald_sanctuary.webp", "bg_harbor_estelan": "assets/bg_harbor_estelan.webp", "bg_moonshadow_terrace": "assets/bg_moonshadow_terrace.webp", "bg_silverleaf_arena": "assets/bg_silverleaf_arena.webp", "bg_underground_aqueduct": "assets/bg_underground_aqueduct.webp", "bg_white_jade_council": "assets/bg_white_jade_council.webp", "cg_canal": "assets/cg_canal.webp", "cg_celestine": "assets/cg_celestine.webp", "cg_celestine_priv": "assets/cg_celestine_priv.webp", "cg_ch1_brooch_corridor": "assets/cg_ch1_brooch_corridor.webp", "cg_ch1_livia_ambush": "assets/cg_ch1_livia_ambush.webp", "cg_ch2_estelan_stroll": "assets/cg_ch2_estelan_stroll.webp", "cg_ch2_rain_wrath": "assets/cg_ch2_rain_wrath.webp", "cg_ch2_shiro_pocket": "assets/cg_ch2_shiro_pocket.webp", "cg_ch3_archive": "assets/cg_ch3_archive.webp", "cg_ch3_balcony": "assets/cg_ch3_balcony.webp", "cg_ch3_duel": "assets/cg_ch3_duel.webp", "cg_ch3_infirmary": "assets/cg_ch3_infirmary.webp", "cg_ch3_tunnel_vow": "assets/cg_ch3_tunnel_vow.webp", "cg_ch3_white_letter": "assets/cg_ch3_white_letter.webp", "cg_elena": "assets/cg_elena.webp", "cg_ep02_study": "assets/cg_ep02_study.webp", "cg_ep06_harbor": "assets/cg_ep06_harbor.webp", "cg_ep11_banquet": "assets/cg_ep11_banquet.webp", "cg_harbor_battle": "assets/cg_harbor_battle.webp", "cg_ice_blade": "assets/cg_ice_blade.webp", "cg_int1_greenhouse": "assets/cg_int1_greenhouse.webp", "cg_int1_tea_shiro": "assets/cg_int1_tea_shiro.webp", "cg_livia": "assets/cg_livia.webp", "cg_livia_reveal": "assets/cg_livia_reveal.webp", "cg_silvia": "assets/cg_silvia.webp", "cg_sr_coat": "assets/cg_sr_coat.webp", "cg_summer_bonus": "assets/cg_summer_bonus.webp", "cg_v1_ch1_canteen": "assets/cg_v1_ch1_canteen.webp", "cg_v1_ch1_clarissa_peek": "assets/cg_v1_ch1_clarissa_peek.webp", "cg_v1_ch1_lecture_hall": "assets/cg_v1_ch1_lecture_hall.webp", "cg_v1_ch2_archive_desk": "assets/cg_v1_ch2_archive_desk.webp", "cg_v1_ch2_canal_bridge": "assets/cg_v1_ch2_canal_bridge.webp", "cg_v1_ch2_map_deal": "assets/cg_v1_ch2_map_deal.webp", "cg_v1_ch3_council_room": "assets/cg_v1_ch3_council_room.webp", "cg_v1_ch3_lecture_hall": "assets/cg_v1_ch3_lecture_hall.webp", "cg_v1_ch3_south_gate_depart": "assets/cg_v1_ch3_south_gate_depart.webp", "cg_v1_ch4_estelan_mist_overlook": "assets/cg_v1_ch4_estelan_mist_overlook.webp", "cg_v1_ch4_port_ledger": "assets/cg_v1_ch4_port_ledger.webp", "cg_v1_ch5_belltower_roof": "assets/cg_v1_ch5_belltower_roof.webp", "cg_v1_ch5_inn_corridor": "assets/cg_v1_ch5_inn_corridor.webp", "cg_v1_ch5_victor_tea": "assets/cg_v1_ch5_victor_tea.webp", "cg_v1_ch5_warehouse_shadow": "assets/cg_v1_ch5_warehouse_shadow.webp", "cg_v1_ch6_celestine_disarm": "assets/cg_v1_ch6_celestine_disarm.webp", "cg_v1_ch6_vargo_duel": "assets/cg_v1_ch6_vargo_duel.webp", "cg_v1_clinic_fire": "assets/cg_v1_clinic_fire.webp", "cg_v1_coast_camp": "assets/cg_v1_coast_camp.webp", "cg_v1_magic_class_shin_luna": "assets/cg_v1_magic_class_shin_luna.webp", "cg_v1_morning_porridge": "assets/cg_v1_morning_porridge.webp", "cg_v2_ch1_bella_hallway": "assets/cg_v2_ch1_bella_hallway.webp", "cg_v2_ch1_shoulder_care": "assets/cg_v2_ch1_shoulder_care.webp", "cg_v2_ch1_sunset_walk": "assets/cg_v2_ch1_sunset_walk.webp", "cg_v2_ch2_blitz_chess": "assets/cg_v2_ch2_blitz_chess.webp", "cg_v2_ch2_clarissa_array": "assets/cg_v2_ch2_clarissa_array.webp", "cg_v2_ch2_shiro_ribbon_nap": "assets/cg_v2_ch2_shiro_ribbon_nap.webp", "cg_v2_ch3_fortress_gate": "assets/cg_v2_ch3_fortress_gate.webp", "cg_v2_ch3_guild_tavern": "assets/cg_v2_ch3_guild_tavern.webp", "cg_v2_ch3_livia_upwind": "assets/cg_v2_ch3_livia_upwind.webp", "cg_v2_ch3_mountain_road": "assets/cg_v2_ch3_mountain_road.webp", "cg_v2_ch4_dorn_pressure": "assets/cg_v2_ch4_dorn_pressure.webp", "cg_v2_ch4_leonhart_glimpse": "assets/cg_v2_ch4_leonhart_glimpse.webp", "cg_v2_ch4_midnight_departure": "assets/cg_v2_ch4_midnight_departure.webp", "cg_v2_ch5_livia_listening": "assets/cg_v2_ch5_livia_listening.webp", "cg_v2_ch5_resonance_array": "assets/cg_v2_ch5_resonance_array.webp", "cg_v2_ch5_tunnel_stairs": "assets/cg_v2_ch5_tunnel_stairs.webp", "cg_v2_ch6_livia_shard_closeup": "assets/cg_v2_ch6_livia_shard_closeup.webp", "cg_v2_ch6_olivia_palace": "assets/cg_v2_ch6_olivia_palace.webp", "cg_v2_ch6_summit_ceasefire": "assets/cg_v2_ch6_summit_ceasefire.webp", "cg_v2_ch6_white_tower_omen": "assets/cg_v2_ch6_white_tower_omen.webp", "cg_v2_livia_puzzle": "assets/cg_v2_livia_puzzle.webp", "cg_v2_student_practicum": "assets/cg_v2_student_practicum.webp", "cg_v2_town_defense": "assets/cg_v2_town_defense.webp", "cg_v3_ch1_council_briefing": "assets/cg_v3_ch1_council_briefing.webp", "cg_v3_ch1_ironshield_seal": "assets/cg_v3_ch1_ironshield_seal.webp", "cg_v3_ch1_julian_spar": "assets/cg_v3_ch1_julian_spar.webp", "cg_v3_ch1_team_briefing": "assets/cg_v3_ch1_team_briefing.webp", "cg_v3_ch2_bridge_encounter": "assets/cg_v3_ch2_bridge_encounter.webp", "cg_v3_ch2_midnight_seal_swap": "assets/cg_v3_ch2_midnight_seal_swap.webp", "cg_v3_ch2_north_ridge_duo": "assets/cg_v3_ch2_north_ridge_duo.webp", "cg_v3_ch2_quartermaster_audit": "assets/cg_v3_ch2_quartermaster_audit.webp", "cg_v3_ch3_bridge_standoff": "assets/cg_v3_ch3_bridge_standoff.webp", "cg_v3_ch3_dual_entrust": "assets/cg_v3_ch3_dual_entrust.webp", "cg_v3_ch3_rockbear_rescue": "assets/cg_v3_ch3_rockbear_rescue.webp", "cg_v3_ch3_tent_briefing": "assets/cg_v3_ch3_tent_briefing.webp", "cg_v3_ch3_west_duel": "assets/cg_v3_ch3_west_duel.webp", "cg_v3_ch4_blood_snow_line": "assets/cg_v3_ch4_blood_snow_line.webp", "cg_v3_ch4_cave_encirclement": "assets/cg_v3_ch4_cave_encirclement.webp", "cg_v3_ch4_cave_return": "assets/cg_v3_ch4_cave_return.webp", "cg_v3_ch4_east_gorge_clarissa": "assets/cg_v3_ch4_east_gorge_clarissa.webp", "cg_v3_ch4_rockbear_kill": "assets/cg_v3_ch4_rockbear_kill.webp", "cg_v3_ch4_west_furnace": "assets/cg_v3_ch4_west_furnace.webp", "cg_v3_ch5_corridor_envelope": "assets/cg_v3_ch5_corridor_envelope.webp", "cg_v3_ch5_evidence_reversal": "assets/cg_v3_ch5_evidence_reversal.webp", "cg_v3_ch5_infirmary_bandage": "assets/cg_v3_ch5_infirmary_bandage.webp", "cg_v3_ch5_obsidian_sample": "assets/cg_v3_ch5_obsidian_sample.webp", "cg_v3_ch5_snow_court": "assets/cg_v3_ch5_snow_court.webp", "cg_v3_ch6_award_salute": "assets/cg_v3_ch6_award_salute.webp", "cg_v3_ch6_emerald_hawk": "assets/cg_v3_ch6_emerald_hawk.webp", "cg_v3_ch6_olivia_letter": "assets/cg_v3_ch6_olivia_letter.webp", "cg_v3_ch6_return_carriage": "assets/cg_v3_ch6_return_carriage.webp", "cg_v4_ch1_council_standoff": "assets/cg_v4_ch1_council_standoff.webp", "cg_v4_ch1_silverleaf_gate": "assets/cg_v4_ch1_silverleaf_gate.webp", "cg_v4_ch2_aqueduct_proof": "assets/cg_v4_ch2_aqueduct_proof.webp", "cg_v4_ch2_dew_scroll": "assets/cg_v4_ch2_dew_scroll.webp", "cg_v4_ch3_aerion_duel": "assets/cg_v4_ch3_aerion_duel.webp", "cg_v4_ch3_trial_clarissa": "assets/cg_v4_ch3_trial_clarissa.webp", "cg_v4_ch4_ceremony_entrance": "assets/cg_v4_ch4_ceremony_entrance.webp", "cg_v4_ch4_moon_confession": "assets/cg_v4_ch4_moon_confession.webp", "cg_v4_ch5_bridge_duo": "assets/cg_v4_ch5_bridge_duo.webp", "cg_v4_ch5_emerald_awakening": "assets/cg_v4_ch5_emerald_awakening.webp", "cg_v4_ch6_tower_summons": "assets/cg_v4_ch6_tower_summons.webp", "cg_v4_ch6_wrist_frost": "assets/cg_v4_ch6_wrist_frost.webp", "cg_v5_ch1_arcadia_canal": "assets/cg_v5_ch1_arcadia_canal.webp", "cg_v5_ch1_midnight_chalk": "assets/cg_v5_ch1_midnight_chalk.webp", "cg_v5_ch1_valen_bridge": "assets/cg_v5_ch1_valen_bridge.webp", "cg_v5_ch2_hearing_clash": "assets/cg_v5_ch2_hearing_clash.webp", "cg_v5_ch2_three_lines": "assets/cg_v5_ch2_three_lines.webp", "cg_v5_ch2_valen_concede": "assets/cg_v5_ch2_valen_concede.webp", "cg_v5_ch3_sandtable_brief": "assets/cg_v5_ch3_sandtable_brief.webp", "cg_v5_ch3_solvia_gate": "assets/cg_v5_ch3_solvia_gate.webp", "cg_v5_ch3_wax_seals": "assets/cg_v5_ch3_wax_seals.webp", "cg_v5_ch4_ambush_rescue": "assets/cg_v5_ch4_ambush_rescue.webp", "cg_v5_ch4_intel_trap": "assets/cg_v5_ch4_intel_trap.webp", "cg_v5_ch4_livia_ash": "assets/cg_v5_ch4_livia_ash.webp", "cg_v5_ch5_crimson_resonance": "assets/cg_v5_ch5_crimson_resonance.webp", "cg_v5_ch5_five_gates_vista": "assets/cg_v5_ch5_five_gates_vista.webp", "cg_v5_ch5_ridge_battle": "assets/cg_v5_ch5_ridge_battle.webp", "cg_v5_ch6_kaleith_pact": "assets/cg_v5_ch6_kaleith_pact.webp", "cg_v5_ch6_olivia_summons": "assets/cg_v5_ch6_olivia_summons.webp", "cg_v5_ch6_starry_balcony": "assets/cg_v5_ch6_starry_balcony.webp", "cond_aerion": "assets/cond_aerion.webp", "cond_alistair": "assets/cond_alistair.webp", "cond_athrun": "assets/cond_athrun.webp", "cond_cedric": "assets/cond_cedric.webp", "cond_celestine": "assets/cond_celestine.webp", "cond_clarissa": "assets/cond_clarissa.webp", "cond_damian": "assets/cond_damian.webp", "cond_elena": "assets/cond_elena.webp", "cond_evelyn": "assets/cond_evelyn.webp", "cond_hermann": "assets/cond_hermann.webp", "cond_julian": "assets/cond_julian.webp", "cond_kaelen": "assets/cond_kaelen.webp", "cond_leonhart": "assets/cond_leonhart.webp", "cond_livia": "assets/cond_livia.webp", "cond_lucian": "assets/cond_lucian.webp", "cond_luna": "assets/cond_luna.webp", "cond_lunaria": "assets/cond_lunaria.webp", "cond_mira": "assets/cond_mira.webp", "cond_olivia": "assets/cond_olivia.webp", "cond_roland": "assets/cond_roland.webp", "cond_sebastian": "assets/cond_sebastian.webp", "cond_seraphina": "assets/cond_seraphina.webp", "cond_shin": "assets/cond_shin.webp", "cond_sylphia": "assets/cond_sylphia.webp", "cond_theo": "assets/cond_theo.webp", "cond_valen": "assets/cond_valen.webp", "cond_victor": "assets/cond_victor.webp", "cover": "assets/cover.webp", "cover_season1": "assets/cover_season1.webp", "cover_vol1": "assets/cover_vol1.webp", "cover_vol2": "assets/cover_vol2.webp", "cover_vol3": "assets/cover_vol3.webp", "cover_vol4": "assets/cover_vol4.webp", "cover_vol5": "assets/cover_vol5.webp", "cover_vol6": "assets/cover_vol6.webp", "cover_vol7": "assets/cover_vol7.webp", "cover_vol8": "assets/cover_vol8.webp", "cover_vol9": "assets/cover_vol9.webp", "expr_athrun": "assets/expr_athrun.webp", "expr_celestine": "assets/expr_celestine.webp", "expr_clarissa": "assets/expr_clarissa.webp", "expr_elena": "assets/expr_elena.webp", "expr_livia": "assets/expr_livia.webp", "expr_luna": "assets/expr_luna.webp", "expr_olivia": "assets/expr_olivia.webp", "expr_shin": "assets/expr_shin.webp", "expr_sylphia": "assets/expr_sylphia.webp", "loc_academy": "assets/loc_academy.webp", "loc_gorge_seal": "assets/loc_gorge_seal.webp", "s_academy_trio": "assets/s_academy_trio.webp", "s_aerion": "assets/s_aerion.webp", "s_alistair": "assets/s_alistair.webp", "s_alistair_banquet": "assets/s_alistair_banquet.webp", "s_ashen_gear_magic": "assets/s_ashen_gear_magic.webp", "s_athrun": "assets/s_athrun.webp", "s_athrun_banquet": "assets/s_athrun_banquet.webp", "s_athrun_crimson": "assets/s_athrun_crimson.webp", "s_athrun_elven_linen": "assets/s_athrun_elven_linen.webp", "s_athrun_home_linen_long": "assets/s_athrun_home_linen_long.webp", "s_athrun_home_noble_robe": "assets/s_athrun_home_noble_robe.webp", "s_athrun_home_short_tee": "assets/s_athrun_home_short_tee.webp", "s_athrun_indoor": "assets/s_athrun_indoor.webp", "s_athrun_smart_blazer": "assets/s_athrun_smart_blazer.webp", "s_athrun_smart_cardigan": "assets/s_athrun_smart_cardigan.webp", "s_athrun_winter": "assets/s_athrun_winter.webp", "s_cassius_balin": "assets/s_cassius_balin.webp", "s_cedric": "assets/s_cedric.webp", "s_celestine": "assets/s_celestine.webp", "s_celestine_banquet": "assets/s_celestine_banquet.webp", "s_celestine_casual_town": "assets/s_celestine_casual_town.webp", "s_celestine_date": "assets/s_celestine_date.webp", "s_celestine_diplomatic": "assets/s_celestine_diplomatic.webp", "s_celestine_elven_cape": "assets/s_celestine_elven_cape.webp", "s_celestine_home_cami": "assets/s_celestine_home_cami.webp", "s_celestine_home_chemise": "assets/s_celestine_home_chemise.webp", "s_celestine_home_morning_silk": "assets/s_celestine_home_morning_silk.webp", "s_celestine_home_robe": "assets/s_celestine_home_robe.webp", "s_celestine_home_sweater": "assets/s_celestine_home_sweater.webp", "s_celestine_practice": "assets/s_celestine_practice.webp", "s_celestine_riding_casual": "assets/s_celestine_riding_casual.webp", "s_celestine_swimsuit": "assets/s_celestine_swimsuit.webp", "s_celestine_swimsuit_cover": "assets/s_celestine_swimsuit_cover.webp", "s_celestine_travel": "assets/s_celestine_travel.webp", "s_celestine_uniform": "assets/s_celestine_uniform.webp", "s_celestine_winter_coat": "assets/s_celestine_winter_coat.webp", "s_clarissa": "assets/s_clarissa.webp", "s_clarissa_academy_blouse": "assets/s_clarissa_academy_blouse.webp", "s_clarissa_banquet": "assets/s_clarissa_banquet.webp", "s_clarissa_casual": "assets/s_clarissa_casual.webp", "s_clarissa_elven_dress": "assets/s_clarissa_elven_dress.webp", "s_clarissa_home_cami": "assets/s_clarissa_home_cami.webp", "s_clarissa_home_lab_sweater": "assets/s_clarissa_home_lab_sweater.webp", "s_clarissa_home_noble_robe": "assets/s_clarissa_home_noble_robe.webp", "s_clarissa_swimsuit": "assets/s_clarissa_swimsuit.webp", "s_clarissa_swimsuit_cover": "assets/s_clarissa_swimsuit_cover.webp", "s_clarissa_town_trench": "assets/s_clarissa_town_trench.webp", "s_clarissa_winter": "assets/s_clarissa_winter.webp", "s_claudio_isabella": "assets/s_claudio_isabella.webp", "s_damian": "assets/s_damian.webp", "s_edwin_bella": "assets/s_edwin_bella.webp", "s_elena": "assets/s_elena.webp", "s_elena_banquet": "assets/s_elena_banquet.webp", "s_elena_casual": "assets/s_elena_casual.webp", "s_elena_clinic_apron": "assets/s_elena_clinic_apron.webp", "s_elena_elven_blouse": "assets/s_elena_elven_blouse.webp", "s_elena_home_babydoll": "assets/s_elena_home_babydoll.webp", "s_elena_home_cami": "assets/s_elena_home_cami.webp", "s_elena_home_nightgown": "assets/s_elena_home_nightgown.webp", "s_elena_swimsuit": "assets/s_elena_swimsuit.webp", "s_elena_swimsuit_cover": "assets/s_elena_swimsuit_cover.webp", "s_elena_town_sundress": "assets/s_elena_town_sundress.webp", "s_elena_winter": "assets/s_elena_winter.webp", "s_equip_allies_academy": "assets/s_equip_allies_academy.webp", "s_equip_athrun_weapons": "assets/s_equip_athrun_weapons.webp", "s_equip_heroines_core": "assets/s_equip_heroines_core.webp", "s_equip_rivals_imperial": "assets/s_equip_rivals_imperial.webp", "s_evelyn": "assets/s_evelyn.webp", "s_factions_crests": "assets/s_factions_crests.webp", "s_hermann": "assets/s_hermann.webp", "s_julian": "assets/s_julian.webp", "s_kaelen": "assets/s_kaelen.webp", "s_karen_noah": "assets/s_karen_noah.webp", "s_leonhart": "assets/s_leonhart.webp", "s_livia": "assets/s_livia.webp", "s_livia_autumn_beret": "assets/s_livia_autumn_beret.webp", "s_livia_cafe_dress": "assets/s_livia_cafe_dress.webp", "s_livia_cloak": "assets/s_livia_cloak.webp", "s_livia_forest_tunic": "assets/s_livia_forest_tunic.webp", "s_livia_fox": "assets/s_livia_fox.webp", "s_livia_home_babydoll": "assets/s_livia_home_babydoll.webp", "s_livia_port_sailor": "assets/s_livia_port_sailor.webp", "s_livia_safehouse_hoodie": "assets/s_livia_safehouse_hoodie.webp", "s_livia_safehouse_sweater": "assets/s_livia_safehouse_sweater.webp", "s_livia_street_hoodie": "assets/s_livia_street_hoodie.webp", "s_livia_swimsuit": "assets/s_livia_swimsuit.webp", "s_livia_swimsuit_cover": "assets/s_livia_swimsuit_cover.webp", "s_livia_winter": "assets/s_livia_winter.webp", "s_lucian": "assets/s_lucian.webp", "s_luna": "assets/s_luna.webp", "s_luna_banquet": "assets/s_luna_banquet.webp", "s_luna_casual": "assets/s_luna_casual.webp", "s_luna_date_cardigan": "assets/s_luna_date_cardigan.webp", "s_luna_elven_travel": "assets/s_luna_elven_travel.webp", "s_luna_home_knit_cardigan": "assets/s_luna_home_knit_cardigan.webp", "s_luna_home_short_pajama": "assets/s_luna_home_short_pajama.webp", "s_luna_library_dress": "assets/s_luna_library_dress.webp", "s_luna_swimsuit": "assets/s_luna_swimsuit.webp", "s_luna_swimsuit_cover": "assets/s_luna_swimsuit_cover.webp", "s_luna_winter": "assets/s_luna_winter.webp", "s_lunaria": "assets/s_lunaria.webp", "s_mira": "assets/s_mira.webp", "s_olivia": "assets/s_olivia.webp", "s_olivia_banquet": "assets/s_olivia_banquet.webp", "s_olivia_garden_dress": "assets/s_olivia_garden_dress.webp", "s_olivia_home_queen_robe": "assets/s_olivia_home_queen_robe.webp", "s_olivia_home_silk_cami": "assets/s_olivia_home_silk_cami.webp", "s_olivia_incognito_coat": "assets/s_olivia_incognito_coat.webp", "s_olivia_private": "assets/s_olivia_private.webp", "s_olivia_study_robe": "assets/s_olivia_study_robe.webp", "s_olivia_swimsuit": "assets/s_olivia_swimsuit.webp", "s_olivia_swimsuit_cover": "assets/s_olivia_swimsuit_cover.webp", "s_olivia_winter_cloak": "assets/s_olivia_winter_cloak.webp", "s_pet_shiro": "assets/s_pet_shiro.webp", "s_roland": "assets/s_roland.webp", "s_royal_noble_seals": "assets/s_royal_noble_seals.webp", "s_sebastian": "assets/s_sebastian.webp", "s_seraphina": "assets/s_seraphina.webp", "s_shin": "assets/s_shin.webp", "s_shin_banquet": "assets/s_shin_banquet.webp", "s_shin_casual": "assets/s_shin_casual.webp", "s_shin_winter": "assets/s_shin_winter.webp", "s_shiro_awakened": "assets/s_shiro_awakened.webp", "s_silvia": "assets/s_silvia.webp", "s_silvia_banquet": "assets/s_silvia_banquet.webp", "s_silvia_casual_town": "assets/s_silvia_casual_town.webp", "s_silvia_ceremony": "assets/s_silvia_ceremony.webp", "s_silvia_home_babydoll": "assets/s_silvia_home_babydoll.webp", "s_silvia_home_cami": "assets/s_silvia_home_cami.webp", "s_silvia_home_oversized_tee": "assets/s_silvia_home_oversized_tee.webp", "s_silvia_home_silk_robe": "assets/s_silvia_home_silk_robe.webp", "s_silvia_ranger_trench": "assets/s_silvia_ranger_trench.webp", "s_silvia_sanctuary_tunic": "assets/s_silvia_sanctuary_tunic.webp", "s_silvia_swimsuit": "assets/s_silvia_swimsuit.webp", "s_silvia_town_blouse": "assets/s_silvia_town_blouse.webp", "s_silvia_winter": "assets/s_silvia_winter.webp", "s_theo": "assets/s_theo.webp", "s_valen": "assets/s_valen.webp", "s_victor": "assets/s_victor.webp"};
+const ASSETS = {"bg_archive": "assets/bg_archive.webp", "bg_blighted_root_cavern": "assets/bg_blighted_root_cavern.webp", "bg_capital_snowgate": "assets/bg_capital_snowgate.webp", "bg_cathedral_dragon": "assets/bg_cathedral_dragon.webp", "bg_dew_prayer_hall": "assets/bg_dew_prayer_hall.webp", "bg_dwarven_forge": "assets/bg_dwarven_forge.webp", "bg_emerald_sanctuary": "assets/bg_emerald_sanctuary.webp", "bg_harbor_estelan": "assets/bg_harbor_estelan.webp", "bg_moonshadow_terrace": "assets/bg_moonshadow_terrace.webp", "bg_silverleaf_arena": "assets/bg_silverleaf_arena.webp", "bg_underground_aqueduct": "assets/bg_underground_aqueduct.webp", "bg_white_jade_council": "assets/bg_white_jade_council.webp", "cg_canal": "assets/cg_canal.webp", "cg_celestine": "assets/cg_celestine.webp", "cg_celestine_priv": "assets/cg_celestine_priv.webp", "cg_ch1_brooch_corridor": "assets/cg_ch1_brooch_corridor.webp", "cg_ch1_livia_ambush": "assets/cg_ch1_livia_ambush.webp", "cg_ch2_estelan_stroll": "assets/cg_ch2_estelan_stroll.webp", "cg_ch2_rain_wrath": "assets/cg_ch2_rain_wrath.webp", "cg_ch2_shiro_pocket": "assets/cg_ch2_shiro_pocket.webp", "cg_ch3_archive": "assets/cg_ch3_archive.webp", "cg_ch3_balcony": "assets/cg_ch3_balcony.webp", "cg_ch3_duel": "assets/cg_ch3_duel.webp", "cg_ch3_infirmary": "assets/cg_ch3_infirmary.webp", "cg_ch3_tunnel_vow": "assets/cg_ch3_tunnel_vow.webp", "cg_ch3_white_letter": "assets/cg_ch3_white_letter.webp", "cg_elena": "assets/cg_elena.webp", "cg_ep02_study": "assets/cg_ep02_study.webp", "cg_ep06_harbor": "assets/cg_ep06_harbor.webp", "cg_ep11_banquet": "assets/cg_ep11_banquet.webp", "cg_harbor_battle": "assets/cg_harbor_battle.webp", "cg_ice_blade": "assets/cg_ice_blade.webp", "cg_int1_greenhouse": "assets/cg_int1_greenhouse.webp", "cg_int1_tea_shiro": "assets/cg_int1_tea_shiro.webp", "cg_livia": "assets/cg_livia.webp", "cg_livia_reveal": "assets/cg_livia_reveal.webp", "cg_silvia": "assets/cg_silvia.webp", "cg_sr_coat": "assets/cg_sr_coat.webp", "cg_summer_bonus": "assets/cg_summer_bonus.webp", "cg_v1_ch1_canteen": "assets/cg_v1_ch1_canteen.webp", "cg_v1_ch1_clarissa_peek": "assets/cg_v1_ch1_clarissa_peek.webp", "cg_v1_ch1_lecture_hall": "assets/cg_v1_ch1_lecture_hall.webp", "cg_v1_ch2_archive_desk": "assets/cg_v1_ch2_archive_desk.webp", "cg_v1_ch2_canal_bridge": "assets/cg_v1_ch2_canal_bridge.webp", "cg_v1_ch2_map_deal": "assets/cg_v1_ch2_map_deal.webp", "cg_v1_ch3_council_room": "assets/cg_v1_ch3_council_room.webp", "cg_v1_ch3_lecture_hall": "assets/cg_v1_ch3_lecture_hall.webp", "cg_v1_ch3_south_gate_depart": "assets/cg_v1_ch3_south_gate_depart.webp", "cg_v1_ch4_estelan_mist_overlook": "assets/cg_v1_ch4_estelan_mist_overlook.webp", "cg_v1_ch4_port_ledger": "assets/cg_v1_ch4_port_ledger.webp", "cg_v1_ch5_belltower_roof": "assets/cg_v1_ch5_belltower_roof.webp", "cg_v1_ch5_inn_corridor": "assets/cg_v1_ch5_inn_corridor.webp", "cg_v1_ch5_victor_tea": "assets/cg_v1_ch5_victor_tea.webp", "cg_v1_ch5_warehouse_shadow": "assets/cg_v1_ch5_warehouse_shadow.webp", "cg_v1_ch6_celestine_disarm": "assets/cg_v1_ch6_celestine_disarm.webp", "cg_v1_ch6_vargo_duel": "assets/cg_v1_ch6_vargo_duel.webp", "cg_v1_clinic_fire": "assets/cg_v1_clinic_fire.webp", "cg_v1_coast_camp": "assets/cg_v1_coast_camp.webp", "cg_v1_magic_class_shin_luna": "assets/cg_v1_magic_class_shin_luna.webp", "cg_v1_morning_porridge": "assets/cg_v1_morning_porridge.webp", "cg_v2_ch1_bella_hallway": "assets/cg_v2_ch1_bella_hallway.webp", "cg_v2_ch1_shoulder_care": "assets/cg_v2_ch1_shoulder_care.webp", "cg_v2_ch1_sunset_walk": "assets/cg_v2_ch1_sunset_walk.webp", "cg_v2_ch2_blitz_chess": "assets/cg_v2_ch2_blitz_chess.webp", "cg_v2_ch2_clarissa_array": "assets/cg_v2_ch2_clarissa_array.webp", "cg_v2_ch2_shiro_ribbon_nap": "assets/cg_v2_ch2_shiro_ribbon_nap.webp", "cg_v2_ch3_fortress_gate": "assets/cg_v2_ch3_fortress_gate.webp", "cg_v2_ch3_guild_tavern": "assets/cg_v2_ch3_guild_tavern.webp", "cg_v2_ch3_livia_upwind": "assets/cg_v2_ch3_livia_upwind.webp", "cg_v2_ch3_mountain_road": "assets/cg_v2_ch3_mountain_road.webp", "cg_v2_ch4_dorn_pressure": "assets/cg_v2_ch4_dorn_pressure.webp", "cg_v2_ch4_leonhart_glimpse": "assets/cg_v2_ch4_leonhart_glimpse.webp", "cg_v2_ch4_midnight_departure": "assets/cg_v2_ch4_midnight_departure.webp", "cg_v2_ch5_livia_listening": "assets/cg_v2_ch5_livia_listening.webp", "cg_v2_ch5_resonance_array": "assets/cg_v2_ch5_resonance_array.webp", "cg_v2_ch5_tunnel_stairs": "assets/cg_v2_ch5_tunnel_stairs.webp", "cg_v2_ch6_livia_shard_closeup": "assets/cg_v2_ch6_livia_shard_closeup.webp", "cg_v2_ch6_olivia_palace": "assets/cg_v2_ch6_olivia_palace.webp", "cg_v2_ch6_summit_ceasefire": "assets/cg_v2_ch6_summit_ceasefire.webp", "cg_v2_ch6_white_tower_omen": "assets/cg_v2_ch6_white_tower_omen.webp", "cg_v2_livia_puzzle": "assets/cg_v2_livia_puzzle.webp", "cg_v2_student_practicum": "assets/cg_v2_student_practicum.webp", "cg_v2_town_defense": "assets/cg_v2_town_defense.webp", "cg_v3_ch1_council_briefing": "assets/cg_v3_ch1_council_briefing.webp", "cg_v3_ch1_ironshield_seal": "assets/cg_v3_ch1_ironshield_seal.webp", "cg_v3_ch1_julian_spar": "assets/cg_v3_ch1_julian_spar.webp", "cg_v3_ch1_team_briefing": "assets/cg_v3_ch1_team_briefing.webp", "cg_v3_ch2_bridge_encounter": "assets/cg_v3_ch2_bridge_encounter.webp", "cg_v3_ch2_midnight_seal_swap": "assets/cg_v3_ch2_midnight_seal_swap.webp", "cg_v3_ch2_north_ridge_duo": "assets/cg_v3_ch2_north_ridge_duo.webp", "cg_v3_ch2_quartermaster_audit": "assets/cg_v3_ch2_quartermaster_audit.webp", "cg_v3_ch3_bridge_standoff": "assets/cg_v3_ch3_bridge_standoff.webp", "cg_v3_ch3_dual_entrust": "assets/cg_v3_ch3_dual_entrust.webp", "cg_v3_ch3_rockbear_rescue": "assets/cg_v3_ch3_rockbear_rescue.webp", "cg_v3_ch3_tent_briefing": "assets/cg_v3_ch3_tent_briefing.webp", "cg_v3_ch3_west_duel": "assets/cg_v3_ch3_west_duel.webp", "cg_v3_ch4_blood_snow_line": "assets/cg_v3_ch4_blood_snow_line.webp", "cg_v3_ch4_cave_encirclement": "assets/cg_v3_ch4_cave_encirclement.webp", "cg_v3_ch4_cave_return": "assets/cg_v3_ch4_cave_return.webp", "cg_v3_ch4_east_gorge_clarissa": "assets/cg_v3_ch4_east_gorge_clarissa.webp", "cg_v3_ch4_rockbear_kill": "assets/cg_v3_ch4_rockbear_kill.webp", "cg_v3_ch4_west_furnace": "assets/cg_v3_ch4_west_furnace.webp", "cg_v3_ch5_corridor_envelope": "assets/cg_v3_ch5_corridor_envelope.webp", "cg_v3_ch5_evidence_reversal": "assets/cg_v3_ch5_evidence_reversal.webp", "cg_v3_ch5_infirmary_bandage": "assets/cg_v3_ch5_infirmary_bandage.webp", "cg_v3_ch5_obsidian_sample": "assets/cg_v3_ch5_obsidian_sample.webp", "cg_v3_ch5_snow_court": "assets/cg_v3_ch5_snow_court.webp", "cg_v3_ch6_award_salute": "assets/cg_v3_ch6_award_salute.webp", "cg_v3_ch6_emerald_hawk": "assets/cg_v3_ch6_emerald_hawk.webp", "cg_v3_ch6_olivia_letter": "assets/cg_v3_ch6_olivia_letter.webp", "cg_v3_ch6_return_carriage": "assets/cg_v3_ch6_return_carriage.webp", "cg_v4_ch1_council_standoff": "assets/cg_v4_ch1_council_standoff.webp", "cg_v4_ch1_jade_pact": "assets/cg_v4_ch1_jade_pact.webp", "cg_v4_ch1_silverleaf_gate": "assets/cg_v4_ch1_silverleaf_gate.webp", "cg_v4_ch2_aqueduct_proof": "assets/cg_v4_ch2_aqueduct_proof.webp", "cg_v4_ch2_dew_scroll": "assets/cg_v4_ch2_dew_scroll.webp", "cg_v4_ch2_guesthouse_briefing": "assets/cg_v4_ch2_guesthouse_briefing.webp", "cg_v4_ch3_aerion_duel": "assets/cg_v4_ch3_aerion_duel.webp", "cg_v4_ch3_elena_pulse": "assets/cg_v4_ch3_elena_pulse.webp", "cg_v4_ch3_trial_clarissa": "assets/cg_v4_ch3_trial_clarissa.webp", "cg_v4_ch4_ceremony_entrance": "assets/cg_v4_ch4_ceremony_entrance.webp", "cg_v4_ch4_moon_confession": "assets/cg_v4_ch4_moon_confession.webp", "cg_v4_ch4_terrace_breach": "assets/cg_v4_ch4_terrace_breach.webp", "cg_v4_ch5_altar_shield": "assets/cg_v4_ch5_altar_shield.webp", "cg_v4_ch5_bridge_duo": "assets/cg_v4_ch5_bridge_duo.webp", "cg_v4_ch5_emerald_awakening": "assets/cg_v4_ch5_emerald_awakening.webp", "cg_v4_ch6_tower_summons": "assets/cg_v4_ch6_tower_summons.webp", "cg_v4_ch6_wrist_frost": "assets/cg_v4_ch6_wrist_frost.webp", "cg_v5_ch1_arcadia_canal": "assets/cg_v5_ch1_arcadia_canal.webp", "cg_v5_ch1_midnight_chalk": "assets/cg_v5_ch1_midnight_chalk.webp", "cg_v5_ch1_valen_bridge": "assets/cg_v5_ch1_valen_bridge.webp", "cg_v5_ch2_hearing_clash": "assets/cg_v5_ch2_hearing_clash.webp", "cg_v5_ch2_three_lines": "assets/cg_v5_ch2_three_lines.webp", "cg_v5_ch2_valen_concede": "assets/cg_v5_ch2_valen_concede.webp", "cg_v5_ch3_sandtable_brief": "assets/cg_v5_ch3_sandtable_brief.webp", "cg_v5_ch3_solvia_gate": "assets/cg_v5_ch3_solvia_gate.webp", "cg_v5_ch3_wax_seals": "assets/cg_v5_ch3_wax_seals.webp", "cg_v5_ch4_ambush_rescue": "assets/cg_v5_ch4_ambush_rescue.webp", "cg_v5_ch4_intel_trap": "assets/cg_v5_ch4_intel_trap.webp", "cg_v5_ch4_livia_ash": "assets/cg_v5_ch4_livia_ash.webp", "cg_v5_ch5_crimson_resonance": "assets/cg_v5_ch5_crimson_resonance.webp", "cg_v5_ch5_five_gates_vista": "assets/cg_v5_ch5_five_gates_vista.webp", "cg_v5_ch5_ridge_battle": "assets/cg_v5_ch5_ridge_battle.webp", "cg_v5_ch6_kaleith_pact": "assets/cg_v5_ch6_kaleith_pact.webp", "cg_v5_ch6_olivia_summons": "assets/cg_v5_ch6_olivia_summons.webp", "cg_v5_ch6_starry_balcony": "assets/cg_v5_ch6_starry_balcony.webp", "cond_aerion": "assets/cond_aerion.webp", "cond_alistair": "assets/cond_alistair.webp", "cond_athrun": "assets/cond_athrun.webp", "cond_cedric": "assets/cond_cedric.webp", "cond_celestine": "assets/cond_celestine.webp", "cond_clarissa": "assets/cond_clarissa.webp", "cond_damian": "assets/cond_damian.webp", "cond_elena": "assets/cond_elena.webp", "cond_evelyn": "assets/cond_evelyn.webp", "cond_hermann": "assets/cond_hermann.webp", "cond_julian": "assets/cond_julian.webp", "cond_kaelen": "assets/cond_kaelen.webp", "cond_leonhart": "assets/cond_leonhart.webp", "cond_livia": "assets/cond_livia.webp", "cond_lucian": "assets/cond_lucian.webp", "cond_luna": "assets/cond_luna.webp", "cond_lunaria": "assets/cond_lunaria.webp", "cond_mira": "assets/cond_mira.webp", "cond_olivia": "assets/cond_olivia.webp", "cond_roland": "assets/cond_roland.webp", "cond_sebastian": "assets/cond_sebastian.webp", "cond_seraphina": "assets/cond_seraphina.webp", "cond_shin": "assets/cond_shin.webp", "cond_sylphia": "assets/cond_sylphia.webp", "cond_theo": "assets/cond_theo.webp", "cond_valen": "assets/cond_valen.webp", "cond_victor": "assets/cond_victor.webp", "cover": "assets/cover.webp", "cover_season1": "assets/cover_season1.webp", "cover_vol1": "assets/cover_vol1.webp", "cover_vol2": "assets/cover_vol2.webp", "cover_vol3": "assets/cover_vol3.webp", "cover_vol4": "assets/cover_vol4.webp", "cover_vol5": "assets/cover_vol5.webp", "cover_vol6": "assets/cover_vol6.webp", "cover_vol7": "assets/cover_vol7.webp", "cover_vol8": "assets/cover_vol8.webp", "cover_vol9": "assets/cover_vol9.webp", "expr_athrun": "assets/expr_athrun.webp", "expr_celestine": "assets/expr_celestine.webp", "expr_clarissa": "assets/expr_clarissa.webp", "expr_elena": "assets/expr_elena.webp", "expr_livia": "assets/expr_livia.webp", "expr_luna": "assets/expr_luna.webp", "expr_olivia": "assets/expr_olivia.webp", "expr_shin": "assets/expr_shin.webp", "expr_sylphia": "assets/expr_sylphia.webp", "loc_academy": "assets/loc_academy.webp", "loc_gorge_seal": "assets/loc_gorge_seal.webp", "s_academy_trio": "assets/s_academy_trio.webp", "s_aerion": "assets/s_aerion.webp", "s_alistair": "assets/s_alistair.webp", "s_alistair_banquet": "assets/s_alistair_banquet.webp", "s_ashen_gear_magic": "assets/s_ashen_gear_magic.webp", "s_athrun": "assets/s_athrun.webp", "s_athrun_banquet": "assets/s_athrun_banquet.webp", "s_athrun_crimson": "assets/s_athrun_crimson.webp", "s_athrun_elven_linen": "assets/s_athrun_elven_linen.webp", "s_athrun_home_linen_long": "assets/s_athrun_home_linen_long.webp", "s_athrun_home_noble_robe": "assets/s_athrun_home_noble_robe.webp", "s_athrun_home_short_tee": "assets/s_athrun_home_short_tee.webp", "s_athrun_indoor": "assets/s_athrun_indoor.webp", "s_athrun_smart_blazer": "assets/s_athrun_smart_blazer.webp", "s_athrun_smart_cardigan": "assets/s_athrun_smart_cardigan.webp", "s_athrun_winter": "assets/s_athrun_winter.webp", "s_cassius_balin": "assets/s_cassius_balin.webp", "s_cedric": "assets/s_cedric.webp", "s_celestine": "assets/s_celestine.webp", "s_celestine_banquet": "assets/s_celestine_banquet.webp", "s_celestine_casual_town": "assets/s_celestine_casual_town.webp", "s_celestine_date": "assets/s_celestine_date.webp", "s_celestine_diplomatic": "assets/s_celestine_diplomatic.webp", "s_celestine_elven_cape": "assets/s_celestine_elven_cape.webp", "s_celestine_home_cami": "assets/s_celestine_home_cami.webp", "s_celestine_home_chemise": "assets/s_celestine_home_chemise.webp", "s_celestine_home_morning_silk": "assets/s_celestine_home_morning_silk.webp", "s_celestine_home_robe": "assets/s_celestine_home_robe.webp", "s_celestine_home_sweater": "assets/s_celestine_home_sweater.webp", "s_celestine_practice": "assets/s_celestine_practice.webp", "s_celestine_riding_casual": "assets/s_celestine_riding_casual.webp", "s_celestine_swimsuit": "assets/s_celestine_swimsuit.webp", "s_celestine_swimsuit_cover": "assets/s_celestine_swimsuit_cover.webp", "s_celestine_travel": "assets/s_celestine_travel.webp", "s_celestine_uniform": "assets/s_celestine_uniform.webp", "s_celestine_winter_coat": "assets/s_celestine_winter_coat.webp", "s_clarissa": "assets/s_clarissa.webp", "s_clarissa_academy_blouse": "assets/s_clarissa_academy_blouse.webp", "s_clarissa_banquet": "assets/s_clarissa_banquet.webp", "s_clarissa_casual": "assets/s_clarissa_casual.webp", "s_clarissa_elven_dress": "assets/s_clarissa_elven_dress.webp", "s_clarissa_home_cami": "assets/s_clarissa_home_cami.webp", "s_clarissa_home_lab_sweater": "assets/s_clarissa_home_lab_sweater.webp", "s_clarissa_home_noble_robe": "assets/s_clarissa_home_noble_robe.webp", "s_clarissa_swimsuit": "assets/s_clarissa_swimsuit.webp", "s_clarissa_swimsuit_cover": "assets/s_clarissa_swimsuit_cover.webp", "s_clarissa_town_trench": "assets/s_clarissa_town_trench.webp", "s_clarissa_winter": "assets/s_clarissa_winter.webp", "s_claudio_isabella": "assets/s_claudio_isabella.webp", "s_damian": "assets/s_damian.webp", "s_edwin_bella": "assets/s_edwin_bella.webp", "s_elena": "assets/s_elena.webp", "s_elena_banquet": "assets/s_elena_banquet.webp", "s_elena_casual": "assets/s_elena_casual.webp", "s_elena_clinic_apron": "assets/s_elena_clinic_apron.webp", "s_elena_elven_blouse": "assets/s_elena_elven_blouse.webp", "s_elena_home_babydoll": "assets/s_elena_home_babydoll.webp", "s_elena_home_cami": "assets/s_elena_home_cami.webp", "s_elena_home_nightgown": "assets/s_elena_home_nightgown.webp", "s_elena_swimsuit": "assets/s_elena_swimsuit.webp", "s_elena_swimsuit_cover": "assets/s_elena_swimsuit_cover.webp", "s_elena_town_sundress": "assets/s_elena_town_sundress.webp", "s_elena_winter": "assets/s_elena_winter.webp", "s_equip_allies_academy": "assets/s_equip_allies_academy.webp", "s_equip_athrun_weapons": "assets/s_equip_athrun_weapons.webp", "s_equip_heroines_core": "assets/s_equip_heroines_core.webp", "s_equip_rivals_imperial": "assets/s_equip_rivals_imperial.webp", "s_evelyn": "assets/s_evelyn.webp", "s_factions_crests": "assets/s_factions_crests.webp", "s_hermann": "assets/s_hermann.webp", "s_julian": "assets/s_julian.webp", "s_kaelen": "assets/s_kaelen.webp", "s_karen_noah": "assets/s_karen_noah.webp", "s_leonhart": "assets/s_leonhart.webp", "s_livia": "assets/s_livia.webp", "s_livia_autumn_beret": "assets/s_livia_autumn_beret.webp", "s_livia_cafe_dress": "assets/s_livia_cafe_dress.webp", "s_livia_cloak": "assets/s_livia_cloak.webp", "s_livia_forest_tunic": "assets/s_livia_forest_tunic.webp", "s_livia_fox": "assets/s_livia_fox.webp", "s_livia_home_babydoll": "assets/s_livia_home_babydoll.webp", "s_livia_port_sailor": "assets/s_livia_port_sailor.webp", "s_livia_safehouse_hoodie": "assets/s_livia_safehouse_hoodie.webp", "s_livia_safehouse_sweater": "assets/s_livia_safehouse_sweater.webp", "s_livia_street_hoodie": "assets/s_livia_street_hoodie.webp", "s_livia_swimsuit": "assets/s_livia_swimsuit.webp", "s_livia_swimsuit_cover": "assets/s_livia_swimsuit_cover.webp", "s_livia_winter": "assets/s_livia_winter.webp", "s_lucian": "assets/s_lucian.webp", "s_luna": "assets/s_luna.webp", "s_luna_banquet": "assets/s_luna_banquet.webp", "s_luna_casual": "assets/s_luna_casual.webp", "s_luna_date_cardigan": "assets/s_luna_date_cardigan.webp", "s_luna_elven_travel": "assets/s_luna_elven_travel.webp", "s_luna_home_knit_cardigan": "assets/s_luna_home_knit_cardigan.webp", "s_luna_home_short_pajama": "assets/s_luna_home_short_pajama.webp", "s_luna_library_dress": "assets/s_luna_library_dress.webp", "s_luna_swimsuit": "assets/s_luna_swimsuit.webp", "s_luna_swimsuit_cover": "assets/s_luna_swimsuit_cover.webp", "s_luna_winter": "assets/s_luna_winter.webp", "s_lunaria": "assets/s_lunaria.webp", "s_mira": "assets/s_mira.webp", "s_olivia": "assets/s_olivia.webp", "s_olivia_banquet": "assets/s_olivia_banquet.webp", "s_olivia_garden_dress": "assets/s_olivia_garden_dress.webp", "s_olivia_home_queen_robe": "assets/s_olivia_home_queen_robe.webp", "s_olivia_home_silk_cami": "assets/s_olivia_home_silk_cami.webp", "s_olivia_incognito_coat": "assets/s_olivia_incognito_coat.webp", "s_olivia_private": "assets/s_olivia_private.webp", "s_olivia_study_robe": "assets/s_olivia_study_robe.webp", "s_olivia_swimsuit": "assets/s_olivia_swimsuit.webp", "s_olivia_swimsuit_cover": "assets/s_olivia_swimsuit_cover.webp", "s_olivia_winter_cloak": "assets/s_olivia_winter_cloak.webp", "s_pet_shiro": "assets/s_pet_shiro.webp", "s_roland": "assets/s_roland.webp", "s_royal_noble_seals": "assets/s_royal_noble_seals.webp", "s_sebastian": "assets/s_sebastian.webp", "s_seraphina": "assets/s_seraphina.webp", "s_shin": "assets/s_shin.webp", "s_shin_banquet": "assets/s_shin_banquet.webp", "s_shin_casual": "assets/s_shin_casual.webp", "s_shin_winter": "assets/s_shin_winter.webp", "s_shiro_awakened": "assets/s_shiro_awakened.webp", "s_silvia": "assets/s_silvia.webp", "s_silvia_banquet": "assets/s_silvia_banquet.webp", "s_silvia_casual_town": "assets/s_silvia_casual_town.webp", "s_silvia_ceremony": "assets/s_silvia_ceremony.webp", "s_silvia_home_babydoll": "assets/s_silvia_home_babydoll.webp", "s_silvia_home_cami": "assets/s_silvia_home_cami.webp", "s_silvia_home_oversized_tee": "assets/s_silvia_home_oversized_tee.webp", "s_silvia_home_silk_robe": "assets/s_silvia_home_silk_robe.webp", "s_silvia_ranger_trench": "assets/s_silvia_ranger_trench.webp", "s_silvia_sanctuary_tunic": "assets/s_silvia_sanctuary_tunic.webp", "s_silvia_swimsuit": "assets/s_silvia_swimsuit.webp", "s_silvia_town_blouse": "assets/s_silvia_town_blouse.webp", "s_silvia_winter": "assets/s_silvia_winter.webp", "s_theo": "assets/s_theo.webp", "s_valen": "assets/s_valen.webp", "s_victor": "assets/s_victor.webp"};
 let CHOICES = {};
 let CODEX_META = {};
 const CHAPTER_CACHE = {};
-const EP_TO_CH = {"ep1": "ch01", "ep1_s2": "ch01", "ep1_s3": "ch01", "ep1_s4": "ch01", "ep1b": "v1_ch02", "ep2": "v1_ch02", "ep3": "v1_ch02", "v1_ch2_s4": "v1_ch02", "ep4": "v1_ch03", "v1_ep2_magic": "v1_ch03", "v1_ch3_s3": "v1_ch03", "v1_ch3_s4": "v1_ch03", "ep6": "v1_ch04", "v1_ch4_s2": "v1_ch04", "v1_ch4_s3": "v1_ch04", "v1_ch4_s4": "v1_ch04", "ep7": "v1_ch05", "v1_ch5_s2": "v1_ch05", "v1_ch5_s3": "v1_ch05", "ep8": "v1_ch05", "ep9": "ch02", "v1_ch6_s2": "ch02", "v1_ch6_s3": "ch02", "v1_ch6_s4": "ch02", "int1_1": "interlude_01", "v2_ch1_s2": "interlude_01", "int1_2": "interlude_01", "v2_ch1_s4": "interlude_01", "int1_3": "v2_ch02", "v2_ch2_s2": "v2_ch02", "ep10": "v2_ch02", "v2_ch2_s4": "v2_ch02", "v2_ep3a": "v2_ch03", "v2_ep3b": "v2_ch03", "v2_ch3_s3": "v2_ch03", "v2_ch3_s4": "v2_ch03", "ep11": "v2_ch04", "v2_ch4_s2": "v2_ch04", "v2_ch4_s3": "v2_ch04", "v2_ch4_s4": "v2_ch04", "v2_ch5_s1": "v2_ch05", "v2_ch5_s2": "v2_ch05", "v2_ch5_s3": "v2_ch05", "v2_ch5_s4": "v2_ch05", "ep13": "ch03", "v2_ch6_s2": "ch03", "v2_ch6_s3": "ch03", "v2_ch6_s4": "ch03", "v3_ep01": "v3_ch01", "v3_ep02": "v3_ch01", "v3_ep03": "v3_ch01", "v3_ep04": "v3_ch01", "v3_ep05": "v3_ch02", "v3_ep06": "v3_ch02", "v3_ep07": "v3_ch02", "v3_ep08": "v3_ch02", "v3_ep09": "v3_ch03", "v3_ep10": "v3_ch03", "v3_ep11": "v3_ch03", "v3_ep12": "v3_ch03", "v3_ep13": "v3_ch04", "v3_ep14": "v3_ch04", "v3_ep15": "v3_ch04", "v3_ep16": "v3_ch04", "v3_ep17": "v3_ch05", "v3_ep18": "v3_ch05", "v3_ep19": "v3_ch05", "v3_ep20": "v3_ch05", "v3_ep21": "v3_ch06", "v3_ep22": "v3_ch06", "v3_ep23": "v3_ch06", "v3_ep24": "v3_ch06", "v4_ep01": "v4_ch01", "v4_ep02": "v4_ch01", "v4_ep03": "v4_ch01", "v4_ep04": "v4_ch01", "v4_ep05": "v4_ch02", "v4_ep06": "v4_ch02", "v4_ep07": "v4_ch02", "v4_ep09": "v4_ch03", "v4_ep10": "v4_ch03", "v4_ep11": "v4_ch03", "v4_ep12": "v4_ch03", "v4_ep13": "v4_ch04", "v4_ep14": "v4_ch04", "v4_ep15": "v4_ch04", "v4_ep16": "v4_ch04", "v4_ep17": "v4_ch05", "v4_ep18": "v4_ch05", "v4_ep19": "v4_ch05", "v4_ep20": "v4_ch05", "v4_ep21": "v4_ch06", "v4_ep22": "v4_ch06", "v4_ep23": "v4_ch06", "v4_ep24": "v4_ch06", "v5_ep01": "v5_ch01", "v5_ep02": "v5_ch01", "v5_ep03": "v5_ch01", "v5_ep04": "v5_ch01", "v5_ep05": "v5_ch02", "v5_ep06": "v5_ch02", "v5_ep07": "v5_ch02", "v5_ep08": "v5_ch02", "v5_ep09": "v5_ch03", "v5_ep10": "v5_ch03", "v5_ep11": "v5_ch03", "v5_ep12": "v5_ch03", "v5_ep13": "v5_ch04", "v5_ep14": "v5_ch04", "v5_ep15": "v5_ch04", "v5_ep16": "v5_ch04", "v5_ep17": "v5_ch05", "v5_ep18": "v5_ch05", "v5_ep19": "v5_ch05", "v5_ep20": "v5_ch05", "v5_ep21": "v5_ch06", "v5_ep22": "v5_ch06", "v5_ep23": "v5_ch06", "v5_ep24": "v5_ch06", "v6_ep01": "v6_ch01", "v6_ep02": "v6_ch01", "v6_ep03": "v6_ch01", "v6_ep04": "v6_ch01"};
-const CH_ORDER = ["ch01", "v1_ch02", "v1_ch03", "v1_ch04", "v1_ch05", "ch02", "interlude_01", "v2_ch02", "v2_ch03", "v2_ch04", "v2_ch05", "ch03", "v3_ch01", "v3_ch02", "v3_ch03", "v3_ch04", "v3_ch05", "v3_ch06", "v4_ch01", "v4_ch02", "v4_ch03", "v4_ch04", "v4_ch05", "v4_ch06", "v5_ch01", "v5_ch02", "v5_ch03", "v5_ch04", "v5_ch05", "v5_ch06", "v6_ch01"];
-const CH_TITLES = {"ch01": "第 1 章｜秋雨講堂與藍銀胸針", "v1_ch02": "第 2 章｜檔案室與夜雨運河橋", "v1_ch03": "第 3 章｜魔劍課堂與海岸啟程", "v1_ch04": "第 4 章｜港霧與銀葉精靈", "v1_ch05": "第 5 章｜天平茶室與月下狐影", "ch02": "第 6 章｜暴風碼頭與破曉霜龍", "interlude_01": "Vol.2 第 1 章｜口袋裡的偷吃賊與藥草溫室的提問", "v2_ch02": "Vol.2 第 2 章｜北麓魔獸實訓、三分鐘快棋與三點半修羅場", "v2_ch03": "Vol.2 第 3 章｜盤山石道、灰杉鎮夜襲與白銀峽谷要塞", "v2_ch04": "Vol.2 第 4 章｜迎賓夜宴的試婚風暴與露台密圖", "v2_ch05": "Vol.2 第 5 章｜引水古道潛行與紅披風的舊友", "ch03": "Vol.2 第 6 章｜破曉醫務室與情報員的無聲拼圖", "v3_ch01": "Vol.3 第 1 章｜霜原公國的評核令與三招教鞭", "v3_ch02": "Vol.3 第 2 章｜鐵盾鎮的軍需帳冊與暗換封蠟", "v3_ch03": "Vol.3 第 3 章｜灰石界碑的假警報與雙線誘餌", "v3_ch04": "Vol.3 第 4 章｜血雪峽口與陣爐截擊", "v3_ch05": "Vol.3 第 5 章｜雙層封蠟與風雪法庭", "v3_ch06": "Vol.3 第 6 章｜雪後授獎與翠霧急信", "v4_ch01": "Vol.4 第 1 章｜翠霧林界的銀葉迎賓與古禮發難", "v4_ch02": "Vol.4 第 2 章｜聖樹下層的翠光殘卷與暗脈異音", "v4_ch03": "Vol.4 第 3 章｜禁魔古禮三試煉與銀葉決鬥", "v4_ch04": "Vol.4 第 4 章｜月下露台的百年之約與暗流突襲", "v4_ch05": "Vol.4 第 5 章｜紫蝕根窟、封魔寒傷與〈翠脈共鳴〉", "v4_ch06": "Vol.4 第 6 章｜翠葉新生、傲嬌認可與法塔密函", "v5_ch01": "Vol.5 第 1 章｜水上星塔、舊日同窗與沉默的傳票", "v5_ch02": "Vol.5 第 2 章｜三行粉筆、星軌反殺與南境急報", "v5_ch03": "Vol.5 第 3 章｜赤岩關隘、明碼廣播與三色火漆", "v5_ch04": "Vol.5 第 4 章｜截殺的血書、暗房收網與共犯的沉默", "v5_ch05": "Vol.5 第 5 章｜五門長城、逆相寒痛與深淵之潮", "v5_ch06": "Vol.5 第 6 章｜赤岩星夜、未說出口的心意與王宮紅蠟", "v6_ch01": "Vol.6 第 1 章｜紅蠟傳票、南西爾維亞門與四派棋盤"};
-const CH_FILES = {"ch01": "data/chapters/vol01/ch01.json", "v1_ch02": "data/chapters/vol01/v1_ch02.json", "v1_ch03": "data/chapters/vol01/v1_ch03.json", "v1_ch04": "data/chapters/vol01/v1_ch04.json", "v1_ch05": "data/chapters/vol01/v1_ch05.json", "ch02": "data/chapters/vol01/ch02.json", "interlude_01": "data/chapters/vol02/interlude_01.json", "v2_ch02": "data/chapters/vol02/v2_ch02.json", "v2_ch03": "data/chapters/vol02/v2_ch03.json", "v2_ch04": "data/chapters/vol02/v2_ch04.json", "v2_ch05": "data/chapters/vol02/v2_ch05.json", "ch03": "data/chapters/vol02/ch03.json", "v3_ch01": "data/chapters/vol03/v3_ch01.json", "v3_ch02": "data/chapters/vol03/v3_ch02.json", "v3_ch03": "data/chapters/vol03/v3_ch03.json", "v3_ch04": "data/chapters/vol03/v3_ch04.json", "v3_ch05": "data/chapters/vol03/v3_ch05.json", "v3_ch06": "data/chapters/vol03/v3_ch06.json", "v4_ch01": "data/chapters/vol04/v4_ch01.json", "v4_ch02": "data/chapters/vol04/v4_ch02.json", "v4_ch03": "data/chapters/vol04/v4_ch03.json", "v4_ch04": "data/chapters/vol04/v4_ch04.json", "v4_ch05": "data/chapters/vol04/v4_ch05.json", "v4_ch06": "data/chapters/vol04/v4_ch06.json", "v5_ch01": "data/chapters/vol05/v5_ch01.json", "v5_ch02": "data/chapters/vol05/v5_ch02.json", "v5_ch03": "data/chapters/vol05/v5_ch03.json", "v5_ch04": "data/chapters/vol05/v5_ch04.json", "v5_ch05": "data/chapters/vol05/v5_ch05.json", "v5_ch06": "data/chapters/vol05/v5_ch06.json", "v6_ch01": "data/chapters/vol06/v6_ch01.json"};
-const APP_VERSION = '5.1.0';
+const EP_TO_CH = {"ep1": "ch01", "ep1_s2": "ch01", "ep1_s3": "ch01", "ep1_s4": "ch01", "ep1b": "v1_ch02", "ep2": "v1_ch02", "ep3": "v1_ch02", "v1_ch2_s4": "v1_ch02", "ep4": "v1_ch03", "v1_ep2_magic": "v1_ch03", "v1_ch3_s3": "v1_ch03", "v1_ch3_s4": "v1_ch03", "ep6": "v1_ch04", "v1_ch4_s2": "v1_ch04", "v1_ch4_s3": "v1_ch04", "v1_ch4_s4": "v1_ch04", "ep7": "v1_ch05", "v1_ch5_s2": "v1_ch05", "v1_ch5_s3": "v1_ch05", "ep8": "v1_ch05", "ep9": "ch02", "v1_ch6_s2": "ch02", "v1_ch6_s3": "ch02", "v1_ch6_s4": "ch02", "int1_1": "interlude_01", "v2_ch1_s2": "interlude_01", "int1_2": "interlude_01", "v2_ch1_s4": "interlude_01", "int1_3": "v2_ch02", "v2_ch2_s2": "v2_ch02", "ep10": "v2_ch02", "v2_ch2_s4": "v2_ch02", "v2_ep3a": "v2_ch03", "v2_ep3b": "v2_ch03", "v2_ch3_s3": "v2_ch03", "v2_ch3_s4": "v2_ch03", "ep11": "v2_ch04", "v2_ch4_s2": "v2_ch04", "v2_ch4_s3": "v2_ch04", "v2_ch4_s4": "v2_ch04", "v2_ch5_s1": "v2_ch05", "v2_ch5_s2": "v2_ch05", "v2_ch5_s3": "v2_ch05", "v2_ch5_s4": "v2_ch05", "ep13": "ch03", "v2_ch6_s2": "ch03", "v2_ch6_s3": "ch03", "v2_ch6_s4": "ch03", "v3_ep01": "v3_ch01", "v3_ep02": "v3_ch01", "v3_ep03": "v3_ch01", "v3_ep04": "v3_ch01", "v3_ep05": "v3_ch02", "v3_ep06": "v3_ch02", "v3_ep07": "v3_ch02", "v3_ep08": "v3_ch02", "v3_ep09": "v3_ch03", "v3_ep10": "v3_ch03", "v3_ep11": "v3_ch03", "v3_ep12": "v3_ch03", "v3_ep13": "v3_ch04", "v3_ep14": "v3_ch04", "v3_ep15": "v3_ch04", "v3_ep16": "v3_ch04", "v3_ep17": "v3_ch05", "v3_ep18": "v3_ch05", "v3_ep19": "v3_ch05", "v3_ep20": "v3_ch05", "v3_ep21": "v3_ch06", "v3_ep22": "v3_ch06", "v3_ep23": "v3_ch06", "v3_ep24": "v3_ch06", "v4_ep01": "v4_ch01", "v4_ep02": "v4_ch01", "v4_ep03": "v4_ch01", "v4_ep04": "v4_ch01", "v4_ep05": "v4_ch02", "v4_ep06": "v4_ch02", "v4_ep07": "v4_ch02", "v4_ep09": "v4_ch03", "v4_ep10": "v4_ch03", "v4_ep11": "v4_ch03", "v4_ep12": "v4_ch03", "v4_ep13": "v4_ch04", "v4_ep14": "v4_ch04", "v4_ep15": "v4_ch04", "v4_ep16": "v4_ch04", "v4_ep17": "v4_ch05", "v4_ep18": "v4_ch05", "v4_ep19": "v4_ch05", "v4_ep20": "v4_ch05", "v4_ep21": "v4_ch06", "v4_ep22": "v4_ch06", "v4_ep23": "v4_ch06", "v4_ep24": "v4_ch06", "v5_ep01": "v5_ch01", "v5_ep02": "v5_ch01", "v5_ep03": "v5_ch01", "v5_ep04": "v5_ch01", "v5_ep05": "v5_ch02", "v5_ep06": "v5_ch02", "v5_ep07": "v5_ch02", "v5_ep08": "v5_ch02", "v5_ep09": "v5_ch03", "v5_ep10": "v5_ch03", "v5_ep11": "v5_ch03", "v5_ep12": "v5_ch03", "v5_ep13": "v5_ch04", "v5_ep14": "v5_ch04", "v5_ep15": "v5_ch04", "v5_ep16": "v5_ch04", "v5_ep17": "v5_ch05", "v5_ep18": "v5_ch05", "v5_ep19": "v5_ch05", "v5_ep20": "v5_ch05", "v5_ep21": "v5_ch06", "v5_ep22": "v5_ch06", "v5_ep23": "v5_ch06", "v5_ep24": "v5_ch06", "v6_ep01": "v6_ch01", "v6_ep02": "v6_ch01", "v6_ep03": "v6_ch01", "v6_ep04": "v6_ch01", "v6_ep05": "v6_ch02", "v6_ep06": "v6_ch02", "v6_ep07": "v6_ch02", "v6_ep08": "v6_ch02", "v6_ep09": "v6_ch03", "v6_ep10": "v6_ch03", "v6_ep11": "v6_ch03", "v6_ep12": "v6_ch03", "v6_ep13": "v6_ch04", "v6_ep14": "v6_ch04", "v6_ep15": "v6_ch04", "v6_ep16": "v6_ch04", "v6_ep17": "v6_ch05", "v6_ep18": "v6_ch05", "v6_ep19": "v6_ch05", "v6_ep20": "v6_ch05", "v6_ep21": "v6_ch06", "v6_ep22": "v6_ch06", "v6_ep23": "v6_ch06", "v6_ep24": "v6_ch06"};
+const CH_ORDER = ["ch01", "v1_ch02", "v1_ch03", "v1_ch04", "v1_ch05", "ch02", "interlude_01", "v2_ch02", "v2_ch03", "v2_ch04", "v2_ch05", "ch03", "v3_ch01", "v3_ch02", "v3_ch03", "v3_ch04", "v3_ch05", "v3_ch06", "v4_ch01", "v4_ch02", "v4_ch03", "v4_ch04", "v4_ch05", "v4_ch06", "v5_ch01", "v5_ch02", "v5_ch03", "v5_ch04", "v5_ch05", "v5_ch06", "v6_ch01", "v6_ch02", "v6_ch03", "v6_ch04", "v6_ch05", "v6_ch06"];
+const CH_TITLES = {"ch01": "第 1 章｜秋雨講堂與藍銀胸針", "v1_ch02": "第 2 章｜檔案室與夜雨運河橋", "v1_ch03": "第 3 章｜魔劍課堂與海岸啟程", "v1_ch04": "第 4 章｜港霧與銀葉精靈", "v1_ch05": "第 5 章｜天平茶室與月下狐影", "ch02": "第 6 章｜暴風碼頭與破曉霜龍", "interlude_01": "Vol.2 第 1 章｜口袋裡的偷吃賊與藥草溫室的提問", "v2_ch02": "Vol.2 第 2 章｜北麓魔獸實訓、三分鐘快棋與三點半修羅場", "v2_ch03": "Vol.2 第 3 章｜盤山石道、灰杉鎮夜襲與白銀峽谷要塞", "v2_ch04": "Vol.2 第 4 章｜迎賓夜宴的試婚風暴與露台密圖", "v2_ch05": "Vol.2 第 5 章｜引水古道潛行與紅披風的舊友", "ch03": "Vol.2 第 6 章｜破曉醫務室與情報員的無聲拼圖", "v3_ch01": "Vol.3 第 1 章｜霜原公國的評核令與三招教鞭", "v3_ch02": "Vol.3 第 2 章｜鐵盾鎮的軍需帳冊與暗換封蠟", "v3_ch03": "Vol.3 第 3 章｜灰石界碑的假警報與雙線誘餌", "v3_ch04": "Vol.3 第 4 章｜血雪峽口與陣爐截擊", "v3_ch05": "Vol.3 第 5 章｜雙層封蠟與風雪法庭", "v3_ch06": "Vol.3 第 6 章｜雪後授獎與翠霧急信", "v4_ch01": "Vol.4 第 1 章｜翠霧林界的銀葉迎賓與古禮發難", "v4_ch02": "Vol.4 第 2 章｜聖樹下層的翠光殘卷與暗脈異音", "v4_ch03": "Vol.4 第 3 章｜禁魔古禮三試煉與銀葉決鬥", "v4_ch04": "Vol.4 第 4 章｜月下露台的百年之約與暗流突襲", "v4_ch05": "Vol.4 第 5 章｜紫蝕根窟、封魔寒傷與〈翠脈共鳴〉", "v4_ch06": "Vol.4 第 6 章｜翠葉新生、傲嬌認可與法塔密函", "v5_ch01": "Vol.5 第 1 章｜水上星塔、舊日同窗與沉默的傳票", "v5_ch02": "Vol.5 第 2 章｜三行粉筆、星軌反殺與南境急報", "v5_ch03": "Vol.5 第 3 章｜赤岩關隘、明碼廣播與三色火漆", "v5_ch04": "Vol.5 第 4 章｜截殺的血書、暗房收網與共犯的沉默", "v5_ch05": "Vol.5 第 5 章｜五門長城、逆相寒痛與深淵之潮", "v5_ch06": "Vol.5 第 6 章｜赤岩星夜、未說出口的心意與王宮紅蠟", "v6_ch01": "Vol.6 第 1 章｜紅蠟傳票、南西爾維亞門與四派棋盤", "v6_ch02": "Vol.6 第 2 章｜甜品街的午後、紅燭酒館與異常麥價", "v6_ch03": "Vol.6 第 3 章｜微服花廊、姊弟交鋒與十四日紅線", "v6_ch04": "Vol.6 第 4 章｜克勞德公爵家宴與冰冷的最優解", "v6_ch05": "Vol.6 第 5 章｜公爵千金的鋒芒與暗巷折影", "v6_ch06": "Vol.6 第 6 章｜黑市投餌、無聲的攝政詔書"};
+const CH_FILES = {"ch01": "data/chapters/vol01/ch01.json", "v1_ch02": "data/chapters/vol01/v1_ch02.json", "v1_ch03": "data/chapters/vol01/v1_ch03.json", "v1_ch04": "data/chapters/vol01/v1_ch04.json", "v1_ch05": "data/chapters/vol01/v1_ch05.json", "ch02": "data/chapters/vol01/ch02.json", "interlude_01": "data/chapters/vol02/interlude_01.json", "v2_ch02": "data/chapters/vol02/v2_ch02.json", "v2_ch03": "data/chapters/vol02/v2_ch03.json", "v2_ch04": "data/chapters/vol02/v2_ch04.json", "v2_ch05": "data/chapters/vol02/v2_ch05.json", "ch03": "data/chapters/vol02/ch03.json", "v3_ch01": "data/chapters/vol03/v3_ch01.json", "v3_ch02": "data/chapters/vol03/v3_ch02.json", "v3_ch03": "data/chapters/vol03/v3_ch03.json", "v3_ch04": "data/chapters/vol03/v3_ch04.json", "v3_ch05": "data/chapters/vol03/v3_ch05.json", "v3_ch06": "data/chapters/vol03/v3_ch06.json", "v4_ch01": "data/chapters/vol04/v4_ch01.json", "v4_ch02": "data/chapters/vol04/v4_ch02.json", "v4_ch03": "data/chapters/vol04/v4_ch03.json", "v4_ch04": "data/chapters/vol04/v4_ch04.json", "v4_ch05": "data/chapters/vol04/v4_ch05.json", "v4_ch06": "data/chapters/vol04/v4_ch06.json", "v5_ch01": "data/chapters/vol05/v5_ch01.json", "v5_ch02": "data/chapters/vol05/v5_ch02.json", "v5_ch03": "data/chapters/vol05/v5_ch03.json", "v5_ch04": "data/chapters/vol05/v5_ch04.json", "v5_ch05": "data/chapters/vol05/v5_ch05.json", "v5_ch06": "data/chapters/vol05/v5_ch06.json", "v6_ch01": "data/chapters/vol06/v6_ch01.json", "v6_ch02": "data/chapters/vol06/v6_ch02.json", "v6_ch03": "data/chapters/vol06/v6_ch03.json", "v6_ch04": "data/chapters/vol06/v6_ch04.json", "v6_ch05": "data/chapters/vol06/v6_ch05.json", "v6_ch06": "data/chapters/vol06/v6_ch06.json"};
+const APP_VERSION = '5.2.0';
 const SAVE_KEY = 'ash_instructor_vol1_hkd188_v2';
 
 const DEFAULT_STATE = {
@@ -2424,11 +2632,16 @@ const VOL_META = {
     { id: 'v5_ch05', label: '第 5 章｜五門長城、逆相寒痛與深淵之潮', badge: 'v5完稿' },
     { id: 'v5_ch06', label: '第 6 章｜赤岩星夜、未說出口的心意與王宮紅蠟', badge: 'v5完稿' }
   ]},
-  6: { label: 'VOLUME 06 · 商業文庫正史版（約 1.5 萬字）', title: '王都危城政變篇・起（入局與暗棋）', chapters: [
-    { id: 'v6_ch01', label: '第 1 章｜紅蠟傳票、南西爾維亞門與四派棋盤', badge: 'v6連載' }
+  6: { label: 'VOLUME 06 · 商業文庫正史版（約 8.8 萬字）', title: '王都危城政變篇・起（入局與暗棋）', chapters: [
+    { id: 'v6_ch01', label: '第 1 章｜紅蠟傳票、南西爾維亞門與四派棋盤', badge: 'v6連載' },
+    { id: 'v6_ch02', label: '第 2 章｜甜品街的午後、紅燭酒館與異常麥價', badge: 'v6連載' },
+    { id: 'v6_ch03', label: '第 3 章｜微服花廊、姊弟交鋒與十四日紅線', badge: 'v6連載' },
+    { id: 'v6_ch04', label: '第 4 章｜克勞德公爵家宴與冰冷的最優解', badge: 'v6連載' },
+    { id: 'v6_ch05', label: '第 5 章｜公爵千金的鋒芒與暗巷折影', badge: 'v6連載' },
+    { id: 'v6_ch06', label: '第 6 章｜黑市投餌、無聲的攝政詔書', badge: 'v6連載' }
   ]},
 };
-const CH_TO_VOL = {"ch01": 1, "v1_ch02": 1, "v1_ch03": 1, "v1_ch04": 1, "v1_ch05": 1, "ch02": 1, "interlude_01": 2, "v2_ch02": 2, "v2_ch03": 2, "v2_ch04": 2, "v2_ch05": 2, "ch03": 2, "v3_ch01": 3, "v3_ch02": 3, "v3_ch03": 3, "v3_ch04": 3, "v3_ch05": 3, "v3_ch06": 3, "v4_ch01": 4, "v4_ch02": 4, "v4_ch03": 4, "v4_ch04": 4, "v4_ch05": 4, "v4_ch06": 4, "v5_ch01": 5, "v5_ch02": 5, "v5_ch03": 5, "v5_ch04": 5, "v5_ch05": 5, "v5_ch06": 5, "v6_ch01": 6};
+const CH_TO_VOL = {"ch01": 1, "v1_ch02": 1, "v1_ch03": 1, "v1_ch04": 1, "v1_ch05": 1, "ch02": 1, "interlude_01": 2, "v2_ch02": 2, "v2_ch03": 2, "v2_ch04": 2, "v2_ch05": 2, "ch03": 2, "v3_ch01": 3, "v3_ch02": 3, "v3_ch03": 3, "v3_ch04": 3, "v3_ch05": 3, "v3_ch06": 3, "v4_ch01": 4, "v4_ch02": 4, "v4_ch03": 4, "v4_ch04": 4, "v4_ch05": 4, "v4_ch06": 4, "v5_ch01": 5, "v5_ch02": 5, "v5_ch03": 5, "v5_ch04": 5, "v5_ch05": 5, "v5_ch06": 5, "v6_ch01": 6, "v6_ch02": 6, "v6_ch03": 6, "v6_ch04": 6, "v6_ch05": 6, "v6_ch06": 6};
 let activeVolTab = 1;
 let activeCoverVolTab = 1;
 let activeCoverSeason = 1;
@@ -2441,8 +2654,8 @@ let activeHubTab = 'progress';
 const SEASON_CATALOG = [
   {
     id: 1, code: 'SEASON 01', shortTitle: '蒼銀與王都風雲', span: 'Vol.1–9', status: 'live', statusText: '連載中',
-    title: '第一季｜蒼銀中立學院至王都風雲',
-    desc: '隱退二皇子以「Alex 助教」之名潛入蒼銀學院，從艾斯特蘭商港、白銀峽谷、諾爾蘭雪原與翠霧聖樹一路拆解黑幕，最終於王都九十日政變棋局正面迎戰白塔與灰燼暗流。',
+    title: '第一季｜蒼銀學園至王都風雲',
+    desc: '退役王子化身蒼銀戰術助教，由邊境商港、雪原與聖樹一路挺進王都九十日政變棋局。',
     bannerAsset: 'cover_season1', fallbackAsset: 'cover',
     vols: [1, 2, 3, 4, 5, 6, 7, 8, 9],
     highlights: ['蒼銀學園與邊境奇案', '五國勢力智鬥交鋒', '王都九十日法理政變大事件']
@@ -2450,24 +2663,24 @@ const SEASON_CATALOG = [
   {
     id: 2, code: 'SEASON 02', shortTitle: '帝國前線與揭面', span: 'Vol.10–20', status: 'planned', statusText: '規劃中',
     title: '第二季｜卡爾德熔爐、聖冠商邦與《Justice》歸位',
-    desc: '王都風波落幕後，戰線跨越卡爾德矮人山脈、聖冠商貿聯邦與克勞德騎士領；宿敵重逢、中段身分核爆揭面，本命佩劍《Justice》重歸手中。',
-    bannerAsset: 'cover_season2', fallbackAsset: '',
+    desc: '戰線跨越矮人熔爐山脈與聖冠商邦；身分核爆揭面，本命佩劍《Justice》重歸手中。',
+    bannerAsset: 'cover_season2', fallbackAsset: 'bg_dwarven_forge',
     vols: [],
     highlights: ['卡爾德山脈熔爐外袍強化', '聖冠商邦國事出訪（上／下）', '克勞德領身分揭面與《Justice》歸位', '瓦爾海姆帝國前線宿敵對決']
   },
   {
     id: 3, code: 'SEASON 03', shortTitle: '東南長城與議庭', span: 'Vol.21–30', status: 'planned', statusText: '規劃中',
-    title: '第三季｜東南五門防線、紅雪政變與議庭總攻',
-    desc: '大型魔獸潮席捲大陸東南方，人類與魔族守門線百年古契全面浮上檯面；各國聯軍與《灰燼議庭》上位執行官展開跨大陸總力戰。',
-    bannerAsset: 'cover_season3', fallbackAsset: '',
+    title: '第三季｜東南五門長城、紅雪政變與議庭總攻',
+    desc: '人類與魔族守門線百年古契浮上檯面，各國聯軍與《灰燼議庭》上位執行官總力交鋒。',
+    bannerAsset: 'cover_season3', fallbackAsset: 'cg_v5_ch5_five_gates_vista',
     vols: [],
     highlights: ['大陸多國峰會與補給線重啟', '帝國紅雪政變與 Shin／Luna 回歸', '東南五門魔族防線協防', 'Alistair 救贖線與議庭總攻']
   },
   {
     id: 4, code: 'SEASON 04', shortTitle: '古龍心核與終局', span: 'Vol.31–40', status: 'planned', statusText: '規劃中',
     title: '第四季｜古龍心核真相、六族聯軍與新秩序終章',
-    desc: 'Shiro 血脈源流與地脈裂隙終極真相徹底揭曉，六族並肩決戰《灰燼議庭》議主，為歷經戰火的大陸重鑄新時代秩序。',
-    bannerAsset: 'cover_season4', fallbackAsset: '',
+    desc: 'Shiro 血脈源流與地脈裂隙真相揭曉，六族並肩決戰議主，重鑄大陸新紀元。',
+    bannerAsset: 'cover_season4', fallbackAsset: 'bg_cathedral_dragon',
     vols: [],
     highlights: ['Shiro 古龍源流完全覺醒', 'Clarissa 大法師境域突破', '六族聯合總決戰', '全線伏筆與情感終極收束']
   }
@@ -3071,44 +3284,320 @@ function updateBookmarkBanner() {
   const freshBtn = document.getElementById('startFreshBtn');
   const card = document.getElementById('coverResumeCard');
   const latest = getLastReadingEntry();
+  const readCnt = getChapterReadCount();
+  const bmCnt = (state.bookmarks || []).length;
+  const liveVols = Object.keys(VOL_META).map(Number).sort((a, b) => a - b);
+  const latestVolNum = liveVols[liveVols.length - 1] || 6;
+  const latestVolMeta = VOL_META[latestVolNum];
+  const latestVolFirstCh = (latestVolMeta && latestVolMeta.chapters && latestVolMeta.chapters[0]) ? latestVolMeta.chapters[0].id : 'ch01';
+
   if (latest) {
     const chTitle = getFullChapterTitle(latest.chId);
     const pct = Math.min(100, Math.max(0, Math.round(latest.pct || 0)));
-    const readCnt = getChapterReadCount();
-    const bmCnt = (state.bookmarks || []).length;
+    const curVol = CH_TO_VOL[latest.chId] || 1;
+    const coverSrc = ASSETS['cover_vol' + curVol] || ASSETS.cover || '';
     if (btn) {
       btn.style.display = 'inline-block';
       btn.textContent = `▶ 繼續閱讀（${chTitle.split('｜')[0]} · ${pct}%）`;
     }
     if (freshBtn) freshBtn.className = 'btn-secondary';
     if (card) {
-      const epLine = latest.epTitle ? `小節：${escapeHtmlStr(latest.epTitle)}` : `全書已讀 ${readCnt} / ${CH_ORDER.length} 章`;
-      const quoteHtml = latest.excerpt ? `<div class="rh-quote">「${escapeHtmlStr(latest.excerpt)}」</div>` : '';
       card.innerHTML = `
-        <div class="rh-top">
-          <span class="rh-kicker">📍 上次讀到這裡</span>
-          <span class="rh-time">${latest.updatedAt ? formatShortTime(latest.updatedAt) : '自動同步'} · 全書已讀 ${readCnt}/${CH_ORDER.length} 章</span>
-        </div>
-        <div class="rh-title">${escapeHtmlStr(chTitle)}</div>
-        <div class="rh-sub">${epLine}</div>
-        ${quoteHtml}
-        <div class="rh-prog-row">
-          <div class="rh-prog-track"><div class="rh-prog-fill" style="width:${pct}%"></div></div>
-          <span class="rh-prog-pct">${pct}%</span>
-        </div>
-        <div class="rh-actions">
-          <button type="button" class="rh-btn-go" onclick="jumpToReadingTarget('${latest.chId}', '${escapeHtmlStr(latest.pid || '')}', '上次閱讀進度')">▶ 立即接續閱讀</button>
-          <button type="button" class="rh-btn-sec" onclick="openReaderHub('bookmarks')">🔖 書籤（${bmCnt}）</button>
-          <button type="button" class="rh-btn-sec" onclick="openReaderHub('progress')">🕒 最近紀錄</button>
+        <div class="rh-compact-row">
+          <div class="rh-mini-cover" onclick="openCoverVolDetail(${curVol})" title="進入 Vol.${curVol} 專頁">
+            <img src="${coverSrc}" alt="Vol.${curVol}">
+          </div>
+          <div class="rh-compact-meta">
+            <div class="rh-compact-kicker"><span>📍 上次讀到</span><span style="font-weight:600;opacity:.78">${latest.updatedAt ? formatShortTime(latest.updatedAt) : '自動同步'} · 已讀 ${readCnt}/${CH_ORDER.length} 章</span></div>
+            <div class="rh-compact-title">${escapeHtmlStr(chTitle)}</div>
+            <div class="rh-compact-prog">
+              <div class="rh-prog-track"><div class="rh-prog-fill" style="width:${pct}%"></div></div>
+              <span class="rh-prog-pct">${pct}%</span>
+            </div>
+          </div>
+          <div class="rh-compact-actions">
+            <button type="button" class="rh-btn-go" onclick="jumpToReadingTarget('${latest.chId}', '${escapeHtmlStr(latest.pid || '')}', '上次閱讀進度')">▶ 續讀</button>
+            <button type="button" class="rh-btn-sec" onclick="openReaderHub('bookmarks')" title="書籤與進度">🔖${bmCnt > 0 ? ' ' + bmCnt : ''}</button>
+          </div>
         </div>`;
       card.classList.add('show');
     }
   } else {
     if (btn) btn.style.display = 'none';
     if (freshBtn) freshBtn.className = 'btn-primary';
-    if (card) card.classList.remove('show');
+    if (card) {
+      const coverSrc = ASSETS.cover_vol1 || ASSETS.cover || '';
+      card.innerHTML = `
+        <div class="rh-compact-row">
+          <div class="rh-mini-cover" onclick="openCoverVolDetail(1)" title="進入 Vol.1 專頁">
+            <img src="${coverSrc}" alt="Vol.1">
+          </div>
+          <div class="rh-compact-meta">
+            <div class="rh-compact-kicker"><span>📖 灰燼助教 · 正史輕小說</span><span style="font-weight:600;opacity:.78">共 ${CH_ORDER.length} 章連載中</span></div>
+            <div class="rh-compact-title">Vol.1 第 1 章｜秋雨講堂與藍銀胸針</div>
+          </div>
+          <div class="rh-compact-actions">
+            <button type="button" class="rh-btn-go" onclick="startReading(false)">▶ 開始閱讀</button>
+            <button type="button" class="rh-btn-gold" onclick="openChapterSmart('${latestVolFirstCh}')">Vol.${latestVolNum}</button>
+          </div>
+        </div>`;
+      card.classList.add('show');
+    }
   }
   renderBookmarkBadges();
+}
+
+let seasonCarouselBound = false;
+let seasonCarouselLockUntil = 0;
+let homeCgShowcaseList = [];
+
+function getSeasonBannerAsset(season) {
+  if (season.bannerAsset && ASSETS[season.bannerAsset]) return season.bannerAsset;
+  if (season.fallbackAsset && ASSETS[season.fallbackAsset]) return season.fallbackAsset;
+  return 'cover';
+}
+
+function syncSeasonCarouselUI() {
+  const wrap = document.getElementById('homeHeroWrap');
+  if (!wrap) return;
+  wrap.querySelectorAll('.season-dot-pill').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.dataset.seasonId) === activeCoverSeason);
+  });
+  const idx = SEASON_CATALOG.findIndex(s => s.id === activeCoverSeason);
+  const prevBtn = wrap.querySelector('.season-nav-arrow.prev');
+  const nextBtn = wrap.querySelector('.season-nav-arrow.next');
+  if (prevBtn) prevBtn.disabled = idx <= 0;
+  if (nextBtn) nextBtn.disabled = idx < 0 || idx >= SEASON_CATALOG.length - 1;
+  const totalRead = getChapterReadCount();
+  const totalCh = CH_ORDER.length;
+  const overallPct = Math.round((totalRead / Math.max(1, totalCh)) * 100);
+  const chip = wrap.querySelector('#s1ProgChip');
+  if (chip) chip.textContent = `已讀 ${totalRead}/${totalCh} 章`;
+  const fill = wrap.querySelector('#s1ProgFill');
+  if (fill) fill.style.width = overallPct + '%';
+}
+
+function scrollSeasonCarouselTo(seasonId, instant) {
+  const track = document.getElementById('seasonCarouselTrack');
+  if (!track) return;
+  const slide = track.querySelector(`.season-slide[data-season-id="${seasonId}"]`);
+  if (!slide) return;
+  seasonCarouselLockUntil = Date.now() + (instant ? 120 : 520);
+  track.scrollTo({ left: slide.offsetLeft, behavior: instant ? 'instant' : 'smooth' });
+}
+
+function stepCoverSeason(delta) {
+  const idx = SEASON_CATALOG.findIndex(s => s.id === activeCoverSeason);
+  const nextIdx = Math.max(0, Math.min(SEASON_CATALOG.length - 1, idx + delta));
+  if (nextIdx !== idx) selectCoverSeason(SEASON_CATALOG[nextIdx].id);
+}
+
+function renderHomeHeroCarousel() {
+  const wrap = document.getElementById('homeHeroWrap');
+  if (!wrap) return;
+  if (seasonCarouselBound && document.getElementById('seasonCarouselTrack')) {
+    syncSeasonCarouselUI();
+    return;
+  }
+  const totalRead = getChapterReadCount();
+  const totalCh = CH_ORDER.length;
+  const overallPct = Math.round((totalRead / Math.max(1, totalCh)) * 100);
+  const slidesHtml = SEASON_CATALOG.map(s => {
+    const assetKey = getSeasonBannerAsset(s);
+    const imgSrc = ASSETS[assetKey] || '';
+    const isLive = s.status === 'live';
+    const safeTitle = escapeHtmlStr(s.title);
+    const zoomCat = isLive ? '季主視覺海報' : '後續季別概念視覺';
+    return `
+      <div class="season-slide" data-season-id="${s.id}">
+        <article class="season-hero-card">
+          <div class="shc-art" onclick="openCoverAssetLightbox('${assetKey}', '${safeTitle}', '${zoomCat}')" title="點擊全螢幕賞析原畫">
+            <img src="${imgSrc}" alt="${safeTitle}">
+            <div class="shc-art-top">
+              <span class="shc-badge${isLive ? '' : ' planned'}"><span class="shc-dot"></span>${escapeHtmlStr(s.code)} · ${escapeHtmlStr(s.statusText)}</span>
+              <button type="button" class="shc-zoom-fab" onclick="event.stopPropagation();openCoverAssetLightbox('${assetKey}', '${safeTitle}', '${zoomCat}')">🔍 原畫</button>
+            </div>
+          </div>
+          ${isLive ? `<div class="shc-prog-line"><span id="s1ProgFill" style="width:${overallPct}%"></span></div>` : ''}
+          <div class="shc-bar">
+            <div class="shc-bar-main">
+              <div class="shc-title-row">
+                <div class="shc-title">${safeTitle}</div>
+                <span class="shc-span">${escapeHtmlStr(s.span)}</span>
+              </div>
+              <div class="shc-sub">${escapeHtmlStr(s.desc)}</div>
+            </div>
+            <div class="shc-bar-right">
+              ${isLive ? `<span class="shc-prog-chip" id="s1ProgChip">已讀 ${totalRead}/${totalCh} 章</span>` : `<span class="shc-prog-chip">${escapeHtmlStr(s.span)}</span>`}
+            </div>
+          </div>
+        </article>
+      </div>`;
+  }).join('');
+
+  const dotsHtml = SEASON_CATALOG.map(s => `
+    <button type="button" class="season-dot-pill${s.id === activeCoverSeason ? ' active' : ''}" data-season-id="${s.id}" onclick="selectCoverSeason(${s.id})">
+      <span class="sdp-dot"></span><span>S${s.id} · ${escapeHtmlStr(s.shortTitle)}</span>
+    </button>`).join('');
+
+  wrap.innerHTML = `
+    <div class="season-carousel-viewport">
+      <button type="button" class="season-nav-arrow prev" onclick="stepCoverSeason(-1)" aria-label="上一季">‹</button>
+      <div class="season-carousel-track" id="seasonCarouselTrack" aria-label="左右滑動切換季別">${slidesHtml}</div>
+      <button type="button" class="season-nav-arrow next" onclick="stepCoverSeason(1)" aria-label="下一季">›</button>
+    </div>
+    <div class="season-dots-bar" role="tablist" aria-label="季別快速指示">${dotsHtml}</div>`;
+
+  const track = document.getElementById('seasonCarouselTrack');
+  if (track) {
+    let scrollTimer = null;
+    const detectCenteredSeason = () => {
+      if (Date.now() < seasonCarouselLockUntil) return;
+      const slides = Array.from(track.querySelectorAll('.season-slide'));
+      const mid = track.scrollLeft + track.clientWidth * 0.45;
+      let bestId = activeCoverSeason;
+      let bestDist = Infinity;
+      for (const sl of slides) {
+        const slMid = sl.offsetLeft + sl.offsetWidth * 0.5;
+        const dist = Math.abs(slMid - mid);
+        if (dist < bestDist) { bestDist = dist; bestId = Number(sl.dataset.seasonId); }
+      }
+      if (bestId && bestId !== activeCoverSeason) {
+        activeCoverSeason = bestId;
+        syncSeasonCarouselUI();
+        renderCoverShelfOnly();
+      }
+    };
+    track.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(detectCenteredSeason, 75);
+    }, { passive: true });
+  }
+  seasonCarouselBound = true;
+  syncSeasonCarouselUI();
+  if (activeCoverSeason !== 1) scrollSeasonCarouselTo(activeCoverSeason, true);
+}
+
+function getVolumeGalleryItems(volNum) {
+  const grp = document.querySelector(`#view-gallery .gal-group[data-gal-cat="vol${volNum}"]`);
+  if (!grp) return [];
+  return Array.from(grp.querySelectorAll('[data-lightbox-asset]')).map(el => {
+    const key = el.getAttribute('data-lightbox-asset');
+    const meta = extractElMeta(el);
+    return { key, ...meta };
+  }).filter(x => x.src);
+}
+
+function openVolCgLightbox(volNum, idx) {
+  const list = getVolumeGalleryItems(volNum);
+  if (!list.length) return;
+  openLightbox(list[idx]?.src || list[0].src, list, idx || 0);
+}
+
+function openGalleryForCat(cat) {
+  switchView('gallery');
+  if (typeof filterGallery === 'function') filterGallery(cat || 'all');
+}
+
+function openHomeShowcaseLightbox(idx) {
+  if (!homeCgShowcaseList.length) return;
+  const i = Math.max(0, Math.min(idx || 0, homeCgShowcaseList.length - 1));
+  openLightbox(homeCgShowcaseList[i].src, homeCgShowcaseList, i);
+}
+
+function renderHomeShowcase() {
+  const wrap = document.getElementById('homeShowcaseWrap');
+  if (!wrap) return;
+  // Build curated CG showcase dynamically from #view-gallery (stays 100% synced)
+  const allGalMap = new Map();
+  document.querySelectorAll('#view-gallery [data-lightbox-asset]').forEach(el => {
+    const key = el.getAttribute('data-lightbox-asset');
+    if (!key || allGalMap.has(key)) return;
+    const meta = extractElMeta(el);
+    const badgeEl = el.querySelector('.gal-badge');
+    const tag = badgeEl ? badgeEl.textContent.trim() : (meta.cat || '彩頁');
+    if (meta.src) allGalMap.set(key, { key, tag, ...meta });
+  });
+
+  const curatedKeys = [
+    'cg_summer_bonus',
+    'cg_v5_ch6_starry_balcony', 'cg_v5_ch5_five_gates_vista', 'cg_v5_ch2_three_lines',
+    'cg_v4_ch5_emerald_awakening', 'cg_v4_ch4_moon_confession',
+    'cg_v3_ch5_snow_court', 'cg_v3_ch4_blood_snow_line',
+    'cg_v2_ch6_olivia_palace', 'cg_ep11_banquet',
+    'cg_harbor_battle', 'cg_livia_reveal', 'cg_elena'
+  ];
+  const picks = [];
+  const seen = new Set();
+  // Prioritize any newest Vol.6+ chapter CGs automatically when published
+  document.querySelectorAll('#view-gallery .gal-group[data-gal-cat="vol6"] [data-lightbox-asset]').forEach(el => {
+    const k = el.getAttribute('data-lightbox-asset');
+    if (k && allGalMap.has(k) && !seen.has(k) && picks.length < 4) {
+      seen.add(k); picks.push(allGalMap.get(k));
+    }
+  });
+  for (const k of curatedKeys) {
+    if (allGalMap.has(k) && !seen.has(k)) {
+      seen.add(k); picks.push(allGalMap.get(k));
+    }
+  }
+  homeCgShowcaseList = picks;
+  const totalGal = allGalMap.size || 149;
+
+  const cgCardsHtml = picks.map((item, idx) => `
+    <button type="button" class="cg-showcase-card" onclick="openHomeShowcaseLightbox(${idx})">
+      <div class="cg-sc-thumb">
+        <img src="${item.src}" alt="${escapeHtmlStr(item.cap)}" loading="lazy">
+        <span class="cg-sc-tag">${escapeHtmlStr(item.tag)}</span>
+      </div>
+      <div class="cg-sc-cap">${escapeHtmlStr(item.cap)}</div>
+    </button>`).join('');
+
+  const featuredCast = [
+    { key: 'Alex', name: 'Alex', role: '戰術助教' },
+    { key: 'Livia', name: 'Livia', role: '情報搭檔' },
+    { key: 'Elena', name: 'Elena', role: '治癒魔導' },
+    { key: 'Celestine', name: 'Celestine', role: '公爵千金' },
+    { key: 'Sylphia', name: 'Sylphia', role: '銀葉精靈' },
+    { key: 'Clarissa', name: 'Clarissa', role: '公式教授' },
+    { key: 'Olivia', name: 'Olivia', role: '第一公主' },
+    { key: 'Shiro', name: 'Shiro', role: '霜幼龍' },
+    { key: 'Shin', name: 'Shin', role: '雷劍首席' },
+    { key: 'Luna', name: 'Luna', role: '感應術師' }
+  ];
+  const castHtml = featuredCast.map(c => {
+    const prof = (typeof CHAR_QUICK_PROFILES !== 'undefined') ? CHAR_QUICK_PROFILES[c.key] : null;
+    const ava = (prof && ASSETS[prof.asset]) ? ASSETS[prof.asset] : (ASSETS.cover || '');
+    return `
+      <button type="button" class="cast-mini-card" onclick="openCharQuickCard('${c.key}')">
+        <div class="cast-mini-ava"><img src="${ava}" alt="${escapeHtmlStr(c.name)}" loading="lazy"></div>
+        <div class="cast-mini-name">${escapeHtmlStr(c.name)}</div>
+        <div class="cast-mini-role">${escapeHtmlStr(c.role)}</div>
+      </button>`;
+  }).join('');
+
+  wrap.innerHTML = `
+    <div>
+      <div class="home-section-head">
+        <div class="home-section-title">🎨 精選名場面 CG <span class="cover-read-pill">${totalGal} 幅典藏</span></div>
+        <button type="button" class="home-more-btn" onclick="openGalleryForCat('all')">查看全部畫廊 →</button>
+      </div>
+      <div class="cg-showcase-rail">
+        ${cgCardsHtml}
+        <button type="button" class="cg-showcase-more" onclick="openGalleryForCat('all')">
+          <span style="font-size:20px">🖼️</span>
+          <span>全部 ${totalGal} 幅</span>
+          <span style="font-size:11px;opacity:.8">進入典藏畫廊 →</span>
+        </button>
+      </div>
+    </div>
+    <div>
+      <div class="home-section-head">
+        <div class="home-section-title">✨ 主要登場角色</div>
+        <button type="button" class="home-more-btn" onclick="switchView('chars')">完整人設庫 →</button>
+      </div>
+      <div class="cast-rail">${castHtml}</div>
+    </div>`;
 }
 
 function getSeasonForVol(volNum) {
@@ -3156,12 +3645,17 @@ function openCoverAssetLightbox(assetKey, caption, cat) {
 function selectCoverSeason(seasonId) {
   activeCoverSeason = Number(seasonId) || 1;
   activeCoverDetailVol = null;
-  renderCoverDirectory();
+  const viewCover = document.getElementById('view-cover');
+  if (viewCover) viewCover.classList.remove('in-vol-detail');
+  renderHomeHeroCarousel();
+  scrollSeasonCarouselTo(activeCoverSeason, false);
+  syncSeasonCarouselUI();
+  renderCoverShelfOnly();
 }
 
 function setCoverShelfFilter(filterKey) {
   activeCoverShelfFilter = filterKey || 'all';
-  renderCoverDirectory();
+  renderCoverShelfOnly();
 }
 
 function openCoverVolDetail(volNum) {
@@ -3170,13 +3664,13 @@ function openCoverVolDetail(volNum) {
   activeCoverVolTab = v;
   activeCoverDetailVol = v;
   renderCoverDirectory();
-  const shell = document.getElementById('coverTocShell');
-  if (shell) shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function closeCoverVolDetail() {
   activeCoverDetailVol = null;
   renderCoverDirectory();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function openCurrentVolCoverPage() {
@@ -3184,10 +3678,7 @@ function openCurrentVolCoverPage() {
   activeCoverSeason = getSeasonForVol(curVol);
   activeCoverDetailVol = curVol;
   switchView('cover', { keepCoverDetail: true });
-  setTimeout(() => {
-    const shell = document.getElementById('coverTocShell');
-    if (shell) shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 40);
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function selectCoverVolTab(volNum) {
@@ -3195,16 +3686,24 @@ function selectCoverVolTab(volNum) {
 }
 
 function renderCoverDirectory() {
+  const viewCover = document.getElementById('view-cover');
+  const inDetail = activeCoverDetailVol !== null;
+  if (viewCover) viewCover.classList.toggle('in-vol-detail', inDetail);
+  if (!inDetail) {
+    renderHomeHeroCarousel();
+    renderHomeShowcase();
+  }
+  renderCoverShelfOnly();
+}
+
+function renderCoverShelfOnly() {
   const root = document.getElementById('coverLibraryRoot');
-  const sumEl = document.getElementById('coverReadSummary');
   if (!root) return;
   const totalRead = getChapterReadCount();
   const totalCh = CH_ORDER.length;
-  if (sumEl) sumEl.textContent = `已讀 ${totalRead} / ${totalCh} 章`;
-
   const season = SEASON_CATALOG.find(s => s.id === activeCoverSeason) || SEASON_CATALOG[0];
 
-  // Tier 2: Single Volume Detail Page (+ Embedded Tier B Same-Season Quick Switcher)
+  // Tier 2: Single Volume Detail Page (+ Per-Volume CG Preview Strip + Quick Switcher)
   if (activeCoverDetailVol !== null) {
     const v = activeCoverDetailVol;
     const vm = VOL_META[v] || null;
@@ -3253,6 +3752,23 @@ function renderCoverDirectory() {
         <button type="button" class="vd-btn-ghost" onclick="openCoverVolDetail(${latestLiveVol})">前往最新連載 Vol.${latestLiveVol}</button>`;
     }
 
+    // Per-volume CG preview rail pulled directly from #view-gallery
+    const volCgs = getVolumeGalleryItems(v);
+    const volCgSectionHtml = volCgs.length > 0 ? `
+      <div class="vd-cg-section">
+        <div class="vd-section-head">
+          <span>🎨 本卷精選彩頁 CG（共 ${volCgs.length} 幅）</span>
+          <button type="button" class="home-more-btn" onclick="openGalleryForCat('vol${v}')">畫廊看全部 →</button>
+        </div>
+        <div class="vd-cg-rail">
+          ${volCgs.slice(0, 12).map((cg, idx) => `
+            <button type="button" class="vd-cg-card" onclick="openVolCgLightbox(${v}, ${idx})">
+              <img src="${cg.src}" alt="${escapeHtmlStr(cg.cap)}" loading="lazy">
+              <div class="vd-cg-cap">${escapeHtmlStr(cg.cap)}</div>
+            </button>`).join('')}
+        </div>
+      </div>` : '';
+
     const progMap = state.chapterProgress || {};
     let bodyHtml = '';
     if (st.isLive) {
@@ -3281,9 +3797,10 @@ function renderCoverDirectory() {
           </button>`;
       }).join('');
       bodyHtml = `
+        ${volCgSectionHtml}
         <div class="vd-section-head">
           <span>📖 本卷章節目錄（${st.doneCnt} / ${st.chs.length} 章已讀${st.isSerializing ? ' · 連載更新中' : ''}）</span>
-          <span style="font-size:11.5px;color:var(--ink-muted)">點擊已讀一半的章節將自動回到上次段落</span>
+          <span style="font-size:11.5px;color:var(--ink-muted)">點擊自動回到上次段落</span>
         </div>
         <div class="cover-toc-list">${chCardsHtml}</div>`;
     } else {
@@ -3298,7 +3815,7 @@ function renderCoverDirectory() {
 
     root.innerHTML = `
       <div class="vol-detail-nav">
-        <button type="button" class="vol-back-btn" onclick="closeCoverVolDetail()">← 返回${escapeHtmlStr(season.shortTitle)}書架</button>
+        <button type="button" class="vol-back-btn" onclick="closeCoverVolDetail()">← 返回首頁書架</button>
         <div class="vol-quick-strip" aria-label="同季快速切卷">${quickStripHtml}</div>
       </div>
       <div class="vol-detail-hero">
@@ -3331,42 +3848,7 @@ function renderCoverDirectory() {
     return;
   }
 
-  // Tier 1: Season Switcher (B) + Season 16:9 Key Visual Banner + Volume Cover Bookshelf Grid (A)
-  const seasonTabsHtml = SEASON_CATALOG.map(s => `
-    <button type="button" class="season-pill${s.id === season.id ? ' active' : ''}" onclick="selectCoverSeason(${s.id})">
-      <div class="sp-top">
-        <span class="sp-code">${escapeHtmlStr(s.code)}</span>
-        <span class="sp-status${s.status === 'live' ? ' live' : ''}">${escapeHtmlStr(s.statusText)}</span>
-      </div>
-      <div class="sp-title">${escapeHtmlStr(s.shortTitle)}</div>
-      <div class="sp-sub">${escapeHtmlStr(s.span)}</div>
-    </button>`).join('');
-
-  const hasSeasonBannerImg = Boolean((season.bannerAsset && ASSETS[season.bannerAsset]) || (season.fallbackAsset && ASSETS[season.fallbackAsset]));
-  const activeBannerKey = (season.bannerAsset && ASSETS[season.bannerAsset]) ? season.bannerAsset : (season.fallbackAsset && ASSETS[season.fallbackAsset] ? season.fallbackAsset : '');
-  const activeBannerSrc = activeBannerKey ? ASSETS[activeBannerKey] : '';
-  const overallPct = Math.round((totalRead / Math.max(1, totalCh)) * 100);
-
-  const bannerHtml = `
-    <div class="season-banner${hasSeasonBannerImg ? '' : ' planned-theme'}">
-      ${hasSeasonBannerImg ? `<img class="season-banner-bg" src="${activeBannerSrc}" alt="${escapeHtmlStr(season.title)}">` : ''}
-      <div class="season-banner-scrim"></div>
-      <div class="season-banner-content">
-        <div class="sb-kicker-row">
-          <span class="sb-kicker">${escapeHtmlStr(season.code)} · ${escapeHtmlStr(season.span)} · ${escapeHtmlStr(season.statusText)}</span>
-          ${hasSeasonBannerImg ? `<button type="button" class="sb-zoom-btn" onclick="openCoverAssetLightbox('${activeBannerKey}', '${escapeHtmlStr(season.title)}', '季主視覺海報')">🔍 賞析主視覺</button>` : ''}
-        </div>
-        <div class="sb-title">${escapeHtmlStr(season.title)}</div>
-        <div class="sb-desc">${escapeHtmlStr(season.desc)}</div>
-        ${season.status === 'live' ? `
-          <div class="sb-prog-wrap">
-            <div class="sb-prog-track"><div class="sb-prog-fill" style="width:${overallPct}%"></div></div>
-            <span class="sb-prog-text">本季已讀 ${totalRead} / ${totalCh} 章（${overallPct}%）</span>
-          </div>` : ''}
-      </div>
-    </div>`;
-
-  let shelfBodyHtml = '';
+  // Tier 1: Active Season Volume Bookshelf Grid
   if (season.vols && season.vols.length > 0) {
     const curVol = CH_TO_VOL[state.currentChapter || 'ch01'] || 1;
     const hasAnyProgress = Boolean(getLastReadingEntry());
@@ -3383,7 +3865,11 @@ function renderCoverDirectory() {
       return true;
     });
 
-    const filterBarHtml = `
+    const headHtml = `
+      <div class="home-section-head">
+        <div class="home-section-title">📚 ${escapeHtmlStr(season.shortTitle)}書架 <span class="cover-read-pill" id="coverReadSummary">已讀 ${totalRead}/${totalCh} 章</span></div>
+        <button type="button" class="home-more-btn" onclick="openReaderHub('toc')">全部目錄 →</button>
+      </div>
       <div class="shelf-toolbar">
         <div class="shelf-filters">
           <button type="button" class="shelf-filter-btn${activeCoverShelfFilter === 'all' ? ' active' : ''}" onclick="setCoverShelfFilter('all')">全季 ${allVols.length} 卷</button>
@@ -3391,7 +3877,6 @@ function renderCoverDirectory() {
           <button type="button" class="shelf-filter-btn${activeCoverShelfFilter === 'unread' ? ' active' : ''}" onclick="setCoverShelfFilter('unread')">未讀完 (${unreadVolCount})</button>
           <button type="button" class="shelf-filter-btn${activeCoverShelfFilter === 'done' ? ' active' : ''}" onclick="setCoverShelfFilter('done')">已完讀 (${doneVolCount})</button>
         </div>
-        <span style="font-size:11.5px;color:var(--ink-muted)">點擊任一卷封面進入單卷專頁</span>
       </div>`;
 
     const cardsHtml = filteredVols.length === 0
@@ -3404,13 +3889,13 @@ function renderCoverDirectory() {
           const coverSrc = ASSETS[coverKey] || '';
           const title = vm ? vm.title : (ex.title || `Vol.${vn}`);
           const isCurVol = st.isLive && hasAnyProgress && curVol === vn;
-          let statusClass = '';
-          let statusText = '未讀';
-          if (!st.isLive) { statusClass = 'preview'; statusText = '即將連載'; }
-          else if (st.isFullyDone) { statusClass = 'done'; statusText = '✓ 已完讀'; }
-          else if (st.startedCnt > 0) { statusClass = 'reading'; statusText = `讀到 ${st.doneCnt}/${st.chs.length} 章`; }
-          else if (st.isSerializing) { statusClass = 'serial'; statusText = '連載中'; }
-          const footLeft = st.isLive ? (st.isSerializing ? `已上架 ${st.chs.length} 章 · 連載中` : `全 ${st.chs.length} 章完稿`) : '封面已定版 · 預告';
+          let statusBadgeHtml = '';
+          if (!st.isLive) statusBadgeHtml = '<span class="vbc-status-tag preview">預告</span>';
+          else if (st.isFullyDone) statusBadgeHtml = '<span class="vbc-status-tag done">✓ 完讀</span>';
+          else if (st.startedCnt > 0) statusBadgeHtml = `<span class="vbc-status-tag reading">${st.doneCnt}/${st.chs.length} 章</span>`;
+          else if (st.isSerializing) statusBadgeHtml = '<span class="vbc-status-tag serial">連載中</span>';
+          const footLeft = st.isLive ? (st.isSerializing ? `已更 ${st.chs.length} 章` : `全 ${st.chs.length} 章`) : '封面已定版';
+          const footRight = st.isLive ? (st.avgPct > 0 ? `${st.avgPct}%` : '閱讀 →') : '預覽 →';
           return `
             <button type="button" class="vol-book-card${isCurVol ? ' is-current' : ''}${st.isLive ? '' : ' is-preview'}" onclick="openCoverVolDetail(${vn})">
               <div class="vol-book-cover">
@@ -3418,34 +3903,32 @@ function renderCoverDirectory() {
                 <div class="vbc-scrim"></div>
                 <div class="vbc-top-bar">
                   <span class="vbc-vol-tag">VOL.${String(vn).padStart(2, '0')}</span>
-                  <span class="vbc-status-tag ${statusClass}">${statusText}</span>
+                  ${statusBadgeHtml}
                 </div>
-                <div class="vbc-bottom-meta">
-                  <span>${st.isLive ? (st.avgPct > 0 ? `進度 ${st.avgPct}%` : (isCurVol ? '上次讀到' : '')) : '點擊預覽'}</span>
-                  ${st.bmCnt > 0 ? `<span class="vbc-bm-pill">🔖 ${st.bmCnt}</span>` : ''}
-                </div>
-                ${st.isLive ? `<div class="vbc-prog-bar"><span style="width:${st.avgPct}%"></span></div>` : ''}
+                ${st.bmCnt > 0 ? `<div class="vbc-bottom-meta"><span class="vbc-bm-pill">🔖 ${st.bmCnt}</span></div>` : ''}
+                ${st.isLive && st.avgPct > 0 ? `<div class="vbc-prog-bar"><span style="width:${st.avgPct}%"></span></div>` : ''}
               </div>
               <div class="vol-book-body">
                 <div class="vol-book-title">${escapeHtmlStr(title)}</div>
-                <div class="vol-book-sub">${escapeHtmlStr(ex.arcTag || ex.synopsis || '')}</div>
-                <div class="vol-book-foot"><span>${footLeft}</span><span>進入 →</span></div>
+                <div class="vol-book-foot"><span>${footLeft}</span><span class="vbf-accent">${footRight}</span></div>
               </div>
             </button>`;
         }).join('')}</div>`;
-    shelfBodyHtml = filterBarHtml + cardsHtml;
+    root.innerHTML = headHtml + cardsHtml;
   } else {
     const tags = (season.highlights || []).map(t => `<span class="season-planned-tag">✦ ${escapeHtmlStr(t)}</span>`).join('');
-    shelfBodyHtml = `
+    root.innerHTML = `
+      <div class="home-section-head">
+        <div class="home-section-title">🗺️ ${escapeHtmlStr(season.shortTitle)}（${escapeHtmlStr(season.span)}）</div>
+        <button type="button" class="home-more-btn" onclick="selectCoverSeason(1)">← 回到第一季</button>
+      </div>
       <div class="season-planned-card">
-        <div style="font-size:13.5px;font-weight:700;color:var(--gold);">🗺️ ${escapeHtmlStr(season.span)} 長篇正史規劃亮點</div>
+        <div style="font-size:13.5px;font-weight:700;color:var(--gold);">${escapeHtmlStr(season.title)}</div>
         <div class="season-planned-tags">${tags}</div>
-        <div style="font-size:12.5px;color:var(--ink-muted);line-height:1.65;margin-bottom:12px;">《灰燼助教》全系列規劃為 40 卷單主線商業輕小說。目前正全力連載第一季王都政變篇，待第一季（Vol.1–9）完結後將無縫銜接後續季數。</div>
-        <button type="button" class="vol-back-btn" onclick="selectCoverSeason(1)">← 回到第一季書架（Vol.1–9）</button>
+        <div style="font-size:12.5px;color:var(--ink-muted);line-height:1.65;margin-bottom:12px;">《灰燼助教》全系列規劃為 40 卷單主線商業輕小說。待第一季（Vol.1–9）完結後將無縫銜接本季正史。</div>
+        <button type="button" class="vol-back-btn" onclick="selectCoverSeason(1)">← 滑回第一季書架（Vol.1–9）</button>
       </div>`;
   }
-
-  root.innerHTML = `<div class="season-strip" role="tablist" aria-label="四季篇章切換">${seasonTabsHtml}</div>${bannerHtml}${shelfBodyHtml}`;
 }
 
 function recordChapterProgress(ctx) {
@@ -3710,7 +4193,7 @@ const VOL_CHAPTER_GROUPS = [
   { vol: 'Vol.3', label: 'Vol.3', chs: [{ id: 'v3_ch01', label: 'Vol.3 第 1 章' }, { id: 'v3_ch02', label: 'Vol.3 第 2 章' }, { id: 'v3_ch03', label: 'Vol.3 第 3 章' }, { id: 'v3_ch04', label: 'Vol.3 第 4 章' }, { id: 'v3_ch05', label: 'Vol.3 第 5 章' }, { id: 'v3_ch06', label: 'Vol.3 第 6 章' }] },
   { vol: 'Vol.4', label: 'Vol.4', chs: [{ id: 'v4_ch01', label: 'Vol.4 第 1 章' }, { id: 'v4_ch02', label: 'Vol.4 第 2 章' }, { id: 'v4_ch03', label: 'Vol.4 第 3 章' }, { id: 'v4_ch04', label: 'Vol.4 第 4 章' }, { id: 'v4_ch05', label: 'Vol.4 第 5 章' }, { id: 'v4_ch06', label: 'Vol.4 第 6 章' }] },
   { vol: 'Vol.5', label: 'Vol.5', chs: [{ id: 'v5_ch01', label: 'Vol.5 第 1 章' }, { id: 'v5_ch02', label: 'Vol.5 第 2 章' }, { id: 'v5_ch03', label: 'Vol.5 第 3 章' }, { id: 'v5_ch04', label: 'Vol.5 第 4 章' }, { id: 'v5_ch05', label: 'Vol.5 第 5 章' }, { id: 'v5_ch06', label: 'Vol.5 第 6 章' }] },
-  { vol: 'Vol.6', label: 'Vol.6', chs: [{ id: 'v6_ch01', label: 'Vol.6 第 1 章' }] }
+  { vol: 'Vol.6', label: 'Vol.6', chs: [{ id: 'v6_ch01', label: 'Vol.6 第 1 章' }, { id: 'v6_ch02', label: 'Vol.6 第 2 章' }, { id: 'v6_ch03', label: 'Vol.6 第 3 章' }, { id: 'v6_ch04', label: 'Vol.6 第 4 章' }, { id: 'v6_ch05', label: 'Vol.6 第 5 章' }, { id: 'v6_ch06', label: 'Vol.6 第 6 章' }] }
 ];
 function jumpToSection(secId) {
   const el = document.getElementById(secId);
@@ -4333,7 +4816,7 @@ async function forceAppUpdate() {
 
 
 // === v9.9.2 Offline Mode Engine ===
-const OFFLINE_CACHE_NAME = 'ashen-instructor-v5.1.0';
+const OFFLINE_CACHE_NAME = 'ashen-instructor-v5.2.0';
 let offlineDownloading = false;
 
 function openOfflinePanel() {

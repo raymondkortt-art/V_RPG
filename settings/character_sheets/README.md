@@ -9,3 +9,5 @@
 | :--- | :--- | :--- | :--- |
 | `G-06-P1` | `s_v6_capital_core_cast.webp` | `C18 Valerius`、`C26 Aldric Dorn`、`C46 Magnus Veyron`、`C47 Beatrice Vermeer` | 王都四大核心人物 2×2 設定表（王儲禮服、內務大臣官袍、樞密重臣、貴族夫人的年齡層與權勢辨識度） |
 | `G-06-P2` | `s_v6_capital_allies_sheet.webp` | `C41 Old Sergeant Bram`、`C14 Gareth Ironshield`、`C34 Harlan Mercer`、`C35 Isolde Rowan` | 王都盟友／軍方／情報線 2×2 設定表（老軍士、鐵盾軍官、情報線披風與日常便服細節） |
+
+- `s_vol7_9_capital_cast_sheet.webp` — Vol.7–9 王都中後期關鍵配角 2×2 整合設定表（C37 Captain Renaud Hale、C27 Major Kaelen、C38 Viscount Gregor Malcor、C29 Cassian；Tier C 平光設定級）

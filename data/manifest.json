@@ -1,6 +1,6 @@
 {
-  "version": "5.1.0",
-  "edition": "HKD 188 單主線典藏版 · Vol.1–6 (31 Chapters / 149 Gallery CGs)",
+  "version": "5.2.0",
+  "edition": "HKD 188 單主線典藏版 · Vol.1–6 (36 Chapters / 154 Gallery CGs)",
   "chapters": [
     {
       "id": "ch01",
@@ -170,7 +170,7 @@
       "file": "data/chapters/vol04/v4_ch01.json",
       "title": "Vol.4 第 1 章｜翠霧林界的銀葉迎賓與古禮發難",
       "cjk": 12319,
-      "cg_count": 2,
+      "cg_count": 3,
       "bg_count": 2
     },
     {
@@ -179,7 +179,7 @@
       "file": "data/chapters/vol04/v4_ch02.json",
       "title": "Vol.4 第 2 章｜聖樹下層的翠光殘卷與暗脈異音",
       "cjk": 10915,
-      "cg_count": 2,
+      "cg_count": 3,
       "bg_count": 2
     },
     {
@@ -188,7 +188,7 @@
       "file": "data/chapters/vol04/v4_ch03.json",
       "title": "Vol.4 第 3 章｜禁魔古禮三試煉與銀葉決鬥",
       "cjk": 12301,
-      "cg_count": 2,
+      "cg_count": 3,
       "bg_count": 1
     },
     {
@@ -197,7 +197,7 @@
       "file": "data/chapters/vol04/v4_ch04.json",
       "title": "Vol.4 第 4 章｜月下露台的百年之約與暗流突襲",
       "cjk": 11779,
-      "cg_count": 2,
+      "cg_count": 3,
       "bg_count": 1
     },
     {
@@ -206,7 +206,7 @@
       "file": "data/chapters/vol04/v4_ch05.json",
       "title": "Vol.4 第 5 章｜紫蝕根窟、封魔寒傷與〈翠脈共鳴〉",
       "cjk": 16144,
-      "cg_count": 2,
+      "cg_count": 3,
       "bg_count": 1
     },
     {
@@ -278,6 +278,51 @@
       "file": "data/chapters/vol06/v6_ch01.json",
       "title": "Vol.6 第 1 章｜紅蠟傳票、南西爾維亞門與四派棋盤",
       "cjk": 15408,
+      "cg_count": 0,
+      "bg_count": 0
+    },
+    {
+      "id": "v6_ch02",
+      "vol": 6,
+      "file": "data/chapters/vol06/v6_ch02.json",
+      "title": "Vol.6 第 2 章｜甜品街的午後、紅燭酒館與異常麥價",
+      "cjk": 14995,
+      "cg_count": 0,
+      "bg_count": 0
+    },
+    {
+      "id": "v6_ch03",
+      "vol": 6,
+      "file": "data/chapters/vol06/v6_ch03.json",
+      "title": "Vol.6 第 3 章｜微服花廊、姊弟交鋒與十四日紅線",
+      "cjk": 14197,
+      "cg_count": 0,
+      "bg_count": 0
+    },
+    {
+      "id": "v6_ch04",
+      "vol": 6,
+      "file": "data/chapters/vol06/v6_ch04.json",
+      "title": "Vol.6 第 4 章｜克勞德公爵家宴與冰冷的最優解",
+      "cjk": 13991,
+      "cg_count": 0,
+      "bg_count": 0
+    },
+    {
+      "id": "v6_ch05",
+      "vol": 6,
+      "file": "data/chapters/vol06/v6_ch05.json",
+      "title": "Vol.6 第 5 章｜公爵千金的鋒芒與暗巷折影",
+      "cjk": 14669,
+      "cg_count": 0,
+      "bg_count": 0
+    },
+    {
+      "id": "v6_ch06",
+      "vol": 6,
+      "file": "data/chapters/vol06/v6_ch06.json",
+      "title": "Vol.6 第 6 章｜黑市投餌、無聲的攝政詔書",
+      "cjk": 14533,
       "cg_count": 0,
       "bg_count": 0
     }
@@ -395,13 +440,18 @@
     "cg_v3_ch6_olivia_letter": "assets/cg_v3_ch6_olivia_letter.webp",
     "cg_v3_ch6_return_carriage": "assets/cg_v3_ch6_return_carriage.webp",
     "cg_v4_ch1_council_standoff": "assets/cg_v4_ch1_council_standoff.webp",
+    "cg_v4_ch1_jade_pact": "assets/cg_v4_ch1_jade_pact.webp",
     "cg_v4_ch1_silverleaf_gate": "assets/cg_v4_ch1_silverleaf_gate.webp",
     "cg_v4_ch2_aqueduct_proof": "assets/cg_v4_ch2_aqueduct_proof.webp",
     "cg_v4_ch2_dew_scroll": "assets/cg_v4_ch2_dew_scroll.webp",
+    "cg_v4_ch2_guesthouse_briefing": "assets/cg_v4_ch2_guesthouse_briefing.webp",
     "cg_v4_ch3_aerion_duel": "assets/cg_v4_ch3_aerion_duel.webp",
+    "cg_v4_ch3_elena_pulse": "assets/cg_v4_ch3_elena_pulse.webp",
     "cg_v4_ch3_trial_clarissa": "assets/cg_v4_ch3_trial_clarissa.webp",
     "cg_v4_ch4_ceremony_entrance": "assets/cg_v4_ch4_ceremony_entrance.webp",
     "cg_v4_ch4_moon_confession": "assets/cg_v4_ch4_moon_confession.webp",
+    "cg_v4_ch4_terrace_breach": "assets/cg_v4_ch4_terrace_breach.webp",
+    "cg_v4_ch5_altar_shield": "assets/cg_v4_ch5_altar_shield.webp",
     "cg_v4_ch5_bridge_duo": "assets/cg_v4_ch5_bridge_duo.webp",
     "cg_v4_ch5_emerald_awakening": "assets/cg_v4_ch5_emerald_awakening.webp",
     "cg_v4_ch6_tower_summons": "assets/cg_v4_ch6_tower_summons.webp",
@@ -676,8 +726,8 @@
     }
   ],
   "canon_version": "3.0.0",
-  "total_cjk": 346389,
-  "total_cg": 128,
+  "total_cjk": 418774,
+  "total_cg": 133,
   "total_bg": 8,
-  "gallery_count": 149
+  "gallery_count": 154
 }
