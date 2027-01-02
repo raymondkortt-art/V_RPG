@@ -1,5 +1,5 @@
-const APP_VERSION = '5.2.0';
-const CACHE_NAME = 'ashen-instructor-v5.2.0';
+const APP_VERSION = '5.2.1';
+const CACHE_NAME = 'ashen-instructor-v5.2.1';
 const SHELL = ['./', './index.html', './manifest.json', './data/manifest.json', './data/codex_meta.json'];
 
 self.addEventListener('install', e => {

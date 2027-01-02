@@ -2834,7 +2834,7 @@
     "assets/s_equip_allies_academy.webp",
     "assets/s_equip_rivals_imperial.webp"
   ],
-  "app_version": "5.2.0",
+  "app_version": "5.2.1",
   "legacy_id_map": {
     "chapters": {
       "ch02": "Vol.1 Ch.6（歷史檔名保留以維持舊書籤與離線快取相容）",
